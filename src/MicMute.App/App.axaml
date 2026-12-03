@@ -1,10 +1,16 @@
-<Application xmlns="https://github.com/avaloniaui"
+﻿<Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="MicMute.App.App"
              RequestedThemeVariant="Default"
              Name="MicMute">
   <Application.Styles>
-    <FluentTheme />
+    <FluentTheme>
+      <!-- MicMute's indigo instead of the platform accent, so every OS gets the same look. -->
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#5B5BD6" />
+        <ColorPaletteResources x:Key="Dark" Accent="#6E6AF0" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
     <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
     <StyleInclude Source="avares://MicMute/Styles/Design.axaml" />
   </Application.Styles>

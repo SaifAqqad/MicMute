@@ -26,11 +26,21 @@ internal static class Program
     /// <summary>Used by the Avalonia designer and the preview tool.</summary>
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>()
         .UsePlatformDetect()
+        .WithInterFont()
         .With(new FontManagerOptions
         {
-            DefaultFamilyName = OperatingSystem.IsWindows() ? "Segoe UI Variable Text, Segoe UI" : null,
+            DefaultFamilyName = DefaultFontFamily,
         })
         .LogToTrace();
+
+    /// <summary>
+    /// Segoe UI on Windows and the system font on macOS. Linux desktops' default fonts vary a lot
+    /// (and often lack the weights the UI uses), so it uses the bundled Inter there.
+    /// </summary>
+    public static string? DefaultFontFamily =>
+        OperatingSystem.IsWindows() ? "Segoe UI Variable Text, Segoe UI"
+        : OperatingSystem.IsMacOS() ? null
+        : "fonts:Inter#Inter";
 
     /// <summary>Uninstalling shouldn't leave a startup entry pointing at a deleted MicMute.</summary>
     [SupportedOSPlatform("windows")]

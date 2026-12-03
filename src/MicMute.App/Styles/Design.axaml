@@ -1,6 +1,7 @@
-<Styles xmlns="https://github.com/avaloniaui"
+﻿<Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:c="using:MicMute.App.Controls">
+        xmlns:c="using:MicMute.App.Controls"
+        xmlns:anim="using:MicMute.App.Animations">
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -8,43 +9,97 @@
       </ResourceDictionary.MergedDictionaries>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="MM.Page" Color="#F3F3F3" />
-          <SolidColorBrush x:Key="MM.Sidebar" Color="#EBEBEF" />
+          <SolidColorBrush x:Key="MM.Page" Color="#F6F6F9" />
+          <SolidColorBrush x:Key="MM.Sidebar" Color="#EDEDF2" />
           <SolidColorBrush x:Key="MM.Card" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="MM.CardHover" Color="#F9F9FB" />
+          <SolidColorBrush x:Key="MM.CardHover" Color="#F9F9FC" />
           <SolidColorBrush x:Key="MM.CardStroke" Color="#14000000" />
-          <SolidColorBrush x:Key="MM.Text" Color="#1B1B1F" />
-          <SolidColorBrush x:Key="MM.TextSecondary" Color="#66666F" />
+          <SolidColorBrush x:Key="MM.Text" Color="#18181B" />
+          <SolidColorBrush x:Key="MM.TextSecondary" Color="#63636E" />
           <SolidColorBrush x:Key="MM.Keycap" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="MM.KeycapStroke" Color="#26000000" />
-          <SolidColorBrush x:Key="MM.Subtle" Color="#0A000000" />
-          <SolidColorBrush x:Key="MM.Selection" Color="#14000000" />
-          <SolidColorBrush x:Key="MM.WarningBg" Color="#FFF4CE" />
-          <SolidColorBrush x:Key="MM.InfoBg" Color="#E8F1FB" />
+          <SolidColorBrush x:Key="MM.KeycapStroke" Color="#29000000" />
+          <SolidColorBrush x:Key="MM.Subtle" Color="#0B000000" />
+          <SolidColorBrush x:Key="MM.Selection" Color="#0F000000" />
+          <SolidColorBrush x:Key="MM.AccentSoft" Color="#1F5B5BD6" />
+          <SolidColorBrush x:Key="MM.AccentText" Color="#4B48C8" />
+          <SolidColorBrush x:Key="MM.Input" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="MM.InputStroke" Color="#24000000" />
+          <SolidColorBrush x:Key="MM.Code" Color="#F4F4F8" />
+          <SolidColorBrush x:Key="MM.Backdrop" Color="#66101018" />
+          <SolidColorBrush x:Key="MM.WarningBg" Color="#FFF4D6" />
+          <SolidColorBrush x:Key="MM.InfoBg" Color="#EBEBFC" />
+          <!-- Fluent overrides: solid inputs with a visible outline. -->
+          <SolidColorBrush x:Key="TextControlBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FBFBFD" />
+          <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBorderBrush" Color="#24000000" />
+          <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#38000000" />
+          <SolidColorBrush x:Key="ComboBoxBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#F7F7FA" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#24000000" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#38000000" />
+          <SolidColorBrush x:Key="ButtonBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#F5F5F8" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#EEEEF2" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="#24000000" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#33000000" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-          <SolidColorBrush x:Key="MM.Page" Color="#1C1C1F" />
-          <SolidColorBrush x:Key="MM.Sidebar" Color="#161618" />
-          <SolidColorBrush x:Key="MM.Card" Color="#26262A" />
-          <SolidColorBrush x:Key="MM.CardHover" Color="#2C2C31" />
-          <SolidColorBrush x:Key="MM.CardStroke" Color="#14FFFFFF" />
-          <SolidColorBrush x:Key="MM.Text" Color="#F2F2F5" />
-          <SolidColorBrush x:Key="MM.TextSecondary" Color="#A0A0AB" />
-          <SolidColorBrush x:Key="MM.Keycap" Color="#34343A" />
-          <SolidColorBrush x:Key="MM.KeycapStroke" Color="#30FFFFFF" />
-          <SolidColorBrush x:Key="MM.Subtle" Color="#0DFFFFFF" />
-          <SolidColorBrush x:Key="MM.Selection" Color="#1AFFFFFF" />
-          <SolidColorBrush x:Key="MM.WarningBg" Color="#3D3520" />
-          <SolidColorBrush x:Key="MM.InfoBg" Color="#1F2B3A" />
+          <SolidColorBrush x:Key="MM.Page" Color="#17171A" />
+          <SolidColorBrush x:Key="MM.Sidebar" Color="#111114" />
+          <SolidColorBrush x:Key="MM.Card" Color="#212125" />
+          <SolidColorBrush x:Key="MM.CardHover" Color="#27272C" />
+          <SolidColorBrush x:Key="MM.CardStroke" Color="#12FFFFFF" />
+          <SolidColorBrush x:Key="MM.Text" Color="#F4F4F6" />
+          <SolidColorBrush x:Key="MM.TextSecondary" Color="#A1A1AC" />
+          <SolidColorBrush x:Key="MM.Keycap" Color="#323238" />
+          <SolidColorBrush x:Key="MM.KeycapStroke" Color="#33FFFFFF" />
+          <SolidColorBrush x:Key="MM.Subtle" Color="#0EFFFFFF" />
+          <SolidColorBrush x:Key="MM.Selection" Color="#12FFFFFF" />
+          <SolidColorBrush x:Key="MM.AccentSoft" Color="#2E7C78FF" />
+          <SolidColorBrush x:Key="MM.AccentText" Color="#B4B2FF" />
+          <SolidColorBrush x:Key="MM.Input" Color="#1A1A1E" />
+          <SolidColorBrush x:Key="MM.InputStroke" Color="#24FFFFFF" />
+          <SolidColorBrush x:Key="MM.Code" Color="#18181B" />
+          <SolidColorBrush x:Key="MM.Backdrop" Color="#99000000" />
+          <SolidColorBrush x:Key="MM.WarningBg" Color="#3A3220" />
+          <SolidColorBrush x:Key="MM.InfoBg" Color="#24233F" />
+          <SolidColorBrush x:Key="TextControlBackground" Color="#1A1A1E" />
+          <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#1E1E23" />
+          <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#141417" />
+          <SolidColorBrush x:Key="TextControlBorderBrush" Color="#24FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#38FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackground" Color="#2A2A2F" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#313137" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#1FFFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#2EFFFFFF" />
+          <SolidColorBrush x:Key="ButtonBackground" Color="#2C2C32" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#34343A" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#29292E" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="#1FFFFFFF" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#2EFFFFFF" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
+      <SolidColorBrush x:Key="MM.Accent" Color="#5B5BD6" />
       <SolidColorBrush x:Key="MM.Muted" Color="#E5484D" />
-      <SolidColorBrush x:Key="MM.MutedSoft" Color="#33E5484D" />
+      <SolidColorBrush x:Key="MM.MutedSoft" Color="#2EE5484D" />
+      <SolidColorBrush x:Key="MM.MutedSofter" Color="#1AE5484D" />
       <SolidColorBrush x:Key="MM.Live" Color="#30A46C" />
-      <SolidColorBrush x:Key="MM.LiveSoft" Color="#3330A46C" />
+      <SolidColorBrush x:Key="MM.LiveSoft" Color="#2E30A46C" />
+      <SolidColorBrush x:Key="MM.LiveSofter" Color="#1A30A46C" />
       <SolidColorBrush x:Key="MM.Warning" Color="#F5A524" />
-      <CornerRadius x:Key="MM.Radius">10</CornerRadius>
-      <CornerRadius x:Key="MM.RadiusSmall">6</CornerRadius>
+      <CornerRadius x:Key="MM.Radius">12</CornerRadius>
+      <CornerRadius x:Key="MM.RadiusSmall">8</CornerRadius>
+      <!-- Fluent sizing overrides: rounder controls with room around their text. -->
+      <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
+      <CornerRadius x:Key="OverlayCornerRadius">10</CornerRadius>
+      <Thickness x:Key="TextControlThemePadding">12,8,12,8</Thickness>
+      <Thickness x:Key="ButtonPadding">14,7,14,7</Thickness>
+      <Thickness x:Key="ComboBoxPadding">12,7,0,7</Thickness>
+      <Thickness x:Key="ComboBoxItemThemePadding">12,8,12,8</Thickness>
+      <Thickness x:Key="MenuFlyoutItemThemePadding">12,8,12,8</Thickness>
+      <x:Double x:Key="TabItemMinHeight">34</x:Double>
+      <anim:FadeSlideTransition x:Key="MM.PageTransition" />
     </ResourceDictionary>
   </Styles.Resources>
 
@@ -55,21 +110,63 @@
     <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
   </Style>
   <Style Selector="TextBlock.section">
-    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontSize" Value="13" />
     <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="Margin" Value="2,22,0,8" />
-    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+    <Setter Property="Margin" Value="2,24,0,8" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.TextSecondary}" />
   </Style>
   <Style Selector="TextBlock.caption">
-    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontSize" Value="12.5" />
     <Setter Property="Foreground" Value="{DynamicResource MM.TextSecondary}" />
     <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Margin" Value="2,0,0,6" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.TextSecondary}" />
   </Style>
   <Style Selector="TextBlock.overline">
     <Setter Property="FontSize" Value="11" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="LetterSpacing" Value="0.8" />
     <Setter Property="Foreground" Value="{DynamicResource MM.TextSecondary}" />
+  </Style>
+
+  <!-- Inputs -->
+  <Style Selector="TextBox">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBox.code">
+    <Setter Property="FontFamily" Value="Cascadia Code,JetBrains Mono,Menlo,Consolas,DejaVu Sans Mono,monospace" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="AcceptsReturn" Value="True" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Setter Property="Background" Value="{DynamicResource MM.Code}" />
+  </Style>
+  <!-- The profile name: reads as a heading, shows it's editable on hover and focus. -->
+  <Style Selector="TextBox.heading">
+    <Setter Property="FontSize" Value="26" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="10,2" />
+    <Setter Property="Margin" Value="-11,0,0,0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="TextBox.heading:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource MM.Subtle}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="TextBox.heading:focus /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource MM.Input}" />
+  </Style>
+  <Style Selector="ToggleSwitch">
+    <Setter Property="OnContent" Value="" />
+    <Setter Property="OffContent" Value="" />
+    <Setter Property="MinWidth" Value="0" />
   </Style>
 
   <!-- Cards -->
@@ -80,6 +177,11 @@
     <Setter Property="CornerRadius" Value="{StaticResource MM.Radius}" />
     <Setter Property="Padding" Value="18,14" />
     <Setter Property="Margin" Value="0,0,0,4" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.12" />
+      </Transitions>
+    </Setter>
   </Style>
   <Style Selector="Border.banner">
     <Setter Property="CornerRadius" Value="{StaticResource MM.Radius}" />
@@ -90,12 +192,23 @@
   <Style Selector="Border.banner.warning">
     <Setter Property="Background" Value="{DynamicResource MM.WarningBg}" />
   </Style>
+  <Style Selector="Border.iconBubble">
+    <Setter Property="Width" Value="36" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Background" Value="{DynamicResource MM.AccentSoft}" />
+  </Style>
+  <Style Selector="Border.iconBubble > PathIcon">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.AccentText}" />
+  </Style>
 
   <!-- Setting card -->
   <Style Selector="c|SettingCard">
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Classes="card">
+        <Border Name="PART_Card" Classes="card">
           <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
             <!-- Fixed icon column so rows without an icon line up as sub-settings. -->
             <Panel Grid.RowSpan="2" Width="36" HorizontalAlignment="Left" VerticalAlignment="Center">
@@ -116,6 +229,15 @@
       </ControlTemplate>
     </Setter>
   </Style>
+  <Style Selector="c|SettingCard:toggle">
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="c|SettingCard:toggle:pointerover /template/ Border#PART_Card">
+    <Setter Property="Background" Value="{DynamicResource MM.CardHover}" />
+  </Style>
+  <Style Selector="c|SettingCard:disabled">
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
 
   <!-- Keycaps -->
   <Style Selector="Border.keycap">
@@ -133,34 +255,124 @@
     <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
   </Style>
 
+  <!-- Chips (app names, variables) -->
+  <Style Selector="Border.chip">
+    <Setter Property="CornerRadius" Value="99" />
+    <Setter Property="Padding" Value="12,4,5,4" />
+    <Setter Property="Margin" Value="0,0,6,6" />
+    <Setter Property="Background" Value="{DynamicResource MM.Subtle}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Border.code">
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="7,2" />
+    <Setter Property="Background" Value="{DynamicResource MM.Code}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Border.code > SelectableTextBlock">
+    <Setter Property="FontFamily" Value="Cascadia Code,JetBrains Mono,Menlo,Consolas,DejaVu Sans Mono,monospace" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
   <!-- Sidebar navigation -->
   <Style Selector="Button.nav">
     <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Left" />
     <Setter Property="Padding" Value="12,9" />
     <Setter Property="CornerRadius" Value="{StaticResource MM.RadiusSmall}" />
     <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
   </Style>
-  <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource MM.Selection}" />
+  <Style Selector="Button.nav /template/ ContentPresenter#PART_ContentPresenter, ListBox.profiles ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
   </Style>
-  <Style Selector="Button.nav.selected /template/ ContentPresenter">
+  <Style Selector="Button.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource MM.Selection}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+  </Style>
+  <Style Selector="Button.nav.selected /template/ ContentPresenter#PART_ContentPresenter, Button.nav.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.AccentSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.AccentText}" />
   </Style>
   <Style Selector="ListBox.profiles">
     <Setter Property="Background" Value="Transparent" />
   </Style>
   <Style Selector="ListBox.profiles ListBoxItem">
     <Setter Property="CornerRadius" Value="{StaticResource MM.RadiusSmall}" />
-    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="Padding" Value="12,9" />
     <Setter Property="Margin" Value="0,1" />
+    <Setter Property="Cursor" Value="Hand" />
   </Style>
-  <Style Selector="ListBox.profiles ListBoxItem:selected /template/ ContentPresenter">
+  <Style Selector="ListBox.profiles ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource MM.Selection}" />
   </Style>
-  <Style Selector="ListBox.profiles ListBoxItem:selected:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource MM.Selection}" />
+  <Style Selector="ListBox.profiles ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ListBox.profiles ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.AccentSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.AccentText}" />
+  </Style>
+
+  <!-- Mute status card: the whole card is the mute button. -->
+  <Style Selector="Button.status">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="12" />
+    <Setter Property="CornerRadius" Value="{StaticResource MM.Radius}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{StaticResource MM.LiveSoft}" />
+    <Setter Property="Background" Value="{StaticResource MM.LiveSofter}" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.status /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.25" />
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.25" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.status:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource MM.LiveSoft}" />
+    <Setter Property="BorderBrush" Value="{StaticResource MM.LiveSoft}" />
+  </Style>
+  <Style Selector="Button.status.muted">
+    <Setter Property="Background" Value="{StaticResource MM.MutedSofter}" />
+    <Setter Property="BorderBrush" Value="{StaticResource MM.MutedSoft}" />
+  </Style>
+  <Style Selector="Button.status.muted:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource MM.MutedSoft}" />
+    <Setter Property="BorderBrush" Value="{StaticResource MM.MutedSoft}" />
+  </Style>
+  <Style Selector="Button.status:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.98)" />
+  </Style>
+  <Style Selector="Button.status">
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Border.statusDot">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="CornerRadius" Value="20" />
+    <Setter Property="Background" Value="{StaticResource MM.Live}" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.25" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Border.statusDot.muted">
+    <Setter Property="Background" Value="{StaticResource MM.Muted}" />
   </Style>
 
   <!-- Buttons -->
@@ -170,17 +382,61 @@
     <Setter Property="Padding" Value="8,6" />
     <Setter Property="CornerRadius" Value="{StaticResource MM.RadiusSmall}" />
   </Style>
+  <Style Selector="Button.subtle:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.Selection}" />
+  </Style>
+  <Style Selector="Button.icon">
+    <Setter Property="Width" Value="34" />
+    <Setter Property="Height" Value="34" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource MM.MutedSofter}" />
+    <Setter Property="Foreground" Value="{StaticResource MM.Muted}" />
+  </Style>
   <Style Selector="Button.pill">
     <Setter Property="CornerRadius" Value="99" />
     <Setter Property="Padding" Value="14,6" />
   </Style>
   <Style Selector="Button.recording">
     <Setter Property="Background" Value="{StaticResource MM.Muted}" />
+    <Setter Property="BorderBrush" Value="{StaticResource MM.Muted}" />
     <Setter Property="Foreground" Value="White" />
   </Style>
   <Style Selector="Button.recording:pointerover /template/ ContentPresenter">
     <Setter Property="Background" Value="#D63B40" />
     <Setter Property="Foreground" Value="White" />
+  </Style>
+  <!-- "Add action" tiles -->
+  <Style Selector="Button.tile">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="CornerRadius" Value="{StaticResource MM.Radius}" />
+    <Setter Property="Background" Value="{DynamicResource MM.Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.tile:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.CardHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.Accent}" />
+  </Style>
+
+  <!-- Text-like toggle (e.g. "Variables you can use") -->
+  <Style Selector="ToggleButton.link">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="8,5" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.AccentText}" />
+  </Style>
+  <Style Selector="ToggleButton.link:pointerover /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.link:checked /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.link:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.AccentSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.AccentText}" />
   </Style>
 
   <!-- Recording pulse -->
@@ -193,22 +449,100 @@
     </Style.Animations>
   </Style>
 
-  <!-- Page transitions -->
-  <Style Selector="StackPanel.page">
+  <!-- Expand chevrons -->
+  <Style Selector="PathIcon.chevron">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="RenderTransform" Value="rotate(0deg)" />
     <Setter Property="Transitions">
       <Transitions>
-        <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" />
       </Transitions>
     </Setter>
   </Style>
+  <Style Selector="PathIcon.chevron.open">
+    <Setter Property="RenderTransform" Value="rotate(180deg)" />
+  </Style>
 
-  <!-- Tabs inside a profile -->
+  <!-- Tabs inside a profile: segmented pills that slide their content in. -->
   <Style Selector="TabControl.sections">
     <Setter Property="Padding" Value="0" />
+    <Setter Property="PageTransition" Value="{StaticResource MM.PageTransition}" />
+  </Style>
+  <Style Selector="TabControl.sections /template/ ItemsPresenter#PART_ItemsPresenter">
+    <Setter Property="Margin" Value="0,0,0,8" />
   </Style>
   <Style Selector="TabControl.sections TabItem">
-    <Setter Property="FontSize" Value="15" />
-    <Setter Property="MinHeight" Value="38" />
-    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="Padding" Value="14,0" />
+    <Setter Property="Margin" Value="0,0,4,0" />
+    <Setter Property="CornerRadius" Value="99" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.TextSecondary}" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="TabControl.sections TabItem /template/ Border#PART_LayoutRoot">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.18" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="TabControl.sections TabItem /template/ Border#PART_SelectedPipe">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="TabControl.sections TabItem:pointerover /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource MM.Selection}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource MM.Text}" />
+  </Style>
+  <Style Selector="TabControl.sections TabItem:selected">
+    <Setter Property="Background" Value="{DynamicResource MM.AccentSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.AccentText}" />
+  </Style>
+  <Style Selector="TabControl.sections TabItem:selected:pointerover /template/ Border#PART_LayoutRoot, TabControl.sections TabItem:selected:pressed /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource MM.AccentSoft}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource MM.AccentText}" />
+  </Style>
+
+  <!-- In-window dialogs: a dimmed backdrop and a sheet that rises into place. -->
+  <Style Selector="Panel.dialogHost">
+    <Setter Property="Background" Value="{DynamicResource MM.Backdrop}" />
+  </Style>
+  <Style Selector="Panel.dialogHost.open">
+    <Style.Animations>
+      <Animation Duration="0:0:0.18" FillMode="Forward">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Panel.dialogHost.open > Border.sheet">
+    <Style.Animations>
+      <Animation Duration="0:0:0.26" Easing="CubicEaseOut" FillMode="Forward">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+          <Setter Property="TranslateTransform.Y" Value="16" />
+          <Setter Property="ScaleTransform.ScaleX" Value="0.97" />
+          <Setter Property="ScaleTransform.ScaleY" Value="0.97" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+          <Setter Property="TranslateTransform.Y" Value="0" />
+          <Setter Property="ScaleTransform.ScaleX" Value="1" />
+          <Setter Property="ScaleTransform.ScaleY" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Border.sheet">
+    <Setter Property="Background" Value="{DynamicResource MM.Page}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="BoxShadow" Value="0 20 60 0 #40000000" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
 </Styles>
