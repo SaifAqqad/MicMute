@@ -71,7 +71,7 @@ public class ActionRunnerTests
     {
         var launcher = new RecordingLauncher();
         using var runner = new ActionRunner(launcher, _ => null);
-        var action = new ShellActionConfig { Script = "echo ${microphone.state}" };
+        var action = new ShellActionConfig { Shell = "bash", Script = "echo ${microphone.state}" };
 
         runner.Run([action], s_muted);
         runner.Run([action], s_muted with { State = MicState.Online });
