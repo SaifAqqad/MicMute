@@ -8,6 +8,13 @@ public class HotkeyRecorderTests
         HotkeyRecorder.TryBuild(keys, new RecorderOptions(NeutralModifiers: neutral), out _);
 
     [Fact]
+    public void IgnoresLeftAndRightClicks()
+    {
+        Assert.Equal([Key.MouseX1], Build(true, Key.MouseLeft, Key.MouseX1, Key.MouseRight)!.Keys);
+        Assert.Null(HotkeyRecorder.TryBuild([Key.MouseLeft], new RecorderOptions(NeutralModifiers: true), out _));
+    }
+
+    [Fact]
     public void RecordsModifierAndKey() =>
         Assert.Equal([Key.Control, Key.KeyM], Build(true, Key.ControlLeft, Key.KeyM)!.Keys);
 

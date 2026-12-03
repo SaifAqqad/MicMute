@@ -8,10 +8,16 @@
 /// </summary>
 public static class HotkeyRecorder
 {
+    /// <summary>
+    /// Left and right clicks can't be recorded: they're how the user presses Record/Stop, and as a
+    /// hotkey they would block normal clicking.
+    /// </summary>
+    public static bool IsRecordable(Key key) => key is not (Key.Unknown or Key.MouseLeft or Key.MouseRight);
+
     public static HotkeyDefinition? TryBuild(IReadOnlyList<Key> pressedInOrder, RecorderOptions options, out string? error)
     {
         error = null;
-        var unique = pressedInOrder.Where(k => k != Key.Unknown).Distinct().Take(5).ToList();
+        var unique = pressedInOrder.Where(IsRecordable).Distinct().Take(5).ToList();
         if (unique.Count == 0)
         {
             error = "No keys were pressed.";

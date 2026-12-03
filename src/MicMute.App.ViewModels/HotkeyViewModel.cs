@@ -25,7 +25,8 @@ public sealed partial class HotkeyViewModel : ObservableObject
         Refresh();
     }
 
-    public string Label { get; set; }
+    [ObservableProperty]
+    public partial string Label { get; set; }
 
     public HotkeyDefinition? Hotkey { get; private set; }
 
@@ -125,7 +126,7 @@ public sealed partial class HotkeyViewModel : ObservableObject
 
         _recording = _host.StartRecording((key, down) =>
         {
-            if (!down)
+            if (!down || !HotkeyRecorder.IsRecordable(key))
             {
                 return;
             }
