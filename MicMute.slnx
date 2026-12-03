@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MicMute.App.ViewModels/MicMute.App.ViewModels.csproj" />
+    <Project Path="src/MicMute.AuraHelper/MicMute.AuraHelper.csproj" />
+    <Project Path="src/MicMute.Cli/MicMute.Cli.csproj" />
+    <Project Path="src/MicMute.Core/MicMute.Core.csproj" />
+    <Project Path="src/MicMute.Integrations.OpenRgb/MicMute.Integrations.OpenRgb.csproj" />
+    <Project Path="src/MicMute.Integrations.Voicemeeter/MicMute.Integrations.Voicemeeter.csproj" />
+    <Project Path="src/MicMute.Platform.Linux/MicMute.Platform.Linux.csproj" />
+    <Project Path="src/MicMute.Platform.MacOS/MicMute.Platform.MacOS.csproj" />
+    <Project Path="src/MicMute.Platform.Windows/MicMute.Platform.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MicMute.Core.Tests/MicMute.Core.Tests.csproj" />
+  </Folder>
+</Solution>

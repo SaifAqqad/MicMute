@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>MicMute.AuraHelper</RootNamespace>
+    <AssemblyName>MicMute.AuraHelper</AssemblyName>
+    <!-- Uses late-bound IDispatch COM (aura.sdk.1), which NativeAOT doesn't support. -->
+    <IsAotCompatible>false</IsAotCompatible>
+    <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>MicMute.Integrations.Voicemeeter</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MicMute.Core/MicMute.Core.csproj" />
+  </ItemGroup>
+</Project>

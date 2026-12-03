@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>MicMute.Platform.Linux</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Tmds.DBus.Protocol" />
+    <ProjectReference Include="../MicMute.Core/MicMute.Core.csproj" />
+  </ItemGroup>
+</Project>
