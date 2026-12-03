@@ -46,6 +46,51 @@ internal static partial class WindowTweaks
         }
     }
 
+    /// <summary>
+    /// X11: makes the window override-redirect, so the window manager never manages or focuses it
+    /// (like a tooltip). Showing it can then never take focus from the app the user is in, which
+    /// ShowActivated alone doesn't guarantee under Mutter or KWin. Unmanaged windows can't be dragged
+    /// by the window manager, so call this with false before letting the user move the window.
+    /// Only takes effect while the window is hidden.
+    /// </summary>
+    public static void SetUnmanaged(Window window, bool unmanaged)
+    {
+        if (!OperatingSystem.IsLinux())
+        {
+            return;
+        }
+
+        try
+        {
+            if (window.TryGetPlatformHandle() is not { HandleDescriptor: "XID" } handle)
+            {
+                return;
+            }
+
+            var display = XOpenDisplay(0);
+            if (display == 0)
+            {
+                return;
+            }
+
+            try
+            {
+                const ulong CWOverrideRedirect = 1 << 9;
+                var attributes = new XSetWindowAttributes { override_redirect = unmanaged ? 1 : 0 };
+                XChangeWindowAttributes(display, handle.Handle, CWOverrideRedirect, ref attributes);
+                XFlush(display);
+            }
+            finally
+            {
+                XCloseDisplay(display);
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Debug("Window", $"Override-redirect tweak failed: {ex.Message}");
+        }
+    }
+
     private static void X11ClickThrough(nint window, bool clickThrough)
     {
         var display = XOpenDisplay(0);
@@ -82,6 +127,7 @@ internal static partial class WindowTweaks
     [LibraryImport("libX11.so.6")] private static partial nint XOpenDisplay(nint name);
     [LibraryImport("libX11.so.6")] private static partial int XCloseDisplay(nint display);
     [LibraryImport("libX11.so.6")] private static partial int XFlush(nint display);
+    [LibraryImport("libX11.so.6")] private static partial int XChangeWindowAttributes(nint display, nint window, ulong valueMask, ref XSetWindowAttributes attributes);
     [LibraryImport("libXext.so.6")] private static partial void XShapeCombineRectangles(nint display, nint window, int kind, int x, int y, nint rects, int count, int op, int ordering);
     [LibraryImport("libXext.so.6", EntryPoint = "XShapeCombineRectangles")] private static partial void XShapeCombineRectangles(nint display, nint window, int kind, int x, int y, ref XRectangle rects, int count, int op, int ordering);
 }

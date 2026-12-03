@@ -86,6 +86,11 @@ internal sealed class OverlayWindow : Window
     {
         _locked = !_locked;
         _userHidden = false;
+        if (IsVisible)
+        {
+            Hide(); // unmanaged-ness can only change while hidden (see WindowTweaks.SetUnmanaged)
+        }
+
         Redraw();
         WindowTweaks.MakeFloating(this, clickThrough: _locked);
         if (_locked)
@@ -123,6 +128,8 @@ internal sealed class OverlayWindow : Window
             || (config.ShowWhen == OverlayShowWhen.Muted) == muted);
         if (visible && !IsVisible)
         {
+            // Locked, it's a pure indicator that must never take focus; unlocked, the window manager has to move it.
+            WindowTweaks.SetUnmanaged(this, _locked);
             Show();
             WindowTweaks.MakeFloating(this, clickThrough: _locked);
         }

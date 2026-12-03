@@ -79,6 +79,7 @@ internal sealed class OsdWindow : Window
         _card.Opacity = 1;
         if (!IsVisible)
         {
+            WindowTweaks.SetUnmanaged(this, true);
             Show();
             WindowTweaks.MakeFloating(this, clickThrough: true);
         }
@@ -134,6 +135,12 @@ internal sealed class OsdWindow : Window
         PositionFor(current.Position);
         _card.Opacity = 1;
         ShowActivated = true;
+        if (IsVisible)
+        {
+            Hide(); // a message was showing as an unmanaged window, which can't be dragged
+        }
+
+        WindowTweaks.SetUnmanaged(this, false);
         Show();
         WindowTweaks.MakeFloating(this, clickThrough: false);
         Activate();
