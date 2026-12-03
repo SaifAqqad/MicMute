@@ -30,14 +30,6 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     private const uint kAudioDevicePropertyMute = 0x6D757465;        // 'mute'
     private const uint kAudioDevicePropertyVolumeScalar = 0x766F6C6D; // 'volm'
 
-    [StructLayout(LayoutKind.Sequential)]
-    private struct PropertyAddress
-    {
-        public uint Selector;
-        public uint Scope;
-        public uint Element;
-    }
-
     private static MacCoreAudioBackend? s_instance;
     private readonly Dictionary<string, int> _softMuted = [];
     private readonly HashSet<uint> _listening = [];
@@ -63,7 +55,7 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
 
     public event EventHandler? DevicesChanged;
 
-    private static PropertyAddress Address(uint selector, uint scope, uint element = kAudioObjectPropertyElementMain) =>
+    private static AudioPropertyAddress Address(uint selector, uint scope, uint element = kAudioObjectPropertyElementMain) =>
         new() { Selector = selector, Scope = scope, Element = element };
 
     private static uint[] AllDeviceIds()
@@ -278,7 +270,7 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     }
 
     [UnmanagedCallersOnly]
-    private static int OnDeviceProperty(uint objectId, uint count, PropertyAddress* addresses, nint clientData)
+    private static int OnDeviceProperty(uint objectId, uint count, AudioPropertyAddress* addresses, nint clientData)
     {
         if (s_instance is not { } self)
             return 0;
@@ -295,7 +287,7 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     }
 
     [UnmanagedCallersOnly]
-    private static int OnHardwareChanged(uint objectId, uint count, PropertyAddress* addresses, nint clientData)
+    private static int OnHardwareChanged(uint objectId, uint count, AudioPropertyAddress* addresses, nint clientData)
     {
         if (s_instance is { } self)
             ThreadPool.QueueUserWorkItem(_ => self.DevicesChanged?.Invoke(self, EventArgs.Empty));
@@ -306,10 +298,10 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     {
     }
 
-    [LibraryImport(Lib)] private static partial int AudioObjectGetPropertyDataSize(uint objectId, PropertyAddress* address, uint qualifierSize, void* qualifier, uint* size);
-    [LibraryImport(Lib)] private static partial int AudioObjectGetPropertyData(uint objectId, PropertyAddress* address, uint qualifierSize, void* qualifier, uint* size, void* data);
-    [LibraryImport(Lib)] private static partial int AudioObjectSetPropertyData(uint objectId, PropertyAddress* address, uint qualifierSize, void* qualifier, uint size, void* data);
-    [LibraryImport(Lib)] private static partial byte AudioObjectHasProperty(uint objectId, PropertyAddress* address);
-    [LibraryImport(Lib)] private static partial int AudioObjectIsPropertySettable(uint objectId, PropertyAddress* address, byte* settable);
-    [LibraryImport(Lib)] private static partial int AudioObjectAddPropertyListener(uint objectId, PropertyAddress* address, delegate* unmanaged<uint, uint, PropertyAddress*, nint, int> listener, nint clientData);
+    [LibraryImport(Lib)] private static partial int AudioObjectGetPropertyDataSize(uint objectId, AudioPropertyAddress* address, uint qualifierSize, void* qualifier, uint* size);
+    [LibraryImport(Lib)] private static partial int AudioObjectGetPropertyData(uint objectId, AudioPropertyAddress* address, uint qualifierSize, void* qualifier, uint* size, void* data);
+    [LibraryImport(Lib)] private static partial int AudioObjectSetPropertyData(uint objectId, AudioPropertyAddress* address, uint qualifierSize, void* qualifier, uint size, void* data);
+    [LibraryImport(Lib)] private static partial byte AudioObjectHasProperty(uint objectId, AudioPropertyAddress* address);
+    [LibraryImport(Lib)] private static partial int AudioObjectIsPropertySettable(uint objectId, AudioPropertyAddress* address, byte* settable);
+    [LibraryImport(Lib)] private static partial int AudioObjectAddPropertyListener(uint objectId, AudioPropertyAddress* address, delegate* unmanaged<uint, uint, AudioPropertyAddress*, nint, int> listener, nint clientData);
 }

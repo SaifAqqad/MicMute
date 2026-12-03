@@ -217,6 +217,4 @@ public sealed class OpenRgbLighting : ILightingService
         _cts.Cancel();
         Disconnect();
     }
-
-    private sealed record PendingColor(string Color, string? Filter);
 }

@@ -9,6 +9,7 @@ using MicMute.Core.Migration;
 using MicMute.Core.Platform;
 using MicMute.Platform.Windows.Audio;
 using MicMute.Platform.Windows.Input;
+using MicMute.Platform.Windows.Native;
 using MicMute.Platform.Windows.Shell;
 
 namespace MicMute.Platform.Windows;
@@ -57,8 +58,6 @@ public static unsafe partial class WindowsPlatform
         var extended = (scan & 0xFF00) is 0xE000 or 0xE100;
         return KeyMaps.FromScanCode((int)(scan & 0xFF) | (extended ? 0x100 : 0));
     }
-
-    public readonly record struct DisplayInfo(string DeviceName, string Id, string LegacyId);
 
     /// <summary>
     /// Connected monitors with a stable EDID-based ID ("edid:MFG-PRODUCT-SERIAL") and v1's ID
@@ -109,17 +108,6 @@ public static unsafe partial class WindowsPlatform
         if (serial.Length == 0)
             serial = BitConverter.ToUInt32(edid, 12).ToString(System.Globalization.CultureInfo.InvariantCulture);
         return ($"edid:{vendor}-{product:X4}-{serial}", serial);
-    }
-
-    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
-    private struct DISPLAY_DEVICEW
-    {
-        public uint cb;
-        public fixed char DeviceName[32];
-        public fixed char DeviceString[128];
-        public uint StateFlags;
-        public fixed char DeviceID[128];
-        public fixed char DeviceKey[128];
     }
 
     [LibraryImport("user32.dll", StringMarshalling = StringMarshalling.Utf16)]

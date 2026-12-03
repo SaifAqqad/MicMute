@@ -32,7 +32,7 @@ public sealed class ControlChannelTests : IDisposable
         await using (var stream = ControlChannel.Connect(paths, TimeSpan.FromSeconds(1)))
         {
             var responses = new List<CommandResponse>();
-            await foreach (var r in ControlChannel.SendAsync(stream, new CommandRequest { Words = ["status"] }))
+            await foreach (var r in ControlChannel.SendAsync(stream, new CommandRequest { Words = ["status"] }, TestContext.Current.CancellationToken))
                 responses.Add(r);
             Assert.Equal("ok:status", Assert.Single(responses).Output);
         }
@@ -40,7 +40,7 @@ public sealed class ControlChannelTests : IDisposable
         await using (var stream = ControlChannel.Connect(paths, TimeSpan.FromSeconds(1)))
         {
             var outputs = new List<string?>();
-            await foreach (var r in ControlChannel.SendAsync(stream, new CommandRequest { Words = ["watch"] }))
+            await foreach (var r in ControlChannel.SendAsync(stream, new CommandRequest { Words = ["watch"] }, TestContext.Current.CancellationToken))
                 outputs.Add(r.Output);
             Assert.Equal(["1", "2", "3"], outputs);
         }

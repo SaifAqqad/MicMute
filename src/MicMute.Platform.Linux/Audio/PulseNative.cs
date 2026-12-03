@@ -1,3 +1,4 @@
+using MicMute.Platform.Linux.Audio.Native;
 using System.Runtime.InteropServices;
 
 namespace MicMute.Platform.Linux.Audio;
@@ -43,75 +44,6 @@ internal static unsafe partial class PulseNative
     public const int PA_STREAM_TERMINATED = 4;
     public const int PA_SEEK_RELATIVE = 0;
 
-    [StructLayout(LayoutKind.Sequential)]
-    public struct pa_sample_spec
-    {
-        public int format;
-        public uint rate;
-        public byte channels;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    public struct pa_channel_map
-    {
-        public byte channels;
-        public fixed int map[PA_CHANNELS_MAX];
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    public struct pa_cvolume
-    {
-        public byte channels;
-        public fixed uint values[PA_CHANNELS_MAX];
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    public struct pa_buffer_attr
-    {
-        public uint maxlength;
-        public uint tlength;
-        public uint prebuf;
-        public uint minreq;
-        public uint fragsize;
-    }
-
-    /// <summary>Leading fields of pa_source_info (introspect.h); only these are read.</summary>
-    [StructLayout(LayoutKind.Sequential)]
-    public struct pa_source_info
-    {
-        public byte* name;
-        public uint index;
-        public byte* description;
-        public pa_sample_spec sample_spec;
-        public pa_channel_map channel_map;
-        public uint owner_module;
-        public pa_cvolume volume;
-        public int mute;
-        public uint monitor_of_sink;
-        public byte* monitor_of_sink_name;
-    }
-
-    /// <summary>Leading fields of pa_sink_info.</summary>
-    [StructLayout(LayoutKind.Sequential)]
-    public struct pa_sink_info
-    {
-        public byte* name;
-        public uint index;
-        public byte* description;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    public struct pa_server_info
-    {
-        public byte* user_name;
-        public byte* host_name;
-        public byte* server_version;
-        public byte* server_name;
-        public pa_sample_spec sample_spec;
-        public byte* default_sink_name;
-        public byte* default_source_name;
-    }
-
     // Threaded main loop
     [LibraryImport(Lib)] public static partial nint pa_threaded_mainloop_new();
     [LibraryImport(Lib)] public static partial int pa_threaded_mainloop_start(nint m);
@@ -135,12 +67,12 @@ internal static unsafe partial class PulseNative
     [LibraryImport(Lib)] public static partial void pa_context_set_subscribe_callback(nint c, delegate* unmanaged<nint, uint, uint, nint, void> cb, nint userdata);
     [LibraryImport(Lib)] public static partial nint pa_context_subscribe(nint c, uint mask, delegate* unmanaged<nint, int, nint, void> cb, nint userdata);
 
-    [LibraryImport(Lib)] public static partial nint pa_context_get_server_info(nint c, delegate* unmanaged<nint, pa_server_info*, nint, void> cb, nint userdata);
-    [LibraryImport(Lib)] public static partial nint pa_context_get_source_info_list(nint c, delegate* unmanaged<nint, pa_source_info*, int, nint, void> cb, nint userdata);
-    [LibraryImport(Lib)] public static partial nint pa_context_get_source_info_by_index(nint c, uint idx, delegate* unmanaged<nint, pa_source_info*, int, nint, void> cb, nint userdata);
-    [LibraryImport(Lib)] public static partial nint pa_context_get_sink_info_list(nint c, delegate* unmanaged<nint, pa_sink_info*, int, nint, void> cb, nint userdata);
+    [LibraryImport(Lib)] public static partial nint pa_context_get_server_info(nint c, delegate* unmanaged<nint, PulseServerInfo*, nint, void> cb, nint userdata);
+    [LibraryImport(Lib)] public static partial nint pa_context_get_source_info_list(nint c, delegate* unmanaged<nint, PulseSourceInfo*, int, nint, void> cb, nint userdata);
+    [LibraryImport(Lib)] public static partial nint pa_context_get_source_info_by_index(nint c, uint idx, delegate* unmanaged<nint, PulseSourceInfo*, int, nint, void> cb, nint userdata);
+    [LibraryImport(Lib)] public static partial nint pa_context_get_sink_info_list(nint c, delegate* unmanaged<nint, PulseSinkInfo*, int, nint, void> cb, nint userdata);
     [LibraryImport(Lib, StringMarshalling = StringMarshalling.Utf8)] public static partial nint pa_context_set_source_mute_by_name(nint c, string name, int mute, delegate* unmanaged<nint, int, nint, void> cb, nint userdata);
-    [LibraryImport(Lib, StringMarshalling = StringMarshalling.Utf8)] public static partial nint pa_context_set_source_volume_by_name(nint c, string name, pa_cvolume* volume, delegate* unmanaged<nint, int, nint, void> cb, nint userdata);
+    [LibraryImport(Lib, StringMarshalling = StringMarshalling.Utf8)] public static partial nint pa_context_set_source_volume_by_name(nint c, string name, PulseCVolume* volume, delegate* unmanaged<nint, int, nint, void> cb, nint userdata);
     [LibraryImport(Lib, StringMarshalling = StringMarshalling.Utf8)] public static partial nint pa_context_play_sample(nint c, string name, string? dev, uint volume, delegate* unmanaged<nint, int, nint, void> cb, nint userdata);
 
     // Operations
@@ -148,12 +80,12 @@ internal static unsafe partial class PulseNative
     [LibraryImport(Lib)] public static partial void pa_operation_unref(nint o);
 
     // Volumes
-    [LibraryImport(Lib)] public static partial pa_cvolume* pa_cvolume_set(pa_cvolume* a, uint channels, uint v);
-    [LibraryImport(Lib)] public static partial uint pa_cvolume_avg(pa_cvolume* a);
+    [LibraryImport(Lib)] public static partial PulseCVolume* pa_cvolume_set(PulseCVolume* a, uint channels, uint v);
+    [LibraryImport(Lib)] public static partial uint pa_cvolume_avg(PulseCVolume* a);
 
     // Streams
-    [LibraryImport(Lib, StringMarshalling = StringMarshalling.Utf8)] public static partial nint pa_stream_new(nint c, string name, pa_sample_spec* ss, nint map);
-    [LibraryImport(Lib, StringMarshalling = StringMarshalling.Utf8)] public static partial int pa_stream_connect_record(nint s, string? dev, pa_buffer_attr* attr, uint flags);
+    [LibraryImport(Lib, StringMarshalling = StringMarshalling.Utf8)] public static partial nint pa_stream_new(nint c, string name, PulseSampleSpec* ss, nint map);
+    [LibraryImport(Lib, StringMarshalling = StringMarshalling.Utf8)] public static partial int pa_stream_connect_record(nint s, string? dev, PulseBufferAttr* attr, uint flags);
     [LibraryImport(Lib, StringMarshalling = StringMarshalling.Utf8)] public static partial int pa_stream_connect_upload(nint s, nuint length);
     [LibraryImport(Lib)] public static partial int pa_stream_finish_upload(nint s);
     [LibraryImport(Lib)] public static partial int pa_stream_write(nint s, void* data, nuint nbytes, nint freeCb, long offset, int seek);

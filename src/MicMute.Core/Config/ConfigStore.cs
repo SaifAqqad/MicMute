@@ -4,35 +4,6 @@ using MicMute.Core.Diagnostics;
 
 namespace MicMute.Core.Config;
 
-public enum ConfigLoadStatus
-{
-    /// <summary>An existing v2 config was loaded.</summary>
-    Loaded,
-
-    /// <summary>No config existed; a default one was created (first run).</summary>
-    Created,
-
-    /// <summary>A MicMute 1.x config was converted; see <see cref="ConfigLoadResult.Migration"/>.</summary>
-    Migrated,
-
-    /// <summary>The file couldn't be parsed; defaults are in use and the file was left untouched.</summary>
-    Failed,
-}
-
-public sealed record ConfigLoadResult(AppConfig Config, ConfigLoadStatus Status, string? Error = null, object? Migration = null);
-
-/// <summary>
-/// Converts a legacy (MicMute 1.x) config document into a v2 config. Implemented by the migration layer.
-/// </summary>
-public interface ILegacyConfigImporter
-{
-    /// <summary>True when the text/file looks like a MicMute 1.x config (JSON without SchemaVersion, or INI).</summary>
-    bool IsLegacy(string text, string path);
-
-    /// <returns>The converted config plus a report object describing what changed.</returns>
-    (AppConfig Config, object Report) Import(string text, string path);
-}
-
 /// <summary>Loads, saves (atomically) and watches config.json.</summary>
 public sealed class ConfigStore : IDisposable
 {

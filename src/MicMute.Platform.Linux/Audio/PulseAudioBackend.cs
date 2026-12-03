@@ -1,3 +1,4 @@
+using MicMute.Platform.Linux.Audio.Native;
 using System.Runtime.InteropServices;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
@@ -69,38 +70,6 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
 
     // ------------------------------------------------------------------ Queries
 
-    private sealed class SourceSnapshot
-    {
-        public required string Name { get; init; }
-
-        public required string Description { get; init; }
-
-        public uint Index { get; init; }
-
-        public bool Muted { get; init; }
-
-        public int Volume { get; init; }
-
-        public byte Channels { get; init; }
-
-        public bool IsMonitor { get; init; }
-    }
-
-    private sealed class Request(nint loop)
-    {
-        public nint Loop { get; } = loop;
-
-        public List<SourceSnapshot> Sources { get; } = [];
-
-        public List<(string Name, string Description)> Sinks { get; } = [];
-
-        public string? DefaultSource { get; set; }
-
-        public string? DefaultSink { get; set; }
-
-        public bool Success { get; set; }
-    }
-
     private T Locked<T>(Func<T> func)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
@@ -124,9 +93,9 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
         pa_operation_unref(operation);
     }
 
-    private Request Query(Func<nint, nint> start)
+    private PulseRequest Query(Func<nint, nint> start)
     {
-        var request = new Request(_loop);
+        var request = new PulseRequest(_loop);
         var handle = GCHandle.Alloc(request);
         try
         {
@@ -143,7 +112,7 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
         return request;
     }
 
-    private List<SourceSnapshot> GetSources()
+    private List<PulseSourceSnapshot> GetSources()
     {
         var sources = Query(h => pa_context_get_source_info_list(_context, &OnSourceInfo, h)).Sources;
         lock (_channels)
@@ -226,7 +195,7 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
                 channels = _channels.GetValueOrDefault(deviceId, (byte)1);
         }
 
-        var cv = (pa_cvolume*)NativeMemory.AllocZeroed((nuint)sizeof(pa_cvolume));
+        var cv = (PulseCVolume*)NativeMemory.AllocZeroed((nuint)sizeof(PulseCVolume));
         try
         {
             var raw = (uint)Math.Round(Math.Clamp(volume, 0, 100) / 100.0 * PA_VOLUME_NORM);
@@ -256,14 +225,14 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
 
     private static PulseAudioBackend Self(nint userdata) => (PulseAudioBackend)GCHandle.FromIntPtr(userdata).Target!;
 
-    private static Request Req(nint userdata) => (Request)GCHandle.FromIntPtr(userdata).Target!;
+    private static PulseRequest Req(nint userdata) => (PulseRequest)GCHandle.FromIntPtr(userdata).Target!;
 
     [UnmanagedCallersOnly]
     private static void OnContextState(nint context, nint userdata) =>
         pa_threaded_mainloop_signal(Self(userdata)._loop, 0);
 
     [UnmanagedCallersOnly]
-    private static void OnSourceInfo(nint context, pa_source_info* info, int eol, nint userdata)
+    private static void OnSourceInfo(nint context, PulseSourceInfo* info, int eol, nint userdata)
     {
         var request = Req(userdata);
         if (eol != 0 || info is null)
@@ -274,7 +243,7 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
         request.Sources.Add(Snapshot(info));
     }
 
-    private static SourceSnapshot Snapshot(pa_source_info* info) => new()
+    private static PulseSourceSnapshot Snapshot(PulseSourceInfo* info) => new()
     {
         Name = Str(info->name) ?? string.Empty,
         Description = Str(info->description) ?? Str(info->name) ?? string.Empty,
@@ -286,7 +255,7 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
     };
 
     [UnmanagedCallersOnly]
-    private static void OnSinkInfo(nint context, pa_sink_info* info, int eol, nint userdata)
+    private static void OnSinkInfo(nint context, PulseSinkInfo* info, int eol, nint userdata)
     {
         var request = Req(userdata);
         if (eol != 0 || info is null)
@@ -298,7 +267,7 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
     }
 
     [UnmanagedCallersOnly]
-    private static void OnServerInfo(nint context, pa_server_info* info, nint userdata)
+    private static void OnServerInfo(nint context, PulseServerInfo* info, nint userdata)
     {
         var request = Req(userdata);
         if (info is not null)
@@ -338,7 +307,7 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
     }
 
     [UnmanagedCallersOnly]
-    private static void OnChangedSourceInfo(nint context, pa_source_info* info, int eol, nint userdata)
+    private static void OnChangedSourceInfo(nint context, PulseSourceInfo* info, int eol, nint userdata)
     {
         if (eol != 0 || info is null || info->monitor_of_sink != PA_INVALID_INDEX)
             return;
@@ -364,74 +333,6 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
         pa_threaded_mainloop_unlock(_loop);
         pa_threaded_mainloop_stop(_loop);
         pa_threaded_mainloop_free(_loop);
-        _self.Free();
-    }
-}
-
-/// <summary>Peak meter using a PA_STREAM_PEAK_DETECT record stream at 25 Hz (the pavucontrol technique).</summary>
-internal sealed unsafe class PulseLevelMeter : ILevelMeter
-{
-    private readonly PulseAudioBackend _backend;
-    private readonly GCHandle _self;
-    private nint _stream;
-
-    public PulseLevelMeter(PulseAudioBackend backend, string sourceName)
-    {
-        _backend = backend;
-        _self = GCHandle.Alloc(this);
-        pa_threaded_mainloop_lock(backend.Loop);
-        try
-        {
-            var spec = new pa_sample_spec { format = PA_SAMPLE_FLOAT32LE, rate = 25, channels = 1 };
-            _stream = pa_stream_new(backend.Context, "MicMute activity indicator", &spec, 0);
-            if (_stream == 0)
-                throw new InvalidOperationException("pa_stream_new failed");
-            pa_stream_set_read_callback(_stream, &OnRead, GCHandle.ToIntPtr(_self));
-            var attr = new pa_buffer_attr { maxlength = uint.MaxValue, fragsize = sizeof(float), tlength = uint.MaxValue, prebuf = uint.MaxValue, minreq = uint.MaxValue };
-            if (pa_stream_connect_record(_stream, sourceName, &attr, PA_STREAM_DONT_MOVE | PA_STREAM_PEAK_DETECT | PA_STREAM_ADJUST_LATENCY) < 0)
-                throw new InvalidOperationException("pa_stream_connect_record failed");
-        }
-        finally
-        {
-            pa_threaded_mainloop_unlock(backend.Loop);
-        }
-    }
-
-    public event Action<int>? LevelChanged;
-
-    [UnmanagedCallersOnly]
-    private static void OnRead(nint stream, nuint length, nint userdata)
-    {
-        var self = (PulseLevelMeter)GCHandle.FromIntPtr(userdata).Target!;
-        void* data;
-        nuint bytes;
-        if (pa_stream_peek(stream, &data, &bytes) < 0)
-            return;
-        if (data is null)
-        {
-            if (bytes > 0)
-                pa_stream_drop(stream);
-            return;
-        }
-        var count = (int)(bytes / sizeof(float));
-        var peak = 0f;
-        var samples = (float*)data;
-        for (var i = 0; i < count; i++)
-            peak = Math.Max(peak, Math.Abs(samples[i]));
-        pa_stream_drop(stream);
-        self.LevelChanged?.Invoke(Math.Min((int)Math.Round(peak * 200), 100));
-    }
-
-    public void Dispose()
-    {
-        if (_stream == 0)
-            return;
-        pa_threaded_mainloop_lock(_backend.Loop);
-        pa_stream_set_read_callback(_stream, null, 0);
-        pa_stream_disconnect(_stream);
-        pa_stream_unref(_stream);
-        pa_threaded_mainloop_unlock(_backend.Loop);
-        _stream = 0;
         _self.Free();
     }
 }

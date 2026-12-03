@@ -1,6 +1,6 @@
+using MicMute.Platform.Linux.Input.Native;
 using System.Runtime.InteropServices;
 
-#pragma warning disable CS8981 // C struct names kept for readability
 
 namespace MicMute.Platform.Linux.Input;
 
@@ -47,35 +47,6 @@ internal static unsafe partial class LibC
     /// <summary>EVIOCGNAME(len): device name.</summary>
     public static ulong EVIOCGNAME(int len) => (2UL << 30) | ((ulong)(uint)len << 16) | ((ulong)'E' << 8) | 0x06;
 
-    [StructLayout(LayoutKind.Sequential)]
-    public struct input_event
-    {
-        public long tv_sec;
-        public long tv_usec;
-        public ushort type;
-        public ushort code;
-        public int value;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    public struct pollfd
-    {
-        public int fd;
-        public short events;
-        public short revents;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    public struct uinput_setup
-    {
-        public ushort bustype;
-        public ushort vendor;
-        public ushort product;
-        public ushort version;
-        public fixed byte name[80];
-        public uint ff_effects_max;
-    }
-
     [LibraryImport("libc", SetLastError = true, StringMarshalling = StringMarshalling.Utf8)]
     public static partial int open(string path, int flags);
 
@@ -89,7 +60,7 @@ internal static unsafe partial class LibC
     public static partial nint write(int fd, void* buffer, nint count);
 
     [LibraryImport("libc", SetLastError = true)]
-    public static partial int poll(pollfd* fds, nuint nfds, int timeout);
+    public static partial int poll(PollFd* fds, nuint nfds, int timeout);
 
     [LibraryImport("libc", SetLastError = true)]
     public static partial int ioctl(int fd, ulong request, void* arg);

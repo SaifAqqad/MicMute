@@ -5,6 +5,8 @@ using MicMute.Core.Commands;
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
+using MicMute.Core.Runtime;
+using MicMute.Core.Microphones;
 
 namespace MicMute.Core;
 
@@ -372,16 +374,11 @@ public sealed partial class MicMuteService
         var controller = new MicrophoneController(config, new AudioDeviceTarget(_platform.Audio, config.Device), new ControllerOptions { PttDelayMs = ActiveProfile?.PttDelayMs ?? 100 }, _dispatcher);
         controller.Enable(muteOnStartup: false);
         _temporary[selector] = controller;
-        _profileResources.Add(new DisposeAction(() =>
+        _profileResources.Add(new DisposableAction(() =>
         {
             _temporary.Remove(selector);
             controller.Dispose();
         }));
         return controller;
-    }
-
-    private sealed class DisposeAction(Action action) : IDisposable
-    {
-        public void Dispose() => action();
     }
 }

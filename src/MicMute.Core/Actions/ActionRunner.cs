@@ -5,30 +5,6 @@ using MicMute.Core.Platform;
 
 namespace MicMute.Core.Actions;
 
-/// <summary>Values available to actions as ${microphone.*} variables and MICMUTE_* environment variables.</summary>
-public sealed record ActionContext(string Name, string FullName, MicState State, bool HotkeyTriggered)
-{
-    public bool IsMuted => State == MicState.Muted;
-
-    public string StateText => State == MicState.Muted ? "Muted" : "Online";
-
-    public string Substitute(string text) => text
-        .Replace("${microphone.name}", Name, StringComparison.Ordinal)
-        .Replace("${microphone.fullName}", FullName, StringComparison.Ordinal)
-        .Replace("${microphone.state}", StateText, StringComparison.Ordinal)
-        .Replace("${microphone.isMuted}", IsMuted ? "true" : "false", StringComparison.Ordinal)
-        .Replace("${microphone.hotkeyTriggered}", HotkeyTriggered ? "true" : "false", StringComparison.Ordinal);
-
-    public IReadOnlyDictionary<string, string> Environment => new Dictionary<string, string>
-    {
-        ["MICMUTE_MIC_NAME"] = Name,
-        ["MICMUTE_MIC_FULLNAME"] = FullName,
-        ["MICMUTE_MIC_STATE"] = StateText,
-        ["MICMUTE_MIC_ISMUTED"] = IsMuted ? "true" : "false",
-        ["MICMUTE_HOTKEY_TRIGGERED"] = HotkeyTriggered ? "true" : "false",
-    };
-}
-
 /// <summary>
 /// Runs a profile's actions on every state change. Each action has its own ordered queue, so a quick
 /// mute → unmute is executed in order, and nothing ever blocks the hotkey path.
@@ -159,54 +135,5 @@ public sealed class ActionRunner : IDisposable
     {
         _cts.Cancel();
         _cts.Dispose();
-    }
-}
-
-/// <summary>POSIX-shell-like argument splitting (quotes and backslash escapes, no expansion).</summary>
-public static class CommandLine
-{
-    public static List<string> Split(string text)
-    {
-        var result = new List<string>();
-        var current = new StringBuilder();
-        var inArg = false;
-        char? quote = null;
-
-        for (var i = 0; i < text.Length; i++)
-        {
-            var c = text[i];
-            if (quote is null && char.IsWhiteSpace(c))
-            {
-                if (inArg)
-                {
-                    result.Add(current.ToString());
-                    current.Clear();
-                    inArg = false;
-                }
-                continue;
-            }
-
-            inArg = true;
-            if (c == '\\' && quote != '\'' && i + 1 < text.Length)
-            {
-                current.Append(text[++i]);
-            }
-            else if (c is '"' or '\'' && quote is null)
-            {
-                quote = c;
-            }
-            else if (c == quote)
-            {
-                quote = null;
-            }
-            else
-            {
-                current.Append(c);
-            }
-        }
-
-        if (inArg)
-            result.Add(current.ToString());
-        return result;
     }
 }

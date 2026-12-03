@@ -14,31 +14,7 @@ public static class LinuxPlatform
 {
     private const string Source = "Linux";
 
-    public sealed class Options
-    {
-        /// <summary>Runs a command on the core thread (DBus control service).</summary>
-        public required Func<CommandRequest, CommandResponse> Execute { get; init; }
-
-        /// <summary>Current status snapshot (DBus properties).</summary>
-        public required Func<StatusSnapshot> Status { get; init; }
-
-        /// <summary>App-drawn OSD window (X11 / custom position); null to use notifications.</summary>
-        public IOsdService? CustomOsd { get; init; }
-
-        /// <summary>App-drawn overlay window for X11 sessions.</summary>
-        public IOverlayService? X11Overlay { get; init; }
-    }
-
-    public sealed class Result
-    {
-        public required PlatformServices Services { get; init; }
-
-        public required MicMuteDBusService DBus { get; init; }
-
-        public required PulseAudioBackend Audio { get; init; }
-    }
-
-    public static async Task<Result> CreateAsync(AppConfig config, Options options)
+    public static async Task<LinuxPlatformResult> CreateAsync(AppConfig config, LinuxPlatformOptions options)
     {
         Log.Info(Source, $"Desktop: {LinuxSession.Desktop}, {(LinuxSession.IsWayland ? "Wayland" : LinuxSession.IsX11 ? "X11" : "no display")}{(LinuxSession.IsFlatpak ? ", Flatpak" : string.Empty)}");
 
@@ -80,7 +56,7 @@ public static class LinuxPlatform
             Theme = theme,
         };
 
-        return new Result { Services = services, DBus = dbus, Audio = audio };
+        return new LinuxPlatformResult { Services = services, DBus = dbus, Audio = audio };
     }
 
     /// <summary>The input backend for the configured hotkey method (Auto picks per session).</summary>
@@ -106,35 +82,5 @@ public static class LinuxPlatform
         if (await PortalShortcutsBackend.IsAvailableAsync().ConfigureAwait(false))
             return new PortalShortcutsBackend();
         return new EvdevInputBackend(); // reports NeedsPermission so the UI can offer access
-    }
-}
-
-/// <summary>"None": hotkeys come only from CLI/DBus commands bound in the desktop's own settings.</summary>
-public sealed class NullInputBackend : IInputBackend
-{
-    public string Name => "Commands only";
-
-    public InputCapabilities Capabilities => InputCapabilities.None;
-
-    public InputBackendStatus Status => InputBackendStatus.Running;
-
-    public string? StatusMessage => "MicMute isn't listening for keys; bind `micmute` commands in your desktop's keyboard settings.";
-
-    public event Action? StatusChanged
-    {
-        add { }
-        remove { }
-    }
-
-    public void Start(Core.Hotkeys.HotkeyEngine engine)
-    {
-    }
-
-    public void Stop()
-    {
-    }
-
-    public void Dispose()
-    {
     }
 }

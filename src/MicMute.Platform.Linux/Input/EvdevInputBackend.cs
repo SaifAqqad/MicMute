@@ -1,3 +1,4 @@
+using MicMute.Platform.Linux.Input.Native;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -17,13 +18,15 @@ namespace MicMute.Platform.Linux.Input;
 /// </summary>
 public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
 {
-    private const string Source = "Evdev";
+    internal const string Source = "Evdev";
     private const string InputDirectory = "/dev/input";
     private readonly Lock _lock = new();
-    private readonly Dictionary<string, Device> _devices = [];
+    private readonly Dictionary<string, EvdevDevice> _devices = [];
     private readonly Stopwatch _clock = Stopwatch.StartNew();
     private HotkeyEngine? _engine;
     private FileSystemWatcher? _watcher;
+    internal UinputDevice? Uinput => _uinput;
+
     private UinputDevice? _uinput;
     private long _lastInputMs;
     private volatile bool _running;
@@ -92,7 +95,7 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         _running = false;
         _watcher?.Dispose();
         _watcher = null;
-        List<Device> devices;
+        List<EvdevDevice> devices;
         lock (_lock)
         {
             devices = [.. _devices.Values];
@@ -136,15 +139,15 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
             return;
 
         var kind = Classify(fd, out var name);
-        if (kind == DeviceKind.None || name.Contains("MicMute virtual", StringComparison.Ordinal))
+        if (kind == EvdevDeviceKind.None || name.Contains("MicMute virtual", StringComparison.Ordinal))
         {
             close(fd);
             return;
         }
 
         // Only keyboards are grabbed: grabbing mice would mean re-injecting every motion event.
-        var grab = _uinput is not null && kind.HasFlag(DeviceKind.Keyboard) && ioctl_int(fd, EVIOCGRAB, 1) == 0;
-        var device = new Device(this, path, fd, name, grab);
+        var grab = _uinput is not null && kind.HasFlag(EvdevDeviceKind.Keyboard) && ioctl_int(fd, EVIOCGRAB, 1) == 0;
+        var device = new EvdevDevice(this, path, fd, name, grab);
         lock (_lock)
             _devices[path] = device;
         Log.Debug(Source, $"Opened {path} ({name}, {kind}{(grab ? ", grabbed" : string.Empty)})");
@@ -153,7 +156,7 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
 
     private void Close(string path)
     {
-        Device? device;
+        EvdevDevice? device;
         lock (_lock)
         {
             if (!_devices.Remove(path, out device))
@@ -162,15 +165,7 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         device.Dispose();
     }
 
-    [Flags]
-    private enum DeviceKind
-    {
-        None = 0,
-        Keyboard = 1,
-        Mouse = 2,
-    }
-
-    private static DeviceKind Classify(int fd, out string name)
+    private static EvdevDeviceKind Classify(int fd, out string name)
     {
         var nameBuffer = stackalloc byte[256];
         name = ioctl(fd, EVIOCGNAME(256), nameBuffer) > 0 ? Marshal.PtrToStringUTF8((nint)nameBuffer) ?? string.Empty : string.Empty;
@@ -179,38 +174,38 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         fixed (byte* p = evBits)
         {
             if (ioctl(fd, EVIOCGBIT(0, evBits.Length), p) < 0)
-                return DeviceKind.None;
+                return EvdevDeviceKind.None;
         }
         if (!TestBit(evBits, EV_KEY))
-            return DeviceKind.None;
+            return EvdevDeviceKind.None;
 
         Span<byte> keyBits = stackalloc byte[(KEY_MAX / 8) + 1];
         fixed (byte* p = keyBits)
         {
             if (ioctl(fd, EVIOCGBIT(EV_KEY, keyBits.Length), p) < 0)
-                return DeviceKind.None;
+                return EvdevDeviceKind.None;
         }
 
-        var kind = DeviceKind.None;
+        var kind = EvdevDeviceKind.None;
         if (TestBit(keyBits, KEY_A) && TestBit(keyBits, KEY_SPACE))
-            kind |= DeviceKind.Keyboard;
+            kind |= EvdevDeviceKind.Keyboard;
         else
         {
             for (var code = 1; code <= 0xff; code++)
             {
                 if (TestBit(keyBits, code))
                 {
-                    kind |= DeviceKind.Keyboard; // media/macro keypads: still useful as hotkey sources
+                    kind |= EvdevDeviceKind.Keyboard; // media/macro keypads: still useful as hotkey sources
                     break;
                 }
             }
         }
         if (TestBit(keyBits, BTN_LEFT) || TestBit(keyBits, BTN_SIDE))
-            kind |= DeviceKind.Mouse;
+            kind |= EvdevDeviceKind.Mouse;
         return kind;
     }
 
-    private void OnEvent(Device device, in input_event ev)
+    internal void OnEvent(EvdevDevice device, in LinuxInputEvent ev)
     {
         var engine = _engine;
         if (engine is null)
@@ -244,164 +239,4 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         if (device.Grabbed)
             _uinput?.Forward(ev);
     }
-
-    private sealed class Device(EvdevInputBackend owner, string path, int fd, string name, bool grabbed) : IDisposable
-    {
-        private Thread? _thread;
-        private volatile bool _stop;
-
-        public bool Grabbed { get; } = grabbed;
-
-        public string Path { get; } = path;
-
-        public void Start()
-        {
-            _thread = new Thread(Run) { IsBackground = true, Name = $"evdev {name}", Priority = ThreadPriority.AboveNormal };
-            _thread.Start();
-        }
-
-        private void Run()
-        {
-            const int batch = 64;
-            var buffer = stackalloc input_event[batch];
-            var pfd = new pollfd { fd = fd, events = POLLIN };
-            while (!_stop)
-            {
-                var ready = poll(&pfd, 1, 250);
-                if (ready <= 0 || _stop)
-                    continue;
-                var bytes = read(fd, buffer, sizeof(input_event) * batch);
-                if (bytes <= 0)
-                {
-                    var errno = Marshal.GetLastPInvokeError();
-                    if (errno is 11) // EAGAIN
-                        continue;
-                    break; // device gone
-                }
-                var count = (int)(bytes / sizeof(input_event));
-                for (var i = 0; i < count; i++)
-                {
-                    try
-                    {
-                        owner.OnEvent(this, buffer[i]);
-                    }
-                    catch (Exception ex)
-                    {
-                        Log.Error(Source, "Input event handling failed", ex);
-                        if (Grabbed)
-                            owner._uinput?.Forward(buffer[i]); // never swallow keys because of a bug
-                    }
-                }
-            }
-        }
-
-        public void Dispose()
-        {
-            _stop = true;
-            _thread?.Join(500);
-            if (Grabbed)
-                ioctl_int(fd, EVIOCGRAB, 0);
-            close(fd);
-        }
-    }
-
-    /// <summary>Virtual keyboard/mouse used to re-emit events from grabbed devices.</summary>
-    private sealed class UinputDevice : IDisposable
-    {
-        private readonly int _fd;
-        private readonly Lock _writeLock = new();
-
-        public UinputDevice()
-        {
-            _fd = open("/dev/uinput", O_WRONLY | O_NONBLOCK | O_CLOEXEC);
-            if (_fd < 0)
-                throw new IOException($"open(/dev/uinput) failed: errno {Marshal.GetLastPInvokeError()}");
-
-            ioctl_int(_fd, UI_SET_EVBIT, EV_KEY);
-            ioctl_int(_fd, UI_SET_EVBIT, EV_REL);
-            ioctl_int(_fd, UI_SET_EVBIT, EV_SYN);
-            ioctl_int(_fd, UI_SET_EVBIT, EV_MSC);
-            for (var code = 1; code < 0x300; code++)
-                ioctl_int(_fd, UI_SET_KEYBIT, code);
-            foreach (var rel in new[] { REL_X, REL_Y, REL_WHEEL, REL_HWHEEL, REL_WHEEL_HI_RES, REL_HWHEEL_HI_RES })
-                ioctl_int(_fd, UI_SET_RELBIT, rel);
-
-            var setup = new uinput_setup { bustype = 0x06 /* BUS_VIRTUAL */, vendor = 0x4d4d, product = 0x0001, version = 1 };
-            var name = Encoding.ASCII.GetBytes("MicMute virtual keyboard");
-            for (var i = 0; i < name.Length; i++)
-                setup.name[i] = name[i];
-            if (ioctl(_fd, UI_DEV_SETUP, &setup) < 0 || ioctl_int(_fd, UI_DEV_CREATE, 0) < 0)
-            {
-                close(_fd);
-                throw new IOException("uinput device creation failed");
-            }
-        }
-
-        public void Forward(in input_event ev)
-        {
-            var copy = ev;
-            copy.tv_sec = 0;
-            copy.tv_usec = 0;
-            lock (_writeLock)
-                write(_fd, &copy, sizeof(input_event));
-        }
-
-        public void Dispose()
-        {
-            ioctl_int(_fd, UI_DEV_DESTROY, 0);
-            close(_fd);
-        }
-    }
-}
-
-/// <summary>Grants "Direct input" access with a udev rule (uaccess: only the active local user).</summary>
-public static class DirectInputPermissions
-{
-    public const string UdevRulePath = "/etc/udev/rules.d/70-micmute-input.rules";
-
-    public static bool HasAccess() => EvdevInputBackend.HasAccess();
-
-
-    public const string UdevRule = """
-        # MicMute: let the active local user read keyboards and mice for global hotkeys ("Direct input"),
-        # and create a virtual keyboard so blocking hotkeys can re-emit the keys they don't use.
-        # Installed by MicMute (https://github.com/SaifAqqad/MicMute). Remove this file to revoke access.
-        SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEYBOARD}=="1", TAG+="uaccess"
-        SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEY}=="1", TAG+="uaccess"
-        SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"
-        KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
-        """;
-
-    /// <summary>Installs the udev rule with pkexec (asks for the admin password via polkit).</summary>
-    /// <returns>Error message, or null on success.</returns>
-    public static async Task<string?> InstallUdevRuleAsync()
-    {
-        var temp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"micmute-{Environment.ProcessId}.rules");
-        await File.WriteAllTextAsync(temp, UdevRule + "\n").ConfigureAwait(false);
-        try
-        {
-            var script = $"install -m 0644 '{temp}' '{UdevRulePath}' && udevadm control --reload-rules && udevadm trigger --subsystem-match=input --subsystem-match=misc --action=change";
-            var info = new ProcessStartInfo("pkexec", ["/bin/sh", "-c", script]) { RedirectStandardError = true, UseShellExecute = false };
-            using var process = Process.Start(info) ?? throw new InvalidOperationException("Can't start pkexec");
-            var error = await process.StandardError.ReadToEndAsync().ConfigureAwait(false);
-            await process.WaitForExitAsync().ConfigureAwait(false);
-            if (process.ExitCode != 0)
-                return process.ExitCode is 126 or 127 ? "Authorization was cancelled." : $"pkexec failed: {error.Trim()}";
-
-            // udev applies the ACLs asynchronously.
-            for (var i = 0; i < 20 && !EvdevInputBackend.HasAccess(); i++)
-                await Task.Delay(100).ConfigureAwait(false);
-            return EvdevInputBackend.HasAccess() ? null : "The rule was installed but access isn't active yet; log out and back in.";
-        }
-        catch (Exception ex)
-        {
-            return ex.Message;
-        }
-        finally
-        {
-            File.Delete(temp);
-        }
-    }
-
-    public static bool IsUdevRuleInstalled() => File.Exists(UdevRulePath) || File.Exists("/usr/lib/udev/rules.d/70-micmute-input.rules");
 }

@@ -1,3 +1,4 @@
+using MicMute.Platform.Linux.Input.Native;
 using System.Runtime.InteropServices;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
@@ -87,7 +88,7 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
             {
                 if (XPending(display) == 0)
                 {
-                    var pfd = new LibC.pollfd { fd = fd, events = LibC.POLLIN };
+                    var pfd = new PollFd { fd = fd, events = LibC.POLLIN };
                     LibC.poll(&pfd, 1, 250);
                     continue;
                 }
@@ -177,43 +178,6 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
         if (message is not null)
             Log.Info(Source, message);
         StatusChanged?.Invoke();
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct XIEventMask
-    {
-        public int deviceid;
-        public int mask_len;
-        public byte* mask;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct XGenericEventCookie
-    {
-        public int type;
-        public nuint serial;
-        public int send_event;
-        public nint display;
-        public int extension;
-        public int evtype;
-        public uint cookie;
-        public void* data;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct XIRawEvent
-    {
-        public int type;
-        public nuint serial;
-        public int send_event;
-        public nint display;
-        public int extension;
-        public int evtype;
-        public nuint time;
-        public int deviceid;
-        public int sourceid;
-        public int detail;
-        public int flags;
     }
 
     [LibraryImport(X11Lib)] private static partial int XInitThreads();

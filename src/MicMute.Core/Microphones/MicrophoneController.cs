@@ -4,33 +4,7 @@ using MicMute.Core.Hotkeys;
 using MicMute.Core.Platform;
 using MicMute.Core.Runtime;
 
-namespace MicMute.Core;
-
-/// <summary>Which configured hotkey fired.</summary>
-public enum HotkeyRole
-{
-    /// <summary>The mute hotkey, or the single toggle/push-to-talk hotkey.</summary>
-    Mute,
-
-    /// <summary>The unmute hotkey (Separate mode).</summary>
-    Unmute,
-}
-
-/// <param name="HotkeyTriggered">Changed by a hotkey/command (true) or externally by the OS/another app (false).</param>
-/// <param name="ShowFeedback">Play sound/OSD (only the first controller sharing a hotkey does, as in v1).</param>
-public readonly record struct MicStateChange(MicState State, bool HotkeyTriggered, bool ShowFeedback);
-
-public sealed class ControllerOptions
-{
-    public int PttDelayMs { get; init; } = 100;
-
-    public bool ForceState { get; set; }
-
-    public int? VolumeLock { get; init; }
-
-    /// <summary>Hybrid PTT: presses shorter than this toggle (v1: 200 ms).</summary>
-    public int HybridThresholdMs { get; init; } = 200;
-}
+namespace MicMute.Core.Microphones;
 
 /// <summary>
 /// Mute logic for one configured microphone: toggle, separate, push-to-talk/mute, hybrid,

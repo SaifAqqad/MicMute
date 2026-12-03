@@ -5,6 +5,7 @@ using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Platform;
 using MicMute.Core.Runtime;
+using MicMute.Core.Microphones;
 
 namespace MicMute.Core;
 

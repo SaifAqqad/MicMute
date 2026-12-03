@@ -3,20 +3,6 @@ using System.Globalization;
 
 namespace MicMute.Core.Diagnostics;
 
-public enum LogLevel
-{
-    Debug,
-    Info,
-    Warning,
-    Error,
-}
-
-public readonly record struct LogEntry(DateTimeOffset Time, LogLevel Level, string Source, string Message)
-{
-    public override string ToString() =>
-        $"{Time.ToLocalTime().ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture)} [{Level.ToString().ToUpperInvariant()[0]}] [{Source}] {Message}";
-}
-
 /// <summary>
 /// Minimal, allocation-light logger: keeps a ring buffer for the in-app log viewer and writes to
 /// optional sinks (file, console). Thread-safe.

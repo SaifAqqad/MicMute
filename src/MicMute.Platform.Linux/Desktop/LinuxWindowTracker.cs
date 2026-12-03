@@ -10,7 +10,7 @@ namespace MicMute.Platform.Linux.Desktop;
 
 /// <summary>
 /// Foreground/visible windows and running processes for linked apps, auto-exit and fullscreen checks.
-/// Sources: the GNOME Shell extension or a KWin script (Wayland), EWMH properties (X11), /proc
+/// Sources: the GNOME Shell extension or a KWin script (Wayland), EWMH properties (X11Windows), /proc
 /// (background processes, everywhere).
 /// </summary>
 public sealed partial class LinuxWindowTracker : IWindowTracker
@@ -24,7 +24,7 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
     private List<AppInfo> _visible = [];
     private bool _haveDesktopData;
     private Timer? _x11Poll;
-    private X11? _x11;
+    private X11Windows? _x11;
 
     public LinuxWindowTracker(MicMuteDBusService dbus) => dbus.DesktopUpdate += OnDesktopUpdate;
 
@@ -39,7 +39,7 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
 
         if (LinuxSession.IsX11 && !_haveDesktopData)
         {
-            _x11 = X11.TryOpen();
+            _x11 = X11Windows.TryOpen();
             if (_x11 is not null)
                 _x11Poll = new Timer(_ => PollX11(), null, 0, 500);
         }
@@ -200,7 +200,7 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
         send();
         """;
 
-    // ------------------------------------------------------------------ X11 (EWMH)
+    // ------------------------------------------------------------------ X11Windows (EWMH)
 
     private void PollX11()
     {
@@ -226,7 +226,7 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
         }
         catch (Exception ex)
         {
-            Log.Debug(Source, $"X11 poll failed: {ex.Message}");
+            Log.Debug(Source, $"X11Windows poll failed: {ex.Message}");
         }
     }
 
@@ -279,7 +279,7 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
         }
     }
 
-    private static string? ExePath(int pid)
+    internal static string? ExePath(int pid)
     {
         try
         {
@@ -327,103 +327,5 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
     {
         _x11Poll?.Dispose();
         _x11?.Dispose();
-    }
-
-    /// <summary>Minimal Xlib access for EWMH window properties.</summary>
-    private sealed unsafe partial class X11 : IDisposable
-    {
-        private const string Lib = "libX11.so.6";
-        private readonly nint _display;
-        private readonly nint _root;
-        private readonly nint _activeAtom, _clientListAtom, _pidAtom, _stateAtom, _hiddenAtom, _fullscreenAtom, _classAtom;
-
-        private X11(nint display)
-        {
-            _display = display;
-            _root = XDefaultRootWindow(display);
-            _activeAtom = XInternAtom(display, "_NET_ACTIVE_WINDOW", 0);
-            _clientListAtom = XInternAtom(display, "_NET_CLIENT_LIST", 0);
-            _pidAtom = XInternAtom(display, "_NET_WM_PID", 0);
-            _stateAtom = XInternAtom(display, "_NET_WM_STATE", 0);
-            _hiddenAtom = XInternAtom(display, "_NET_WM_STATE_HIDDEN", 0);
-            _fullscreenAtom = XInternAtom(display, "_NET_WM_STATE_FULLSCREEN", 0);
-            _classAtom = XInternAtom(display, "WM_CLASS", 0);
-        }
-
-        public static X11? TryOpen()
-        {
-            try
-            {
-                var display = XOpenDisplay(0);
-                return display == 0 ? null : new X11(display);
-            }
-            catch (DllNotFoundException)
-            {
-                return null;
-            }
-        }
-
-        public nint GetActiveWindow() => GetLongs(_root, _activeAtom) is [var w, ..] ? (nint)w : 0;
-
-        public long[] GetClientList() => GetLongs(_root, _clientListAtom);
-
-        public AppInfo? Describe(nint window, out bool fullscreen, out bool hidden)
-        {
-            var states = GetLongs(window, _stateAtom);
-            fullscreen = states.Contains(_fullscreenAtom);
-            hidden = states.Contains(_hiddenAtom);
-            var pid = GetLongs(window, _pidAtom) is [var p, ..] ? (int)p : 0;
-            var wmClass = GetClass(window);
-            var name = pid > 0 ? ProcessName(pid) : wmClass;
-            return name is null ? null : new AppInfo(name, pid) { AppId = wmClass, Path = pid > 0 ? ExePath(pid) : null };
-        }
-
-        private long[] GetLongs(nint window, nint atom)
-        {
-            if (XGetWindowProperty(_display, window, atom, 0, 4096, 0, 0, out _, out var format, out var count, out _, out var data) != 0 || data == 0)
-                return [];
-            try
-            {
-                if (format != 32 || count == 0)
-                    return [];
-                var result = new long[(int)count];
-                for (var i = 0; i < result.Length; i++)
-                    result[i] = ((long*)data)[i]; // format-32 data is an array of C longs
-                return result;
-            }
-            finally
-            {
-                XFree(data);
-            }
-        }
-
-        private string? GetClass(nint window)
-        {
-            if (XGetWindowProperty(_display, window, _classAtom, 0, 256, 0, 0, out _, out var format, out var count, out _, out var data) != 0 || data == 0)
-                return null;
-            try
-            {
-                if (format != 8 || count == 0)
-                    return null;
-                var parts = Encoding.UTF8.GetString((byte*)data, (int)count).Split('\0', StringSplitOptions.RemoveEmptyEntries);
-                return parts.Length > 1 ? parts[1] : parts.FirstOrDefault();
-            }
-            finally
-            {
-                XFree(data);
-            }
-        }
-
-        public void Dispose() => XCloseDisplay(_display);
-
-        [LibraryImport(Lib)] private static partial nint XOpenDisplay(nint name);
-        [LibraryImport(Lib)] private static partial int XCloseDisplay(nint display);
-        [LibraryImport(Lib)] private static partial nint XDefaultRootWindow(nint display);
-        [LibraryImport(Lib, StringMarshalling = StringMarshalling.Utf8)] private static partial nint XInternAtom(nint display, string name, int onlyIfExists);
-        [LibraryImport(Lib)] private static partial int XFree(nint data);
-
-        [LibraryImport(Lib)]
-        private static partial int XGetWindowProperty(nint display, nint window, nint property, nint offset, nint length, int delete, nint reqType,
-            out nint actualType, out int actualFormat, out nuint itemCount, out nuint bytesAfter, out nint data);
     }
 }

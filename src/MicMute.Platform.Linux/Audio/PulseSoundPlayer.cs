@@ -1,3 +1,4 @@
+using MicMute.Platform.Linux.Audio.Native;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using MicMute.Core.Diagnostics;
@@ -96,7 +97,7 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
         pa_threaded_mainloop_lock(_backend.Loop);
         try
         {
-            var spec = new pa_sample_spec { format = PA_SAMPLE_S16LE, rate = (uint)rate, channels = (byte)channels };
+            var spec = new PulseSampleSpec { format = PA_SAMPLE_S16LE, rate = (uint)rate, channels = (byte)channels };
             var stream = pa_stream_new(_backend.Context, name, &spec, 0);
             if (stream == 0)
                 throw new InvalidOperationException("pa_stream_new failed");

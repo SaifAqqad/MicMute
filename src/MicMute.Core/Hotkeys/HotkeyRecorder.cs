@@ -1,7 +1,5 @@
 namespace MicMute.Core.Hotkeys;
 
-public sealed record RecorderOptions(bool NeutralModifiers = true, bool Passthrough = false, bool Wildcard = false);
-
 /// <summary>
 /// Builds a hotkey from the keys pressed while recording, with MicMute 1.x's rules: up to 5 keys;
 /// modifiers first (Ctrl, Alt, Shift, Win); 1 key, 2 keys (a custom combination), 1 modifier + 1 key,

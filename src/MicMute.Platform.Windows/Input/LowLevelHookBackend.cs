@@ -3,6 +3,7 @@ using System.Runtime.Versioning;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Platform;
+using MicMute.Platform.Windows.Native;
 using static MicMute.Platform.Windows.Native.Win32;
 
 namespace MicMute.Platform.Windows.Input;

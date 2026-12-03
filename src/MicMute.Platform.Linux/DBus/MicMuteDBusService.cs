@@ -66,7 +66,7 @@ public sealed class MicMuteDBusService
     {
         try
         {
-            Bus.Session.AddMethodHandler(new Handler(this));
+            Bus.Session.AddMethodHandler(new MicMuteDBusHandler(this));
             await Bus.Session.RequestNameAsync(ServiceName).ConfigureAwait(false);
             Log.Info("DBus", $"Exported {ServiceName}");
         }
@@ -97,27 +97,7 @@ public sealed class MicMuteDBusService
         }
     }
 
-    private sealed class Handler(MicMuteDBusService service) : IPathMethodHandler
-    {
-        public string Path => ObjectPath;
-
-        public bool HandlesChildPaths => false;
-
-        public ValueTask HandleMethodAsync(MethodContext context)
-        {
-            try
-            {
-                service.Handle(context);
-            }
-            catch (Exception ex)
-            {
-                context.ReplyError("org.freedesktop.DBus.Error.Failed", ex.Message);
-            }
-            return default;
-        }
-    }
-
-    private void Handle(MethodContext context)
+    internal void Handle(MethodContext context)
     {
         var request = context.Request;
         var member = request.MemberAsString;

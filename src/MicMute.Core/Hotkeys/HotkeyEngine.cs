@@ -1,33 +1,5 @@
 namespace MicMute.Core.Hotkeys;
 
-/// <summary>A raw key or mouse-button event from a platform input backend.</summary>
-/// <param name="Key">The physical key (side-specific for modifiers).</param>
-/// <param name="IsDown">True for press, false for release. Wheel events are reported as presses.</param>
-/// <param name="IsRepeat">OS auto-repeat of a held key.</param>
-/// <param name="IsInjected">Synthesized input (ours or another app's); passed through and not matched.</param>
-/// <param name="TimestampMs">Monotonic milliseconds.</param>
-public readonly record struct InputEvent(Key Key, bool IsDown, bool IsRepeat = false, bool IsInjected = false, long TimestampMs = 0);
-
-/// <summary>What the backend must do with the event.</summary>
-/// <param name="Suppress">Block the event from reaching other apps.</param>
-/// <param name="SendMenuMask">
-/// Before letting this Alt/Win release through, inject a harmless key (Windows: vkE8) so the Start
-/// menu / menu bar doesn't open because of a suppressed hotkey (AutoHotkey's "menu mask key").
-/// </param>
-public readonly record struct InputResult(bool Suppress, bool SendMenuMask = false)
-{
-    public static InputResult Pass => default;
-}
-
-public enum HotkeyEventKind
-{
-    Pressed,
-    Released,
-}
-
-/// <summary>Callback for a registered hotkey. Runs on the engine's dispatcher, never on the hook thread.</summary>
-public delegate void HotkeyCallback(HotkeyEventKind kind, long timestampMs);
-
 /// <summary>
 /// Platform-neutral hotkey matcher that reproduces AutoHotkey v1 semantics used by MicMute 1.x:
 /// sided and neutral modifiers, wildcard (*), passthrough (~), custom combinations (A &amp; B) with
@@ -42,12 +14,12 @@ public sealed class HotkeyEngine
 {
     private readonly Lock _lock = new();
     private readonly Action<Action> _dispatch;
-    private readonly Dictionary<HotkeyDefinition, Group> _groups = [];
+    private readonly Dictionary<HotkeyDefinition, HotkeyGroup> _groups = [];
     private readonly HashSet<Key> _down = [];
     private readonly HashSet<Key> _suppressed = [];
-    private readonly Dictionary<Key, Group> _active = [];
+    private readonly Dictionary<Key, HotkeyGroup> _active = [];
     private readonly HashSet<Key> _prefixesUsed = [];
-    private Armed? _armed;
+    private ArmedHotkey? _armed;
     private bool _maskPending;
     private bool _paused;
     private int _order;
@@ -138,12 +110,12 @@ public sealed class HotkeyEngine
         if (definition.IsEmpty)
             throw new ArgumentException("Hotkey has no keys.", nameof(definition));
 
-        var binding = new Binding(this, callback);
+        var binding = new HotkeyRegistration(this, callback);
         lock (_lock)
         {
             if (!_groups.TryGetValue(definition, out var group))
             {
-                group = new Group(definition.Clone(), _order++);
+                group = new HotkeyGroup(definition.Clone(), _order++);
                 _groups[group.Definition] = group;
             }
             group.Bindings.Add(binding);
@@ -160,7 +132,7 @@ public sealed class HotkeyEngine
             return _groups.TryGetValue(definition, out var group) ? group.Bindings.Count : 0;
     }
 
-    private void Unregister(Binding binding)
+    internal void Unregister(HotkeyRegistration binding)
     {
         lock (_lock)
         {
@@ -256,7 +228,7 @@ public sealed class HotkeyEngine
                 || (isPrefix && !group.Definition.Combo); // a prefix key's own hotkey fires on release
             if (releaseOnly)
             {
-                _armed = new Armed(group, key, RequireAlone: group.Definition.IsModifierOnly || isPrefix);
+                _armed = new ArmedHotkey(group, key, requireAlone: group.Definition.IsModifierOnly || isPrefix);
                 // Neutral modifier-only hotkeys keep the modifier working (Shift+A still types "A").
                 if (group.Definition.IsModifierOnly && group.Definition.EffectiveTrigger == HotkeyTrigger.Release)
                     return InputResult.Pass;
@@ -323,9 +295,9 @@ public sealed class HotkeyEngine
         return new InputResult(suppress, mask);
     }
 
-    private Group? FindBest(Key key, bool forPrefix)
+    private HotkeyGroup? FindBest(Key key, bool forPrefix)
     {
-        Group? best = null;
+        HotkeyGroup? best = null;
         var bestScore = int.MinValue;
         foreach (var group in _groups.Values)
         {
@@ -402,9 +374,9 @@ public sealed class HotkeyEngine
 
     private bool IsHeldFamily(ModifierFamily family) => _down.Any(k => KeyInfo.FamilyOf(k) == family);
 
-    private static InputResult Suppressing(Group group) => new(!group.Definition.Passthrough);
+    private static InputResult Suppressing(HotkeyGroup group) => new(!group.Definition.Passthrough);
 
-    private void Fire(Group group, HotkeyEventKind kind, long timestamp, ref List<Action>? callbacks)
+    private void Fire(HotkeyGroup group, HotkeyEventKind kind, long timestamp, ref List<Action>? callbacks)
     {
         callbacks ??= [];
         foreach (var binding in group.Bindings)
@@ -430,34 +402,5 @@ public sealed class HotkeyEngine
             return;
         foreach (var callback in callbacks)
             _dispatch(callback);
-    }
-
-    private sealed class Group(HotkeyDefinition definition, int order)
-    {
-        public HotkeyDefinition Definition { get; } = definition;
-
-        public int Order { get; } = order;
-
-        public List<Binding> Bindings { get; } = [];
-    }
-
-    private sealed class Binding(HotkeyEngine engine, HotkeyCallback callback) : IDisposable
-    {
-        public HotkeyCallback Callback { get; } = callback;
-
-        public Group? Group { get; set; }
-
-        public void Dispose() => engine.Unregister(this);
-    }
-
-    private sealed class Armed(Group group, Key key, bool RequireAlone)
-    {
-        public Group Group { get; } = group;
-
-        public Key Key { get; } = key;
-
-        public bool RequireAlone { get; } = RequireAlone;
-
-        public bool Interrupted { get; set; }
     }
 }

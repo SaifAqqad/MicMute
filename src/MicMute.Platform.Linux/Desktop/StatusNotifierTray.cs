@@ -12,8 +12,8 @@ namespace MicMute.Platform.Linux.Desktop;
 /// </summary>
 public sealed class StatusNotifierTray : ITrayService
 {
-    private const string Source = "Tray";
-    private const string ItemPath = "/StatusNotifierItem";
+    internal const string Source = "Tray";
+    internal const string ItemPath = "/StatusNotifierItem";
     private const string MenuPath = "/MenuBar";
     private const string ItemInterface = "org.kde.StatusNotifierItem";
     private const string MenuInterface = "com.canonical.dbusmenu";
@@ -47,8 +47,8 @@ public sealed class StatusNotifierTray : ITrayService
         try
         {
             var connection = Bus.Session;
-            connection.AddMethodHandler(new Handler(this, ItemPath));
-            connection.AddMethodHandler(new Handler(this, MenuPath));
+            connection.AddMethodHandler(new StatusNotifierHandler(this, ItemPath));
+            connection.AddMethodHandler(new StatusNotifierHandler(this, MenuPath));
             await connection.RequestNameAsync(_serviceName).ConfigureAwait(false);
 
             _watcherSubscription = await Bus.WatchSignalAsync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "NameOwnerChanged", m =>
@@ -145,50 +145,7 @@ public sealed class StatusNotifierTray : ITrayService
 
     // ------------------------------------------------------------------ DBus handlers
 
-    private sealed class Handler(StatusNotifierTray tray, string path) : IPathMethodHandler
-    {
-        public string Path => path;
-
-        public bool HandlesChildPaths => false;
-
-        public ValueTask HandleMethodAsync(MethodContext context)
-        {
-            try
-            {
-                var request = context.Request;
-                var iface = request.InterfaceAsString;
-                var member = request.MemberAsString;
-
-                if (iface == "org.freedesktop.DBus.Properties")
-                {
-                    var reader = request.GetBodyReader();
-                    var targetInterface = reader.ReadString();
-                    if (member == "Get")
-                        tray.ReplyProperty(context, targetInterface, reader.ReadString());
-                    else if (member == "GetAll")
-                        tray.ReplyAllProperties(context, targetInterface);
-                    else
-                        context.ReplyUnknownMethodError();
-                }
-                else if (path == ItemPath)
-                {
-                    tray.HandleItemMethod(context, member);
-                }
-                else
-                {
-                    tray.HandleMenuMethod(context, member);
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Warn(Source, $"DBus method failed: {ex}");
-                context.ReplyError("org.freedesktop.DBus.Error.Failed", ex.Message);
-            }
-            return default;
-        }
-    }
-
-    private void HandleItemMethod(MethodContext context, string? member)
+    internal void HandleItemMethod(MethodContext context, string? member)
     {
         switch (member)
         {
@@ -216,7 +173,7 @@ public sealed class StatusNotifierTray : ITrayService
         context.Reply(writer.CreateMessage());
     }
 
-    private void ReplyProperty(MethodContext context, string @interface, string name)
+    internal void ReplyProperty(MethodContext context, string @interface, string name)
     {
         var writer = context.CreateReplyWriter("v");
         lock (_lock)
@@ -224,7 +181,7 @@ public sealed class StatusNotifierTray : ITrayService
         context.Reply(writer.CreateMessage());
     }
 
-    private void ReplyAllProperties(MethodContext context, string @interface)
+    internal void ReplyAllProperties(MethodContext context, string @interface)
     {
         var names = @interface == ItemInterface
             ? new[] { "Category", "Id", "Title", "Status", "WindowId", "IconName", "IconThemePath", "OverlayIconName", "AttentionIconName", "ToolTip", "ItemIsMenu", "Menu" }
@@ -290,7 +247,7 @@ public sealed class StatusNotifierTray : ITrayService
         }
     }
 
-    private void HandleMenuMethod(MethodContext context, string? member)
+    internal void HandleMenuMethod(MethodContext context, string? member)
     {
         var reader = context.Request.GetBodyReader();
         switch (member)

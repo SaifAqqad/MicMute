@@ -5,4 +5,10 @@
   <ItemGroup>
     <ProjectReference Include="../MicMute.Core/MicMute.Core.csproj" />
   </ItemGroup>
+  <!-- Every API in this assembly is macos-only -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+      <_Parameter1>macos</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
 </Project>
