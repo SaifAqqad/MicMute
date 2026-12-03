@@ -1,0 +1,156 @@
+{
+    "AllowUpdateChecker": -1,
+    "DefaultProfile": "Gaming",
+    "ForceMicrophoneState": 1,
+    "MuteOnStartup": "1",
+    "NotifyForAdminApps": 0,
+    "PreferTheme": 1,
+    "SwitchProfileOSD": 0,
+    "UseCustomSounds": 1,
+    "Version": "1.3.5",
+    "VoicemeeterIntegration": 1,
+    "VoicemeeterPath": "C:\\Program Files (x86)\\VB\\Voicemeeter",
+    "profiles": [
+        {
+            "afkTimeout": 5,
+            "AutoExitApps": [
+                "VALORANT-Win64-Shipping.exe"
+            ],
+            "ExcludeFullscreen": 1,
+            "ForegroundAppsOnly": 0,
+            "LinkedApp": "",
+            "microphone": [
+                {
+                    "HybridPTT": 1,
+                    "Inverted": 0,
+                    "MuteHotkey": "~*VKa1",
+                    "Name": "Headset Microphone (Razer Barracuda X)",
+                    "PushToTalk": 1,
+                    "UnmuteHotkey": "~*VKa1",
+                    "VMRStripProperty": ""
+                },
+                {
+                    "HybridPTT": 0,
+                    "Inverted": 0,
+                    "MuteHotkey": "<^VK4d",
+                    "Name": "VMR_Strip[0]",
+                    "PushToTalk": 0,
+                    "UnmuteHotkey": "<^VK55",
+                    "VMRStripProperty": "A1"
+                }
+            ],
+            "MicrophoneActions": [
+                {
+                    "Type": "Powershell",
+                    "Script": "JABtAGkAYwByAG8AcABoAG8AbgBlACAAPQAgAEAAewANAAoAIAAgACAAIABuAGEAbQBlACAAPQAgACcAJAB7AG0AaQBjAHIAbwBwAGgAbwBuAGUALgBuAGEAbQBlAH0AJwA7AA0ACgAgACAAIAAgAHMAdABhAHQAZQAgAD0AIAAnACQAewBtAGkAYwByAG8AcABoAG8AbgBlAC4AcwB0AGEAdABlAH0AJwA7AA0ACgB9ADsADQAKAFcAcgBpAHQAZQAtAEgAbwBzAHQAIAAiAE0AaQBrAHIAbwBmAG8AbgA6ACAAJAAoACQAbQBpAGMAcgBvAHAAaABvAG4AZQAuAHMAdABhAHQAZQApACAAEycgABQgIAD8AG4A7wBjAPgAZADpACIADQAKAA=="
+                },
+                {
+                    "Type": "Program",
+                    "Program": "C:\\Tools\\notify.exe",
+                    "Args": "--state ${microphone.state} --name \"${microphone.name}\""
+                },
+                {
+                    "Type": "AuraSync",
+                    "MuteColor": "#ff0000",
+                    "UnmuteColor": "#00ff00"
+                },
+                {
+                    "Type": "AuraSync",
+                    "MuteColor": "#0000ff",
+                    "UnmuteColor": "#ffffff"
+                },
+                {
+                    "Type": "Teleport",
+                    "Where": "Mars"
+                }
+            ],
+            "MicrophoneVolumeLock": 80,
+            "OnscreenFeedback": 1,
+            "OnscreenOverlay": {
+                "ActivityIndicatorThreshold": "35",
+                "Enabled": 1,
+                "Position": [
+                    {
+                        "DisplayId": "DELL U2720Q_ABC1234",
+                        "X": 0.5,
+                        "Y": 0.25
+                    },
+                    {
+                        "DisplayId": "Generic PnP Monitor_",
+                        "X": 0.96,
+                        "Y": 0.05
+                    },
+                    {
+                        "X": -1,
+                        "Y": -1
+                    }
+                ],
+                "ShowActivityIndicator": 0,
+                "ShowOnState": "1",
+                "Size": "64",
+                "Theme": "1",
+                "UseCustomIcons": 1
+            },
+            "OSDPos": {
+                "x": "145",
+                "y": 1000
+            },
+            "ProfileName": "Gaming",
+            "PTTDelay": 250,
+            "SoundFeedback": 1,
+            "SoundFeedbackDevice": "Speakers (Realtek(R) Audio)"
+        },
+        {
+            "afkTimeout": 300000,
+            "ExcludeFullscreen": 0,
+            "ForegroundAppsOnly": 1,
+            "LinkedApp": "discord.exe",
+            "Microphone": [
+                {
+                    "HybridPTT": 0,
+                    "Inverted": 1,
+                    "MuteHotkey": "XButton1",
+                    "Name": "all microphones",
+                    "PushToTalk": 1,
+                    "UnmuteHotkey": "XButton1"
+                }
+            ],
+            "MicrophoneActions": {},
+            "MicrophoneVolumeLock": 0,
+            "OnscreenFeedback": 0,
+            "OnscreenOverlay": {
+                "Enabled": 0,
+                "Position": [
+                    {
+                        "X": -1,
+                        "Y": -1
+                    }
+                ],
+                "ShowOnState": 2,
+                "Size": 48,
+                "Theme": 0,
+                "UseCustomIcons": 0
+            },
+            "OSDPos": {
+                "x": -1,
+                "y": -1
+            },
+            "ProfileName": "Discord",
+            "PTTDelay": 100,
+            "SoundFeedback": 0,
+            "SoundFeedbackDevice": "Default",
+            "SoundFeedbackUseCustomSounds": 0
+        },
+        {
+            "ProfileName": "Broken",
+            "Microphone": [
+                {
+                    "Name": "capture",
+                    "MuteHotkey": "Foo & Bar & Baz",
+                    "UnmuteHotkey": "Foo & Bar & Baz",
+                    "PushToTalk": 0
+                }
+            ]
+        }
+    ]
+}
