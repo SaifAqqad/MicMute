@@ -1,0 +1,137 @@
+using MicMute.Core.Config;
+using MicMute.Core.Hotkeys;
+
+namespace MicMute.Core.Tests.Config;
+
+public sealed class ConfigStoreTests : IDisposable
+{
+    private readonly string _dir = Directory.CreateTempSubdirectory("micmute-test-").FullName;
+
+    public void Dispose() => Directory.Delete(_dir, recursive: true);
+
+    [Fact]
+    public void CreatesDefaultConfigOnFirstRun()
+    {
+        using var store = new ConfigStore(AppPaths.InDirectory(_dir));
+
+        var result = store.Load();
+
+        Assert.Equal(ConfigLoadStatus.Created, result.Status);
+        Assert.Single(result.Config.Profiles);
+        Assert.Equal("Default", result.Config.DefaultProfile);
+        Assert.True(File.Exists(Path.Combine(_dir, "config.json")));
+    }
+
+    [Fact]
+    public void RoundTripsEveryFeature()
+    {
+        var config = AppConfig.CreateDefault();
+        var profile = config.Profiles[0];
+        profile.Microphones =
+        [
+            new MicrophoneConfig
+            {
+                Device = DeviceSelector.Named("Headset Microphone (Razer Barracuda X)", "{0.0.1.00000000}.{abc}"),
+                Mode = HotkeyMode.PushToTalk,
+                Hybrid = true,
+                MuteHotkey = new HotkeyDefinition { Keys = [Key.ShiftRight], Wildcard = true, Legacy = "*RShift" },
+            },
+            new MicrophoneConfig
+            {
+                Device = new DeviceSelector { Kind = DeviceKind.Voicemeeter, Name = "Strip[0]", Property = "A1" },
+                Mode = HotkeyMode.Separate,
+                MuteHotkey = new HotkeyDefinition { Keys = [Key.Control, Key.KeyM] },
+                UnmuteHotkey = new HotkeyDefinition { Keys = [Key.Control, Key.KeyU] },
+            },
+        ];
+        profile.Actions =
+        [
+            new ProgramActionConfig { Program = "notify-send", Args = "${microphone.state}" },
+            new PowershellActionConfig { Script = "Write-Host 'hi'" },
+            new ShellActionConfig { Shell = "bash", Script = "echo $MICMUTE_MIC_STATE" },
+            new AuraSyncActionConfig { MuteColor = "#FF0000", UnmuteColor = "#00FF00" },
+            new OpenRgbActionConfig { DeviceFilter = "Keyboard" },
+        ];
+        profile.Overlay.Positions = [new ScreenPosition { DisplayId = "edid:DEL-1234-ABC", X = 0.96, Y = 0.05 }];
+        profile.LinkedApps = [new AppMatcher("firefox.exe")];
+        config.Hotkeys.LinuxBackend = LinuxHotkeyBackend.Portal;
+
+        var json = ConfigStore.Serialize(config);
+        var back = ConfigStore.Deserialize(json);
+
+        Assert.Equal(json, ConfigStore.Serialize(back));
+        Assert.Contains("\"Type\": \"Powershell\"", json);
+        Assert.Contains("\"Mode\": \"PushToTalk\"", json);
+        Assert.Contains("\"ShiftRight\"", json);
+        Assert.IsType<ShellActionConfig>(back.Profiles[0].Actions[2]);
+        Assert.Equal(LinuxHotkeyBackend.Portal, back.Hotkeys.LinuxBackend);
+    }
+
+    [Fact]
+    public void PreservesUnknownProperties()
+    {
+        var json = """{ "SchemaVersion": 2, "Profiles": [ { "Name": "A", "FutureThing": 5 } ], "SomethingNew": true }""";
+
+        var config = ConfigStore.Deserialize(json);
+        var output = ConfigStore.Serialize(config);
+
+        Assert.Contains("SomethingNew", output);
+        Assert.Contains("FutureThing", output);
+    }
+
+    [Fact]
+    public void AcceptsDiscriminatorAnywhereAndComments()
+    {
+        var json = """
+            {
+              // hand edited
+              "SchemaVersion": 2,
+              "Profiles": [ { "Name": "A", "Actions": [ { "Script": "x", "Type": "Shell" } ] } ],
+            }
+            """;
+
+        var config = ConfigStore.Deserialize(json);
+
+        Assert.IsType<ShellActionConfig>(Assert.Single(config.Profiles[0].Actions));
+    }
+
+    [Fact]
+    public void NormalizeFixesInvalidDefaultsAndDuplicateNames()
+    {
+        var config = new AppConfig
+        {
+            DefaultProfile = "Missing",
+            Profiles = [new ProfileConfig { Name = "A" }, new ProfileConfig { Name = "A", VolumeLock = 0 }],
+        };
+
+        config.Normalize();
+
+        Assert.Equal("A", config.DefaultProfile);
+        Assert.Equal(["A", "A (2)"], config.Profiles.Select(p => p.Name));
+        Assert.Null(config.Profiles[1].VolumeLock);
+        Assert.All(config.Profiles, p => Assert.Single(p.Microphones));
+    }
+
+    [Fact]
+    public void ReportsParseFailuresWithoutOverwritingTheFile()
+    {
+        var path = Path.Combine(_dir, "config.json");
+        File.WriteAllText(path, "{ not json");
+        using var store = new ConfigStore(AppPaths.InDirectory(_dir));
+
+        var result = store.Load();
+
+        Assert.Equal(ConfigLoadStatus.Failed, result.Status);
+        Assert.Equal("{ not json", File.ReadAllText(path));
+    }
+
+    [Theory]
+    [InlineData("firefox.exe", "firefox", true)]
+    [InlineData("Firefox.EXE", "firefox.exe", true)]
+    [InlineData("firefox", "firefox.exe", true)]
+    [InlineData("VALORANT-Win64-Shipping.exe", "valorant-win64-shipping.exe", true)]
+    [InlineData("firefox.exe", "firefox-esr", false)]
+    [InlineData("", "firefox", false)]
+    public void AppMatcherIgnoresCaseAndExeSuffix(string match, string candidate, bool expected) =>
+        Assert.Equal(expected, new AppMatcher(match).IsMatch(candidate));
+}
