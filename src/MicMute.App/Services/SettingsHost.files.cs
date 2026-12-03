@@ -5,10 +5,11 @@ using MicMute.Core.Resources;
 
 namespace MicMute.App.Services;
 
-/// <summary>File dialogs, folders and the custom sounds the settings window imports.</summary>
+/// <summary>File dialogs, folders, and the custom sounds and icons the settings window imports.</summary>
 internal sealed partial class SettingsHost
 {
     private static readonly string[] SoundExtensions = [".wav", ".mp3", ".ogg", ".flac"];
+    private static readonly string[] IconExtensions = [".png", ".ico", ".jpg", ".jpeg"];
 
     public string SoundsDirectory => host.Paths.SoundsDirectory;
 
@@ -47,24 +48,41 @@ internal sealed partial class SettingsHost
     public string? FindCustomSound(SoundKind kind) =>
         BuiltInResources.FindCustomFile(host.Paths.AssetSearchDirectories, BuiltInResources.SoundName(kind), SoundExtensions);
 
-    public string? ImportSound(SoundKind kind, string file)
+    public string? ImportSound(SoundKind kind, string file) =>
+        Import(file, SoundsDirectory, BuiltInResources.SoundName(kind), SoundExtensions, "Choose a WAV, MP3, OGG or FLAC file.");
+
+    public string? RemoveCustomSound(SoundKind kind) => Remove(SoundsDirectory, BuiltInResources.SoundName(kind), SoundExtensions);
+
+    public string? FindCustomIcon(bool muted) =>
+        BuiltInResources.FindCustomFile(host.Paths.AssetSearchDirectories, IconName(muted), IconExtensions);
+
+    public string? ImportIcon(bool muted, string file) =>
+        Import(file, IconsDirectory, IconName(muted), IconExtensions, "Choose a PNG, ICO or JPEG image.");
+
+    public string? RemoveCustomIcon(bool muted) => Remove(IconsDirectory, IconName(muted), IconExtensions);
+
+    /// <summary>The names MicMute 1.x used, so existing icon folders keep working.</summary>
+    private static string IconName(bool muted) => muted ? "overlay_mute" : "overlay_unmute";
+
+    /// <summary>Copies <paramref name="file"/> to <c>folder/name.ext</c>, replacing any earlier file of that name.</summary>
+    private static string? Import(string file, string folder, string name, string[] extensions, string wrongTypeMessage)
     {
         var extension = Path.GetExtension(file).ToLowerInvariant();
-        if (!SoundExtensions.Contains(extension))
+        if (!extensions.Contains(extension))
         {
-            return "Choose a WAV, MP3, OGG or FLAC file.";
+            return wrongTypeMessage;
         }
 
         try
         {
-            var target = Path.Combine(SoundsDirectory, BuiltInResources.SoundName(kind) + extension);
+            var target = Path.Combine(folder, name + extension);
             if (Path.GetFullPath(file) == Path.GetFullPath(target))
             {
                 return null;
             }
 
-            Directory.CreateDirectory(SoundsDirectory);
-            DeleteSound(kind);
+            Directory.CreateDirectory(folder);
+            Delete(folder, name, extensions);
             File.Copy(file, target, overwrite: true);
             return null;
         }
@@ -75,26 +93,26 @@ internal sealed partial class SettingsHost
         }
     }
 
-    public string? RemoveCustomSound(SoundKind kind)
+    private static string? Remove(string folder, string name, string[] extensions)
     {
         try
         {
-            DeleteSound(kind);
+            Delete(folder, name, extensions);
             return null;
         }
         catch (Exception ex)
         {
-            Log.Warn("Settings", $"Can't remove a custom sound: {ex.Message}");
+            Log.Warn("Settings", $"Can't remove {name}: {ex.Message}");
             return $"Couldn't remove the file: {ex.Message}";
         }
     }
 
-    /// <summary>Only the sounds folder is touched; files a user keeps elsewhere are left alone.</summary>
-    private void DeleteSound(SoundKind kind)
+    /// <summary>Only MicMute's own folder is touched; files a user keeps elsewhere are left alone.</summary>
+    private static void Delete(string folder, string name, string[] extensions)
     {
-        foreach (var extension in SoundExtensions)
+        foreach (var extension in extensions)
         {
-            var path = Path.Combine(SoundsDirectory, BuiltInResources.SoundName(kind) + extension);
+            var path = Path.Combine(folder, name + extension);
             if (File.Exists(path))
             {
                 File.Delete(path);

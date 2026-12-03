@@ -57,6 +57,9 @@ internal sealed class PreviewHost : ISettingsHost
     public string? ImportSound(SoundKind kind, string file) => null;
     public string? RemoveCustomSound(SoundKind kind) => null;
     public void PreviewSound(SoundKind kind, string? customFile, string? device, int volume) { }
+    public string? FindCustomIcon(bool muted) => null;
+    public string? ImportIcon(bool muted, string file) => null;
+    public string? RemoveCustomIcon(bool muted) => null;
     public Task<ScreenPosition?> PickOsdPositionAsync(OsdConfig osd, bool dark) => Task.FromResult<ScreenPosition?>(null);
     public MigrationReport? TakeMigrationReport() => null;
     public Task<UpdateCheckResult> CheckForUpdatesAsync() => Task.FromResult(new UpdateCheckResult("MicMute 2.0.1 is available.", CanInstall: true));

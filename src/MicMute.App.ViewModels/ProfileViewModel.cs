@@ -31,6 +31,8 @@ public sealed partial class ProfileViewModel : ObservableObject
             new(host, this, SoundKind.PttOn, "Push-to-talk pressed", "When you start talking with push-to-talk"),
             new(host, this, SoundKind.PttOff, "Push-to-talk released", "When you let go of the push-to-talk key"),
         ];
+        IconSlots = [new(host, this, muted: true), new(host, this, muted: false)];
+        _afkUnitMs = config.AfkTimeoutMs > 0 && config.AfkTimeoutMs % 60_000 != 0 ? 1000 : 60_000;
     }
 
     private readonly IReadOnlyList<DeviceOption> _devices;
@@ -241,13 +243,69 @@ public sealed partial class ProfileViewModel : ObservableObject
     [RelayCommand]
     private void OpenIconsFolder() => _host.OpenFolder(_host.IconsDirectory);
 
+    // ---- Custom icons dialog
+
+    public IReadOnlyList<IconSlotViewModel> IconSlots { get; }
+
+    [ObservableProperty]
+    public partial bool IconsDialogOpen { get; set; }
+
+    public string CustomIconsSummary
+    {
+        get
+        {
+            var count = IconSlots.Count(s => s.IsCustom);
+            return !OverlayCustomIcons || count == 0 ? "Using MicMute's icons"
+                : count == IconSlots.Count ? "Using your own icons"
+                : $"Using your own {(IconSlots.First(s => s.IsCustom).Muted ? "muted" : "live")} icon";
+        }
+    }
+
+    /// <summary>The image the preview shows for the muted state, or null for the built-in icon.</summary>
+    public string? MutedIconPreview => OverlayCustomIcons ? IconSlots[0].File : null;
+
+    public string? LiveIconPreview => OverlayCustomIcons ? IconSlots[1].File : null;
+
+    /// <summary>Refreshes the summary and preview, and saves so the running indicator reloads its images.</summary>
+    internal void IconsChanged()
+    {
+        OnPropertyChanged(nameof(CustomIconsSummary));
+        OnPropertyChanged(nameof(MutedIconPreview));
+        OnPropertyChanged(nameof(LiveIconPreview));
+        _changed();
+    }
+
+    [RelayCommand]
+    private void OpenIcons()
+    {
+        foreach (var slot in IconSlots)
+        {
+            slot.Refresh();
+        }
+
+        IconsChanged();
+        IconsDialogOpen = true;
+    }
+
+    [RelayCommand]
+    private void CloseIcons() => IconsDialogOpen = false;
+
     public bool OsdEnabled { get => Config.Osd.Enabled; set => Set(Config.Osd.Enabled, value, v => Config.Osd.Enabled = v); }
 
     public bool OsdExcludeFullscreen { get => Config.Osd.ExcludeFullscreen; set => Set(Config.Osd.ExcludeFullscreen, value, v => Config.Osd.ExcludeFullscreen = v); }
 
-    public bool OsdUseSystem { get => Config.Osd.UseSystemOsd; set => Set(Config.Osd.UseSystemOsd, value, v => Config.Osd.UseSystemOsd = v); }
+    public bool OsdUseSystem
+    {
+        get => Config.Osd.UseSystemOsd;
+        set
+        {
+            Set(Config.Osd.UseSystemOsd, value, v => Config.Osd.UseSystemOsd = v);
+            OnPropertyChanged(nameof(OsdPositionText));
+        }
+    }
 
-    public string OsdPositionText => Config.Osd.Position is { } p ? $"Custom position ({p.X:P0} across, {p.Y:P0} down)" : "Bottom center of the screen";
+    public string OsdPositionText => Config.Osd.UseSystemOsd ? "Your desktop places its own pop-up"
+        : Config.Osd.Position is { } p ? $"Custom position ({p.X:P0} across, {p.Y:P0} down)" : "Bottom center of the screen";
 
     [RelayCommand]
     private async Task PickOsdPosition()
@@ -287,11 +345,37 @@ public sealed partial class ProfileViewModel : ObservableObject
         set => Set(Config.Overlay.ShowWhen, value?.Value ?? Core.Config.OverlayShowWhen.Always, v => Config.Overlay.ShowWhen = v);
     }
 
-    public bool OverlayLightTheme { get => Config.Overlay.Theme == OverlayTheme.Light; set => Set(Config.Overlay.Theme, value ? OverlayTheme.Light : OverlayTheme.Dark, v => Config.Overlay.Theme = v); }
+    public static IReadOnlyList<Choice<OverlayTheme>> OverlayStyles { get; } =
+    [
+        new(OverlayTheme.Dark, "Dark"),
+        new(OverlayTheme.Light, "Light"),
+    ];
+
+    public Choice<OverlayTheme> OverlayStyle
+    {
+        get => OverlayStyles.First(s => s.Value == Config.Overlay.Theme);
+        set
+        {
+            Set(Config.Overlay.Theme, value?.Value ?? OverlayTheme.Dark, v => Config.Overlay.Theme = v);
+            OnPropertyChanged(nameof(OverlayLightTheme));
+        }
+    }
+
+    public bool OverlayLightTheme => Config.Overlay.Theme == OverlayTheme.Light;
 
     public double OverlaySize { get => Config.Overlay.Size; set => Set(Config.Overlay.Size, (int)Math.Round(value), v => Config.Overlay.Size = v); }
 
-    public bool OverlayCustomIcons { get => Config.Overlay.UseCustomIcons; set => Set(Config.Overlay.UseCustomIcons, value, v => Config.Overlay.UseCustomIcons = v); }
+    public bool OverlayCustomIcons
+    {
+        get => Config.Overlay.UseCustomIcons;
+        set
+        {
+            Set(Config.Overlay.UseCustomIcons, value, v => Config.Overlay.UseCustomIcons = v);
+            OnPropertyChanged(nameof(CustomIconsSummary));
+            OnPropertyChanged(nameof(MutedIconPreview));
+            OnPropertyChanged(nameof(LiveIconPreview));
+        }
+    }
 
     public bool ActivityIndicator { get => Config.Overlay.ActivityIndicator.Enabled; set => Set(Config.Overlay.ActivityIndicator.Enabled, value, v => Config.Overlay.ActivityIndicator.Enabled = v); }
 
@@ -319,14 +403,40 @@ public sealed partial class ProfileViewModel : ObservableObject
         set
         {
             Set(Config.AfkTimeoutMs, value ? (Config.AfkTimeoutMs > 0 ? Config.AfkTimeoutMs : 5 * 60_000) : 0, v => Config.AfkTimeoutMs = v);
-            OnPropertyChanged(nameof(AfkMinutes));
+            OnPropertyChanged(nameof(AfkAmount));
         }
     }
 
-    public double AfkMinutes
+    public static IReadOnlyList<Choice<int>> AfkUnits { get; } =
+    [
+        new(1000, "seconds"),
+        new(60_000, "minutes"),
+    ];
+
+    /// <summary>Milliseconds per unit of <see cref="AfkAmount"/>; a display choice, not stored in the config.</summary>
+    private int _afkUnitMs;
+
+    public Choice<int> AfkUnit
     {
-        get => Config.AfkTimeoutMs > 0 ? Math.Round(Config.AfkTimeoutMs / 60_000.0, 1) : 5;
-        set => Set(Config.AfkTimeoutMs, (long)Math.Round(Math.Max(0.1, value) * 60_000), v => Config.AfkTimeoutMs = v);
+        get => AfkUnits.First(u => u.Value == _afkUnitMs);
+        set
+        {
+            if (value is null || value.Value == _afkUnitMs)
+            {
+                return;
+            }
+
+            // Same duration, new unit (5 minutes becomes 300 seconds).
+            _afkUnitMs = value.Value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(AfkAmount));
+        }
+    }
+
+    public double AfkAmount
+    {
+        get => Math.Round((Config.AfkTimeoutMs > 0 ? Config.AfkTimeoutMs : 5 * 60_000) / (double)_afkUnitMs, 1);
+        set => Set(Config.AfkTimeoutMs, (long)Math.Round(Math.Max(1000, value * _afkUnitMs)), v => Config.AfkTimeoutMs = v);
     }
 
     public bool LinkedAppsForegroundOnly { get => Config.LinkedAppsForegroundOnly; set => Set(Config.LinkedAppsForegroundOnly, value, v => Config.LinkedAppsForegroundOnly = v); }

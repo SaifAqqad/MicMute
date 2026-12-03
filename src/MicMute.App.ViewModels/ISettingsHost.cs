@@ -89,6 +89,16 @@ public interface ISettingsHost
 
     void PreviewSound(SoundKind kind, string? customFile, string? device, int volume);
 
+    /// <summary>The custom image that replaces the floating indicator's muted or live icon, or null.</summary>
+    string? FindCustomIcon(bool muted);
+
+    /// <summary>Copies an image into the icons folder, replacing any earlier one.</summary>
+    /// <returns>Error message or null.</returns>
+    string? ImportIcon(bool muted, string file);
+
+    /// <returns>Error message or null.</returns>
+    string? RemoveCustomIcon(bool muted);
+
     Task<ScreenPosition?> PickOsdPositionAsync(OsdConfig osd, bool dark);
 
     /// <summary>Shown once after a MicMute 1.x import.</summary>

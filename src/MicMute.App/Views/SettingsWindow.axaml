@@ -1,4 +1,4 @@
-<Window xmlns="https://github.com/avaloniaui"
+﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:MicMute.App.ViewModels"
         xmlns:c="using:MicMute.App.Controls"
@@ -121,7 +121,8 @@
       </ScrollViewer>
     </Grid>
 
-    <!-- ============ Custom sounds dialog ============ -->
+    <!-- ============ Custom sounds and icons dialogs ============ -->
     <v:SoundsDialog DataContext="{Binding SelectedProfile}" />
+    <v:IconsDialog DataContext="{Binding SelectedProfile}" />
   </Panel>
 </Window>

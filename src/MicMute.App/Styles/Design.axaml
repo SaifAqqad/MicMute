@@ -239,6 +239,54 @@
     <Setter Property="Opacity" Value="0.55" />
   </Style>
 
+  <!-- Floating indicator preview -->
+  <Style Selector="Border.preview">
+    <Setter Property="Background" Value="{DynamicResource MM.Code}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="28,22" />
+    <Setter Property="MinHeight" Value="120" />
+  </Style>
+  <Style Selector="Border.indicator">
+    <Setter Property="Background" Value="#EB1C1C1F" />
+    <Setter Property="BorderBrush" Value="#22FFFFFF" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="BoxShadow" Value="0 4 14 0 #30000000" />
+  </Style>
+  <Style Selector="Border.indicator.light">
+    <Setter Property="Background" Value="#F2F6F6F9" />
+    <Setter Property="BorderBrush" Value="#18000000" />
+  </Style>
+  <Style Selector="Border.indicator PathIcon.liveIcon">
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+  <Style Selector="Border.indicator.light PathIcon.liveIcon">
+    <Setter Property="Foreground" Value="#18181B" />
+  </Style>
+  <Style Selector="Ellipse.activityDot">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+    <Setter Property="Fill" Value="{StaticResource MM.Live}" />
+    <Setter Property="Stroke" Value="#59000000" />
+    <Setter Property="StrokeThickness" Value="1" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Margin" Value="0,-4,-4,0" />
+  </Style>
+  <!-- Rows inside a grouped card -->
+  <Style Selector="Grid.optionRow">
+    <Setter Property="MinHeight" Value="56" />
+  </Style>
+  <Style Selector="Grid.optionRow > :is(Control)">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Grid.optionRow > TextBlock, Grid.optionRow > StackPanel > TextBlock:not(.caption)">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+  </Style>
+
   <!-- Keycaps -->
   <Style Selector="Border.keycap">
     <Setter Property="Background" Value="{DynamicResource MM.Keycap}" />

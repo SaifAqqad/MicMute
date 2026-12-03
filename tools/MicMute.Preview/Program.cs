@@ -35,7 +35,7 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
     var pages = new[]
     {
         ("hotkeys", SettingsPage.Profile, 0), ("sound", SettingsPage.Profile, 1), ("behavior", SettingsPage.Profile, 2),
-        ("apps", SettingsPage.Profile, 3), ("actions", SettingsPage.Profile, 4), ("actions-full", SettingsPage.Profile, 4), ("sounds-dialog", SettingsPage.Profile, 1),
+        ("apps", SettingsPage.Profile, 3), ("actions", SettingsPage.Profile, 4), ("actions-full", SettingsPage.Profile, 4), ("sounds-dialog", SettingsPage.Profile, 1), ("sound-full", SettingsPage.Profile, 1), ("icons-dialog", SettingsPage.Profile, 1),
         ("general", SettingsPage.General, 0), ("permissions", SettingsPage.Permissions, 0), ("about", SettingsPage.About, 0),
     };
     foreach (var (name, page, tab) in pages)
@@ -44,6 +44,11 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
         if (name == "sounds-dialog")
         {
             vm.SelectedProfile.OpenSoundsCommand.Execute(null);
+        }
+
+        if (name == "icons-dialog")
+        {
+            vm.SelectedProfile.OpenIconsCommand.Execute(null);
         }
 
         if (name == "actions")
@@ -96,6 +101,7 @@ static AppConfig SampleConfig()
     p.Sound.Enabled = true;
     p.Osd.Enabled = true;
     p.Overlay.Enabled = true;
+    p.AfkTimeoutMs = 90_000;
     p.LinkedApps = [new AppMatcher("discord")];
     p.AutoExitApps = [new AppMatcher("VALORANT-Win64-Shipping.exe")];
     p.Actions = [new ShellActionConfig { Shell = "bash", Script = "notify-send \"Mic $MICMUTE_MIC_STATE\"" }, new OpenRgbActionConfig()];

@@ -131,7 +131,26 @@
             </c:SettingCard>
             <c:SettingCard Header="Position" Description="{Binding OsdPositionText}">
               <StackPanel Orientation="Horizontal" Spacing="6">
-                <Button Content="Move…" Command="{Binding PickOsdPositionCommand}" />
+                <Button Content="Move…" Command="{Binding PickOsdPositionCommand}" IsVisible="{Binding !OsdUseSystem}" />
+                <!-- The desktop's own pop-up can't be moved: say so before switching it off. -->
+                <Button x:Name="MoveSystemOsd" Content="Move…" IsVisible="{Binding OsdUseSystem}">
+                  <Button.Flyout>
+                    <Flyout Placement="BottomEdgeAlignedRight">
+                      <StackPanel Width="320" Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                          <PathIcon Data="{StaticResource Icon.Warning}" Width="16" Height="16" Foreground="{StaticResource MM.Warning}" />
+                          <TextBlock Text="This turns off your desktop's style" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <TextBlock Classes="caption" FontSize="13"
+                                   Text="Your desktop always shows its pop-up in the same place. To choose a position, MicMute switches to its own pop-up." />
+                        <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                          <Button Classes="subtle" Content="Cancel" Click="OnCloseMoveWarning" />
+                          <Button Classes="accent" Content="Switch and move" Command="{Binding PickOsdPositionCommand}" Click="OnCloseMoveWarning" />
+                        </StackPanel>
+                      </StackPanel>
+                    </Flyout>
+                  </Button.Flyout>
+                </Button>
                 <Button Classes="subtle" Content="Reset" Command="{Binding ResetOsdPositionCommand}" />
               </StackPanel>
             </c:SettingCard>
@@ -142,40 +161,104 @@
 
           <TextBlock Classes="section" Text="Floating indicator" />
           <c:SettingCard Icon="{StaticResource Icon.Monitor}" Header="Floating mic indicator"
-                         Description="A small always-on-top icon that shows whether you're live. Ctrl+Alt+F9 shows or hides it; Ctrl+Alt+F10 lets you drag it.">
+                         Description="A small always-on-top icon that shows at a glance whether you're muted.">
             <ToggleSwitch IsChecked="{Binding OverlayEnabled}" IsEnabled="{Binding OverlayAvailable}" />
           </c:SettingCard>
-          <StackPanel IsVisible="{Binding OverlayEnabled}">
-            <c:SettingCard Header="Show it">
-              <ComboBox ItemsSource="{x:Static vm:ProfileViewModel.OverlayShowOptions}" SelectedItem="{Binding OverlayShowWhen}" MinWidth="200" />
-            </c:SettingCard>
-            <c:SettingCard Header="Size">
-              <StackPanel Orientation="Horizontal" Spacing="12">
-                <Slider Minimum="24" Maximum="128" Value="{Binding OverlaySize}" Width="200" />
-                <TextBlock Text="{Binding OverlaySize, StringFormat='{}{0:0} px'}" VerticalAlignment="Center" MinWidth="48" />
+          <Border Classes="card" Padding="0" IsVisible="{Binding OverlayEnabled}">
+            <StackPanel>
+              <!-- Live preview -->
+              <Border Classes="preview" CornerRadius="12,12,0,0">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Orientation="Horizontal" Spacing="28" VerticalAlignment="Center">
+                    <StackPanel Spacing="8">
+                      <Border Classes="indicator" Classes.light="{Binding OverlayLightTheme}" HorizontalAlignment="Center">
+                        <Panel Width="{Binding OverlaySize}" Height="{Binding OverlaySize}">
+                          <PathIcon Data="{StaticResource Icon.MicOff}" Width="{Binding OverlaySize}" Height="{Binding OverlaySize}"
+                                    Foreground="{StaticResource MM.Muted}"
+                                    IsVisible="{Binding MutedIconPreview, Converter={x:Static ObjectConverters.IsNull}}" />
+                          <Image Source="{Binding MutedIconPreview, Converter={x:Static conv:ImageFileConverter.Instance}}" />
+                        </Panel>
+                      </Border>
+                      <TextBlock Classes="caption" Text="Muted" HorizontalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Spacing="8">
+                      <Border Classes="indicator" Classes.light="{Binding OverlayLightTheme}" HorizontalAlignment="Center">
+                        <Panel Width="{Binding OverlaySize}" Height="{Binding OverlaySize}">
+                          <PathIcon Classes="liveIcon" Data="{StaticResource Icon.Mic}" Width="{Binding OverlaySize}" Height="{Binding OverlaySize}"
+                                    IsVisible="{Binding LiveIconPreview, Converter={x:Static ObjectConverters.IsNull}}" />
+                          <Image Source="{Binding LiveIconPreview, Converter={x:Static conv:ImageFileConverter.Instance}}" />
+                          <Ellipse Classes="activityDot" IsVisible="{Binding ActivityIndicator}" />
+                        </Panel>
+                      </Border>
+                      <TextBlock Classes="caption" Text="Live" HorizontalAlignment="Center" />
+                    </StackPanel>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right">
+                      <Border Classes="keycap"><TextBlock Text="Ctrl" /></Border>
+                      <Border Classes="keycap"><TextBlock Text="Alt" /></Border>
+                      <Border Classes="keycap"><TextBlock Text="F9" /></Border>
+                      <TextBlock Classes="caption" Text="show or hide" VerticalAlignment="Center" Margin="6,0,0,0" Width="96" TextWrapping="NoWrap" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right">
+                      <Border Classes="keycap"><TextBlock Text="Ctrl" /></Border>
+                      <Border Classes="keycap"><TextBlock Text="Alt" /></Border>
+                      <Border Classes="keycap"><TextBlock Text="F10" /></Border>
+                      <TextBlock Classes="caption" Text="unlock to drag" VerticalAlignment="Center" Margin="6,0,0,0" Width="96" TextWrapping="NoWrap" />
+                    </StackPanel>
+                  </StackPanel>
+                </Grid>
+              </Border>
+
+              <!-- Options -->
+              <StackPanel Margin="18,6,18,8">
+                <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                  <TextBlock Text="Show" VerticalAlignment="Center" />
+                  <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:ProfileViewModel.OverlayShowOptions}" SelectedItem="{Binding OverlayShowWhen}" MinWidth="200" />
+                </Grid>
+                <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                  <TextBlock Text="Style" VerticalAlignment="Center" />
+                  <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:ProfileViewModel.OverlayStyles}" SelectedItem="{Binding OverlayStyle}" MinWidth="200" />
+                </Grid>
+                <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                  <TextBlock Text="Size" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                    <Slider Minimum="24" Maximum="128" Value="{Binding OverlaySize}" Width="200" />
+                    <TextBlock Text="{Binding OverlaySize, StringFormat='{}{0:0} px'}" VerticalAlignment="Center" MinWidth="48" />
+                  </StackPanel>
+                </Grid>
+                <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                  <StackPanel VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="Icons" />
+                    <TextBlock Classes="caption" Text="{Binding CustomIconsSummary}" />
+                  </StackPanel>
+                  <Button Grid.Column="1" Command="{Binding OpenIconsCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <PathIcon Data="{StaticResource Icon.Upload}" Width="14" Height="14" />
+                      <TextBlock Text="Choose icons…" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+                <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                  <StackPanel VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="Voice activity dot" />
+                    <TextBlock Classes="caption" Text="A green dot on the live icon lights up while your microphone picks up sound." />
+                  </StackPanel>
+                  <ToggleSwitch Grid.Column="1" IsChecked="{Binding ActivityIndicator}" />
+                </Grid>
+                <Grid Classes="optionRow last" ColumnDefinitions="*,Auto" IsVisible="{Binding ActivityIndicator}">
+                  <StackPanel VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="Voice level needed" />
+                    <TextBlock Classes="caption" Text="Lower values light the dot for quieter sounds." />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                    <Slider Minimum="0" Maximum="100" Value="{Binding ActivityThreshold}" Width="200" />
+                    <TextBlock Text="{Binding ActivityThreshold, StringFormat='{}{0:0}%'}" VerticalAlignment="Center" MinWidth="48" />
+                  </StackPanel>
+                </Grid>
               </StackPanel>
-            </c:SettingCard>
-            <c:SettingCard Header="Light style" Description="A light background instead of a dark one.">
-              <ToggleSwitch IsChecked="{Binding OverlayLightTheme}" />
-            </c:SettingCard>
-            <c:SettingCard Header="Show when you're talking" Description="A green dot lights up while your microphone picks up sound.">
-              <ToggleSwitch IsChecked="{Binding ActivityIndicator}" />
-            </c:SettingCard>
-            <c:SettingCard Header="Sensitivity" Description="How loud you need to be for the dot to light up." IsVisible="{Binding ActivityIndicator}">
-              <StackPanel Orientation="Horizontal" Spacing="12">
-                <Slider Minimum="0" Maximum="100" Value="{Binding ActivityThreshold}" Width="200" />
-                <TextBlock Text="{Binding ActivityThreshold, StringFormat='{}{0:0}%'}" VerticalAlignment="Center" MinWidth="40" />
-              </StackPanel>
-            </c:SettingCard>
-            <c:SettingCard Header="Custom icons" Description="Uses overlay_mute and overlay_unmute images (.png, .ico or .jpg) from the icons folder.">
-              <StackPanel Orientation="Horizontal" Spacing="10">
-                <Button Classes="subtle" Command="{Binding OpenIconsFolderCommand}" ToolTip.Tip="Open the icons folder">
-                  <PathIcon Data="{StaticResource Icon.Folder}" Width="15" Height="15" />
-                </Button>
-                <ToggleSwitch IsChecked="{Binding OverlayCustomIcons}" />
-              </StackPanel>
-            </c:SettingCard>
-          </StackPanel>
+            </StackPanel>
+          </Border>
         </StackPanel>
       </TabItem>
 
@@ -187,10 +270,10 @@
                          Description="Mutes the microphone when you haven't used the keyboard or mouse for a while.">
             <ToggleSwitch IsChecked="{Binding AfkEnabled}" />
           </c:SettingCard>
-          <c:SettingCard Header="Idle time" IsVisible="{Binding AfkEnabled}">
+          <c:SettingCard Header="Idle time" Description="How long without keyboard or mouse input counts as away." IsVisible="{Binding AfkEnabled}">
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <NumericUpDown Value="{Binding AfkMinutes}" Minimum="0.1" Maximum="600" Increment="1" FormatString="0.#" Width="130" />
-              <TextBlock Text="minutes" VerticalAlignment="Center" />
+              <NumericUpDown Value="{Binding AfkAmount}" Minimum="1" Maximum="3600" Increment="1" FormatString="0.#" Width="130" />
+              <ComboBox ItemsSource="{x:Static vm:ProfileViewModel.AfkUnits}" SelectedItem="{Binding AfkUnit}" MinWidth="120" />
             </StackPanel>
           </c:SettingCard>
 
