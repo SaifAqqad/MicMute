@@ -108,7 +108,11 @@ jobs:
           cp -a publish/osx-arm64/. publish/osx-universal/
           for f in publish/osx-arm64/*; do
             n=$(basename "$f")
-            if file "$f" | grep -q Mach-O; then lipo -create "$f" "publish/osx-x64/$n" -output "publish/osx-universal/$n"; fi
+            file "$f" | grep -q Mach-O || continue
+            # Some native libraries (e.g. libAvaloniaNative) already ship universal; only merge the rest.
+            archs=$(lipo -archs "$f")
+            if [[ "$archs" == *arm64* && "$archs" == *x86_64* ]]; then continue; fi
+            lipo -create "$f" "publish/osx-x64/$n" -output "publish/osx-universal/$n"
           done
           rm -f publish/osx-universal/*.dSYM -r
           packaging/macos/build-app.sh publish/osx-universal "$v" out
