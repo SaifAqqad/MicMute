@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>MicMute.App</RootNamespace>
+    <AssemblyName>MicMute</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ApplicationIcon>Assets/micmute.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Wayland" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" />
+    <PackageReference Include="Devolutions.AvaloniaTheme.MacOS" />
+    <PackageReference Include="Devolutions.AvaloniaTheme.Linux" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Velopack" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MicMute.Core/MicMute.Core.csproj" />
+    <ProjectReference Include="../MicMute.App.ViewModels/MicMute.App.ViewModels.csproj" />
+    <ProjectReference Include="../MicMute.Platform.Windows/MicMute.Platform.Windows.csproj" />
+    <ProjectReference Include="../MicMute.Platform.Linux/MicMute.Platform.Linux.csproj" />
+    <ProjectReference Include="../MicMute.Platform.MacOS/MicMute.Platform.MacOS.csproj" />
+    <ProjectReference Include="../MicMute.Integrations.Voicemeeter/MicMute.Integrations.Voicemeeter.csproj" />
+    <ProjectReference Include="../MicMute.Integrations.OpenRgb/MicMute.Integrations.OpenRgb.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" />
+  </ItemGroup>
+</Project>

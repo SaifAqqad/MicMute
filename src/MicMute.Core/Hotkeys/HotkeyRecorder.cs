@@ -1,0 +1,74 @@
+namespace MicMute.Core.Hotkeys;
+
+public sealed record RecorderOptions(bool NeutralModifiers = true, bool Passthrough = false, bool Wildcard = false);
+
+/// <summary>
+/// Builds a hotkey from the keys pressed while recording, with MicMute 1.x's rules: up to 5 keys;
+/// modifiers first (Ctrl, Alt, Shift, Win); 1 key, 2 keys (a custom combination), 1 modifier + 1 key,
+/// 2 modifiers (+ at most 1 key), or 3–4 modifiers + exactly 1 key. Modifier-only hotkeys are allowed
+/// (e.g. Right Shift alone, or Ctrl + Alt).
+/// </summary>
+public static class HotkeyRecorder
+{
+    public static HotkeyDefinition? TryBuild(IReadOnlyList<Key> pressedInOrder, RecorderOptions options, out string? error)
+    {
+        error = null;
+        var unique = pressedInOrder.Where(k => k != Key.Unknown).Distinct().Take(5).ToList();
+        if (unique.Count == 0)
+        {
+            error = "No keys were pressed.";
+            return null;
+        }
+
+        var modifiers = unique.Where(KeyInfo.IsModifier).Select(k => options.NeutralModifiers ? KeyInfo.ToNeutral(k) : k).Distinct().OrderBy(KeyInfo.RecorderOrder).ToList();
+        var keys = unique.Where(k => !KeyInfo.IsModifier(k)).ToList();
+
+        switch (modifiers.Count)
+        {
+            case 0 or 1:
+                // (1 or 2 keys) | (1 modifier + 1 key): extra keys are dropped like v1.
+                var room = 2 - modifiers.Count;
+                if (keys.Count > room)
+                    keys = keys.Take(room).ToList();
+                break;
+            case 2 when keys.Count > 1:
+            case 3 or 4 when keys.Count != 1:
+            case > 4:
+                error = modifiers.Count >= 3 ? "Use 3–4 modifiers with exactly one key." : "Use two modifiers with at most one key.";
+                return null;
+        }
+
+        var definition = new HotkeyDefinition { Passthrough = options.Passthrough };
+
+        if (keys.Count == 0)
+        {
+            // Modifier-only: a single modifier, or e.g. Ctrl + Alt (the last modifier is the trigger).
+            definition.Keys = [.. modifiers];
+            if (modifiers.Count == 1 && KeyInfo.IsNeutralModifier(modifiers[0]))
+                definition.Passthrough = true; // v1 added "~" so a neutral modifier fires on press and keeps working
+            definition.Wildcard = options.Wildcard;
+        }
+        else if (modifiers.Count == 0 && keys.Count == 2)
+        {
+            definition.Combo = true; // v1 "A & B"; the wildcard option doesn't apply
+            definition.Keys = [.. keys];
+        }
+        else
+        {
+            definition.Keys = [.. modifiers, .. keys];
+            definition.Wildcard = options.Wildcard;
+        }
+
+        return definition;
+    }
+
+    /// <summary>Re-applies option toggles to an existing hotkey (passthrough/wildcard/neutral modifiers).</summary>
+    public static HotkeyDefinition WithOptions(HotkeyDefinition hotkey, bool passthrough, bool wildcard)
+    {
+        var clone = hotkey.Clone();
+        clone.Passthrough = passthrough;
+        clone.Wildcard = !clone.Combo && wildcard;
+        clone.Legacy = null;
+        return clone;
+    }
+}
