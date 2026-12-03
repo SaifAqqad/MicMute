@@ -1,0 +1,751 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/SaifAqqad/MicMute/main/schema/config.schema.json",
+  "title": "MicMute configuration",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "SchemaVersion": {
+      "type": [
+        "string",
+        "integer"
+      ],
+      "pattern": "^-?(?:0|[1-9]\\d*)$"
+    },
+    "MigratedFrom": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "DefaultProfile": {
+      "type": "string"
+    },
+    "Profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string"
+          },
+          "Microphones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "Device": {
+                  "type": "object",
+                  "properties": {
+                    "Kind": {
+                      "enum": [
+                        "Default",
+                        "All",
+                        "Named",
+                        "Voicemeeter"
+                      ]
+                    },
+                    "Name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Property": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "DisplayName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "Mode": {
+                  "enum": [
+                    "Separate",
+                    "Toggle",
+                    "PushToTalk",
+                    "PushToMute"
+                  ]
+                },
+                "Hybrid": {
+                  "type": "boolean"
+                },
+                "MuteHotkey": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "Keys": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "Unknown",
+                          "KeyA",
+                          "KeyB",
+                          "KeyC",
+                          "KeyD",
+                          "KeyE",
+                          "KeyF",
+                          "KeyG",
+                          "KeyH",
+                          "KeyI",
+                          "KeyJ",
+                          "KeyK",
+                          "KeyL",
+                          "KeyM",
+                          "KeyN",
+                          "KeyO",
+                          "KeyP",
+                          "KeyQ",
+                          "KeyR",
+                          "KeyS",
+                          "KeyT",
+                          "KeyU",
+                          "KeyV",
+                          "KeyW",
+                          "KeyX",
+                          "KeyY",
+                          "KeyZ",
+                          "Digit0",
+                          "Digit1",
+                          "Digit2",
+                          "Digit3",
+                          "Digit4",
+                          "Digit5",
+                          "Digit6",
+                          "Digit7",
+                          "Digit8",
+                          "Digit9",
+                          "F1",
+                          "F2",
+                          "F3",
+                          "F4",
+                          "F5",
+                          "F6",
+                          "F7",
+                          "F8",
+                          "F9",
+                          "F10",
+                          "F11",
+                          "F12",
+                          "F13",
+                          "F14",
+                          "F15",
+                          "F16",
+                          "F17",
+                          "F18",
+                          "F19",
+                          "F20",
+                          "F21",
+                          "F22",
+                          "F23",
+                          "F24",
+                          "Enter",
+                          "Escape",
+                          "Backspace",
+                          "Tab",
+                          "Space",
+                          "Minus",
+                          "Equal",
+                          "BracketLeft",
+                          "BracketRight",
+                          "Backslash",
+                          "Semicolon",
+                          "Quote",
+                          "Backquote",
+                          "Comma",
+                          "Period",
+                          "Slash",
+                          "IntlBackslash",
+                          "IntlRo",
+                          "IntlYen",
+                          "CapsLock",
+                          "PrintScreen",
+                          "ScrollLock",
+                          "Pause",
+                          "Insert",
+                          "Home",
+                          "PageUp",
+                          "Delete",
+                          "End",
+                          "PageDown",
+                          "ArrowRight",
+                          "ArrowLeft",
+                          "ArrowDown",
+                          "ArrowUp",
+                          "ContextMenu",
+                          "NumLock",
+                          "NumpadDivide",
+                          "NumpadMultiply",
+                          "NumpadSubtract",
+                          "NumpadAdd",
+                          "NumpadEnter",
+                          "NumpadDecimal",
+                          "Numpad0",
+                          "Numpad1",
+                          "Numpad2",
+                          "Numpad3",
+                          "Numpad4",
+                          "Numpad5",
+                          "Numpad6",
+                          "Numpad7",
+                          "Numpad8",
+                          "Numpad9",
+                          "ShiftLeft",
+                          "ShiftRight",
+                          "ControlLeft",
+                          "ControlRight",
+                          "AltLeft",
+                          "AltRight",
+                          "MetaLeft",
+                          "MetaRight",
+                          "Shift",
+                          "Control",
+                          "Alt",
+                          "Meta",
+                          "AudioVolumeMute",
+                          "AudioVolumeDown",
+                          "AudioVolumeUp",
+                          "MediaTrackNext",
+                          "MediaTrackPrevious",
+                          "MediaStop",
+                          "MediaPlayPause",
+                          "BrowserBack",
+                          "BrowserForward",
+                          "BrowserRefresh",
+                          "BrowserStop",
+                          "BrowserSearch",
+                          "BrowserFavorites",
+                          "BrowserHome",
+                          "LaunchMail",
+                          "LaunchMediaPlayer",
+                          "LaunchApp1",
+                          "LaunchApp2",
+                          "Convert",
+                          "NonConvert",
+                          "KanaMode",
+                          "Lang1",
+                          "Lang2",
+                          "MouseLeft",
+                          "MouseRight",
+                          "MouseMiddle",
+                          "MouseX1",
+                          "MouseX2",
+                          "WheelUp",
+                          "WheelDown",
+                          "WheelLeft",
+                          "WheelRight"
+                        ]
+                      }
+                    },
+                    "Passthrough": {
+                      "type": "boolean"
+                    },
+                    "Wildcard": {
+                      "type": "boolean"
+                    },
+                    "Combo": {
+                      "type": "boolean"
+                    },
+                    "Trigger": {
+                      "enum": [
+                        "Press",
+                        "Release"
+                      ]
+                    },
+                    "Legacy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "UnmuteHotkey": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "Keys": {
+                      "$ref": "#/properties/Profiles/items/properties/Microphones/items/properties/MuteHotkey/properties/Keys"
+                    },
+                    "Passthrough": {
+                      "type": "boolean"
+                    },
+                    "Wildcard": {
+                      "type": "boolean"
+                    },
+                    "Combo": {
+                      "type": "boolean"
+                    },
+                    "Trigger": {
+                      "enum": [
+                        "Press",
+                        "Release"
+                      ]
+                    },
+                    "Legacy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "Type"
+              ],
+              "anyOf": [
+                {
+                  "properties": {
+                    "Type": {
+                      "const": "Program"
+                    },
+                    "Program": {
+                      "type": "string"
+                    },
+                    "Args": {
+                      "type": "string"
+                    },
+                    "Enabled": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "Type": {
+                      "const": "Powershell"
+                    },
+                    "Script": {
+                      "type": "string"
+                    },
+                    "Edition": {
+                      "enum": [
+                        "Auto",
+                        "WindowsPowershell",
+                        "Pwsh"
+                      ]
+                    },
+                    "Enabled": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "Type": {
+                      "const": "Shell"
+                    },
+                    "Shell": {
+                      "type": "string"
+                    },
+                    "Script": {
+                      "type": "string"
+                    },
+                    "Enabled": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "Type": {
+                      "const": "AuraSync"
+                    },
+                    "MuteColor": {
+                      "type": "string"
+                    },
+                    "UnmuteColor": {
+                      "type": "string"
+                    },
+                    "Enabled": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "Type": {
+                      "const": "OpenRGB"
+                    },
+                    "MuteColor": {
+                      "type": "string"
+                    },
+                    "UnmuteColor": {
+                      "type": "string"
+                    },
+                    "DeviceFilter": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "Enabled": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "VolumeLock": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          },
+          "Sound": {
+            "type": "object",
+            "properties": {
+              "Enabled": {
+                "type": "boolean"
+              },
+              "Device": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "UseCustomSounds": {
+                "type": "boolean"
+              },
+              "Volume": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "pattern": "^-?(?:0|[1-9]\\d*)$"
+              }
+            }
+          },
+          "Osd": {
+            "type": "object",
+            "properties": {
+              "Enabled": {
+                "type": "boolean"
+              },
+              "ExcludeFullscreen": {
+                "type": "boolean"
+              },
+              "UseSystemOsd": {
+                "type": "boolean"
+              },
+              "Position": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "DisplayId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "X": {
+                    "type": [
+                      "string",
+                      "number"
+                    ],
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$"
+                  },
+                  "Y": {
+                    "type": [
+                      "string",
+                      "number"
+                    ],
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$"
+                  }
+                }
+              }
+            }
+          },
+          "Overlay": {
+            "type": "object",
+            "properties": {
+              "Enabled": {
+                "type": "boolean"
+              },
+              "ShowWhen": {
+                "enum": [
+                  "Unmuted",
+                  "Muted",
+                  "Always"
+                ]
+              },
+              "Theme": {
+                "enum": [
+                  "Dark",
+                  "Light"
+                ]
+              },
+              "Size": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "pattern": "^-?(?:0|[1-9]\\d*)$"
+              },
+              "UseCustomIcons": {
+                "type": "boolean"
+              },
+              "ActivityIndicator": {
+                "type": "object",
+                "properties": {
+                  "Enabled": {
+                    "type": "boolean"
+                  },
+                  "Threshold": {
+                    "type": [
+                      "string",
+                      "integer"
+                    ],
+                    "pattern": "^-?(?:0|[1-9]\\d*)$"
+                  }
+                }
+              },
+              "Positions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "DisplayId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "X": {
+                      "type": [
+                        "string",
+                        "number"
+                      ],
+                      "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$"
+                    },
+                    "Y": {
+                      "type": [
+                        "string",
+                        "number"
+                      ],
+                      "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "AfkTimeoutMs": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          },
+          "PttDelayMs": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          },
+          "LinkedApps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "Match": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "LinkedAppsForegroundOnly": {
+            "type": "boolean"
+          },
+          "AutoExitApps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/Profiles/items/properties/LinkedApps/items"
+            }
+          },
+          "PauseHotkeysApps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/Profiles/items/properties/LinkedApps/items"
+            }
+          }
+        }
+      }
+    },
+    "MuteOnStartup": {
+      "type": "boolean"
+    },
+    "SwitchProfileOsd": {
+      "type": "boolean"
+    },
+    "ForceMicrophoneState": {
+      "type": "boolean"
+    },
+    "NotifyForAdminApps": {
+      "type": "boolean"
+    },
+    "Theme": {
+      "enum": [
+        "System",
+        "Light",
+        "Dark"
+      ]
+    },
+    "UpdateCheck": {
+      "enum": [
+        "Ask",
+        "Off",
+        "On"
+      ]
+    },
+    "Hotkeys": {
+      "type": "object",
+      "properties": {
+        "LinuxBackend": {
+          "enum": [
+            "Auto",
+            "Evdev",
+            "Portal",
+            "X11",
+            "None"
+          ]
+        },
+        "OverlayToggle": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "Keys": {
+              "$ref": "#/properties/Profiles/items/properties/Microphones/items/properties/MuteHotkey/properties/Keys"
+            },
+            "Passthrough": {
+              "type": "boolean"
+            },
+            "Wildcard": {
+              "type": "boolean"
+            },
+            "Combo": {
+              "type": "boolean"
+            },
+            "Trigger": {
+              "enum": [
+                "Press",
+                "Release"
+              ]
+            },
+            "Legacy": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "OverlayLock": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "Keys": {
+              "$ref": "#/properties/Profiles/items/properties/Microphones/items/properties/MuteHotkey/properties/Keys"
+            },
+            "Passthrough": {
+              "type": "boolean"
+            },
+            "Wildcard": {
+              "type": "boolean"
+            },
+            "Combo": {
+              "type": "boolean"
+            },
+            "Trigger": {
+              "enum": [
+                "Press",
+                "Release"
+              ]
+            },
+            "Legacy": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Integrations": {
+      "type": "object",
+      "properties": {
+        "Voicemeeter": {
+          "type": "object",
+          "properties": {
+            "Enabled": {
+              "type": "boolean"
+            },
+            "Path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "IncludeInAllMicrophones": {
+              "type": "boolean"
+            }
+          }
+        },
+        "OpenRgb": {
+          "type": "object",
+          "properties": {
+            "Host": {
+              "type": "string"
+            },
+            "Port": {
+              "type": [
+                "string",
+                "integer"
+              ],
+              "pattern": "^-?(?:0|[1-9]\\d*)$"
+            }
+          }
+        }
+      }
+    }
+  }
+}
