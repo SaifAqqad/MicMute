@@ -1,0 +1,94 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - name: Publish (NativeAOT)
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          dotnet publish src/MicMute.App -c Release -r win-x64 -p:Version=$v -o publish/win-x64
+          dotnet publish src/MicMute.Cli -c Release -r win-x64 -p:Version=$v -o publish/win-x64
+          dotnet publish src/MicMute.AuraHelper -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:Version=$v -o publish/win-x64
+          Remove-Item publish/win-x64/*.pdb -ErrorAction SilentlyContinue
+          Compress-Archive publish/win-x64/* "micmute-$v-win-x64.zip"
+          (Get-FileHash "micmute-$v-win-x64.zip").Hash | Out-File "micmute-$v-win-x64.zip.sha256"
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: 'micmute-*' }
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - name: Publish (NativeAOT)
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+          dotnet publish src/MicMute.App -c Release -r linux-x64 -p:Version=$v -o publish/linux-x64
+          rm -f publish/linux-x64/*.dbg publish/linux-x64/*.pdb
+          mkdir -p dist/micmute/share
+          cp -a publish/linux-x64/. dist/micmute/
+          cp packaging/linux/io.github.SaifAqqad.MicMute.{desktop,metainfo.xml,png,service} packaging/linux/70-micmute-input.rules dist/micmute/share/
+          cp -a gnome-extension/micmute@saifaqqad.github.io dist/micmute/share/
+          tar -C dist -czf "micmute-$v-linux-x64.tar.gz" micmute
+          sha256sum "micmute-$v-linux-x64.tar.gz" > "micmute-$v-linux-x64.tar.gz.sha256"
+      - name: deb/rpm
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          go install github.com/goreleaser/nfpm/v2/cmd/nfpm@latest
+          export VERSION="$v"
+          ~/go/bin/nfpm pkg --packager deb --config packaging/linux/nfpm.yaml --target .
+          ~/go/bin/nfpm pkg --packager rpm --config packaging/linux/nfpm.yaml --target .
+      - name: GNOME extension zip
+        run: cd gnome-extension && zip -r ../micmute@saifaqqad.github.io.shell-extension.zip micmute@saifaqqad.github.io
+      - uses: actions/upload-artifact@v4
+        with: { name: linux, path: "micmute*" }
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - name: Publish universal app (NativeAOT, ad-hoc signed)
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          dotnet publish src/MicMute.App -c Release -r osx-arm64 -p:Version=$v -o publish/osx-arm64
+          dotnet publish src/MicMute.App -c Release -r osx-x64 -p:Version=$v -o publish/osx-x64
+          mkdir -p publish/osx-universal
+          cp -a publish/osx-arm64/. publish/osx-universal/
+          for f in publish/osx-arm64/*; do
+            n=$(basename "$f")
+            if file "$f" | grep -q Mach-O; then lipo -create "$f" "publish/osx-x64/$n" -output "publish/osx-universal/$n"; fi
+          done
+          rm -f publish/osx-universal/*.dSYM -r
+          packaging/macos/build-app.sh publish/osx-universal "$v" out
+          (cd out && ditto -c -k --keepParent MicMute.app "../micmute-$v-osx-universal.zip")
+          shasum -a 256 "micmute-$v-osx-universal.zip" > "micmute-$v-osx-universal.zip.sha256"
+      - uses: actions/upload-artifact@v4
+        with: { name: macos, path: 'micmute-*' }
+
+  release:
+    needs: [windows, linux, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: artifacts/*

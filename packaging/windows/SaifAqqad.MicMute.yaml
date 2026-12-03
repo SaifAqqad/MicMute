@@ -1,0 +1,22 @@
+# winget singleton manifest (submit to microsoft/winget-pkgs with wingetcreate)
+PackageIdentifier: SaifAqqad.MicMute
+PackageVersion: 2.0.0
+PackageLocale: en-US
+Publisher: Saif Alaqqad
+PackageName: MicMute
+License: Unlicense
+ShortDescription: Microphone mute control with hotkeys, push-to-talk, OSD and an overlay.
+PackageUrl: https://github.com/SaifAqqad/MicMute
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: MicMute.exe
+        PortableCommandAlias: micmute-app
+      - RelativeFilePath: micmute-cli.exe
+        PortableCommandAlias: micmute
+    InstallerUrl: https://github.com/SaifAqqad/MicMute/releases/download/v2.0.0/micmute-2.0.0-win-x64.zip
+    InstallerSha256: ""
+ManifestType: singleton
+ManifestVersion: 1.6.0

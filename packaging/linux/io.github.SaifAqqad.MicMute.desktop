@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=MicMute
+GenericName=Microphone Mute
+Comment=Mute your microphone with hotkeys, push-to-talk, an overlay and on-screen feedback
+Exec=micmute
+Icon=io.github.SaifAqqad.MicMute
+Terminal=false
+Categories=AudioVideo;Audio;Utility;
+Keywords=microphone;mute;push-to-talk;ptt;hotkey;
+StartupNotify=false
+SingleMainWindow=true
+Actions=Toggle;Settings;
+
+[Desktop Action Toggle]
+Name=Toggle microphone
+Exec=micmute toggle
+
+[Desktop Action Settings]
+Name=Settings
+Exec=micmute settings

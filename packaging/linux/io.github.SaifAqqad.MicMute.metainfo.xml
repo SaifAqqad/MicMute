@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.SaifAqqad.MicMute</id>
+  <name>MicMute</name>
+  <summary>Mute your microphone with hotkeys, push-to-talk and an overlay</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Unlicense</project_license>
+  <developer id="io.github.SaifAqqad"><name>Saif Alaqqad</name></developer>
+  <description>
+    <p>Super simple microphone control with all the tweaks you could ever want.</p>
+    <ul>
+      <li>Toggle, push-to-talk, push-to-mute and hybrid hotkeys, including single modifiers like Right Shift and mouse buttons</li>
+      <li>Profiles that switch automatically with your apps and games</li>
+      <li>Sound feedback, on-screen display and an always-on-top overlay with a voice activity indicator</li>
+      <li>Away-from-keyboard auto-mute, volume lock and forced microphone state</li>
+      <li>Scripts and RGB lighting (OpenRGB) on mute and unmute</li>
+      <li>Full command-line and D-Bus control for desktop keybindings and status bars</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.SaifAqqad.MicMute.desktop</launchable>
+  <url type="homepage">https://github.com/SaifAqqad/MicMute</url>
+  <url type="bugtracker">https://github.com/SaifAqqad/MicMute/issues</url>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="2.0.0-alpha.1" date="2026-12-03" />
+  </releases>
+</component>

@@ -1,0 +1,25 @@
+# Maintainer: Saif Alaqqad
+# AUR: micmute-bin
+pkgname=micmute-bin
+pkgver=2.0.0
+pkgrel=1
+pkgdesc="Microphone mute control with hotkeys, push-to-talk, OSD and an overlay"
+arch=('x86_64')
+url="https://github.com/SaifAqqad/MicMute"
+license=('Unlicense')
+depends=('libpulse' 'libx11' 'libxi')
+optdepends=('gnome-shell: native OSD and overlay through the MicMute extension')
+provides=('micmute')
+conflicts=('micmute')
+source=("https://github.com/SaifAqqad/MicMute/releases/download/v${pkgver}/micmute-${pkgver}-linux-x64.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  install -d "$pkgdir/usr/lib/micmute" "$pkgdir/usr/bin"
+  cp -a micmute/* "$pkgdir/usr/lib/micmute/"
+  ln -s /usr/lib/micmute/MicMute "$pkgdir/usr/bin/micmute"
+  install -Dm644 micmute/share/io.github.SaifAqqad.MicMute.desktop "$pkgdir/usr/share/applications/io.github.SaifAqqad.MicMute.desktop"
+  install -Dm644 micmute/share/io.github.SaifAqqad.MicMute.metainfo.xml "$pkgdir/usr/share/metainfo/io.github.SaifAqqad.MicMute.metainfo.xml"
+  install -Dm644 micmute/share/io.github.SaifAqqad.MicMute.png "$pkgdir/usr/share/icons/hicolor/96x96/apps/io.github.SaifAqqad.MicMute.png"
+  install -Dm644 micmute/share/io.github.SaifAqqad.MicMute.service "$pkgdir/usr/share/dbus-1/services/io.github.SaifAqqad.MicMute.service"
+}

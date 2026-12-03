@@ -1,0 +1,28 @@
+{
+    "version": "2.0.0",
+    "description": "Microphone mute control with hotkeys, push-to-talk, OSD and an overlay.",
+    "homepage": "https://github.com/SaifAqqad/MicMute",
+    "license": "Unlicense",
+    "url": "https://github.com/SaifAqqad/MicMute/releases/download/v2.0.0/micmute-2.0.0-win-x64.zip",
+    "hash": "",
+    "bin": [
+        "MicMute.exe",
+        [
+            "micmute-cli.exe",
+            "micmute"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "MicMute.exe",
+            "MicMute"
+        ]
+    ],
+    "persist": "config.json",
+    "pre_install": "if (!(Test-Path \"$persist_dir\\config.json\")) { New-Item \"$dir\\config.json\" -ItemType File | Out-Null }",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/SaifAqqad/MicMute/releases/download/v$version/micmute-$version-win-x64.zip"
+    },
+    "notes": "MicMute 2 imports your MicMute 1.x config.json automatically on first start (a backup is kept as config.v1.backup.json)."
+}

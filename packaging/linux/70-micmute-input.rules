@@ -1,0 +1,7 @@
+# MicMute: let the active local user read keyboards and mice for global hotkeys ("Direct input"),
+# and create a virtual keyboard so blocking hotkeys can re-emit the keys they don't use.
+# Remove this file to revoke access.
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEYBOARD}=="1", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEY}=="1", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

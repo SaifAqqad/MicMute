@@ -1,0 +1,35 @@
+# deb/rpm packages: nfpm pkg --packager deb|rpm --config packaging/linux/nfpm.yaml
+name: micmute
+arch: amd64
+platform: linux
+version: ${VERSION}
+section: sound
+priority: optional
+maintainer: Saif Alaqqad
+description: Microphone mute control with hotkeys, push-to-talk, OSD and an overlay.
+homepage: https://github.com/SaifAqqad/MicMute
+license: Unlicense
+depends:
+  - libpulse0 | pulseaudio-libs
+recommends:
+  - libx11-6 | libX11
+  - libxi6 | libXi
+contents:
+  - src: ./publish/linux-x64/
+    dst: /usr/lib/micmute/
+  - src: /usr/lib/micmute/MicMute
+    dst: /usr/bin/micmute
+    type: symlink
+  - src: ./packaging/linux/io.github.SaifAqqad.MicMute.desktop
+    dst: /usr/share/applications/io.github.SaifAqqad.MicMute.desktop
+  - src: ./packaging/linux/io.github.SaifAqqad.MicMute.metainfo.xml
+    dst: /usr/share/metainfo/io.github.SaifAqqad.MicMute.metainfo.xml
+  - src: ./packaging/linux/io.github.SaifAqqad.MicMute.png
+    dst: /usr/share/icons/hicolor/96x96/apps/io.github.SaifAqqad.MicMute.png
+  - src: ./packaging/linux/io.github.SaifAqqad.MicMute.service
+    dst: /usr/share/dbus-1/services/io.github.SaifAqqad.MicMute.service
+  # Direct input access is opt-in: the rule ships disabled; MicMute's Permissions page enables it.
+  - src: ./packaging/linux/70-micmute-input.rules
+    dst: /usr/share/micmute/70-micmute-input.rules
+  - src: ./gnome-extension/micmute@saifaqqad.github.io/
+    dst: /usr/share/gnome-shell/extensions/micmute@saifaqqad.github.io/
