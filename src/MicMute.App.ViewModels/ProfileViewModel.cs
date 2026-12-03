@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MicMute.Core.Config;
+using MicMute.Core.Platform;
 using System.Collections.ObjectModel;
 
 namespace MicMute.App.ViewModels;
@@ -22,6 +23,14 @@ public sealed partial class ProfileViewModel : ObservableObject
         AutoExitApps = new ObservableCollection<string>(config.AutoExitApps.Select(a => a.Match));
         PauseHotkeysApps = new ObservableCollection<string>(config.PauseHotkeysApps.Select(a => a.Match));
         _devices = devices;
+        Actions.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasActions));
+        SoundSlots =
+        [
+            new(host, this, SoundKind.Mute, "Mute", "When the microphone is muted"),
+            new(host, this, SoundKind.Unmute, "Unmute", "When the microphone goes live"),
+            new(host, this, SoundKind.PttOn, "Push-to-talk pressed", "When you start talking with push-to-talk"),
+            new(host, this, SoundKind.PttOff, "Push-to-talk released", "When you let go of the push-to-talk key"),
+        ];
     }
 
     private readonly IReadOnlyList<DeviceOption> _devices;
@@ -64,6 +73,14 @@ public sealed partial class ProfileViewModel : ObservableObject
 
     public bool HasMultipleMicrophones => Microphones.Count > 1;
 
+    /// <summary>True when a microphone uses push-to-talk or push-to-mute (shows the release delay).</summary>
+    public bool HasPushMode => Microphones.Any(m => m.IsPushMode);
+
+    public bool HasActions => Actions.Count > 0;
+
+    /// <summary>Aura Sync needs ASUS's Windows-only SDK.</summary>
+    public bool IsWindows => _host.IsWindows;
+
     public bool OverlayAvailable => Microphones.Count == 1;
 
     private MicrophoneViewModel CreateMic(MicrophoneConfig config, IReadOnlyList<DeviceOption> devices) =>
@@ -72,7 +89,7 @@ public sealed partial class ProfileViewModel : ObservableObject
     private ActionViewModel CreateAction(ActionConfig config)
     {
         ActionViewModel? vm = null;
-        vm = new ActionViewModel(config, Changed, a =>
+        vm = new ActionViewModel(config, _host, Changed, a =>
         {
             Config.Actions.Remove(a.Config);
             Actions.Remove(a);
@@ -85,6 +102,7 @@ public sealed partial class ProfileViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(HasMultipleMicrophones));
         OnPropertyChanged(nameof(OverlayAvailable));
+        OnPropertyChanged(nameof(HasPushMode));
         _changed();
     }
 
@@ -121,7 +139,9 @@ public sealed partial class ProfileViewModel : ObservableObject
             _ => new ShellActionConfig { Shell = _host.IsWindows ? "cmd" : "sh", Script = _host.IsWindows ? DefaultCmd : DefaultShell },
         };
         Config.Actions.Add(config);
-        Actions.Add(CreateAction(config));
+        var action = CreateAction(config);
+        action.IsExpanded = true;
+        Actions.Add(action);
         Changed();
     }
 
@@ -156,17 +176,70 @@ public sealed partial class ProfileViewModel : ObservableObject
 
     public bool SoundEnabled { get => Config.Sound.Enabled; set => Set(Config.Sound.Enabled, value, v => Config.Sound.Enabled = v); }
 
-    public bool UseCustomSounds { get => Config.Sound.UseCustomSounds; set => Set(Config.Sound.UseCustomSounds, value, v => Config.Sound.UseCustomSounds = v); }
+    public bool UseCustomSounds
+    {
+        get => Config.Sound.UseCustomSounds;
+        set
+        {
+            Set(Config.Sound.UseCustomSounds, value, v => Config.Sound.UseCustomSounds = v);
+            SoundsChanged();
+        }
+    }
 
     public double SoundVolume { get => Config.Sound.Volume; set => Set(Config.Sound.Volume, (int)Math.Round(value), v => Config.Sound.Volume = v); }
 
-    public IReadOnlyList<string> OutputDevices => ["System default", .. _host.GetOutputDevices().Select(d => d)];
+    public IReadOnlyList<string> OutputDevices => [SystemDefaultOutput, .. _host.GetOutputDevices()];
+
+    private const string SystemDefaultOutput = "System default";
 
     public string OutputDevice
     {
-        get => Config.Sound.Device ?? "System default";
-        set => Set(Config.Sound.Device, value == "System default" ? null : value, v => Config.Sound.Device = v);
+        get => Config.Sound.Device ?? SystemDefaultOutput;
+        set => Set(Config.Sound.Device, value == SystemDefaultOutput ? null : value, v => Config.Sound.Device = v);
     }
+
+    internal string? SoundDevice => Config.Sound.Device;
+
+    // ---- Custom sounds dialog
+
+    public IReadOnlyList<SoundSlotViewModel> SoundSlots { get; }
+
+    [ObservableProperty]
+    public partial bool SoundsDialogOpen { get; set; }
+
+    public string CustomSoundsSummary
+    {
+        get
+        {
+            var count = SoundSlots.Count(s => s.IsCustom);
+            return !UseCustomSounds || count == 0 ? "Using the built-in sounds"
+                : count == SoundSlots.Count ? "Using your own sounds"
+                : $"Using your own sound for {count} of {SoundSlots.Count}";
+        }
+    }
+
+    internal void SoundsChanged() => OnPropertyChanged(nameof(CustomSoundsSummary));
+
+    [RelayCommand]
+    private void OpenSounds()
+    {
+        foreach (var slot in SoundSlots)
+        {
+            slot.Refresh();
+        }
+
+        SoundsChanged();
+        SoundsDialogOpen = true;
+    }
+
+    [RelayCommand]
+    private void CloseSounds() => SoundsDialogOpen = false;
+
+    [RelayCommand]
+    private void OpenSoundsFolder() => _host.OpenFolder(_host.SoundsDirectory);
+
+    [RelayCommand]
+    private void OpenIconsFolder() => _host.OpenFolder(_host.IconsDirectory);
 
     public bool OsdEnabled { get => Config.Osd.Enabled; set => Set(Config.Osd.Enabled, value, v => Config.Osd.Enabled = v); }
 
@@ -174,7 +247,7 @@ public sealed partial class ProfileViewModel : ObservableObject
 
     public bool OsdUseSystem { get => Config.Osd.UseSystemOsd; set => Set(Config.Osd.UseSystemOsd, value, v => Config.Osd.UseSystemOsd = v); }
 
-    public string OsdPositionText => Config.Osd.Position is { } p ? $"Custom ({p.X:P0}, {p.Y:P0})" : "Bottom center";
+    public string OsdPositionText => Config.Osd.Position is { } p ? $"Custom position ({p.X:P0} across, {p.Y:P0} down)" : "Bottom center of the screen";
 
     [RelayCommand]
     private async Task PickOsdPosition()
@@ -205,7 +278,7 @@ public sealed partial class ProfileViewModel : ObservableObject
     [
         new(Core.Config.OverlayShowWhen.Always, "Always"),
         new(Core.Config.OverlayShowWhen.Muted, "Only when muted"),
-        new(Core.Config.OverlayShowWhen.Unmuted, "Only when unmuted"),
+        new(Core.Config.OverlayShowWhen.Unmuted, "Only when live"),
     ];
 
     public Choice<OverlayShowWhen> OverlayShowWhen
@@ -259,6 +332,10 @@ public sealed partial class ProfileViewModel : ObservableObject
     public bool LinkedAppsForegroundOnly { get => Config.LinkedAppsForegroundOnly; set => Set(Config.LinkedAppsForegroundOnly, value, v => Config.LinkedAppsForegroundOnly = v); }
 
     public IReadOnlyList<AppOption> RunningApps => _host.GetRunningApps(!Config.LinkedAppsForegroundOnly);
+
+    /// <summary>Re-reads the running apps (the app picker calls this each time it opens).</summary>
+    [RelayCommand]
+    private void RefreshRunningApps() => OnPropertyChanged(nameof(RunningApps));
 
     [RelayCommand]
     private void AddLinkedApp(object? app) => AddApp(LinkedApps, Config.LinkedApps, app);

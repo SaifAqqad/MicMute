@@ -31,7 +31,7 @@ internal sealed class PreviewHost : ISettingsHost
         new(DeviceSelector.Named("AmazonBasics Desktop Mini Mic"), "AmazonBasics Desktop Mini Mic"),
     ];
     public IReadOnlyList<string> GetOutputDevices() => ["Speakers (Realtek Audio)", "Headphones"];
-    public IReadOnlyList<AppOption> GetRunningApps(bool includeBackground) => [new("discord", "Discord (discord)"), new("firefox", "Firefox (firefox)")];
+    public IReadOnlyList<AppOption> GetRunningApps(bool includeBackground) => [new("discord", "Discord"), new("firefox", "Firefox"), new("steam", "Steam"), new("code", "Visual Studio Code")];
     public string? ExplainUnsupported(HotkeyDefinition hotkey) => null;
     public IDisposable StartRecording(Action<Key, bool> onKey) => new DisposableAction(() => { });
     public void Save(AppConfig config) { }
@@ -49,6 +49,14 @@ internal sealed class PreviewHost : ISettingsHost
     public void OpenConfigFile() { }
     public void OpenUrl(string url) { }
     public void OpenLogs() { }
+    public void OpenFolder(string path) { }
+    public string SoundsDirectory => "/home/you/.config/micmute/sounds";
+    public string IconsDirectory => "/home/you/.config/micmute/icons";
+    public Task<string?> PickFileAsync(string title, string fileTypeName, IReadOnlyList<string> patterns) => Task.FromResult<string?>(null);
+    public string? FindCustomSound(SoundKind kind) => kind == SoundKind.Mute ? "/home/you/.config/micmute/sounds/mute.ogg" : null;
+    public string? ImportSound(SoundKind kind, string file) => null;
+    public string? RemoveCustomSound(SoundKind kind) => null;
+    public void PreviewSound(SoundKind kind, string? customFile, string? device, int volume) { }
     public Task<ScreenPosition?> PickOsdPositionAsync(OsdConfig osd, bool dark) => Task.FromResult<ScreenPosition?>(null);
     public MigrationReport? TakeMigrationReport() => null;
     public Task<UpdateCheckResult> CheckForUpdatesAsync() => Task.FromResult(new UpdateCheckResult("MicMute 2.0.1 is available.", CanInstall: true));

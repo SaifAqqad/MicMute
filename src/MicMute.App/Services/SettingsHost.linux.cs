@@ -13,7 +13,7 @@ internal sealed partial class SettingsHost
     private void AddLinuxPermissions(List<PermissionItem> items)
     {
         items.Add(EvdevInputBackend.HasAccess()
-            ? new PermissionItem("evdev", "Direct input access", "MicMute can read keyboards and mice, so every hotkey works on Wayland (Settings ▸ General ▸ Hotkey method).", PermissionStatus.Ok)
+            ? new PermissionItem("evdev", "Direct input access", "MicMute can read keyboards and mice, so every hotkey works on Wayland (Settings ▸ App settings ▸ How hotkeys are read).", PermissionStatus.Ok)
             : new PermissionItem("evdev", "Direct input access",
                 "Lets every hotkey work on Wayland, including single modifiers and mouse buttons. Installs a udev rule (asks for your password); any app you run could then read keystrokes, as on X11.",
                 PermissionStatus.Recommended, "Grant access"));

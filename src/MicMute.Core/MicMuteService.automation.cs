@@ -24,7 +24,7 @@ public sealed partial class MicMuteService
             _lastElevatedApp = app.ProcessName;
             Log.Info(Source, $"Detected elevated app: {app.ProcessName} ({app.ProcessId})");
             _platform.Notifications?.Notify("MicMute",
-                "An app running as administrator is in the foreground. Start MicMute as administrator for hotkeys to work in it (Settings ▸ Start on boot ▸ As administrator).");
+                "An app running as administrator is in the foreground. Start MicMute as administrator for hotkeys to work in it (Settings ▸ App settings ▸ Run as administrator).");
         }
 
         if (profile.AutoExitApps.FirstOrDefault(app.Matches) is { } exitApp)

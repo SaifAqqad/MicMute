@@ -61,6 +61,25 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial SettingsPage Page { get; set; } = SettingsPage.Profile;
 
+    /// <summary>
+    /// The sidebar list's selection: the open profile, or nothing while another page is open, so
+    /// clicking the profile that was open before goes back to it.
+    /// </summary>
+    public ProfileViewModel? SidebarProfile
+    {
+        get => IsProfilePage ? SelectedProfile : null;
+        set
+        {
+            if (value is null)
+            {
+                return;
+            }
+
+            SelectedProfile = value;
+            Page = SettingsPage.Profile;
+        }
+    }
+
     [ObservableProperty]
     public partial string? UpdateStatus { get; set; }
 
@@ -84,7 +103,14 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         MicState.Muted => "Muted",
         MicState.Online => "Live",
-        _ => "Unavailable",
+        _ => "No microphone",
+    };
+
+    public string ToggleHint => _host.CurrentState switch
+    {
+        MicState.Muted => "Click to unmute",
+        MicState.Online => "Click to mute",
+        _ => "Check the microphone setting",
     };
 
     public string ActiveProfileName => _host.ActiveProfile;
@@ -94,6 +120,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(MicState));
         OnPropertyChanged(nameof(IsMuted));
         OnPropertyChanged(nameof(MicStateText));
+        OnPropertyChanged(nameof(ToggleHint));
         OnPropertyChanged(nameof(ActiveProfileName));
         UpdateBadges();
     }
@@ -104,6 +131,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(IsGeneralPage));
         OnPropertyChanged(nameof(IsPermissionsPage));
         OnPropertyChanged(nameof(IsAboutPage));
+        OnPropertyChanged(nameof(SidebarProfile));
         if (value == SettingsPage.Permissions)
             RefreshPermissions();
     }
@@ -112,6 +140,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         if (value is not null)
             Page = SettingsPage.Profile;
+        OnPropertyChanged(nameof(SidebarProfile));
     }
 
     [RelayCommand]
@@ -230,7 +259,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public static IReadOnlyList<Choice<ThemePreference>> Themes { get; } =
     [
-        new(ThemePreference.System, "Use system setting"),
+        new(ThemePreference.System, "Match system"),
         new(ThemePreference.Light, "Light"),
         new(ThemePreference.Dark, "Dark"),
     ];
@@ -259,11 +288,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public static IReadOnlyList<Choice<LinuxHotkeyBackend>> LinuxBackends { get; } =
     [
-        new(LinuxHotkeyBackend.Auto, "Automatic", "X11 on X11 sessions; otherwise Direct input if allowed, else Desktop shortcuts"),
+        new(LinuxHotkeyBackend.Auto, "Automatic", "Picks the best method available: X11 on X11 sessions, otherwise Direct input if allowed, else Desktop shortcuts."),
         new(LinuxHotkeyBackend.Evdev, "Direct input", "Every hotkey works, including single modifiers and mouse buttons. Needs one-time input access."),
-        new(LinuxHotkeyBackend.Portal, "Desktop shortcuts", "No extra permissions; your desktop confirms the keys. No single-modifier hotkeys."),
-        new(LinuxHotkeyBackend.X11, "X11", "X11 sessions only. No permissions needed; keys can't be blocked."),
-        new(LinuxHotkeyBackend.None, "Commands only", "Bind `micmute toggle` etc. in your desktop's keyboard settings."),
+        new(LinuxHotkeyBackend.Portal, "Desktop shortcuts", "No extra permissions; your desktop asks you to confirm the keys. Single modifiers can't be hotkeys."),
+        new(LinuxHotkeyBackend.X11, "X11", "X11 sessions only. No permissions needed, but the keys also reach other apps."),
+        new(LinuxHotkeyBackend.None, "Off", "MicMute listens for no keys. Bind “micmute-cli toggle” in your desktop's keyboard settings instead."),
     ];
 
     public Choice<LinuxHotkeyBackend> LinuxBackend

@@ -66,7 +66,7 @@ public sealed partial class MicMuteService
         items.Add(new TrayMenuItem { Id = "pause-hotkeys", Text = "Pause hotkeys", Checked = HotkeysPaused });
         if (_platform.Autostart is { } autostart)
         {
-            items.Add(new TrayMenuItem { Id = "startup", Text = "Start on boot", Checked = autostart.IsEnabled });
+            items.Add(new TrayMenuItem { Id = "startup", Text = "Launch at login", Checked = autostart.IsEnabled });
         }
 
         if (DebugMode)

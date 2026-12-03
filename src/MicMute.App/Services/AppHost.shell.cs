@@ -13,6 +13,9 @@ internal sealed partial class AppHost : IAppShell
 {
     private SettingsWindow? _settings;
 
+    /// <summary>The open settings window, the owner for its file dialogs.</summary>
+    internal SettingsWindow? Settings => _settings;
+
     public void ShowSettings(string? page = null) => Dispatcher.UIThread.Post(() =>
     {
         _settings ??= CreateSettingsWindow();

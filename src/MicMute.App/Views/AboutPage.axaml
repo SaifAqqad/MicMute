@@ -1,10 +1,10 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:MicMute.App.ViewModels"
              xmlns:c="using:MicMute.App.Controls"
              x:Class="MicMute.App.Views.AboutPage"
              x:DataType="vm:SettingsViewModel">
-  <StackPanel Classes="page">
+  <StackPanel>
     <Border Classes="card" Padding="28,24">
       <StackPanel Orientation="Horizontal" Spacing="20">
         <Image Source="avares://MicMute/Assets/micmute.png" Width="72" Height="72" />
@@ -24,10 +24,10 @@
                 IsVisible="{Binding CanInstallUpdate}" />
       </StackPanel>
     </c:SettingCard>
-    <c:SettingCard Icon="{StaticResource Icon.Info}" Header="Help &amp; documentation">
+    <c:SettingCard Icon="{StaticResource Icon.Info}" Header="Help and documentation">
       <Button Content="Open" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/SaifAqqad/MicMute#readme" />
     </c:SettingCard>
-    <c:SettingCard Icon="{StaticResource Icon.Code}" Header="Source code &amp; issues" Description="Released into the public domain (Unlicense).">
+    <c:SettingCard Icon="{StaticResource Icon.Code}" Header="Source code and bug reports" Description="Released into the public domain (Unlicense).">
       <Button Content="GitHub" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/SaifAqqad/MicMute" />
     </c:SettingCard>
     <TextBlock Classes="caption" Margin="4,18,0,0"

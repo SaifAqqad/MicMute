@@ -37,10 +37,10 @@ public sealed partial class MicrophoneViewModel : ObservableObject
 
     public static IReadOnlyList<Choice<HotkeyMode>> Modes { get; } =
     [
-        new(HotkeyMode.Toggle, "Toggle", "One hotkey mutes and unmutes"),
-        new(HotkeyMode.PushToTalk, "Push to talk", "Unmuted while the hotkey is held"),
-        new(HotkeyMode.PushToMute, "Push to mute", "Muted while the hotkey is held"),
-        new(HotkeyMode.Separate, "Separate", "Different hotkeys to mute and unmute"),
+        new(HotkeyMode.Toggle, "Toggle", "Press once to mute, press again to unmute."),
+        new(HotkeyMode.PushToTalk, "Push to talk", "Muted until you hold the hotkey."),
+        new(HotkeyMode.PushToMute, "Push to mute", "Live until you hold the hotkey."),
+        new(HotkeyMode.Separate, "Separate mute and unmute", "One hotkey mutes, another unmutes."),
     ];
 
     [ObservableProperty]
@@ -62,7 +62,7 @@ public sealed partial class MicrophoneViewModel : ObservableObject
         HotkeyMode.Separate => "Mute hotkey",
         HotkeyMode.PushToTalk => "Push-to-talk hotkey",
         HotkeyMode.PushToMute => "Push-to-mute hotkey",
-        _ => "Toggle hotkey",
+        _ => "Mute / unmute hotkey",
     };
 
     public bool Hybrid
@@ -78,6 +78,10 @@ public sealed partial class MicrophoneViewModel : ObservableObject
     }
 
     public string Title => SelectedDevice.DisplayName;
+
+    public string HybridDescription => Mode.Value == HotkeyMode.PushToMute
+        ? "A quick tap switches between live and muted; holding works as push-to-mute."
+        : "A quick tap switches between muted and live; holding works as push-to-talk.";
 
     partial void OnSelectedDeviceChanged(DeviceOption value)
     {
@@ -100,6 +104,7 @@ public sealed partial class MicrophoneViewModel : ObservableObject
         OnPropertyChanged(nameof(IsSeparate));
         OnPropertyChanged(nameof(IsPushMode));
         OnPropertyChanged(nameof(MuteLabel));
+        OnPropertyChanged(nameof(HybridDescription));
         _changed();
     }
 }

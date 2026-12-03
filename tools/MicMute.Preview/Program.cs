@@ -3,6 +3,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -22,6 +23,8 @@ Directory.CreateDirectory(output);
 AppBuilder.Configure<App>()
     .UseSkia()
     .UseHarfBuzz()
+    .WithInterFont()
+    .With(new FontManagerOptions { DefaultFamilyName = "fonts:Inter#Inter" }) // the app's Linux font
     .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
     .SetupWithoutStarting();
 
@@ -29,15 +32,32 @@ var config = SampleConfig();
 foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
 {
     Application.Current!.RequestedThemeVariant = theme;
-    foreach (var (name, page, tab) in new[] { ("hotkeys", SettingsPage.Profile, 0), ("feedback", SettingsPage.Profile, 1), ("automation", SettingsPage.Profile, 2), ("actions", SettingsPage.Profile, 3), ("general", SettingsPage.General, 0), ("permissions", SettingsPage.Permissions, 0), ("about", SettingsPage.About, 0) })
+    var pages = new[]
+    {
+        ("hotkeys", SettingsPage.Profile, 0), ("sound", SettingsPage.Profile, 1), ("behavior", SettingsPage.Profile, 2),
+        ("apps", SettingsPage.Profile, 3), ("actions", SettingsPage.Profile, 4), ("actions-full", SettingsPage.Profile, 4), ("sounds-dialog", SettingsPage.Profile, 1),
+        ("general", SettingsPage.General, 0), ("permissions", SettingsPage.Permissions, 0), ("about", SettingsPage.About, 0),
+    };
+    foreach (var (name, page, tab) in pages)
     {
         var vm = new SettingsViewModel(new PreviewHost(), config) { Page = page };
+        if (name == "sounds-dialog")
+        {
+            vm.SelectedProfile.OpenSoundsCommand.Execute(null);
+        }
+
+        if (name == "actions")
+        {
+            vm.SelectedProfile.Actions[0].IsExpanded = true;
+        }
+
         if (page == SettingsPage.About)
         {
             vm.CheckUpdatesCommand.Execute(null);
         }
 
-        var window = new SettingsWindow { DataContext = vm, Width = 1080, Height = 740 };
+        // "-full" pages are tall enough to show the whole tab.
+        var window = new SettingsWindow { DataContext = vm, Width = 1080, Height = name.EndsWith("-full", StringComparison.Ordinal) ? 1400 : 760 };
         window.Show();
         Dispatcher.UIThread.RunJobs();
         if (window.GetVisualDescendants().OfType<TabControl>().FirstOrDefault() is { } tabs)
@@ -46,6 +66,14 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
         }
 
         Dispatcher.UIThread.RunJobs();
+
+        // Let transitions and entrance animations finish so the capture shows the resting state.
+        for (var i = 0; i < 40; i++)
+        {
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            Dispatcher.UIThread.RunJobs();
+        }
+
         var frame = window.CaptureRenderedFrame();
         var file = Path.Combine(output, $"{theme}-{name}.png".ToLowerInvariant());
         frame?.Save(file, PngBitmapEncoderOptions.Default);

@@ -64,6 +64,31 @@ public interface ISettingsHost
 
     void OpenLogs();
 
+    /// <summary>Creates the folder if needed and opens it in the file manager.</summary>
+    void OpenFolder(string path);
+
+    /// <summary>Where imported sounds are kept.</summary>
+    string SoundsDirectory { get; }
+
+    /// <summary>Where custom overlay icons are kept.</summary>
+    string IconsDirectory { get; }
+
+    /// <summary>Shows an open-file dialog.</summary>
+    /// <returns>The chosen file, or null if cancelled.</returns>
+    Task<string?> PickFileAsync(string title, string fileTypeName, IReadOnlyList<string> patterns);
+
+    /// <summary>The custom file that replaces a built-in sound, or null.</summary>
+    string? FindCustomSound(SoundKind kind);
+
+    /// <summary>Copies an audio file into the sounds folder, replacing any earlier one.</summary>
+    /// <returns>Error message or null.</returns>
+    string? ImportSound(SoundKind kind, string file);
+
+    /// <returns>Error message or null.</returns>
+    string? RemoveCustomSound(SoundKind kind);
+
+    void PreviewSound(SoundKind kind, string? customFile, string? device, int volume);
+
     Task<ScreenPosition?> PickOsdPositionAsync(OsdConfig osd, bool dark);
 
     /// <summary>Shown once after a MicMute 1.x import.</summary>

@@ -81,7 +81,7 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
                 .GroupBy(a => a.ProcessName, StringComparer.OrdinalIgnoreCase)
                 .Select(g => g.First())
                 .Where(a => !string.IsNullOrWhiteSpace(a.ProcessName))
-                .Select(a => new AppOption(a.ProcessName, string.IsNullOrWhiteSpace(a.Description ?? a.Title) ? a.ProcessName : $"{a.Description ?? a.Title} ({a.ProcessName})"))
+                .Select(a => new AppOption(a.ProcessName, string.IsNullOrWhiteSpace(a.Description ?? a.Title) ? a.ProcessName : (a.Description ?? a.Title)!))
                 .OrderBy(a => a.DisplayName, StringComparer.OrdinalIgnoreCase)
                 .ToList();
         }

@@ -1,20 +1,73 @@
-﻿using Avalonia.Controls;
+﻿using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
+using MicMute.App.Animations;
+using MicMute.App.ViewModels;
 using MicMute.Core.Hotkeys;
+using System.ComponentModel;
 using Key = MicMute.Core.Hotkeys.Key;
 
 namespace MicMute.App.Views;
 
 public partial class SettingsWindow : Window
 {
+    private SettingsViewModel? _model;
+    private CancellationTokenSource? _pageAnimation;
+
     public SettingsWindow()
     {
         InitializeComponent();
+        DataContextChanged += OnDataContextChanged;
         // Tunnel so recording sees keys before focused controls do.
         AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);
         AddHandler(KeyUpEvent, OnKey, RoutingStrategies.Tunnel);
         AddHandler(PointerPressedEvent, OnPointer, RoutingStrategies.Tunnel);
+    }
+
+    private void OnDataContextChanged(object? sender, EventArgs e)
+    {
+        if (_model is not null)
+        {
+            _model.PropertyChanged -= OnModelPropertyChanged;
+        }
+
+        _model = DataContext as SettingsViewModel;
+        if (_model is not null)
+        {
+            _model.PropertyChanged += OnModelPropertyChanged;
+        }
+    }
+
+    private void OnModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(SettingsViewModel.Page) or nameof(SettingsViewModel.SelectedProfile))
+        {
+            // After the bindings have shown the new page.
+            Dispatcher.UIThread.Post(AnimatePageIn, DispatcherPriority.Loaded);
+        }
+    }
+
+    /// <summary>Scrolls back to the top and slides the newly shown page in.</summary>
+    private void AnimatePageIn()
+    {
+        Visual? page = _model?.Page switch
+        {
+            SettingsPage.General => GeneralPage,
+            SettingsPage.Permissions => PermissionsPage,
+            SettingsPage.About => AboutPage,
+            _ => ProfilePage,
+        };
+        if (page is null)
+        {
+            return;
+        }
+
+        ContentScroller.Offset = default;
+        _pageAnimation?.Cancel();
+        _pageAnimation = new CancellationTokenSource();
+        _ = Motion.EnterAsync(page, _pageAnimation.Token);
     }
 
     /// <summary>

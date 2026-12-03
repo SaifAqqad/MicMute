@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:MicMute.App.ViewModels"
              x:Class="MicMute.App.Controls.HotkeyBox"
@@ -9,7 +9,7 @@
         <PathIcon Data="{StaticResource Icon.Keyboard}" Width="20" Height="20" Margin="0,0,16,0" VerticalAlignment="Center" />
         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
           <TextBlock Text="{Binding Label}" FontSize="14" />
-          <TextBlock Classes="caption" Text="Click Record, then press the keys (Enter to finish, Esc to cancel)." />
+          <TextBlock Classes="caption" Text="Press Record, then the keys you want. Enter saves, Esc cancels." />
         </StackPanel>
         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
           <Button Classes="pill" Classes.recording="{Binding IsRecording}" Command="{Binding ToggleRecordingCommand}" MinWidth="104">
@@ -23,7 +23,7 @@
               </TextBlock>
             </StackPanel>
           </Button>
-          <Button Classes="subtle" Command="{Binding ClearCommand}" ToolTip.Tip="Clear" IsVisible="{Binding HasHotkey}">
+          <Button Classes="subtle icon danger" Command="{Binding ClearCommand}" ToolTip.Tip="Remove hotkey" IsVisible="{Binding HasHotkey}">
             <PathIcon Data="{StaticResource Icon.Delete}" Width="15" Height="15" />
           </Button>
         </StackPanel>
@@ -53,12 +53,12 @@
 
       <!-- Options -->
       <WrapPanel Orientation="Horizontal">
-        <CheckBox IsChecked="{Binding Passthrough}" Margin="0,0,20,0"
-                  ToolTip.Tip="The keys also reach other apps (they aren't blocked).">Passthrough</CheckBox>
-        <CheckBox IsChecked="{Binding Wildcard}" Margin="0,0,20,0"
-                  ToolTip.Tip="Also trigger when extra modifiers are held.">Wildcard</CheckBox>
-        <CheckBox IsChecked="{Binding NeutralModifiers}" Margin="0,0,20,0"
-                  ToolTip.Tip="Treat left and right modifiers the same. Set this before recording.">Either side for modifiers</CheckBox>
+        <CheckBox IsChecked="{Binding Passthrough}" Margin="0,0,24,0"
+                  ToolTip.Tip="When off, MicMute blocks the keys so other apps don't react to them.">Let other apps see the keys</CheckBox>
+        <CheckBox IsChecked="{Binding Wildcard}" Margin="0,0,24,0"
+                  ToolTip.Tip="Also works while other modifiers (Ctrl, Alt, Shift…) are held down.">Work with extra modifiers held</CheckBox>
+        <CheckBox IsChecked="{Binding NeutralModifiers}" Margin="0,0,24,0"
+                  ToolTip.Tip="Left Ctrl and Right Ctrl count as the same key. Set this before recording.">Left and right modifiers are the same</CheckBox>
       </WrapPanel>
 
       <Border Classes="banner warning" Margin="0" IsVisible="{Binding Warning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
@@ -72,7 +72,7 @@
       </Border>
       <Border Classes="banner warning" Margin="0" IsVisible="{Binding LegacyToReRecord, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
         <TextBlock TextWrapping="Wrap" FontSize="13">
-          <Run Text="This MicMute 1.x hotkey couldn't be converted: " /><Run Text="{Binding LegacyToReRecord}" FontFamily="monospace" /><Run Text=". Please record it again." />
+          <Run Text="This hotkey from MicMute 1.x couldn't be imported: " /><Run Text="{Binding LegacyToReRecord}" FontFamily="monospace" /><Run Text=". Record it again." />
         </TextBlock>
       </Border>
     </StackPanel>
