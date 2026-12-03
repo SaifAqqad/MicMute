@@ -1,0 +1,291 @@
+using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
+using MicMute.Core.Hotkeys;
+using MicMute.Core.Platform;
+using MicMute.Core.Runtime;
+
+namespace MicMute.Core;
+
+/// <summary>Which configured hotkey fired.</summary>
+public enum HotkeyRole
+{
+    /// <summary>The mute hotkey, or the single toggle/push-to-talk hotkey.</summary>
+    Mute,
+
+    /// <summary>The unmute hotkey (Separate mode).</summary>
+    Unmute,
+}
+
+/// <param name="HotkeyTriggered">Changed by a hotkey/command (true) or externally by the OS/another app (false).</param>
+/// <param name="ShowFeedback">Play sound/OSD (only the first controller sharing a hotkey does, as in v1).</param>
+public readonly record struct MicStateChange(MicState State, bool HotkeyTriggered, bool ShowFeedback);
+
+public sealed class ControllerOptions
+{
+    public int PttDelayMs { get; init; } = 100;
+
+    public bool ForceState { get; set; }
+
+    public int? VolumeLock { get; init; }
+
+    /// <summary>Hybrid PTT: presses shorter than this toggle (v1: 200 ms).</summary>
+    public int HybridThresholdMs { get; init; } = 200;
+}
+
+/// <summary>
+/// Mute logic for one configured microphone: toggle, separate, push-to-talk/mute, hybrid,
+/// force state, volume lock and unavailable-device recovery. All methods run on the core dispatcher.
+/// </summary>
+public sealed class MicrophoneController : IDisposable
+{
+    private const string Source = "Microphone";
+    private readonly IMicrophoneTarget _target;
+    private readonly IDispatcher _dispatcher;
+    private IDisposable? _pendingRelease;
+    private long _pressedAt;
+    private bool _hybridHolding;
+    private bool _enabled;
+
+    public MicrophoneController(MicrophoneConfig config, IMicrophoneTarget target, ControllerOptions options, IDispatcher dispatcher)
+    {
+        Config = config;
+        _target = target;
+        Options = options;
+        _dispatcher = dispatcher;
+        _target.Changed += OnTargetChanged;
+        _target.DevicesChanged += OnDevicesChanged;
+    }
+
+    public MicrophoneConfig Config { get; }
+
+    public ControllerOptions Options { get; }
+
+    public IMicrophoneTarget Target => _target;
+
+    public MicState State { get; private set; } = MicState.Online;
+
+    public bool IsPushMode => Config.IsPushMode;
+
+    public bool IsHybrid => Config.IsPushMode && Config.Hybrid;
+
+    /// <summary>The state while a push-to-talk key is not held (PTT: muted, PTM: unmuted).</summary>
+    public bool IdleMuted => Config.Mode != HotkeyMode.PushToMute;
+
+    public string ShortName => _target.ShortName;
+
+    public string FullName => _target.FullName;
+
+    /// <summary>"Headset Microphone Muted" (names longer than 14 chars are cut like v1).</summary>
+    public string StateText
+    {
+        get
+        {
+            var name = ShortName.Length > 14 ? ShortName[..12] + "…" : ShortName;
+            return $"{name} {StateWord(State)}";
+        }
+    }
+
+    public static string StateWord(MicState state) => state switch
+    {
+        MicState.Muted => "Muted",
+        MicState.Online => "Online",
+        _ => "Unavailable",
+    };
+
+    public event Action<MicrophoneController, MicStateChange>? StateChanged;
+
+    /// <summary>Reads the current state, puts push-mode mics in their idle state and applies the volume lock.</summary>
+    public void Enable(bool muteOnStartup)
+    {
+        _enabled = true;
+        if (Options.VolumeLock is { } volume)
+            _target.SetVolume(volume);
+
+        if (IsPushMode)
+            Apply(IdleMuted, hotkeyTriggered: false, feedback: false, notifyIfUnchanged: true);
+        else if (muteOnStartup)
+            Apply(true, hotkeyTriggered: false, feedback: false, notifyIfUnchanged: true);
+        else
+            Refresh();
+    }
+
+    public void Disable()
+    {
+        _enabled = false;
+        _pendingRelease?.Dispose();
+        _pendingRelease = null;
+    }
+
+    /// <summary>Re-reads the state from the device and notifies listeners.</summary>
+    public void Refresh()
+    {
+        var muted = _target.GetMuted();
+        State = muted is null ? MicState.Unavailable : muted.Value ? MicState.Muted : MicState.Online;
+        StateChanged?.Invoke(this, new MicStateChange(State, false, false));
+    }
+
+    /// <summary>Handles a hotkey event for this microphone.</summary>
+    public void OnHotkey(HotkeyRole role, HotkeyEventKind kind, long timestampMs, bool feedback = true)
+    {
+        if (!_enabled)
+            return;
+
+        switch (Config.Mode)
+        {
+            case HotkeyMode.Separate:
+                if (kind == HotkeyEventKind.Pressed)
+                    SetMuted(role == HotkeyRole.Mute, true, feedback);
+                break;
+            case HotkeyMode.Toggle:
+                if (kind == HotkeyEventKind.Pressed)
+                    Toggle(true, feedback);
+                break;
+            default:
+                if (kind == HotkeyEventKind.Pressed)
+                    PushPressed(timestampMs, feedback);
+                else
+                    PushReleased(timestampMs, feedback);
+                break;
+        }
+    }
+
+    public void Toggle(bool hotkeyTriggered = true, bool feedback = true)
+    {
+        var target = State != MicState.Muted;
+        if (State == MicState.Unavailable)
+            target = !(_target.GetMuted() ?? false);
+        SetMuted(target, hotkeyTriggered, feedback);
+    }
+
+    public void SetMuted(bool muted, bool hotkeyTriggered = true, bool feedback = true)
+    {
+        _pendingRelease?.Dispose();
+        _pendingRelease = null;
+        Apply(muted, hotkeyTriggered, feedback, notifyIfUnchanged: false);
+    }
+
+    /// <summary>Push-to-talk/mute key went down (also used by "micmute ptt press").</summary>
+    public void PushPressed(long timestampMs, bool feedback = true)
+    {
+        _pendingRelease?.Dispose();
+        _pendingRelease = null;
+        _pressedAt = timestampMs;
+
+        if (!IsHybrid)
+        {
+            Apply(!IdleMuted, true, feedback, notifyIfUnchanged: false);
+            return;
+        }
+
+        // Hybrid: toggle now; if that returned to idle, we're done. Otherwise decide on release.
+        Toggle(true, feedback);
+        _hybridHolding = State != MicState.Unavailable && (State == MicState.Muted) != IdleMuted;
+    }
+
+    public void PushReleased(long timestampMs, bool feedback = true)
+    {
+        if (IsHybrid)
+        {
+            if (!_hybridHolding)
+                return;
+            _hybridHolding = false;
+            if (timestampMs - _pressedAt < Options.HybridThresholdMs)
+                return; // short press: stays toggled
+        }
+
+        void Release()
+        {
+            _pendingRelease = null;
+            if (_enabled)
+                Apply(IdleMuted, true, feedback, notifyIfUnchanged: false);
+        }
+
+        _pendingRelease?.Dispose();
+        if (Options.PttDelayMs > 0)
+            _pendingRelease = _dispatcher.Schedule(TimeSpan.FromMilliseconds(Options.PttDelayMs), Release);
+        else
+            Release();
+    }
+
+    private void Apply(bool muted, bool hotkeyTriggered, bool feedback, bool notifyIfUnchanged)
+    {
+        if (State == MicState.Unavailable)
+        {
+            Log.Info(Source, $"Attempting reset: {FullName}");
+            _target.Reset();
+        }
+
+        var desired = muted ? MicState.Muted : MicState.Online;
+        if (desired == State && !notifyIfUnchanged)
+            return;
+
+        // Set the state first: backends may echo our own change synchronously, and the echo
+        // must not be mistaken for an external change.
+        var previous = State;
+        State = desired;
+        if (!_target.SetMuted(muted))
+        {
+            State = MicState.Unavailable;
+            Log.Warn(Source, $"{FullName} is unavailable");
+            if (previous != MicState.Unavailable || notifyIfUnchanged)
+                StateChanged?.Invoke(this, new MicStateChange(State, hotkeyTriggered, false));
+            return;
+        }
+
+        if (previous != desired || notifyIfUnchanged)
+            StateChanged?.Invoke(this, new MicStateChange(State, hotkeyTriggered, feedback && hotkeyTriggered));
+    }
+
+    private void OnTargetChanged(bool muted, int? volume) => _dispatcher.Post(() =>
+    {
+        if (!_enabled)
+            return;
+
+        if (Options.VolumeLock is { } locked && volume is { } current && current != locked)
+        {
+            Log.Debug(Source, $"Volume lock: {current}% → {locked}%");
+            _target.SetVolume(locked);
+        }
+
+        var external = muted ? MicState.Muted : MicState.Online;
+        if (external == State)
+            return;
+
+        if (Options.ForceState && State != MicState.Unavailable)
+        {
+            Log.Debug(Source, $"Force state: reverting external change on {FullName}");
+            _target.SetMuted(State == MicState.Muted);
+            return;
+        }
+
+        State = external;
+        StateChanged?.Invoke(this, new MicStateChange(State, false, false));
+    });
+
+    private void OnDevicesChanged() => _dispatcher.Post(() =>
+    {
+        if (!_enabled)
+            return;
+        var muted = _target.GetMuted();
+        var state = muted is null ? MicState.Unavailable : muted.Value ? MicState.Muted : MicState.Online;
+        if (state == State)
+            return;
+
+        // A device came back: reapply what the user wants instead of adopting the device's state.
+        if (State != MicState.Unavailable && muted is not null && Options.ForceState)
+        {
+            _target.SetMuted(State == MicState.Muted);
+            return;
+        }
+        State = state;
+        StateChanged?.Invoke(this, new MicStateChange(State, false, false));
+    });
+
+    public void Dispose()
+    {
+        Disable();
+        _target.Changed -= OnTargetChanged;
+        _target.DevicesChanged -= OnDevicesChanged;
+        _target.Dispose();
+    }
+}
