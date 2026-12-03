@@ -1,0 +1,35 @@
+using System.Runtime.Versioning;
+using MicMute.Core.Platform;
+using MicMute.Platform.MacOS.Audio;
+using MicMute.Platform.MacOS.Input;
+using MicMute.Platform.MacOS.Shell;
+
+namespace MicMute.Platform.MacOS;
+
+[SupportedOSPlatform("macos")]
+public static class MacPlatform
+{
+    public static PlatformServices Create(IOsdService? osd, IOverlayService? overlay, Func<IDictionary<string, int>> softMuteState)
+    {
+        var audio = new MacCoreAudioBackend(softMuteState);
+        var input = new EventTapBackend();
+        var notifications = new MacNotifications();
+        return new PlatformServices
+        {
+            Name = "macOS",
+            Audio = audio,
+            Input = input,
+            Tray = new StatusBarTray(),
+            Osd = osd,
+            Overlay = overlay,
+            Windows = new MacWindowTracker(),
+            Idle = input,
+            Sound = new MacSoundPlayer(name => string.IsNullOrWhiteSpace(name)
+                ? null
+                : audio.GetPlaybackDevices().FirstOrDefault(d => d.Name.Contains(name, StringComparison.OrdinalIgnoreCase))?.Id),
+            Notifications = notifications,
+            Autostart = new MacAutostart(),
+            Theme = new MacTheme(),
+        };
+    }
+}
