@@ -50,6 +50,9 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
 
     public event Action? Activated;
 
+    /// <summary>The system resumed from sleep (WM_POWERBROADCAST / PBT_APMRESUMEAUTOMATIC).</summary>
+    public event Action? Resumed;
+
     public void Update(TrayState state)
     {
         lock (_lock)
@@ -136,6 +139,9 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
                 case WM_SETTINGCHANGE:
                     UpdateIcon();
                     return 0;
+                case WM_POWERBROADCAST when wParam == 0x12:
+                    ThreadPool.QueueUserWorkItem(_ => Resumed?.Invoke());
+                    return 1;
             }
         }
         catch (Exception ex)
