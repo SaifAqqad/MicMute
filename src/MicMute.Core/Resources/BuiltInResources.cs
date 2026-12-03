@@ -27,7 +27,7 @@ public static class BuiltInResources
         return memory.ToArray();
     }
 
-    /// <summary>Icon files: app.ico, app.png, tray_{muted|online}_{white|black}.ico, overlay_{muted|online}_{white|black}.ico.</summary>
+    /// <summary>Icon files: app.ico and tray_{muted|online}_{white|black}.ico (Windows tray).</summary>
     public static Stream OpenIcon(string fileName) => Open($"Icons/{fileName}");
 
     private static Stream Open(string path) =>

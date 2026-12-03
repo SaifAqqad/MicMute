@@ -159,11 +159,7 @@ def main() -> int:
         render(svg(args.palette, args.slash, mac=True, detail=args.detail), 512).save(args.preview / f"{name}-mac.png")
         return 0
 
-    here = Path(__file__).parent
     master, small, mac = (svg(args.palette, args.slash, detail=args.detail, **kw) for kw in ({}, {"small": True}, {"mac": True}))
-    (here / "micmute.svg").write_text(master)
-    (here / "micmute-small.svg").write_text(small)
-    (here / "micmute-macos.svg").write_text(mac)
 
     def at(size: int, source: str | None = None) -> Image.Image:
         return render(source or (small if size <= 32 else master), size)
@@ -173,9 +169,8 @@ def main() -> int:
     frames = [at(s) for s in ico_sizes]
     frames[-1].save(ROOT / "src/MicMute.App/Assets/micmute.ico", format="ICO", sizes=[(s, s) for s in ico_sizes], append_images=frames[:-1])
     at(256).save(ROOT / "src/MicMute.App/Assets/micmute.png", optimize=True)
-    # Built-in copies (the Windows tray shows app.ico until the mic state is known).
+    # Built-in copy: the Windows tray shows app.ico until the mic state is known.
     frames[-1].save(ROOT / "src/MicMute.Core/Resources/Icons/app.ico", format="ICO", sizes=[(s, s) for s in ico_sizes], append_images=frames[:-1])
-    at(256).save(ROOT / "src/MicMute.Core/Resources/Icons/app.png", optimize=True)
 
     # Linux: hicolor icon theme sizes + scalable SVG.
     linux = ROOT / "packaging/linux/icons"
