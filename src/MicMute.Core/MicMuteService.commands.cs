@@ -1,12 +1,12 @@
+﻿using MicMute.Core.Commands;
+using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
+using MicMute.Core.Microphones;
+using MicMute.Core.Platform;
+using MicMute.Core.Runtime;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
-using MicMute.Core.Commands;
-using MicMute.Core.Config;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
-using MicMute.Core.Runtime;
-using MicMute.Core.Microphones;
 
 namespace MicMute.Core;
 
@@ -54,10 +54,15 @@ public sealed partial class MicMuteService
     {
         var (controllers, error) = ResolveMics(request);
         if (error is not null)
+        {
             return error;
+        }
         // Only the first microphone gives feedback, like a shared hotkey.
         for (var i = 0; i < controllers.Count; i++)
+        {
             action(controllers[i], i == 0 && Feedback(request));
+        }
+
         return StatusResponse(request, controllers);
     }
 
@@ -66,11 +71,15 @@ public sealed partial class MicMuteService
         var hybrid = string.Equals(request.Word(1), "hybrid", StringComparison.OrdinalIgnoreCase);
         var phase = (hybrid ? request.Word(2) : request.Word(1))?.ToLowerInvariant();
         if (phase is not ("press" or "release"))
+        {
             return CommandResponse.Fail("Usage: micmute ptt [hybrid] press|release [--mic <selector>]", UsageError);
+        }
 
         var (controllers, error) = ResolveMics(request);
         if (error is not null)
+        {
             return error;
+        }
 
         var pushToMute = string.Equals(request.Get("mode"), "ptm", StringComparison.OrdinalIgnoreCase);
         var noDelay = request.Has("no-delay");
@@ -79,22 +88,32 @@ public sealed partial class MicMuteService
         foreach (var controller in controllers)
         {
             if (_commandPttTimers.Remove(controller, out var timer))
+            {
                 timer.Dispose();
+            }
 
             if (controller.IsPushMode && (!hybrid || controller.IsHybrid))
             {
                 if (phase == "press")
+                {
                     controller.PushPressed(now, Feedback(request));
+                }
                 else if (noDelay)
+                {
                     controller.SetMuted(controller.IdleMuted, true, Feedback(request));
+                }
                 else
+                {
                     controller.PushReleased(now, Feedback(request));
+                }
             }
             else if (hybrid)
             {
                 // Toggle-mode microphone driven like a hybrid key.
                 if (phase == "press")
+                {
                     controller.Toggle(true, Feedback(request));
+                }
             }
             else
             {
@@ -109,9 +128,13 @@ public sealed partial class MicMuteService
                     var target = controller;
                     var feedback = Feedback(request);
                     if (delay == 0)
+                    {
                         controller.SetMuted(!muteWhileHeld, true, feedback);
+                    }
                     else
+                    {
                         _commandPttTimers[controller] = _dispatcher.Schedule(TimeSpan.FromMilliseconds(delay), () => target.SetMuted(!muteWhileHeld, true, feedback));
+                    }
                 }
             }
 
@@ -123,9 +146,13 @@ public sealed partial class MicMuteService
                 {
                     Log.Info(Source, "PTT timeout reached; releasing");
                     if (target.IsPushMode)
+                    {
                         target.SetMuted(target.IdleMuted);
+                    }
                     else
+                    {
                         target.SetMuted(!pushToMute);
+                    }
                 });
             }
         }
@@ -151,15 +178,23 @@ public sealed partial class MicMuteService
         if (arg.Equals("list", StringComparison.OrdinalIgnoreCase))
         {
             if (request.Has("json"))
+            {
                 return CommandResponse.Ok(JsonSerializer.Serialize(GetStatus(), CommandJsonContext.Default.StatusSnapshot));
+            }
+
             var text = new StringBuilder();
             foreach (var name in names)
+            {
                 text.AppendLine($"{(name == ActiveProfile?.Name ? "*" : " ")} {name}{(name == Config.DefaultProfile ? " (default)" : string.Empty)}");
+            }
+
             return CommandResponse.Ok(text.ToString().TrimEnd());
         }
 
         if (target is null)
+        {
             return CommandResponse.Fail($"Profile '{arg}' not found. Profiles: {string.Join(", ", names)}");
+        }
 
         _linkedProfile = null;
         SwitchProfile(target);
@@ -178,11 +213,16 @@ public sealed partial class MicMuteService
         }).ToList();
 
         if (request.Has("json"))
+        {
             return CommandResponse.Ok(JsonSerializer.Serialize(devices, CommandJsonContext.Default.ListDeviceInfo));
+        }
 
         var text = new StringBuilder();
         foreach (var d in devices)
+        {
             text.AppendLine($"{(d.IsDefault ? "*" : " ")} {d.Name}  [{(d.Muted == true ? "muted" : d.Muted == false ? "unmuted" : "?")}{(d.Volume is { } v ? $", {v}%" : string.Empty)}]  {d.Id}");
+        }
+
         return CommandResponse.Ok(text.ToString().TrimEnd());
     }
 
@@ -205,11 +245,15 @@ public sealed partial class MicMuteService
 
         string? output = null;
         if (request.Has("json"))
+        {
             output = JsonSerializer.Serialize(status, CommandJsonContext.Default.StatusSnapshot);
+        }
         else if (always || request.Verb is "toggle" or "mute" or "unmute")
+        {
             output = controllers.Count == 1
                 ? $"{controllers[0].FullName}: {StateName(controllers[0].State)}"
                 : string.Join(Environment.NewLine, controllers.Select(c => $"{c.FullName}: {StateName(c.State)}"));
+        }
 
         // Only "status" reports the state through the exit code; other commands succeed with 0.
         return new CommandResponse { ExitCode = request.Verb == "status" ? exitCode : 0, Output = output, Status = status };
@@ -218,12 +262,18 @@ public sealed partial class MicMuteService
     private CommandResponse OverlayCommand(string action)
     {
         if (_platform.Overlay is not { IsSupported: true } overlay)
+        {
             return CommandResponse.Fail(_platform.Overlay?.UnsupportedReason ?? "The overlay isn't available on this desktop.");
+        }
+
         switch (action.ToLowerInvariant())
         {
             case "show":
                 if (ActiveProfile is { } p && _controllers.Count == 1)
+                {
                     overlay.Show(p.Overlay, _controllers[0].State, null, null);
+                }
+
                 break;
             case "hide":
                 overlay.Hide();
@@ -245,7 +295,10 @@ public sealed partial class MicMuteService
     {
         var text = string.Join(' ', request.Words.Skip(1));
         if (string.IsNullOrWhiteSpace(text))
+        {
             return CommandResponse.Fail("Usage: micmute osd \"<text>\" [--state muted|unmuted|info]", UsageError);
+        }
+
         var accent = request.Get("state")?.ToLowerInvariant() switch
         {
             "muted" => OsdAccent.Muted,
@@ -253,7 +306,10 @@ public sealed partial class MicMuteService
             _ => OsdAccent.Info,
         };
         if (_platform.Osd is { } osd && ActiveProfile is { } profile)
+        {
             osd.Show(new OsdRequest(text, accent, null, profile.Osd, IsDarkTheme));
+        }
+
         return CommandResponse.Ok();
     }
 
@@ -308,7 +364,9 @@ public sealed partial class MicMuteService
     {
         var selectors = request.GetAll("mic");
         if (selectors.Count == 0)
+        {
             return _controllers.Count > 0 ? ([.. _controllers], null) : ([], CommandResponse.Fail("The active profile has no microphones."));
+        }
 
         var result = new List<MicrophoneController>();
         foreach (var raw in selectors)
@@ -318,9 +376,13 @@ public sealed partial class MicMuteService
             if (matches.Count == 0)
             {
                 if (CreateTemporaryController(selector) is { } temp)
+                {
                     matches = [temp];
+                }
                 else
+                {
                     return ([], CommandResponse.Fail($"No microphone matches '{selector}'. Run 'micmute devices' to list devices.", 2));
+                }
             }
             result.AddRange(matches.Where(m => !result.Contains(m)));
         }
@@ -330,11 +392,20 @@ public sealed partial class MicMuteService
     private List<MicrophoneController> Match(string selector)
     {
         if (selector.Equals("all", StringComparison.OrdinalIgnoreCase))
+        {
             return [.. _controllers];
+        }
+
         if (selector.Equals("default", StringComparison.OrdinalIgnoreCase))
+        {
             return _controllers.Where(c => c.Config.Device.Kind == DeviceKind.Default).ToList();
+        }
+
         if (int.TryParse(selector, NumberStyles.Integer, CultureInfo.InvariantCulture, out var index))
+        {
             return index >= 1 && index <= _controllers.Count ? [_controllers[index - 1]] : [];
+        }
+
         if (selector.StartsWith("vm:", StringComparison.OrdinalIgnoreCase))
         {
             var parts = selector.Split(':');
@@ -362,13 +433,17 @@ public sealed partial class MicMuteService
     private MicrophoneController? CreateTemporaryController(string selector)
     {
         if (_temporary.TryGetValue(selector, out var existing))
+        {
             return existing;
+        }
 
         var devices = _platform.Audio.GetCaptureDevices();
         var text = selector.StartsWith("name~", StringComparison.OrdinalIgnoreCase) ? selector[5..] : selector;
         var device = devices.FirstOrDefault(d => d.Id == text) ?? DeviceMatcher.Find(devices, DeviceSelector.Named(text));
         if (device is null)
+        {
             return null;
+        }
 
         var config = new MicrophoneConfig { Device = DeviceSelector.Named(device.Name, device.Id), Mode = HotkeyMode.Toggle };
         var controller = new MicrophoneController(config, new AudioDeviceTarget(_platform.Audio, config.Device), new ControllerOptions { PttDelayMs = ActiveProfile?.PttDelayMs ?? 100 }, _dispatcher);

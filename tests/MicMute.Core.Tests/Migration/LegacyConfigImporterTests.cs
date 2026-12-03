@@ -1,4 +1,4 @@
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Migration;
 

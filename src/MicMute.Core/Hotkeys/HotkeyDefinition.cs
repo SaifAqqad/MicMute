@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace MicMute.Core.Hotkeys;
 
@@ -83,7 +83,10 @@ public sealed class HotkeyDefinition : IEquatable<HotkeyDefinition>
     {
         var hash = new HashCode();
         foreach (var key in Keys)
+        {
             hash.Add(key);
+        }
+
         hash.Add(Passthrough);
         hash.Add(Wildcard);
         hash.Add(Combo);

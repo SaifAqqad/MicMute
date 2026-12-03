@@ -1,10 +1,10 @@
+﻿using MicMute.Core.Commands;
+using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
 using System.IO.Pipes;
 using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
-using MicMute.Core.Commands;
-using MicMute.Core.Config;
-using MicMute.Core.Diagnostics;
 
 namespace MicMute.Core.Ipc;
 
@@ -41,9 +41,14 @@ public sealed class ControlServer : IDisposable
 
         Directory.CreateDirectory(_paths.RuntimeDirectory);
         if (!OperatingSystem.IsWindows())
+        {
             File.SetUnixFileMode(_paths.RuntimeDirectory, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
+
         if (File.Exists(_paths.ControlSocket))
+        {
             File.Delete(_paths.ControlSocket); // stale socket from a crashed instance
+        }
 
         _listener = new Socket(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
         _listener.Bind(new UnixDomainSocketEndPoint(_paths.ControlSocket));
@@ -112,7 +117,10 @@ public sealed class ControlServer : IDisposable
             var writer = new StreamWriter(stream, new UTF8Encoding(false), leaveOpen: true) { AutoFlush = true, NewLine = "\n" };
             var line = await reader.ReadLineAsync(_cts.Token).ConfigureAwait(false);
             if (line is null)
+            {
                 return;
+            }
+
             var request = JsonSerializer.Deserialize(line, CommandJsonContext.Default.CommandRequest) ?? new CommandRequest();
 
             using var connection = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token);
@@ -133,7 +141,9 @@ public sealed class ControlServer : IDisposable
             });
 
             await foreach (var response in _handler(request, connection.Token).WithCancellation(connection.Token).ConfigureAwait(false))
+            {
                 await writer.WriteLineAsync(JsonSerializer.Serialize(response, CommandJsonContext.Default.CommandResponse).AsMemory(), connection.Token).ConfigureAwait(false);
+            }
         }
         catch (Exception ex) when (ex is IOException or OperationCanceledException or ObjectDisposedException)
         {
@@ -148,7 +158,10 @@ public sealed class ControlServer : IDisposable
     {
         _cts.Cancel();
         if (_listener is null)
+        {
             return; // never owned the channel (another instance is running)
+        }
+
         _listener.Dispose();
         if (File.Exists(_paths.ControlSocket))
         {

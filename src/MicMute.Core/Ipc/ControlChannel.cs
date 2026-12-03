@@ -1,10 +1,10 @@
+﻿using MicMute.Core.Commands;
+using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
 using System.IO.Pipes;
 using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
-using MicMute.Core.Commands;
-using MicMute.Core.Config;
-using MicMute.Core.Diagnostics;
 
 namespace MicMute.Core.Ipc;
 
@@ -61,7 +61,9 @@ public static class ControlChannel
         {
             var response = JsonSerializer.Deserialize(line, CommandJsonContext.Default.CommandResponse);
             if (response is not null)
+            {
                 yield return response;
+            }
         }
     }
 }

@@ -1,4 +1,4 @@
-namespace MicMute.Core.Commands;
+﻿namespace MicMute.Core.Commands;
 
 /// <summary>
 /// Parses both MicMute 1.x style (<c>/profile=X /noUI /debug /logFile=F</c>) and the new style
@@ -6,19 +6,19 @@ namespace MicMute.Core.Commands;
 /// </summary>
 public static class CommandLineParser
 {
-    private static readonly HashSet<string> s_commands = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly HashSet<string> Commands = new(StringComparer.OrdinalIgnoreCase)
     {
         "toggle", "mute", "unmute", "ptt", "profile", "devices", "status", "overlay", "osd",
         "hotkeys", "settings", "config", "logs", "reload", "quit", "exit",
     };
 
     /// <summary>Options that take a value (all others are flags).</summary>
-    private static readonly HashSet<string> s_valueOptions = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly HashSet<string> ValueOptions = new(StringComparer.OrdinalIgnoreCase)
     {
         "profile", "log-file", "logfile", "config", "mic", "mode", "timeout", "page", "state",
     };
 
-    public static bool IsCommand(string word) => s_commands.Contains(word);
+    public static bool IsCommand(string word) => Commands.Contains(word);
 
     public static LaunchOptions Parse(IReadOnlyList<string> args)
     {
@@ -40,17 +40,28 @@ public static class CommandLineParser
             if (arg.StartsWith("--", StringComparison.Ordinal) || (arg.Length == 2 && arg[0] == '-'))
             {
                 var (name, value) = SplitAssignment(arg.TrimStart('-'));
-                if (value is null && s_valueOptions.Contains(name) && i + 1 < args.Count && !args[i + 1].StartsWith("--", StringComparison.Ordinal))
+                if (value is null && ValueOptions.Contains(name) && i + 1 < args.Count && !args[i + 1].StartsWith("--", StringComparison.Ordinal))
+                {
                     value = args[++i];
+                }
 
                 if (command is not null)
                 {
                     if (!command.Options.TryGetValue(name, out var list))
+                    {
                         command.Options[name] = list = [];
+                    }
+
                     if (value is not null)
+                    {
                         list.Add(value);
+                    }
+
                     if (name.Equals("no-start", StringComparison.OrdinalIgnoreCase))
+                    {
                         options.NoStart = true;
+                    }
+
                     continue;
                 }
 

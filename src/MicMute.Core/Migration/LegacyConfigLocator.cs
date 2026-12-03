@@ -1,4 +1,4 @@
-namespace MicMute.Core.Migration;
+﻿namespace MicMute.Core.Migration;
 
 /// <summary>Finds MicMute 1.x config files on first run so they can be imported automatically.</summary>
 public static class LegacyConfigLocator
@@ -25,7 +25,9 @@ public static class LegacyConfigLocator
                     continue;
                 }
                 if (seen.Add(path) && File.Exists(path))
+                {
                     yield return path;
+                }
             }
         }
     }
@@ -35,19 +37,28 @@ public static class LegacyConfigLocator
         if (extraDirectories is not null)
         {
             foreach (var dir in extraDirectories)
+            {
                 yield return dir;
+            }
         }
 
         if (!OperatingSystem.IsWindows())
+        {
             yield break;
+        }
 
         var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var scoop = Environment.GetEnvironmentVariable("SCOOP");
         if (!string.IsNullOrEmpty(scoop))
+        {
             yield return Path.Combine(scoop, "persist", "micmute");
+        }
+
         yield return Path.Combine(home, "scoop", "persist", "micmute");
         var globalScoop = Environment.GetEnvironmentVariable("SCOOP_GLOBAL");
         if (!string.IsNullOrEmpty(globalScoop))
+        {
             yield return Path.Combine(globalScoop, "persist", "micmute");
+        }
     }
 }

@@ -1,0 +1,133 @@
+﻿using MicMute.Core.Actions;
+using MicMute.Core.Commands;
+using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
+using MicMute.Core.Hotkeys;
+using MicMute.Core.Microphones;
+using MicMute.Core.Platform;
+using MicMute.Core.Runtime;
+
+namespace MicMute.Core;
+
+/// <summary>Reacting to microphone state changes: tray, overlay, sound, OSD and actions.</summary>
+public sealed partial class MicMuteService
+{
+    private void OnControllerStateChanged(MicrophoneController controller, MicStateChange change)
+    {
+        if (_controllers.Count == 1)
+        {
+            _platform.Overlay?.SetState(change.State);
+            if (change.State == MicState.Muted && _activity)
+            {
+                _activity = false;
+                _platform.Overlay?.SetActivity(false);
+            }
+        }
+        UpdateTray();
+
+        if (change.ShowFeedback && ActiveProfile is { } profile)
+        {
+            if (profile.Sound.Enabled && change.State != MicState.Unavailable)
+            {
+                var kind = controller.IsPushMode
+                    ? (change.State == MicState.Muted ? SoundKind.PttOff : SoundKind.PttOn)
+                    : (change.State == MicState.Muted ? SoundKind.Mute : SoundKind.Unmute);
+                _platform.Sound?.Play(kind, profile.Sound.UseCustomSounds ? FindCustomSound(kind) : null, profile.Sound.Device, profile.Sound.Volume);
+            }
+
+            if (profile.Osd.Enabled)
+            {
+                // Several microphones with their own hotkeys: name the microphone (v1 getStateString).
+                var specific = _controllers.Count > 1 && !_sharedHotkey.GetValueOrDefault(controller);
+                var text = specific ? controller.StateText : $"Microphone {MicrophoneController.StateWord(change.State)}";
+                ShowOsd(text, change.State == MicState.Muted ? OsdAccent.Muted : OsdAccent.Unmuted, change.State);
+            }
+        }
+
+        RunActions(controller, change.HotkeyTriggered);
+        StatusChanged?.Invoke();
+    }
+
+    private void RunActions(MicrophoneController controller, bool hotkeyTriggered)
+    {
+        if (ActiveProfile is not { Actions.Count: > 0 } profile || controller.State == MicState.Unavailable)
+        {
+            return;
+        }
+
+        _actions.Run(profile.Actions, new ActionContext(controller.ShortName, controller.FullName, controller.State, hotkeyTriggered));
+    }
+
+    private void ShowOsd(string text, OsdAccent accent, MicState? state)
+    {
+        if (_platform.Osd is not { } osd || ActiveProfile is not { } profile)
+        {
+            return;
+        }
+
+        if (profile.Osd.ExcludeFullscreen && _platform.Windows?.IsForegroundFullscreen() == true)
+        {
+            return;
+        }
+
+        osd.Show(new OsdRequest(text, accent, state, profile.Osd, IsDarkTheme));
+    }
+
+    public bool IsDarkTheme => Config.Theme switch
+    {
+        ThemePreference.Dark => true,
+        ThemePreference.Light => false,
+        _ => _platform.Theme?.IsDark ?? true,
+    };
+
+    /// <summary>Custom sounds: mute|unmute|ptt_on|ptt_off.{wav,mp3,ogg,flac} in the config/exe folders (v1).</summary>
+    public Func<SoundKind, string?> FindCustomSound { get; set; } = _ => null;
+
+    /// <summary>Custom overlay icons: overlay_mute|overlay_unmute.{ico,png,jpg}.</summary>
+    public Func<bool, string?> FindCustomOverlayIcon { get; set; } = _ => null;
+
+    private void SetupOverlay(ProfileConfig profile)
+    {
+        if (_platform.Overlay is not { IsSupported: true } overlay || !profile.Overlay.Enabled || _controllers.Count != 1)
+        {
+            return;
+        }
+
+        var controller = _controllers[0];
+        overlay.Show(profile.Overlay, controller.State,
+            profile.Overlay.UseCustomIcons ? FindCustomOverlayIcon(true) : null,
+            profile.Overlay.UseCustomIcons ? FindCustomOverlayIcon(false) : null);
+
+        if (!profile.Overlay.ActivityIndicator.Enabled)
+        {
+            return;
+        }
+
+        _meter = controller.Target.CreateLevelMeter();
+        if (_meter is null)
+        {
+            return;
+        }
+
+        var threshold = profile.Overlay.ActivityIndicator.Threshold;
+        _meter.LevelChanged += level =>
+        {
+            // v1: active when above the threshold or when the level jumps by 3+ (speech onset).
+            var active = level >= threshold || Math.Abs(level - _lastLevel) >= 3;
+            _lastLevel = level;
+            if (active != _activity)
+            {
+                _dispatcher.Post(() =>
+                {
+                    if (active == _activity)
+                    {
+                        return;
+                    }
+
+                    _activity = active && controller.State == MicState.Online;
+                    overlay.SetActivity(_activity);
+                });
+            }
+        };
+    }
+}

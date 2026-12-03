@@ -1,4 +1,4 @@
-namespace MicMute.Core.Hotkeys;
+﻿namespace MicMute.Core.Hotkeys;
 
 /// <summary>
 /// Platform-neutral physical key identifiers. Names follow the W3C UI Events

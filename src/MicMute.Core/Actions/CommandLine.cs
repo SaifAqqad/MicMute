@@ -1,7 +1,7 @@
-using System.Text;
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
+using System.Text;
 
 namespace MicMute.Core.Actions;
 
@@ -49,7 +49,10 @@ public static class CommandLine
         }
 
         if (inArg)
+        {
             result.Add(current.ToString());
+        }
+
         return result;
     }
 }

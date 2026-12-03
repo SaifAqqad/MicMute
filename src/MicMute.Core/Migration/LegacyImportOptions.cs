@@ -1,10 +1,10 @@
+﻿using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
+using MicMute.Core.Hotkeys;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
-using MicMute.Core.Config;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Hotkeys;
 
 namespace MicMute.Core.Migration;
 

@@ -1,6 +1,6 @@
+﻿using MicMute.Core.Diagnostics;
 using System.Text;
 using System.Text.Json;
-using MicMute.Core.Diagnostics;
 
 namespace MicMute.Core.Config;
 

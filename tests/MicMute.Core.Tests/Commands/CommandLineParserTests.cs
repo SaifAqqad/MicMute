@@ -1,4 +1,4 @@
-using MicMute.Core.Commands;
+﻿using MicMute.Core.Commands;
 
 namespace MicMute.Core.Tests.Commands;
 

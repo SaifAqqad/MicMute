@@ -1,4 +1,4 @@
-namespace MicMute.Core.Hotkeys;
+﻿namespace MicMute.Core.Hotkeys;
 
 public static class KeyInfo
 {
@@ -33,7 +33,10 @@ public static class KeyInfo
     public static bool Satisfies(Key physical, Key definition)
     {
         if (physical == definition)
+        {
             return true;
+        }
+
         return IsNeutralModifier(definition) && FamilyOf(physical) == FamilyOf(definition);
     }
 

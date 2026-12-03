@@ -1,7 +1,7 @@
-using System.Runtime.CompilerServices;
-using MicMute.Core.Commands;
+﻿using MicMute.Core.Commands;
 using MicMute.Core.Config;
 using MicMute.Core.Ipc;
+using System.Runtime.CompilerServices;
 
 namespace MicMute.Core.Tests.Ipc;
 
@@ -12,14 +12,18 @@ public sealed class ControlChannelTests : IDisposable
     public void Dispose()
     {
         if (Directory.Exists(_dir))
+        {
             Directory.Delete(_dir, recursive: true);
+        }
     }
 
     [Fact]
     public async Task RoundTripsCommandsAndStreams()
     {
         if (OperatingSystem.IsWindows())
+        {
             return; // pipe name is global; covered by the Windows smoke test
+        }
 
         var paths = AppPaths.InDirectory(_dir);
         using var server = new ControlServer(paths, Handle);
@@ -27,13 +31,18 @@ public sealed class ControlChannelTests : IDisposable
 
         // A second instance can't take over the channel.
         using (var second = new ControlServer(paths, Handle))
+        {
             Assert.False(second.Start());
+        }
 
         await using (var stream = ControlChannel.Connect(paths, TimeSpan.FromSeconds(1)))
         {
             var responses = new List<CommandResponse>();
             await foreach (var r in ControlChannel.SendAsync(stream, new CommandRequest { Words = ["status"] }, TestContext.Current.CancellationToken))
+            {
                 responses.Add(r);
+            }
+
             Assert.Equal("ok:status", Assert.Single(responses).Output);
         }
 
@@ -41,7 +50,10 @@ public sealed class ControlChannelTests : IDisposable
         {
             var outputs = new List<string?>();
             await foreach (var r in ControlChannel.SendAsync(stream, new CommandRequest { Words = ["watch"] }, TestContext.Current.CancellationToken))
+            {
                 outputs.Add(r.Output);
+            }
+
             Assert.Equal(["1", "2", "3"], outputs);
         }
     }

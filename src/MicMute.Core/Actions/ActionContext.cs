@@ -1,7 +1,7 @@
-using System.Text;
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
+using System.Text;
 
 namespace MicMute.Core.Actions;
 

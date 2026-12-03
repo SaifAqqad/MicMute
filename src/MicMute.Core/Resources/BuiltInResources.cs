@@ -1,12 +1,12 @@
+﻿using MicMute.Core.Platform;
 using System.Reflection;
-using MicMute.Core.Platform;
 
 namespace MicMute.Core.Resources;
 
 /// <summary>Sounds and icons shipped with MicMute (the same assets as v1).</summary>
 public static class BuiltInResources
 {
-    private static readonly Assembly s_assembly = typeof(BuiltInResources).Assembly;
+    private static readonly Assembly ResourceAssembly = typeof(BuiltInResources).Assembly;
 
     public static string SoundName(SoundKind kind) => kind switch
     {
@@ -31,8 +31,8 @@ public static class BuiltInResources
     public static Stream OpenIcon(string fileName) => Open($"Icons/{fileName}");
 
     private static Stream Open(string path) =>
-        s_assembly.GetManifestResourceStream("MicMute." + path.Replace('/', Path.DirectorySeparatorChar))
-        ?? s_assembly.GetManifestResourceStream("MicMute." + path)
+        ResourceAssembly.GetManifestResourceStream("MicMute." + path.Replace('/', Path.DirectorySeparatorChar))
+        ?? ResourceAssembly.GetManifestResourceStream("MicMute." + path)
         ?? throw new FileNotFoundException($"Missing built-in resource {path}");
 
     /// <summary>Finds a custom file named <paramref name="baseName"/> with one of the extensions in the given folders (v1 custom sounds/icons).</summary>
@@ -44,7 +44,9 @@ public static class BuiltInResources
             {
                 var path = Path.Combine(dir, baseName + ext);
                 if (File.Exists(path))
+                {
                     return path;
+                }
             }
         }
         return null;

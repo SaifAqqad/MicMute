@@ -1,4 +1,4 @@
-using MicMute.Core.Hotkeys;
+﻿using MicMute.Core.Hotkeys;
 
 namespace MicMute.Core.Tests.Hotkeys;
 

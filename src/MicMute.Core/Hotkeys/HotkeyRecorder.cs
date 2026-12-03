@@ -1,4 +1,4 @@
-namespace MicMute.Core.Hotkeys;
+﻿namespace MicMute.Core.Hotkeys;
 
 /// <summary>
 /// Builds a hotkey from the keys pressed while recording, with MicMute 1.x's rules: up to 5 keys;
@@ -27,7 +27,10 @@ public static class HotkeyRecorder
                 // (1 or 2 keys) | (1 modifier + 1 key): extra keys are dropped like v1.
                 var room = 2 - modifiers.Count;
                 if (keys.Count > room)
+                {
                     keys = keys.Take(room).ToList();
+                }
+
                 break;
             case 2 when keys.Count > 1:
             case 3 or 4 when keys.Count != 1:
@@ -43,7 +46,10 @@ public static class HotkeyRecorder
             // Modifier-only: a single modifier, or e.g. Ctrl + Alt (the last modifier is the trigger).
             definition.Keys = [.. modifiers];
             if (modifiers.Count == 1 && KeyInfo.IsNeutralModifier(modifiers[0]))
+            {
                 definition.Passthrough = true; // v1 added "~" so a neutral modifier fires on press and keeps working
+            }
+
             definition.Wildcard = options.Wildcard;
         }
         else if (modifiers.Count == 0 && keys.Count == 2)

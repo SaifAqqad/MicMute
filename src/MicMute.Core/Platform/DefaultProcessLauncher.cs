@@ -1,5 +1,5 @@
+﻿using MicMute.Core.Diagnostics;
 using System.Diagnostics;
-using MicMute.Core.Diagnostics;
 
 namespace MicMute.Core.Platform;
 
@@ -27,14 +27,20 @@ public sealed class DefaultProcessLauncher : IProcessLauncher
             WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
         };
         if (rawArguments is not null)
+        {
             info.Arguments = rawArguments;
+        }
         else
         {
             foreach (var argument in arguments)
+            {
                 info.ArgumentList.Add(argument);
+            }
         }
         foreach (var (key, value) in environment)
+        {
             info.Environment[key] = value;
+        }
 
         Process process;
         try
@@ -79,9 +85,15 @@ public sealed class DefaultProcessLauncher : IProcessLauncher
             var output = (await stdout.ConfigureAwait(false)).Trim();
             var error = (await stderr.ConfigureAwait(false)).Trim();
             if (output.Length > 0)
+            {
                 Log.Debug(Source, $"{Path.GetFileName(fileName)}: {Truncate(output)}");
+            }
+
             if (error.Length > 0)
+            {
                 Log.Warn(Source, $"{Path.GetFileName(fileName)} (stderr): {Truncate(error)}");
+            }
+
             return process.ExitCode;
         }
     }

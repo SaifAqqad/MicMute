@@ -1,4 +1,4 @@
-namespace MicMute.Core.Commands;
+﻿namespace MicMute.Core.Commands;
 
 /// <summary>Options that start the app (as opposed to commands sent to a running instance).</summary>
 public sealed class LaunchOptions

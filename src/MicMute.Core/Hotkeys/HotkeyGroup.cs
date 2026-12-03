@@ -1,4 +1,4 @@
-namespace MicMute.Core.Hotkeys;
+﻿namespace MicMute.Core.Hotkeys;
 
 /// <summary>Registrations that share one hotkey definition (v1: one hotkey, several microphones).</summary>
 internal sealed class HotkeyGroup(HotkeyDefinition definition, int order)

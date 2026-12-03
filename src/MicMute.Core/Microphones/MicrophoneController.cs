@@ -1,4 +1,4 @@
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Platform;
@@ -73,14 +73,22 @@ public sealed class MicrophoneController : IDisposable
     {
         _enabled = true;
         if (Options.VolumeLock is { } volume)
+        {
             _target.SetVolume(volume);
+        }
 
         if (IsPushMode)
+        {
             Apply(IdleMuted, hotkeyTriggered: false, feedback: false, notifyIfUnchanged: true);
+        }
         else if (muteOnStartup)
+        {
             Apply(true, hotkeyTriggered: false, feedback: false, notifyIfUnchanged: true);
+        }
         else
+        {
             Refresh();
+        }
     }
 
     public void Disable()
@@ -102,23 +110,36 @@ public sealed class MicrophoneController : IDisposable
     public void OnHotkey(HotkeyRole role, HotkeyEventKind kind, long timestampMs, bool feedback = true)
     {
         if (!_enabled)
+        {
             return;
+        }
 
         switch (Config.Mode)
         {
             case HotkeyMode.Separate:
                 if (kind == HotkeyEventKind.Pressed)
+                {
                     SetMuted(role == HotkeyRole.Mute, true, feedback);
+                }
+
                 break;
             case HotkeyMode.Toggle:
                 if (kind == HotkeyEventKind.Pressed)
+                {
                     Toggle(true, feedback);
+                }
+
                 break;
             default:
                 if (kind == HotkeyEventKind.Pressed)
+                {
                     PushPressed(timestampMs, feedback);
+                }
                 else
+                {
                     PushReleased(timestampMs, feedback);
+                }
+
                 break;
         }
     }
@@ -127,7 +148,10 @@ public sealed class MicrophoneController : IDisposable
     {
         var target = State != MicState.Muted;
         if (State == MicState.Unavailable)
+        {
             target = !(_target.GetMuted() ?? false);
+        }
+
         SetMuted(target, hotkeyTriggered, feedback);
     }
 
@@ -161,24 +185,35 @@ public sealed class MicrophoneController : IDisposable
         if (IsHybrid)
         {
             if (!_hybridHolding)
+            {
                 return;
+            }
+
             _hybridHolding = false;
             if (timestampMs - _pressedAt < Options.HybridThresholdMs)
+            {
                 return; // short press: stays toggled
+            }
         }
 
         void Release()
         {
             _pendingRelease = null;
             if (_enabled)
+            {
                 Apply(IdleMuted, true, feedback, notifyIfUnchanged: false);
+            }
         }
 
         _pendingRelease?.Dispose();
         if (Options.PttDelayMs > 0)
+        {
             _pendingRelease = _dispatcher.Schedule(TimeSpan.FromMilliseconds(Options.PttDelayMs), Release);
+        }
         else
+        {
             Release();
+        }
     }
 
     private void Apply(bool muted, bool hotkeyTriggered, bool feedback, bool notifyIfUnchanged)
@@ -191,7 +226,9 @@ public sealed class MicrophoneController : IDisposable
 
         var desired = muted ? MicState.Muted : MicState.Online;
         if (desired == State && !notifyIfUnchanged)
+        {
             return;
+        }
 
         // Set the state first: backends may echo our own change synchronously, and the echo
         // must not be mistaken for an external change.
@@ -202,18 +239,25 @@ public sealed class MicrophoneController : IDisposable
             State = MicState.Unavailable;
             Log.Warn(Source, $"{FullName} is unavailable");
             if (previous != MicState.Unavailable || notifyIfUnchanged)
+            {
                 StateChanged?.Invoke(this, new MicStateChange(State, hotkeyTriggered, false));
+            }
+
             return;
         }
 
         if (previous != desired || notifyIfUnchanged)
+        {
             StateChanged?.Invoke(this, new MicStateChange(State, hotkeyTriggered, feedback && hotkeyTriggered));
+        }
     }
 
     private void OnTargetChanged(bool muted, int? volume) => _dispatcher.Post(() =>
     {
         if (!_enabled)
+        {
             return;
+        }
 
         if (Options.VolumeLock is { } locked && volume is { } current && current != locked)
         {
@@ -223,7 +267,9 @@ public sealed class MicrophoneController : IDisposable
 
         var external = muted ? MicState.Muted : MicState.Online;
         if (external == State)
+        {
             return;
+        }
 
         if (Options.ForceState && State != MicState.Unavailable)
         {
@@ -239,11 +285,16 @@ public sealed class MicrophoneController : IDisposable
     private void OnDevicesChanged() => _dispatcher.Post(() =>
     {
         if (!_enabled)
+        {
             return;
+        }
+
         var muted = _target.GetMuted();
         var state = muted is null ? MicState.Unavailable : muted.Value ? MicState.Muted : MicState.Online;
         if (state == State)
+        {
             return;
+        }
 
         // A device came back: reapply what the user wants instead of adopting the device's state.
         if (State != MicState.Unavailable && muted is not null && Options.ForceState)

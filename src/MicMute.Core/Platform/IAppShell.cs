@@ -1,4 +1,4 @@
-namespace MicMute.Core.Platform;
+﻿namespace MicMute.Core.Platform;
 
 /// <summary>UI entry points the core asks the app to open (implemented by the Avalonia app).</summary>
 public interface IAppShell

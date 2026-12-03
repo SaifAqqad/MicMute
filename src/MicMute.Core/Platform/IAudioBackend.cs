@@ -1,4 +1,4 @@
-namespace MicMute.Core.Platform;
+﻿namespace MicMute.Core.Platform;
 
 /// <summary>The OS mixer API for capture devices.</summary>
 public interface IAudioBackend : IDisposable

@@ -1,4 +1,4 @@
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 
@@ -10,11 +10,15 @@ public static class DeviceMatcher
     public static AudioDevice? Find(IReadOnlyList<AudioDevice> devices, DeviceSelector selector)
     {
         if (!string.IsNullOrEmpty(selector.Id) && devices.FirstOrDefault(d => d.Id == selector.Id) is { } byId)
+        {
             return byId;
+        }
 
         var name = selector.Name;
         if (string.IsNullOrWhiteSpace(name))
+        {
             return null;
+        }
 
         return devices.FirstOrDefault(d => string.Equals(d.Name, name, StringComparison.Ordinal))
             ?? devices.FirstOrDefault(d => string.Equals(d.Name, name, StringComparison.OrdinalIgnoreCase))
@@ -28,7 +32,10 @@ public static class DeviceMatcher
     {
         var product = new AudioDevice(string.Empty, name, false).ProductName;
         if (string.IsNullOrWhiteSpace(product) || product.Length < 4)
+        {
             return null;
+        }
+
         return devices.FirstOrDefault(d => d.Name.Contains(product, StringComparison.OrdinalIgnoreCase));
     }
 }

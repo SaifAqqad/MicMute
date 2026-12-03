@@ -1,4 +1,4 @@
-using System.Collections.Frozen;
+﻿using System.Collections.Frozen;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
@@ -57,7 +57,10 @@ public static class AhkHotkeyParser
         {
             var c = text[i];
             if (c == '&' || char.IsWhiteSpace(c))
+            {
                 break;
+            }
+
             switch (c)
             {
                 case '*':
@@ -147,9 +150,14 @@ public static class AhkHotkeyParser
         while (i < text.Length - 1 && text[i] is '~' or '*' or '$')
         {
             if (text[i] == '~')
+            {
                 definition.Passthrough = true;
+            }
             else if (text[i] == '*')
+            {
                 definition.Wildcard = true;
+            }
+
             i++;
         }
         return text[i..];
@@ -180,7 +188,9 @@ public static class AhkHotkeyParser
         key = Key.Unknown;
         name = name.Trim();
         if (name.Length == 0)
+        {
             return false;
+        }
 
         // VKnn or VKnnSCnnn
         if (name.Length > 2 && name.StartsWith("vk", StringComparison.OrdinalIgnoreCase))
@@ -189,7 +199,9 @@ public static class AhkHotkeyParser
             var scIndex = body.IndexOf("sc", StringComparison.OrdinalIgnoreCase);
             var vkText = scIndex >= 0 ? body[..scIndex] : body;
             if (!int.TryParse(vkText, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var vk))
+            {
                 return false;
+            }
 
             // Prefer the scan code when present: it identifies the physical key.
             if (scIndex >= 0
@@ -197,7 +209,9 @@ public static class AhkHotkeyParser
             {
                 key = KeyMaps.FromScanCode(scFromVk);
                 if (key != Key.Unknown)
+                {
                     return true;
+                }
             }
 
             // Modifiers, mouse buttons and other layout-independent VKs never go through the layout mapper.
@@ -221,8 +235,10 @@ public static class AhkHotkeyParser
             return key != Key.Unknown;
         }
 
-        if (s_names.TryGetValue(name, out key))
+        if (KeyNames.TryGetValue(name, out key))
+        {
             return true;
+        }
 
         if (name.Length == 1)
         {
@@ -237,8 +253,10 @@ public static class AhkHotkeyParser
                 key = Key.Digit0 + (c - '0');
                 return true;
             }
-            if (s_symbols.TryGetValue(c, out key))
+            if (KeySymbols.TryGetValue(c, out key))
+            {
                 return true;
+            }
         }
 
         key = Key.Unknown;
@@ -249,14 +267,14 @@ public static class AhkHotkeyParser
     private static bool IsLayoutDependentVk(int vk) =>
         vk is (>= 0x30 and <= 0x39) or (>= 0x41 and <= 0x5A) or (>= 0xBA and <= 0xC0) or (>= 0xDB and <= 0xDF) or 0xE2;
 
-    private static readonly FrozenDictionary<char, Key> s_symbols = new Dictionary<char, Key>
+    private static readonly FrozenDictionary<char, Key> KeySymbols = new Dictionary<char, Key>
     {
         ['`'] = Key.Backquote, ['-'] = Key.Minus, ['='] = Key.Equal, ['['] = Key.BracketLeft,
         [']'] = Key.BracketRight, ['\\'] = Key.Backslash, [';'] = Key.Semicolon, ['\''] = Key.Quote,
         [','] = Key.Comma, ['.'] = Key.Period, ['/'] = Key.Slash,
     }.ToFrozenDictionary();
 
-    private static readonly FrozenDictionary<string, Key> s_names = BuildNames();
+    private static readonly FrozenDictionary<string, Key> KeyNames = BuildNames();
 
     private static FrozenDictionary<string, Key> BuildNames()
     {
@@ -299,9 +317,15 @@ public static class AhkHotkeyParser
             ["Launch_App1"] = Key.LaunchApp1, ["Launch_App2"] = Key.LaunchApp2,
         };
         for (var n = 0; n <= 9; n++)
+        {
             map["Numpad" + n] = Key.Numpad0 + n;
+        }
+
         for (var n = 1; n <= 24; n++)
+        {
             map["F" + n] = Key.F1 + n - 1;
+        }
+
         return map.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
     }
 }

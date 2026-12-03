@@ -1,4 +1,4 @@
-namespace MicMute.Core.Platform;
+﻿namespace MicMute.Core.Platform;
 
 /// <summary>A capture (input) device.</summary>
 /// <param name="Id">Platform ID: Windows endpoint ID, macOS device UID, PulseAudio source name.</param>

@@ -1,6 +1,6 @@
+﻿using MicMute.Core.Diagnostics;
 using System.Diagnostics;
 using System.Threading.Channels;
-using MicMute.Core.Diagnostics;
 
 namespace MicMute.Core.Runtime;
 
@@ -27,7 +27,10 @@ public sealed class EventLoopDispatcher : IDispatcher, IDisposable
     public T Invoke<T>(Func<T> func)
     {
         if (CheckAccess())
+        {
             return func();
+        }
+
         var tcs = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
         Post(() =>
         {
@@ -49,11 +52,15 @@ public sealed class EventLoopDispatcher : IDispatcher, IDisposable
         handle.Timer = new Timer(_ =>
         {
             if (!handle.Cancelled)
+            {
                 Post(() =>
                 {
                     if (!handle.Cancelled)
+                    {
                         action();
+                    }
                 });
+            }
         }, null, delay, Timeout.InfiniteTimeSpan);
         return handle;
     }
@@ -64,11 +71,15 @@ public sealed class EventLoopDispatcher : IDispatcher, IDisposable
         handle.Timer = new Timer(_ =>
         {
             if (!handle.Cancelled)
+            {
                 Post(() =>
                 {
                     if (!handle.Cancelled)
+                    {
                         action();
+                    }
                 });
+            }
         }, null, interval, interval);
         return handle;
     }

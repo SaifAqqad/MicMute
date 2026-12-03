@@ -1,4 +1,4 @@
-namespace MicMute.Core.Config;
+﻿namespace MicMute.Core.Config;
 
 /// <summary>
 /// Small runtime state persisted outside config.json (e.g. volumes saved by a soft mute, so a crash

@@ -1,5 +1,5 @@
+﻿using MicMute.Core.Platform;
 using System.Reflection;
-using MicMute.Core.Platform;
 
 namespace MicMute.Core.Resources;
 
@@ -20,10 +20,15 @@ public sealed class WavFile
     {
         using var reader = new BinaryReader(new MemoryStream(bytes));
         if (new string(reader.ReadChars(4)) != "RIFF")
+        {
             throw new InvalidDataException("Not a RIFF file");
+        }
+
         reader.ReadInt32();
         if (new string(reader.ReadChars(4)) != "WAVE")
+        {
             throw new InvalidDataException("Not a WAVE file");
+        }
 
         int channels = 0, rate = 0, bits = 0, format = 0;
         byte[]? data = null;
@@ -56,7 +61,10 @@ public sealed class WavFile
         }
 
         if (data is null || channels == 0 || format is not (1 or 3))
+        {
             throw new InvalidDataException("Unsupported WAVE format");
+        }
+
         return new WavFile { Channels = channels, SampleRate = rate, BitsPerSample = bits, IsFloat = format == 3, Data = data };
     }
 

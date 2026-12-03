@@ -1,4 +1,4 @@
-namespace MicMute.Core.Platform;
+﻿namespace MicMute.Core.Platform;
 
 /// <summary>An RGB lighting integration (ASUS Aura Sync, OpenRGB).</summary>
 public interface ILightingService : IDisposable

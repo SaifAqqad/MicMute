@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -13,13 +13,21 @@ internal static class TolerantJson
     public static JsonNode? Get(this JsonObject? obj, string name)
     {
         if (obj is null)
+        {
             return null;
+        }
+
         if (obj.TryGetPropertyValue(name, out var exact))
+        {
             return exact;
+        }
+
         foreach (var (key, value) in obj)
         {
             if (string.Equals(key, name, StringComparison.OrdinalIgnoreCase))
+            {
                 return value;
+            }
         }
         return null;
     }
@@ -55,7 +63,10 @@ internal static class TolerantJson
     public static string? AsString(JsonNode? node)
     {
         if (node is not JsonValue value)
+        {
             return null;
+        }
+
         return value.GetValueKind() switch
         {
             JsonValueKind.String => value.GetValue<string>(),
@@ -69,7 +80,10 @@ internal static class TolerantJson
     public static double? AsDouble(JsonNode? node)
     {
         if (node is not JsonValue value)
+        {
             return null;
+        }
+
         switch (value.GetValueKind())
         {
             case JsonValueKind.Number:
@@ -92,7 +106,9 @@ internal static class TolerantJson
         {
             var text = value.GetValue<string>().Trim();
             if (bool.TryParse(text, out var b))
+            {
                 return b;
+            }
         }
         return AsDouble(node) is { } d ? d != 0 : null;
     }

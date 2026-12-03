@@ -1,6 +1,6 @@
+﻿using MicMute.Core.Hotkeys;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using MicMute.Core.Hotkeys;
 
 namespace MicMute.Core.Config;
 
@@ -22,7 +22,10 @@ public sealed class AppMatcher
     public bool IsMatch(string? candidate)
     {
         if (string.IsNullOrWhiteSpace(candidate) || string.IsNullOrWhiteSpace(Match))
+        {
             return false;
+        }
+
         return string.Equals(Strip(candidate), Strip(Match), StringComparison.OrdinalIgnoreCase);
 
         static string Strip(string value)

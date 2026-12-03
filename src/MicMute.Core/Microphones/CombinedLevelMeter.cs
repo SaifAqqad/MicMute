@@ -1,4 +1,4 @@
-using MicMute.Core.Platform;
+﻿using MicMute.Core.Platform;
 
 namespace MicMute.Core.Microphones;
 
@@ -28,6 +28,8 @@ internal sealed class CombinedLevelMeter : ILevelMeter
     public void Dispose()
     {
         foreach (var meter in _meters)
+        {
             meter.Dispose();
+        }
     }
 }

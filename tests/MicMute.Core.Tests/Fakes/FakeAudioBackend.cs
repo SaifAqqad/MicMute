@@ -1,4 +1,4 @@
-using MicMute.Core.Platform;
+﻿using MicMute.Core.Platform;
 
 namespace MicMute.Core.Tests.Fakes;
 
@@ -21,7 +21,10 @@ public sealed class FakeAudioBackend : IAudioBackend
     {
         _devices[id] = (new AudioDevice(id, name, false), muted, volume);
         if (makeDefault || DefaultId is null)
+        {
             DefaultId = id;
+        }
+
         return this;
     }
 
@@ -64,7 +67,10 @@ public sealed class FakeAudioBackend : IAudioBackend
     {
         SetMuteCalls++;
         if (!_devices.ContainsKey(deviceId))
+        {
             return false;
+        }
+
         External(deviceId, muted: muted);
         return true;
     }
@@ -78,7 +84,10 @@ public sealed class FakeAudioBackend : IAudioBackend
     public bool TrySetVolume(string deviceId, int volume)
     {
         if (!_devices.ContainsKey(deviceId))
+        {
             return false;
+        }
+
         External(deviceId, volume: volume);
         return true;
     }

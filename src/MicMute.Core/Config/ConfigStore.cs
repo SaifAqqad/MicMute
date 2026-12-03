@@ -1,6 +1,6 @@
+﻿using MicMute.Core.Diagnostics;
 using System.Text;
 using System.Text.Json;
-using MicMute.Core.Diagnostics;
 
 namespace MicMute.Core.Config;
 
@@ -48,7 +48,9 @@ public sealed class ConfigStore : IDisposable
         }
 
         if (_legacyImporter is not null && _legacyImporter.IsLegacy(text, path))
+        {
             return MigrateLegacy(text, path);
+        }
 
         try
         {
@@ -56,7 +58,10 @@ public sealed class ConfigStore : IDisposable
             config.Normalize();
             Log.Info(Source, $"Loaded {path} ({config.Profiles.Count} profiles)");
             lock (_lock)
+            {
                 _lastWrittenText = text;
+            }
+
             return new ConfigLoadResult(config, ConfigLoadStatus.Loaded);
         }
         catch (Exception ex) when (ex is JsonException or NotSupportedException or InvalidOperationException)
@@ -70,7 +75,10 @@ public sealed class ConfigStore : IDisposable
     public ConfigLoadResult ImportLegacy(string legacyPath)
     {
         if (_legacyImporter is null)
+        {
             throw new InvalidOperationException("No legacy importer configured.");
+        }
+
         var text = File.ReadAllText(legacyPath);
         return MigrateLegacy(text, legacyPath);
     }
@@ -86,7 +94,9 @@ public sealed class ConfigStore : IDisposable
             var backup = Path.Combine(Paths.ConfigDirectory, "config.v1.backup" + Path.GetExtension(legacyPath));
             Directory.CreateDirectory(Paths.ConfigDirectory);
             if (!File.Exists(backup))
+            {
                 File.Copy(legacyPath, backup);
+            }
 
             Save(config);
             Log.Info(Source, $"Migrated MicMute 1.x config from {legacyPath} (backup: {backup})");
@@ -113,7 +123,10 @@ public sealed class ConfigStore : IDisposable
         lock (_lock)
         {
             if (text == _lastWrittenText && File.Exists(Paths.ConfigFile))
+            {
                 return;
+            }
+
             AtomicWrite(Paths.ConfigFile, text);
             _lastWrittenText = text;
         }
@@ -124,7 +137,9 @@ public sealed class ConfigStore : IDisposable
         try
         {
             if (File.Exists(Paths.StateFile))
+            {
                 return JsonSerializer.Deserialize(File.ReadAllText(Paths.StateFile), ConfigJsonContext.Default.AppState) ?? new AppState();
+            }
         }
         catch (Exception ex)
         {
@@ -163,7 +178,10 @@ public sealed class ConfigStore : IDisposable
     public void StartWatching()
     {
         if (_watcher is not null)
+        {
             return;
+        }
+
         Directory.CreateDirectory(Paths.ConfigDirectory);
         _watchDebounce = new Timer(_ => CheckExternalChange(), null, Timeout.Infinite, Timeout.Infinite);
         _watcher = new FileSystemWatcher(Paths.ConfigDirectory, Path.GetFileName(Paths.ConfigFile))
@@ -194,7 +212,10 @@ public sealed class ConfigStore : IDisposable
         lock (_lock)
         {
             if (text == _lastWrittenText)
+            {
                 return;
+            }
+
             _lastWrittenText = text;
         }
         Log.Info(Source, "Detected external changes to the config file");

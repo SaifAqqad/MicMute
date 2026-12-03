@@ -1,6 +1,6 @@
+﻿using MicMute.Core.Diagnostics;
 using System.Diagnostics;
 using System.Threading.Channels;
-using MicMute.Core.Diagnostics;
 
 namespace MicMute.Core.Runtime;
 

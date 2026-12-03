@@ -1,10 +1,10 @@
+﻿using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
+using MicMute.Core.Hotkeys;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
-using MicMute.Core.Config;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Hotkeys;
 
 namespace MicMute.Core.Migration;
 
@@ -15,21 +15,27 @@ namespace MicMute.Core.Migration;
 public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = null) : ILegacyConfigImporter
 {
     private const string Source = "Migration";
-    private static readonly string[] s_soundNames = ["mute", "unmute", "ptt_on", "ptt_off"];
-    private static readonly string[] s_soundExtensions = [".wav", ".mp3", ".ogg", ".flac"];
-    private static readonly string[] s_iconNames = ["overlay_mute", "overlay_unmute"];
-    private static readonly string[] s_iconExtensions = [".ico", ".png", ".jpg", ".jpeg"];
+    private static readonly string[] SoundNames = ["mute", "unmute", "ptt_on", "ptt_off"];
+    private static readonly string[] SoundExtensions = [".wav", ".mp3", ".ogg", ".flac"];
+    private static readonly string[] IconNames = ["overlay_mute", "overlay_unmute"];
+    private static readonly string[] IconExtensions = [".ico", ".png", ".jpg", ".jpeg"];
 
     private readonly LegacyImportOptions _options = options ?? new LegacyImportOptions();
 
     public bool IsLegacy(string text, string path)
     {
         if (path.EndsWith(".ini", StringComparison.OrdinalIgnoreCase) || text.TrimStart().StartsWith("[settings]", StringComparison.OrdinalIgnoreCase))
+        {
             return true;
+        }
+
         try
         {
             if (JsonNode.Parse(text, documentOptions: new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) is not JsonObject root)
+            {
                 return false;
+            }
+
             return !root.Has("SchemaVersion") && root.Has("Profiles");
         }
         catch (JsonException)
@@ -73,14 +79,18 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
         var vmPath = root.GetString("VoicemeeterPath");
         config.Integrations.Voicemeeter.Path = string.IsNullOrWhiteSpace(vmPath) ? null : vmPath;
         if (config.Integrations.Voicemeeter.Enabled && !OperatingSystem.IsWindows())
+        {
             report.Add(MigrationNoteKind.Unsupported, null, "Voicemeeter integration only works on Windows; Voicemeeter microphones are kept but inactive.");
+        }
 
         var rootCustomSounds = root.GetBool("UseCustomSounds");
 
         foreach (var node in root.GetList("Profiles"))
         {
             if (node is JsonObject profileObj)
+            {
                 config.Profiles.Add(ImportProfile(profileObj, rootCustomSounds, report));
+            }
         }
 
         var defaultProfile = root.GetString("DefaultProfile");
@@ -92,12 +102,17 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
         {
             config.DefaultProfile = config.Profiles[0].Name;
             if (!string.IsNullOrWhiteSpace(defaultProfile))
+            {
                 report.Add(MigrationNoteKind.Adjusted, null, $"Default profile '{defaultProfile}' didn't exist; using '{config.DefaultProfile}'.");
+            }
         }
 
         CopyAssets(path, report);
         foreach (var note in report.Notes)
+        {
             Log.Info(Source, note.ToString());
+        }
+
         return (config, report);
     }
 
@@ -119,14 +134,18 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
             foreach (var mic in obj.GetList("Microphone"))
             {
                 if (mic is JsonObject micObj)
+                {
                     profile.Microphones.Add(ImportMicrophone(micObj, report, p));
+                }
             }
         }
 
         foreach (var action in obj.GetList("MicrophoneActions"))
         {
             if (action is JsonObject actionObj && ImportAction(actionObj, profile, report, p) is { } converted)
+            {
                 profile.Actions.Add(converted);
+            }
         }
 
         var volumeLock = obj.GetInt("MicrophoneVolumeLock") ?? 0;
@@ -172,19 +191,26 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
 
         var linkedApp = obj.GetString("LinkedApp");
         if (!string.IsNullOrWhiteSpace(linkedApp))
+        {
             profile.LinkedApps.Add(new AppMatcher(linkedApp.Trim()));
+        }
+
         profile.LinkedAppsForegroundOnly = obj.GetBool("ForegroundAppsOnly") ?? true;
 
         foreach (var app in obj.GetList("AutoExitApps"))
         {
             if (TolerantJson.AsString(app) is { Length: > 0 } appName)
+            {
                 profile.AutoExitApps.Add(new AppMatcher(appName.Trim()));
+            }
         }
 
         ImportOverlay(obj.GetObject("OnscreenOverlay"), profile.Overlay, report, p);
 
         if (obj.Has("UpdateWithSystem"))
+        {
             report.Add(MigrationNoteKind.Unsupported, p, "The old 'UpdateWithSystem' option was removed (the state always follows the system now).");
+        }
 
         return profile;
     }
@@ -207,10 +233,14 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
 
         mic.MuteHotkey = ImportHotkey(muteText, report, profile, mic.Device.DisplayName);
         if (mic.Mode == HotkeyMode.Separate)
+        {
             mic.UnmuteHotkey = ImportHotkey(unmuteText, report, profile, mic.Device.DisplayName);
+        }
 
         if (mic.Device.Kind == DeviceKind.Named && !string.IsNullOrEmpty(mic.Device.Name))
+        {
             report.Add(MigrationNoteKind.Info, profile, $"Microphone '{mic.Device.Name}' will be matched by name.");
+        }
 
         return mic;
     }
@@ -219,9 +249,14 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
     {
         name = name?.Trim();
         if (string.IsNullOrEmpty(name) || name.Equals("Default", StringComparison.OrdinalIgnoreCase) || name.Equals("capture", StringComparison.OrdinalIgnoreCase))
+        {
             return DeviceSelector.Default;
+        }
+
         if (name.Equals("All Microphones", StringComparison.OrdinalIgnoreCase))
+        {
             return DeviceSelector.All;
+        }
 
         var vm = VoicemeeterRegex().Match(name);
         if (vm.Success)
@@ -241,9 +276,14 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
     private HotkeyDefinition? ImportHotkey(string text, MigrationReport report, string profile, string mic)
     {
         if (string.IsNullOrWhiteSpace(text))
+        {
             return null;
+        }
+
         if (AhkHotkeyParser.TryParse(text, out var hotkey, out var error, _options.VirtualKeyMapper))
+        {
             return hotkey;
+        }
 
         report.Add(MigrationNoteKind.Warning, profile, $"Hotkey '{text}' for {mic} couldn't be converted ({error}); please record it again.");
         return new HotkeyDefinition { Legacy = text };
@@ -266,7 +306,10 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
                 if (TryDecodeUtf16Base64(encoded, out var script))
                 {
                     if (!OperatingSystem.IsWindows())
+                    {
                         report.Add(MigrationNoteKind.Info, p, "PowerShell actions need PowerShell 7 (pwsh) on this platform.");
+                    }
+
                     return new PowershellActionConfig { Script = script };
                 }
                 report.Add(MigrationNoteKind.Warning, p, "A PowerShell action's script couldn't be decoded; it was kept as-is.");
@@ -293,7 +336,9 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
     private void ImportOverlay(JsonObject? obj, OverlayConfig overlay, MigrationReport report, string p)
     {
         if (obj is null)
+        {
             return;
+        }
 
         overlay.Enabled = obj.GetBool("Enabled") ?? false;
         overlay.ShowWhen = obj.GetInt("ShowOnState") switch
@@ -316,11 +361,16 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
         foreach (var node in obj.GetList("Position"))
         {
             if (node is not JsonObject pos)
+            {
                 continue;
+            }
+
             var x = pos.GetDouble("X") ?? -1;
             var y = pos.GetDouble("Y") ?? -1;
             if (x < 0 || y < 0)
+            {
                 continue;
+            }
 
             var legacyId = pos.GetString("DisplayId");
             if (x < 1 && y < 1)
@@ -344,10 +394,12 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
         var destination = _options.AssetDestinationDirectory;
         var sourceDir = Path.GetDirectoryName(Path.GetFullPath(legacyPath));
         if (destination is null || sourceDir is null || !Directory.Exists(sourceDir))
+        {
             return;
+        }
 
-        Copy(s_soundNames, s_soundExtensions, Path.Combine(destination, "sounds"));
-        Copy(s_iconNames, s_iconExtensions, Path.Combine(destination, "icons"));
+        Copy(SoundNames, SoundExtensions, Path.Combine(destination, "sounds"));
+        Copy(IconNames, IconExtensions, Path.Combine(destination, "icons"));
 
         void Copy(string[] names, string[] extensions, string targetDir)
         {
@@ -357,10 +409,16 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
                 {
                     var source = Path.Combine(sourceDir, name + ext);
                     if (!File.Exists(source))
+                    {
                         continue;
+                    }
+
                     var target = Path.Combine(targetDir, name + ext);
                     if (string.Equals(Path.GetFullPath(source), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase) || File.Exists(target))
+                    {
                         break;
+                    }
+
                     try
                     {
                         Directory.CreateDirectory(targetDir);
@@ -381,12 +439,18 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
     {
         decoded = string.Empty;
         if (string.IsNullOrWhiteSpace(encoded))
+        {
             return true;
+        }
+
         try
         {
             var bytes = Convert.FromBase64String(encoded.Trim());
             if (bytes.Length % 2 != 0)
+            {
                 return false;
+            }
+
             decoded = Encoding.Unicode.GetString(bytes).TrimStart('﻿');
             return true;
         }
@@ -399,10 +463,16 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
     private static string NormalizeColor(string? color, string fallback)
     {
         if (string.IsNullOrWhiteSpace(color))
+        {
             return fallback;
+        }
+
         color = color.Trim();
         if (!color.StartsWith('#'))
+        {
             color = "#" + color;
+        }
+
         return ColorRegex().IsMatch(color) ? color.ToUpperInvariant() : fallback;
     }
 
@@ -422,7 +492,10 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
         {
             var line = raw.Trim();
             if (line.Length == 0 || line.StartsWith(';'))
+            {
                 continue;
+            }
+
             if (line.StartsWith('['))
             {
                 inSettings = line.Equals("[settings]", StringComparison.OrdinalIgnoreCase);
@@ -430,7 +503,9 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
             }
             var eq = line.IndexOf('=');
             if (inSettings && eq > 0)
+            {
                 settings[line[..eq].Trim()] = line[(eq + 1)..].Trim();
+            }
         }
 
         settings["ProfileName"] = "Default";

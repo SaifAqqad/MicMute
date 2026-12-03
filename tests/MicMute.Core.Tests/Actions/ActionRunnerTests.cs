@@ -1,28 +1,29 @@
-using System.Text;
-using MicMute.Core.Actions;
+﻿using MicMute.Core.Actions;
 using MicMute.Core.Config;
 using MicMute.Core.Platform;
+using MicMute.Core.Tests.Fakes;
+using System.Text;
 
 namespace MicMute.Core.Tests.Actions;
 
 public class ActionRunnerTests
 {
-    private static readonly ActionContext s_muted = new("Headset Microphone", "Headset Microphone (Razer)", MicState.Muted, true);
+    private static readonly ActionContext MutedContext = new("Headset Microphone", "Headset Microphone (Razer)", MicState.Muted, true);
 
     [Fact]
     public void SubstitutesV1Variables()
     {
-        var text = s_muted.Substitute("${microphone.name}|${microphone.fullName}|${microphone.state}|${microphone.isMuted}|${microphone.hotkeyTriggered}");
+        var text = MutedContext.Substitute("${microphone.name}|${microphone.fullName}|${microphone.state}|${microphone.isMuted}|${microphone.hotkeyTriggered}");
 
         Assert.Equal("Headset Microphone|Headset Microphone (Razer)|Muted|true|true", text);
-        Assert.Equal("Online", (s_muted with { State = MicState.Online }).StateText);
-        Assert.Equal("false", (s_muted with { HotkeyTriggered = false }).Environment["MICMUTE_HOTKEY_TRIGGERED"]);
+        Assert.Equal("Online", (MutedContext with { State = MicState.Online }).StateText);
+        Assert.Equal("false", (MutedContext with { HotkeyTriggered = false }).Environment["MICMUTE_HOTKEY_TRIGGERED"]);
     }
 
     [Fact]
     public void PowershellUsesEncodedCommandLikeV1()
     {
-        var command = ActionRunner.BuildCommand(new PowershellActionConfig { Script = "Write-Host '${microphone.state}'" }, s_muted)!.Value;
+        var command = ActionRunner.BuildCommand(new PowershellActionConfig { Script = "Write-Host '${microphone.state}'" }, MutedContext)!.Value;
 
         var encoded = command.Args[^1];
         Assert.Equal("-EncodedCommand", command.Args[^2]);
@@ -33,7 +34,7 @@ public class ActionRunnerTests
     [Fact]
     public void ShellScriptsArePassedOnStdin()
     {
-        var command = ActionRunner.BuildCommand(new ShellActionConfig { Shell = "bash", Script = "echo \"${microphone.state}\"" }, s_muted)!.Value;
+        var command = ActionRunner.BuildCommand(new ShellActionConfig { Shell = "bash", Script = "echo \"${microphone.state}\"" }, MutedContext)!.Value;
 
         Assert.Equal("bash", command.File);
         Assert.Equal("echo \"Muted\"", command.StdIn);
@@ -42,19 +43,23 @@ public class ActionRunnerTests
     [Fact]
     public void ProgramArgumentsAreSubstituted()
     {
-        var command = ActionRunner.BuildCommand(new ProgramActionConfig { Program = "/usr/bin/notify-send", Args = "\"MicMute\" '${microphone.name} ${microphone.state}'" }, s_muted)!.Value;
+        var command = ActionRunner.BuildCommand(new ProgramActionConfig { Program = "/usr/bin/notify-send", Args = "\"MicMute\" '${microphone.name} ${microphone.state}'" }, MutedContext)!.Value;
 
         if (OperatingSystem.IsWindows())
+        {
             Assert.Equal("\"MicMute\" 'Headset Microphone Muted'", command.RawArgs);
+        }
         else
+        {
             Assert.Equal(["MicMute", "Headset Microphone Muted"], command.Args);
+        }
     }
 
     [Fact]
     public void EmptyActionsAreSkipped()
     {
-        Assert.Null(ActionRunner.BuildCommand(new ProgramActionConfig(), s_muted));
-        Assert.Null(ActionRunner.BuildCommand(new ShellActionConfig { Script = " " }, s_muted));
+        Assert.Null(ActionRunner.BuildCommand(new ProgramActionConfig(), MutedContext));
+        Assert.Null(ActionRunner.BuildCommand(new ShellActionConfig { Script = " " }, MutedContext));
     }
 
     [Theory]
@@ -73,8 +78,8 @@ public class ActionRunnerTests
         using var runner = new ActionRunner(launcher, _ => null);
         var action = new ShellActionConfig { Shell = "bash", Script = "echo ${microphone.state}" };
 
-        runner.Run([action], s_muted);
-        runner.Run([action], s_muted with { State = MicState.Online });
+        runner.Run([action], MutedContext);
+        runner.Run([action], MutedContext with { State = MicState.Online });
         await launcher.WaitFor(2);
 
         Assert.Equal(["echo Muted", "echo Online"], launcher.Inputs);
@@ -86,51 +91,8 @@ public class ActionRunnerTests
         var openRgb = new FakeLighting("OpenRGB");
         using var runner = new ActionRunner(new RecordingLauncher(), kind => kind == "OpenRGB" ? openRgb : new FakeLighting("AuraSync") { IsAvailable = false });
 
-        runner.Run([new AuraSyncActionConfig { MuteColor = "#FF0000", UnmuteColor = "#00FF00" }], s_muted);
+        runner.Run([new AuraSyncActionConfig { MuteColor = "#FF0000", UnmuteColor = "#00FF00" }], MutedContext);
 
         Assert.Equal(["#FF0000"], openRgb.Colors);
-    }
-
-    private sealed class RecordingLauncher : IProcessLauncher
-    {
-        private readonly SemaphoreSlim _ran = new(0);
-
-        public List<string?> Inputs { get; } = [];
-
-        public async Task<int?> RunAsync(string fileName, IReadOnlyList<string> arguments, string? rawArguments, IReadOnlyDictionary<string, string> environment, string? standardInput, TimeSpan timeout, CancellationToken cancellationToken)
-        {
-            await Task.Delay(Inputs.Count == 0 ? 30 : 0, cancellationToken);
-            lock (Inputs)
-                Inputs.Add(standardInput);
-            _ran.Release();
-            return 0;
-        }
-
-        public async Task WaitFor(int count)
-        {
-            for (var i = 0; i < count; i++)
-                Assert.True(await _ran.WaitAsync(TimeSpan.FromSeconds(5)));
-        }
-    }
-
-    private sealed class FakeLighting(string kind) : ILightingService
-    {
-        public string Kind => kind;
-
-        public bool IsAvailable { get; set; } = true;
-
-        public bool IsPaused { get; set; }
-
-        public List<string> Colors { get; } = [];
-
-        public void SetColor(string hexColor, string? deviceFilter = null) => Colors.Add(hexColor);
-
-        public void Reset()
-        {
-        }
-
-        public void Dispose()
-        {
-        }
     }
 }

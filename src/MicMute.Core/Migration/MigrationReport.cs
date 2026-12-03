@@ -1,4 +1,4 @@
-namespace MicMute.Core.Migration;
+﻿namespace MicMute.Core.Migration;
 
 /// <summary>Summary of a one-time MicMute 1.x → 2 config migration, shown once in the UI.</summary>
 public sealed class MigrationReport

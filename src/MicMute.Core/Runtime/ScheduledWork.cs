@@ -1,4 +1,4 @@
-namespace MicMute.Core.Runtime;
+﻿namespace MicMute.Core.Runtime;
 
 /// <summary>A scheduled or repeating piece of work; disposing it cancels it.</summary>
 internal sealed class ScheduledWork : IDisposable

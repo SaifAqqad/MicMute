@@ -1,4 +1,4 @@
-namespace MicMute.Core.Hotkeys;
+﻿namespace MicMute.Core.Hotkeys;
 
 public enum KeyDisplayStyle
 {

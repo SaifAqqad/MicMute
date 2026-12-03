@@ -1,6 +1,6 @@
+﻿using MicMute.Core.Hotkeys;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using MicMute.Core.Hotkeys;
 
 namespace MicMute.Core.Config;
 
@@ -59,7 +59,9 @@ public sealed class AppConfig
     public void Normalize()
     {
         if (Profiles.Count == 0)
+        {
             Profiles.Add(ProfileConfig.CreateDefault("Default"));
+        }
 
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var profile in Profiles)
@@ -68,12 +70,17 @@ public sealed class AppConfig
             var baseName = profile.Name;
             var suffix = 2;
             while (!seen.Add(profile.Name))
+            {
                 profile.Name = $"{baseName} ({suffix++})";
+            }
+
             profile.Normalize();
         }
 
         if (FindProfile(DefaultProfile) is null)
+        {
             DefaultProfile = Profiles[0].Name;
+        }
 
         SchemaVersion = CurrentSchemaVersion;
     }

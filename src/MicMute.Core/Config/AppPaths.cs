@@ -1,4 +1,4 @@
-namespace MicMute.Core.Config;
+﻿namespace MicMute.Core.Config;
 
 /// <summary>Per-platform locations for config, state, logs, custom assets and the control socket.</summary>
 public sealed class AppPaths
@@ -40,7 +40,9 @@ public sealed class AppPaths
             yield return IconsDirectory;
             yield return ConfigDirectory;
             if (OperatingSystem.IsWindows())
+            {
                 yield return AppContext.BaseDirectory;
+            }
         }
     }
 

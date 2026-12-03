@@ -1,4 +1,4 @@
-namespace MicMute.Core.Hotkeys;
+﻿namespace MicMute.Core.Hotkeys;
 
 /// <summary>A raw key or mouse-button event from a platform input backend.</summary>
 /// <param name="Key">The physical key (side-specific for modifiers).</param>

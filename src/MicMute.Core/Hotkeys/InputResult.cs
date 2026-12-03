@@ -1,4 +1,4 @@
-namespace MicMute.Core.Hotkeys;
+﻿namespace MicMute.Core.Hotkeys;
 
 /// <summary>What the backend must do with the event.</summary>
 /// <param name="Suppress">Block the event from reaching other apps.</param>

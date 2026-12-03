@@ -1,4 +1,4 @@
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 
@@ -20,7 +20,9 @@ public sealed class AllDevicesTarget : IMicrophoneTarget
         _backend.DeviceChanged += OnDeviceChanged;
         _backend.DevicesChanged += OnDevicesChanged;
         foreach (var extra in _extra)
+        {
             extra.Changed += OnExtraChanged;
+        }
     }
 
     public string ShortName => "Microphones";
@@ -38,12 +40,16 @@ public sealed class AllDevicesTarget : IMicrophoneTarget
         foreach (var device in _devices)
         {
             if (_backend.TryGetMute(device.Id, out var muted))
+            {
                 return muted;
+            }
         }
         foreach (var extra in _extra)
         {
             if (extra.GetMuted() is { } muted)
+            {
                 return muted;
+            }
         }
         return null;
     }
@@ -53,9 +59,15 @@ public sealed class AllDevicesTarget : IMicrophoneTarget
         _lastState = muted;
         var anySuccess = false;
         foreach (var device in _devices)
+        {
             anySuccess |= _backend.TrySetMute(device.Id, muted);
+        }
+
         foreach (var extra in _extra)
+        {
             anySuccess |= extra.SetMuted(muted);
+        }
+
         return anySuccess;
     }
 
@@ -64,9 +76,14 @@ public sealed class AllDevicesTarget : IMicrophoneTarget
     public void SetVolume(int volume)
     {
         foreach (var device in _devices)
+        {
             _backend.TrySetVolume(device.Id, volume);
+        }
+
         foreach (var extra in _extra)
+        {
             extra.SetVolume(volume);
+        }
     }
 
     public void Reset() => _devices = [.. _backend.GetCaptureDevices()];
@@ -76,7 +93,9 @@ public sealed class AllDevicesTarget : IMicrophoneTarget
     private void OnDeviceChanged(object? sender, AudioDeviceChangedEventArgs e)
     {
         if (_devices.Any(d => d.Id == e.DeviceId))
+        {
             Changed?.Invoke(e.Muted, e.Volume);
+        }
     }
 
     private void OnExtraChanged(bool muted, int? volume) => Changed?.Invoke(muted, volume);
@@ -87,7 +106,10 @@ public sealed class AllDevicesTarget : IMicrophoneTarget
         _devices = [.. _backend.GetCaptureDevices()];
         // Reapply the current state to new devices (v1: UpdateMicArray).
         foreach (var device in _devices.Where(d => !known.Contains(d.Id)))
+        {
             _backend.TrySetMute(device.Id, _lastState);
+        }
+
         DevicesChanged?.Invoke();
     }
 

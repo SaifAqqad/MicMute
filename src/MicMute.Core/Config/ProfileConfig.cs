@@ -1,6 +1,6 @@
+﻿using MicMute.Core.Hotkeys;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using MicMute.Core.Hotkeys;
 
 namespace MicMute.Core.Config;
 
@@ -51,11 +51,20 @@ public sealed class ProfileConfig
     public void Normalize()
     {
         if (Microphones.Count == 0)
+        {
             Microphones.Add(new MicrophoneConfig());
+        }
+
         if (VolumeLock is <= 0)
+        {
             VolumeLock = null;
+        }
+
         if (VolumeLock > 100)
+        {
             VolumeLock = 100;
+        }
+
         PttDelayMs = Math.Clamp(PttDelayMs, 0, 5000);
         AfkTimeoutMs = Math.Max(0, AfkTimeoutMs);
         Overlay.Size = Math.Clamp(Overlay.Size, 16, 512);

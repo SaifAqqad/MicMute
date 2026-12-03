@@ -1,4 +1,4 @@
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
 
 namespace MicMute.Core.Platform;
@@ -25,11 +25,20 @@ public interface IInputBackend : IDisposable
     string? ExplainUnsupported(HotkeyDefinition hotkey)
     {
         if (hotkey.IsModifierOnly && !Capabilities.HasFlag(InputCapabilities.ModifierOnly))
+        {
             return "Single-modifier hotkeys aren't supported by this hotkey method.";
+        }
+
         if (hotkey.Keys.Any(KeyInfo.IsMouseButton) && !Capabilities.HasFlag(InputCapabilities.MouseButtons))
+        {
             return "Mouse-button hotkeys aren't supported by this hotkey method.";
+        }
+
         if (!hotkey.Passthrough && !Capabilities.HasFlag(InputCapabilities.Suppression) && !Capabilities.HasFlag(InputCapabilities.DesktopBound))
+        {
             return "Blocking hotkeys (passthrough off) need extra access with this hotkey method; it will act as passthrough.";
+        }
+
         return null;
     }
 }

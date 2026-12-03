@@ -1,4 +1,4 @@
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Microphones;
 using MicMute.Core.Platform;
@@ -230,7 +230,9 @@ public class MicrophoneControllerTests
             new("webcam", "Microphone (C920 HD Pro Webcam)", false),
         };
         if (expectedId == "linux-razer")
+        {
             devices = [new("linux-razer", "Razer Barracuda X Mono", false)];
+        }
 
         Assert.Equal(expectedId, DeviceMatcher.Find(devices, DeviceSelector.Named(configured))?.Id);
     }

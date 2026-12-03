@@ -1,4 +1,4 @@
-using System.Collections.Frozen;
+﻿using System.Collections.Frozen;
 
 namespace MicMute.Core.Hotkeys;
 
@@ -10,9 +10,9 @@ public static class KeyMaps
 {
     // ---------------------------------------------------------------- Windows virtual-key codes (US layout)
 
-    private static readonly FrozenDictionary<int, Key> s_windowsVk = BuildWindowsVk();
-    private static readonly FrozenDictionary<Key, int> s_windowsVkReverse =
-        s_windowsVk.GroupBy(p => p.Value).ToFrozenDictionary(g => g.Key, g => g.First().Key);
+    private static readonly FrozenDictionary<int, Key> WindowsVirtualKeys = BuildWindowsVk();
+    private static readonly FrozenDictionary<Key, int> WindowsVirtualKeysReverse =
+        WindowsVirtualKeys.GroupBy(p => p.Value).ToFrozenDictionary(g => g.Key, g => g.First().Key);
 
     private static FrozenDictionary<int, Key> BuildWindowsVk()
     {
@@ -45,26 +45,32 @@ public static class KeyMaps
             [0xDE] = Key.Quote, [0xE2] = Key.IntlBackslash,
         };
         for (var i = 0; i < 26; i++)
+        {
             map[0x41 + i] = Key.KeyA + i;
+        }
+
         for (var i = 0; i < 10; i++)
         {
             map[0x30 + i] = Key.Digit0 + i;
             map[0x60 + i] = Key.Numpad0 + i;
         }
         for (var i = 0; i < 24; i++)
+        {
             map[0x70 + i] = Key.F1 + i;
+        }
+
         return map.ToFrozenDictionary();
     }
 
-    public static Key FromWindowsVirtualKey(int vk) => s_windowsVk.GetValueOrDefault(vk, Key.Unknown);
+    public static Key FromWindowsVirtualKey(int vk) => WindowsVirtualKeys.GetValueOrDefault(vk, Key.Unknown);
 
-    public static int ToWindowsVirtualKey(Key key) => s_windowsVkReverse.GetValueOrDefault(key, 0);
+    public static int ToWindowsVirtualKey(Key key) => WindowsVirtualKeysReverse.GetValueOrDefault(key, 0);
 
     // ---------------------------------------------------------------- Scan codes (set 1, as used by Windows/AHK "SCxxx")
 
-    private static readonly FrozenDictionary<int, Key> s_scanCodes = BuildScanCodes();
-    private static readonly FrozenDictionary<Key, int> s_scanCodesReverse =
-        s_scanCodes.GroupBy(p => p.Value).ToFrozenDictionary(g => g.Key, g => g.First().Key);
+    private static readonly FrozenDictionary<int, Key> ScanCodes = BuildScanCodes();
+    private static readonly FrozenDictionary<Key, int> ScanCodesReverse =
+        ScanCodes.GroupBy(p => p.Value).ToFrozenDictionary(g => g.Key, g => g.First().Key);
 
     private static FrozenDictionary<int, Key> BuildScanCodes()
     {
@@ -115,24 +121,26 @@ public static class KeyMaps
     }
 
     /// <summary>Maps a set-1 scan code (0x100 bit = extended/E0) to a key.</summary>
-    public static Key FromScanCode(int scanCode) => s_scanCodes.GetValueOrDefault(scanCode, Key.Unknown);
+    public static Key FromScanCode(int scanCode) => ScanCodes.GetValueOrDefault(scanCode, Key.Unknown);
 
-    public static int ToScanCode(Key key) => s_scanCodesReverse.GetValueOrDefault(key, 0);
+    public static int ToScanCode(Key key) => ScanCodesReverse.GetValueOrDefault(key, 0);
 
     // ---------------------------------------------------------------- Linux evdev (input-event-codes.h)
 
-    private static readonly FrozenDictionary<int, Key> s_evdev = BuildEvdev();
-    private static readonly FrozenDictionary<Key, int> s_evdevReverse =
-        s_evdev.GroupBy(p => p.Value).ToFrozenDictionary(g => g.Key, g => g.First().Key);
+    private static readonly FrozenDictionary<int, Key> EvdevCodes = BuildEvdev();
+    private static readonly FrozenDictionary<Key, int> EvdevCodesReverse =
+        EvdevCodes.GroupBy(p => p.Value).ToFrozenDictionary(g => g.Key, g => g.First().Key);
 
     private static FrozenDictionary<int, Key> BuildEvdev()
     {
         var map = new Dictionary<int, Key>();
         // KEY_ESC(1) .. KEY_F10(68) share the PC/AT scan code layout.
-        foreach (var (sc, key) in s_scanCodes)
+        foreach (var (sc, key) in ScanCodes)
         {
             if (sc is >= 0x01 and <= 0x58)
+            {
                 map[sc] = key;
+            }
         }
         map[69] = Key.NumLock; // KEY_NUMLOCK (set-1 0x45 is Pause in AHK's notation)
         map[86] = Key.IntlBackslash; // KEY_102ND
@@ -193,9 +201,9 @@ public static class KeyMaps
         return map.ToFrozenDictionary();
     }
 
-    public static Key FromEvdev(int code) => s_evdev.GetValueOrDefault(code, Key.Unknown);
+    public static Key FromEvdev(int code) => EvdevCodes.GetValueOrDefault(code, Key.Unknown);
 
-    public static int ToEvdev(Key key) => s_evdevReverse.GetValueOrDefault(key, 0);
+    public static int ToEvdev(Key key) => EvdevCodesReverse.GetValueOrDefault(key, 0);
 
     /// <summary>X11 keycodes are evdev codes offset by 8 (xkb "evdev" rules).</summary>
     public static Key FromX11KeyCode(int keycode) => FromEvdev(keycode - 8);
@@ -204,7 +212,7 @@ public static class KeyMaps
 
     // ---------------------------------------------------------------- macOS virtual key codes (HIToolbox kVK_*)
 
-    private static readonly FrozenDictionary<int, Key> s_mac = new Dictionary<int, Key>
+    private static readonly FrozenDictionary<int, Key> MacKeyCodes = new Dictionary<int, Key>
     {
         [0x00] = Key.KeyA, [0x01] = Key.KeyS, [0x02] = Key.KeyD, [0x03] = Key.KeyF, [0x04] = Key.KeyH,
         [0x05] = Key.KeyG, [0x06] = Key.KeyZ, [0x07] = Key.KeyX, [0x08] = Key.KeyC, [0x09] = Key.KeyV,
@@ -236,12 +244,12 @@ public static class KeyMaps
         [0x7E] = Key.ArrowUp,
     }.ToFrozenDictionary();
 
-    private static readonly FrozenDictionary<Key, int> s_macReverse =
-        s_mac.GroupBy(p => p.Value).ToFrozenDictionary(g => g.Key, g => g.First().Key);
+    private static readonly FrozenDictionary<Key, int> MacKeyCodesReverse =
+        MacKeyCodes.GroupBy(p => p.Value).ToFrozenDictionary(g => g.Key, g => g.First().Key);
 
-    public static Key FromMacKeyCode(int code) => s_mac.GetValueOrDefault(code, Key.Unknown);
+    public static Key FromMacKeyCode(int code) => MacKeyCodes.GetValueOrDefault(code, Key.Unknown);
 
-    public static int ToMacKeyCode(Key key) => s_macReverse.TryGetValue(key, out var code) ? code : -1;
+    public static int ToMacKeyCode(Key key) => MacKeyCodesReverse.TryGetValue(key, out var code) ? code : -1;
 
     /// <summary>macOS mouse button numbers (CGEventField mouseEventButtonNumber).</summary>
     public static Key FromMacMouseButton(int button) => button switch

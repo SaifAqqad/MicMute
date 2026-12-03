@@ -1,4 +1,4 @@
-using MicMute.Core.Hotkeys;
+﻿using MicMute.Core.Hotkeys;
 
 namespace MicMute.Core.Tests.Hotkeys;
 
@@ -39,7 +39,9 @@ public class KeyMapsTests
         {
             var code = KeyMaps.ToEvdev(key);
             if (code != 0)
+            {
                 Assert.Equal(key, KeyMaps.FromEvdev(code));
+            }
         }
     }
 

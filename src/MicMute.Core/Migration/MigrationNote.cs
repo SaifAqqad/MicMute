@@ -1,4 +1,4 @@
-namespace MicMute.Core.Migration;
+﻿namespace MicMute.Core.Migration;
 
 public sealed record MigrationNote(MigrationNoteKind Kind, string? Profile, string Message)
 {

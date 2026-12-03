@@ -1,4 +1,4 @@
-namespace MicMute.Core.Hotkeys;
+﻿namespace MicMute.Core.Hotkeys;
 
 /// <summary>
 /// Platform-neutral hotkey matcher that reproduces AutoHotkey v1 semantics used by MicMute 1.x:
@@ -39,7 +39,9 @@ public sealed class HotkeyEngine
         get
         {
             lock (_lock)
+            {
                 return _groups.Values.OrderBy(g => g.Order).Select(g => g.Definition).ToList();
+            }
         }
     }
 
@@ -53,7 +55,10 @@ public sealed class HotkeyEngine
         lock (_lock)
         {
             if (_paused || !_groups.TryGetValue(definition, out var group))
+            {
                 return;
+            }
+
             Fire(group, kind, timestampMs, ref callbacks);
         }
         Run(callbacks);
@@ -67,7 +72,9 @@ public sealed class HotkeyEngine
         get
         {
             lock (_lock)
+            {
                 return _paused;
+            }
         }
         set
         {
@@ -75,10 +82,15 @@ public sealed class HotkeyEngine
             lock (_lock)
             {
                 if (_paused == value)
+                {
                     return;
+                }
+
                 _paused = value;
                 if (value)
+                {
                     callbacks = ReleaseActiveLocked(0);
+                }
             }
             Run(callbacks);
         }
@@ -89,7 +101,9 @@ public sealed class HotkeyEngine
         get
         {
             lock (_lock)
+            {
                 return _groups.Values.Sum(g => g.Bindings.Count);
+            }
         }
     }
 
@@ -99,7 +113,9 @@ public sealed class HotkeyEngine
         get
         {
             lock (_lock)
+            {
                 return [.. _down];
+            }
         }
     }
 
@@ -108,7 +124,9 @@ public sealed class HotkeyEngine
     {
         ArgumentNullException.ThrowIfNull(definition);
         if (definition.IsEmpty)
+        {
             throw new ArgumentException("Hotkey has no keys.", nameof(definition));
+        }
 
         var binding = new HotkeyRegistration(this, callback);
         lock (_lock)
@@ -129,7 +147,9 @@ public sealed class HotkeyEngine
     public int CountRegistrations(HotkeyDefinition definition)
     {
         lock (_lock)
+        {
             return _groups.TryGetValue(definition, out var group) ? group.Bindings.Count : 0;
+        }
     }
 
     internal void Unregister(HotkeyRegistration binding)
@@ -138,14 +158,22 @@ public sealed class HotkeyEngine
         {
             var group = binding.Group;
             if (group is null || !group.Bindings.Remove(binding))
+            {
                 return;
+            }
+
             if (group.Bindings.Count == 0)
             {
                 _groups.Remove(group.Definition);
                 foreach (var key in _active.Where(p => p.Value == group).Select(p => p.Key).ToList())
+                {
                     _active.Remove(key);
+                }
+
                 if (_armed?.Group == group)
+                {
                     _armed = null;
+                }
             }
         }
         RegistrationsChanged?.Invoke();
@@ -170,11 +198,15 @@ public sealed class HotkeyEngine
     public InputResult Process(in InputEvent e)
     {
         if (e.IsInjected || e.Key == Key.Unknown)
+        {
             return InputResult.Pass;
+        }
 
         RawInput?.Invoke(e);
         if (Recording)
+        {
             return new InputResult(Suppress: !KeyInfo.IsMouseButton(e.Key) || e.Key is Key.MouseX1 or Key.MouseX2);
+        }
 
         List<Action>? callbacks = null;
         InputResult result;
@@ -191,10 +223,16 @@ public sealed class HotkeyEngine
     private InputResult ProcessWheel(in InputEvent e, ref List<Action>? callbacks)
     {
         if (_paused)
+        {
             return InputResult.Pass;
+        }
+
         var group = FindBest(e.Key, forPrefix: false);
         if (group is null)
+        {
             return InputResult.Pass;
+        }
+
         Fire(group, HotkeyEventKind.Pressed, e.TimestampMs, ref callbacks);
         Fire(group, HotkeyEventKind.Released, e.TimestampMs, ref callbacks);
         return Suppressing(group);
@@ -205,16 +243,22 @@ public sealed class HotkeyEngine
         var key = e.Key;
 
         if (e.IsRepeat || _down.Contains(key))
+        {
             return new InputResult(_suppressed.Contains(key));
+        }
 
         _down.Add(key);
 
         // Any other key interrupts an armed "fire on release if pressed alone" hotkey.
         if (_armed is { } armed && armed.Key != key)
+        {
             armed.Interrupted = true;
+        }
 
         if (_paused)
+        {
             return InputResult.Pass;
+        }
 
         var group = FindBest(key, forPrefix: false);
         var isPrefix = IsUsedAsPrefix(key);
@@ -222,7 +266,9 @@ public sealed class HotkeyEngine
         if (group is not null)
         {
             if (group.Definition.PrefixKey is { } prefix)
+            {
                 _prefixesUsed.Add(PhysicalHeld(prefix) ?? prefix);
+            }
 
             var releaseOnly = group.Definition.EffectiveTrigger == HotkeyTrigger.Release
                 || (isPrefix && !group.Definition.Combo); // a prefix key's own hotkey fires on release
@@ -231,14 +277,18 @@ public sealed class HotkeyEngine
                 _armed = new ArmedHotkey(group, key, requireAlone: group.Definition.IsModifierOnly || isPrefix);
                 // Neutral modifier-only hotkeys keep the modifier working (Shift+A still types "A").
                 if (group.Definition.IsModifierOnly && group.Definition.EffectiveTrigger == HotkeyTrigger.Release)
+                {
                     return InputResult.Pass;
+                }
             }
             else
             {
                 _active[key] = group;
                 Fire(group, HotkeyEventKind.Pressed, e.TimestampMs, ref callbacks);
                 if (!group.Definition.Passthrough && (IsHeldFamily(ModifierFamily.Alt) || IsHeldFamily(ModifierFamily.Meta)))
+                {
                     _maskPending = true;
+                }
             }
 
             if (!group.Definition.Passthrough)
@@ -257,7 +307,10 @@ public sealed class HotkeyEngine
         }
 
         if (!KeyInfo.IsModifier(key))
+        {
             _maskPending = false; // a real key went through; Alt/Win release won't open menus
+        }
+
         return InputResult.Pass;
     }
 
@@ -278,18 +331,24 @@ public sealed class HotkeyEngine
                 Fire(armed.Group, HotkeyEventKind.Pressed, e.TimestampMs, ref callbacks);
                 Fire(armed.Group, HotkeyEventKind.Released, e.TimestampMs, ref callbacks);
                 if (!armed.Group.Definition.Passthrough && KeyInfo.FamilyOf(key) is ModifierFamily.Alt or ModifierFamily.Meta)
+                {
                     mask = !suppress; // the down went through; mask the release
+                }
             }
         }
 
         if (_active.Remove(key, out var group))
+        {
             Fire(group, HotkeyEventKind.Released, e.TimestampMs, ref callbacks);
+        }
 
         if (!suppress && _maskPending && KeyInfo.FamilyOf(key) is ModifierFamily.Alt or ModifierFamily.Meta)
         {
             mask = true;
             if (!IsHeldFamily(ModifierFamily.Alt) && !IsHeldFamily(ModifierFamily.Meta))
+            {
                 _maskPending = false;
+            }
         }
 
         return new InputResult(suppress, mask);
@@ -303,11 +362,19 @@ public sealed class HotkeyEngine
         {
             var def = group.Definition;
             if (!KeyInfo.Satisfies(key, def.TriggerKey))
+            {
                 continue;
+            }
+
             if (def.PrefixKey is { } prefix && PhysicalHeld(prefix) is null)
+            {
                 continue;
+            }
+
             if (!ModifiersMatch(def, key))
+            {
                 continue;
+            }
 
             // Combos need their prefix held, so they're the most specific; then exact (non-wildcard)
             // matches; then more required modifiers.
@@ -338,19 +405,28 @@ public sealed class HotkeyEngine
                 }
             }
             if (!satisfied)
+            {
                 return false;
+            }
         }
 
         // Custom combinations behave as if they had the wildcard (AHK).
         if (def.Wildcard || def.Combo)
+        {
             return true;
+        }
 
         foreach (var held in _down)
         {
             if (held == trigger || held == prefix || !KeyInfo.IsModifier(held))
+            {
                 continue;
+            }
+
             if (!required.Any(r => KeyInfo.Satisfies(held, r)))
+            {
                 return false;
+            }
         }
         return true;
     }
@@ -360,7 +436,9 @@ public sealed class HotkeyEngine
         foreach (var held in _down)
         {
             if (KeyInfo.Satisfies(held, definitionKey))
+            {
                 return held;
+            }
         }
         return null;
     }
@@ -390,7 +468,10 @@ public sealed class HotkeyEngine
     {
         List<Action>? callbacks = null;
         foreach (var group in _active.Values.Distinct())
+        {
             Fire(group, HotkeyEventKind.Released, timestamp, ref callbacks);
+        }
+
         _active.Clear();
         _armed = null;
         return callbacks ?? [];
@@ -399,8 +480,13 @@ public sealed class HotkeyEngine
     private void Run(List<Action>? callbacks)
     {
         if (callbacks is null || callbacks.Count == 0)
+        {
             return;
+        }
+
         foreach (var callback in callbacks)
+        {
             _dispatch(callback);
+        }
     }
 }

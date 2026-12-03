@@ -1,6 +1,6 @@
-using System.Diagnostics;
-using MicMute.Core.Commands;
+﻿using MicMute.Core.Commands;
 using MicMute.Core.Config;
+using System.Diagnostics;
 
 namespace MicMute.Core.Ipc;
 
@@ -17,7 +17,10 @@ public static class CliClient
             if (noStart || startInstance is null)
             {
                 if (request.Verb == "status" && !request.Has("json"))
+                {
                     Console.Error.WriteLine("MicMute isn't running.");
+                }
+
                 return NotRunning;
             }
 
@@ -49,9 +52,15 @@ public static class CliClient
                 await foreach (var response in ControlChannel.SendAsync(stream!, request, cts.Token))
                 {
                     if (!string.IsNullOrEmpty(response.Output))
+                    {
                         Console.Out.WriteLine(response.Output);
+                    }
+
                     if (!string.IsNullOrEmpty(response.Error))
+                    {
                         Console.Error.WriteLine(response.Error);
+                    }
+
                     exit = response.ExitCode;
                 }
             });

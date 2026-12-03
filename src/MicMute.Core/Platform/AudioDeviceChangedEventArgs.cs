@@ -1,4 +1,4 @@
-namespace MicMute.Core.Platform;
+﻿namespace MicMute.Core.Platform;
 
 public sealed class AudioDeviceChangedEventArgs(string deviceId, bool muted, int? volume) : EventArgs
 {

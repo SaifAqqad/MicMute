@@ -1,4 +1,4 @@
-namespace MicMute.Core.Migration;
+﻿namespace MicMute.Core.Migration;
 
 public enum MigrationNoteKind
 {

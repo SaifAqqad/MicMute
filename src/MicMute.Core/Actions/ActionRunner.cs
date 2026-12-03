@@ -1,7 +1,7 @@
-using System.Text;
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
+using System.Text;
 
 namespace MicMute.Core.Actions;
 
@@ -12,7 +12,7 @@ namespace MicMute.Core.Actions;
 public sealed class ActionRunner : IDisposable
 {
     private const string Source = "Actions";
-    private static readonly TimeSpan s_timeout = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(30);
 
     private readonly IProcessLauncher _processes;
     private readonly Func<string, ILightingService?> _lighting;
@@ -31,7 +31,9 @@ public sealed class ActionRunner : IDisposable
         foreach (var action in actions)
         {
             if (!action.Enabled)
+            {
                 continue;
+            }
 
             // Lighting is latest-wins inside the service, so it doesn't need a queue.
             if (action is AuraSyncActionConfig or OpenRgbActionConfig)
@@ -61,11 +63,17 @@ public sealed class ActionRunner : IDisposable
                     return;
                 }
                 if (!service.IsPaused)
+                {
                     service.SetColor(context.IsMuted ? aura.MuteColor : aura.UnmuteColor);
+                }
+
                 break;
             case OpenRgbActionConfig openRgb:
                 if (_lighting("OpenRGB") is { IsAvailable: true, IsPaused: false } rgb)
+                {
                     rgb.SetColor(context.IsMuted ? openRgb.MuteColor : openRgb.UnmuteColor, openRgb.DeviceFilter);
+                }
+
                 break;
         }
     }
@@ -76,12 +84,17 @@ public sealed class ActionRunner : IDisposable
         {
             var command = BuildCommand(action, context);
             if (command is null)
+            {
                 return;
+            }
+
             var (file, args, raw, stdin) = command.Value;
             Log.Debug(Source, $"Running {action.Type} action: {Path.GetFileName(file)}");
-            var exit = await _processes.RunAsync(file, args, raw, context.Environment, stdin, s_timeout, _cts.Token).ConfigureAwait(false);
+            var exit = await _processes.RunAsync(file, args, raw, context.Environment, stdin, DefaultTimeout, _cts.Token).ConfigureAwait(false);
             if (exit is not null and not 0)
+            {
                 Log.Warn(Source, $"{action.Type} action exited with code {exit}");
+            }
         }
         catch (OperationCanceledException)
         {
@@ -100,9 +113,15 @@ public sealed class ActionRunner : IDisposable
             case ProgramActionConfig program when !string.IsNullOrWhiteSpace(program.Program):
                 var argsText = context.Substitute(program.Args ?? string.Empty);
                 if (OperatingSystem.IsWindows())
+                {
                     return (program.Program, [], argsText, null); // CreateProcess command line, exactly like v1's Run
+                }
+
                 if (OperatingSystem.IsMacOS() && program.Program.EndsWith(".app", StringComparison.OrdinalIgnoreCase))
+                {
                     return ("/usr/bin/open", ["-a", program.Program, "--args", .. CommandLine.Split(argsText)], null, null);
+                }
+
                 return (program.Program, CommandLine.Split(argsText), null, null);
 
             case PowershellActionConfig ps when !string.IsNullOrWhiteSpace(ps.Script):
@@ -115,7 +134,9 @@ public sealed class ActionRunner : IDisposable
                 var body = context.Substitute(shell.Script);
                 var name = string.IsNullOrWhiteSpace(shell.Shell) ? (OperatingSystem.IsWindows() ? "cmd" : "sh") : shell.Shell.Trim();
                 if (name.Equals("cmd", StringComparison.OrdinalIgnoreCase))
+                {
                     return ("cmd.exe", [], "/d /q /c " + body.ReplaceLineEndings(" & "), null);
+                }
                 // Pass the script on stdin so quoting never matters.
                 return (name, [], null, body);
 
@@ -127,7 +148,10 @@ public sealed class ActionRunner : IDisposable
     private static string ResolvePowershell(PowershellEdition edition)
     {
         if (OperatingSystem.IsWindows() && edition != PowershellEdition.Pwsh)
+        {
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "WindowsPowerShell", "v1.0", "powershell.exe");
+        }
+
         return "pwsh";
     }
 

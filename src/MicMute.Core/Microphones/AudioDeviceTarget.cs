@@ -1,4 +1,4 @@
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 
@@ -42,24 +42,37 @@ public sealed class AudioDeviceTarget : IMicrophoneTarget
         _deviceId = device?.Id;
         _name = device?.Name ?? _selector.Name ?? "Microphone";
         if (device is null)
+        {
             Log.Warn(Source, $"Microphone '{_selector.DisplayName}' not found");
+        }
     }
 
     public bool? GetMuted()
     {
         if (_selector.Kind == DeviceKind.Default)
+        {
             Resolve();
+        }
+
         return _deviceId is not null && _backend.TryGetMute(_deviceId, out var muted) ? muted : null;
     }
 
     public bool SetMuted(bool muted)
     {
         if (_selector.Kind == DeviceKind.Default || _deviceId is null)
+        {
             Resolve();
+        }
+
         if (_deviceId is null)
+        {
             return false;
+        }
+
         if (_backend.TrySetMute(_deviceId, muted))
+        {
             return true;
+        }
 
         // The cached ID may be stale (device re-plugged); resolve and retry once (v1 behavior).
         Resolve();
@@ -71,7 +84,9 @@ public sealed class AudioDeviceTarget : IMicrophoneTarget
     public void SetVolume(int volume)
     {
         if (_deviceId is not null)
+        {
             _backend.TrySetVolume(_deviceId, volume);
+        }
     }
 
     public void Reset() => Resolve();
@@ -81,7 +96,9 @@ public sealed class AudioDeviceTarget : IMicrophoneTarget
     private void OnDeviceChanged(object? sender, AudioDeviceChangedEventArgs e)
     {
         if (e.DeviceId == _deviceId)
+        {
             Changed?.Invoke(e.Muted, e.Volume);
+        }
     }
 
     private void OnDevicesChanged(object? sender, EventArgs e)
@@ -89,7 +106,10 @@ public sealed class AudioDeviceTarget : IMicrophoneTarget
         var previous = _deviceId;
         Resolve();
         if (previous != _deviceId)
+        {
             Log.Info(Source, $"'{_selector.DisplayName}' now resolves to '{_name}'");
+        }
+
         DevicesChanged?.Invoke();
     }
 

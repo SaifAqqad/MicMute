@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 using System.Globalization;
 
 namespace MicMute.Core.Diagnostics;
@@ -10,16 +10,16 @@ namespace MicMute.Core.Diagnostics;
 public static class Log
 {
     private const int Capacity = 5000;
-    private static readonly ConcurrentQueue<LogEntry> s_buffer = new();
-    private static readonly Lock s_sinkLock = new();
-    private static readonly List<Action<LogEntry>> s_sinks = [];
-    private static StreamWriter? s_file;
+    private static readonly ConcurrentQueue<LogEntry> RecentEntries = new();
+    private static readonly Lock SinkLock = new();
+    private static readonly List<Action<LogEntry>> Sinks = [];
+    private static StreamWriter? FileWriter;
 
     public static LogLevel MinimumLevel { get; set; } = LogLevel.Info;
 
     public static event Action<LogEntry>? EntryAdded;
 
-    public static IReadOnlyCollection<LogEntry> Entries => s_buffer;
+    public static IReadOnlyCollection<LogEntry> Entries => RecentEntries;
 
     public static void Debug(string source, string message) => Write(LogLevel.Debug, source, message);
 
@@ -33,17 +33,19 @@ public static class Log
     public static void Write(LogLevel level, string source, string message)
     {
         if (level < MinimumLevel)
+        {
             return;
+        }
 
         var entry = new LogEntry(DateTimeOffset.Now, level, source, message);
-        s_buffer.Enqueue(entry);
-        while (s_buffer.Count > Capacity && s_buffer.TryDequeue(out _))
+        RecentEntries.Enqueue(entry);
+        while (RecentEntries.Count > Capacity && RecentEntries.TryDequeue(out _))
         {
         }
 
-        lock (s_sinkLock)
+        lock (SinkLock)
         {
-            foreach (var sink in s_sinks)
+            foreach (var sink in Sinks)
             {
                 try
                 {
@@ -61,8 +63,10 @@ public static class Log
 
     public static void AddSink(Action<LogEntry> sink)
     {
-        lock (s_sinkLock)
-            s_sinks.Add(sink);
+        lock (SinkLock)
+        {
+            Sinks.Add(sink);
+        }
     }
 
     public static void AddConsoleSink() => AddSink(entry => Console.Error.WriteLine(entry.ToString()));
@@ -74,19 +78,23 @@ public static class Log
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
             if (rotate && File.Exists(path) && new FileInfo(path).Length > 2 * 1024 * 1024)
+            {
                 File.Move(path, Path.ChangeExtension(path, ".1.log"), overwrite: true);
+            }
 
             var stream = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
             var writer = new StreamWriter(stream) { AutoFlush = true };
-            lock (s_sinkLock)
+            lock (SinkLock)
             {
-                s_file?.Dispose();
-                s_file = writer;
+                FileWriter?.Dispose();
+                FileWriter = writer;
             }
             AddSink(entry =>
             {
                 lock (writer)
+                {
                     writer.WriteLine(entry.ToString());
+                }
             });
         }
         catch (Exception ex)
@@ -98,7 +106,7 @@ public static class Log
     /// <summary>Log text for copying/sharing, with the user name masked (as v1 did).</summary>
     public static string ExportText(bool maskUserName = true)
     {
-        var text = string.Join(Environment.NewLine, s_buffer.Select(e => e.ToString()));
+        var text = string.Join(Environment.NewLine, RecentEntries.Select(e => e.ToString()));
         var user = Environment.UserName;
         return maskUserName && user.Length > 1 ? text.Replace(user, "***", StringComparison.OrdinalIgnoreCase) : text;
     }

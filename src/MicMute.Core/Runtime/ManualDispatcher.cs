@@ -1,6 +1,6 @@
+﻿using MicMute.Core.Diagnostics;
 using System.Diagnostics;
 using System.Threading.Channels;
-using MicMute.Core.Diagnostics;
 
 namespace MicMute.Core.Runtime;
 
@@ -37,11 +37,17 @@ public sealed class ManualDispatcher : IDispatcher
         {
             var next = _timers.Where(t => !t.Handle.Cancelled && t.Due <= target).OrderBy(t => t.Due).FirstOrDefault();
             if (next.Action is null)
+            {
                 break;
+            }
+
             _timers.Remove(next);
             NowMs = next.Due;
             if (next.Interval > 0)
+            {
                 _timers.Add((next.Due + next.Interval, next.Interval, next.Action, next.Handle));
+            }
+
             next.Action();
         }
         _timers.RemoveAll(t => t.Handle.Cancelled);
