@@ -80,6 +80,9 @@ public sealed partial class MicMuteService
         _ => _platform.Theme?.IsDark ?? true,
     };
 
+    /// <summary>How long the activity indicator stays on after the level drops.</summary>
+    private const int ActivityHoldMs = 350;
+
     /// <summary>Custom sounds: mute|unmute|ptt_on|ptt_off.{wav,mp3,ogg,flac} in the config/exe folders (v1).</summary>
     public Func<SoundKind, string?> FindCustomSound { get; set; } = _ => null;
 
@@ -110,11 +113,22 @@ public sealed partial class MicMuteService
         }
 
         var threshold = profile.Overlay.ActivityIndicator.Threshold;
+        long lastActiveMs = 0;
         _meter.LevelChanged += level =>
         {
             // v1: active when above the threshold or when the level jumps by 3+ (speech onset).
+            var now = Environment.TickCount64;
             var active = level >= threshold || Math.Abs(level - _lastLevel) >= 3;
             _lastLevel = level;
+            if (active)
+            {
+                lastActiveMs = now;
+            }
+            else if (now - lastActiveMs < ActivityHoldMs)
+            {
+                active = true; // speech has short gaps; turning off at once makes the indicator flicker
+            }
+
             if (active != _activity)
             {
                 _dispatcher.Post(() =>

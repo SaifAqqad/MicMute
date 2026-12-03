@@ -47,6 +47,13 @@ const SHELL_IFACE = `
 
 const MUTED_ICON = 'microphone-sensitivity-muted-symbolic';
 const ONLINE_ICON = 'audio-input-microphone-symbolic';
+const MUTED_COLOR = '#e5484d';
+
+// MicMute's own microphone icons (the ones its window and tray use), shipped with the extension.
+let iconDir = null;
+const micIcon = muted => iconDir
+    ? Gio.FileIcon.new(iconDir.get_child(muted ? 'micmute-mic-off-symbolic.svg' : 'micmute-mic-symbolic.svg'))
+    : Gio.ThemedIcon.new(muted ? MUTED_ICON : ONLINE_ICON);
 
 class Overlay {
     constructor(onMoved) {
@@ -58,8 +65,9 @@ class Overlay {
             visible: false,
         });
         this._icon = new St.Icon({x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER});
-        this._dot = new St.Widget({style_class: 'micmute-overlay-activity', visible: false,
+        this._dot = new St.Widget({style_class: 'micmute-overlay-activity', opacity: 0,
             x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.START});
+        this._key = null;
         this._actor.add_child(this._icon);
         this._actor.add_child(this._dot);
         Main.layoutManager.addTopChrome(this._actor, {trackFullscreen: false});
@@ -92,28 +100,38 @@ class Overlay {
     update(state, active, size, light, x, y, locked, muteIcon, unmuteIcon) {
         if (state === 'hidden') {
             this._actor.visible = false;
+            this._key = null;
             return;
         }
         this._locked = locked;
         const muted = state === 'muted';
-        const custom = muted ? muteIcon : unmuteIcon;
-        this._icon.gicon = custom
-            ? Gio.FileIcon.new(Gio.File.new_for_path(custom))
-            : Gio.ThemedIcon.new(muted ? MUTED_ICON : ONLINE_ICON);
-        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
-        const padding = 5 * scale;
-        const total = size * scale + 2 * padding;
-        this._icon.icon_size = size;
-        this._actor.set_size(total, total);
-        this._actor.style = [
-            `border-radius: ${6 * scale}px`,
-            `background-color: ${locked ? 'transparent' : (light ? 'rgba(243,243,243,0.94)' : 'rgba(35,35,35,0.94)')}`,
-            `color: ${muted ? '#ff5b5b' : (light ? '#202020' : '#ffffff')}`,
-        ].join(';');
-        const dot = Math.round(total / 6);
-        this._dot.set_size(dot, dot);
-        this._dot.style = `border-radius: ${dot}px; background-color: #22c55e; margin: ${padding}px;`;
-        this._dot.visible = active && !muted;
+
+        // Activity updates arrive many times a second: only touch the icon and layout when they
+        // change, or the icon reloads and the dot flickers.
+        const key = [state, size, light, locked, muteIcon, unmuteIcon].join('|');
+        if (key !== this._key) {
+            this._key = key;
+            const custom = muted ? muteIcon : unmuteIcon;
+            this._icon.gicon = custom ? Gio.FileIcon.new(Gio.File.new_for_path(custom)) : micIcon(muted);
+            const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+            const padding = Math.round(Math.max(4, size / 6)) * scale;
+            const total = size * scale + 2 * padding;
+            this._icon.icon_size = size;
+            this._actor.set_size(total, total);
+            this._actor.style = [
+                `border-radius: ${Math.round(total / 4)}px`,
+                `background-color: ${locked ? 'transparent' : (light ? 'rgba(246,246,249,0.95)' : 'rgba(28,28,31,0.92)')}`,
+                `color: ${muted ? MUTED_COLOR : (light ? '#18181b' : '#ffffff')}`,
+            ].join(';');
+            const dot = Math.max(6, Math.round(total / 5));
+            this._dot.set_size(dot, dot);
+            this._dot.margin_top = this._dot.margin_right = Math.round(padding / 2);
+            this._dot.style = `border-radius: ${dot / 2}px; background-color: #30a46c; border: ${scale}px solid rgba(0,0,0,0.35);`;
+        }
+
+        const showDot = active && !muted;
+        this._dot.remove_all_transitions();
+        this._dot.ease({opacity: showDot ? 255 : 0, duration: showDot ? 80 : 250, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
         this._actor.reactive = !locked;
         const monitor = Main.layoutManager.primaryMonitor;
         if (!this._dragging)
@@ -130,7 +148,7 @@ class Overlay {
 class Indicator {
     constructor(extension) {
         this._button = new PanelMenu.Button(0.5, 'MicMute', false);
-        this._icon = new St.Icon({icon_name: ONLINE_ICON, style_class: 'system-status-icon'});
+        this._icon = new St.Icon({gicon: micIcon(false), style_class: 'system-status-icon'});
         this._button.add_child(this._icon);
         const call = (...args) => extension.callApp('Execute', new GLib.Variant('(as)', [args]));
         this._button.menu.addAction('Toggle microphone', () => call('toggle'));
@@ -142,7 +160,7 @@ class Indicator {
     }
 
     setState(state) {
-        this._icon.icon_name = state === 'muted' ? MUTED_ICON : ONLINE_ICON;
+        this._icon.gicon = micIcon(state === 'muted');
     }
 
     destroy() {
@@ -152,6 +170,7 @@ class Indicator {
 
 export default class MicMuteExtension extends Extension {
     enable() {
+        iconDir = this.dir.get_child('icons');
         this._overlay = new Overlay((x, y) => this._dbus?.emit_signal('OverlayMoved', new GLib.Variant('(dd)', [x, y])));
         this._dbus = Gio.DBusExportedObject.wrapJSObject(SHELL_IFACE, this);
         this._dbus.export(Gio.DBus.session, SHELL_PATH);
@@ -203,12 +222,16 @@ export default class MicMuteExtension extends Extension {
         this._dbus?.unexport();
         this._dbus = null;
         Gio.bus_unown_name(this._nameId);
+        iconDir = null;
     }
 
     // ---- D-Bus methods (called by the MicMute app)
 
     ShowOsd(icon, text) {
-        const gicon = Gio.ThemedIcon.new(icon || ONLINE_ICON);
+        // The app names the theme's microphone icons; show MicMute's own instead.
+        const gicon = icon === MUTED_ICON || icon === ONLINE_ICON || !icon
+            ? micIcon(icon === MUTED_ICON)
+            : Gio.ThemedIcon.new(icon);
         Main.osdWindowManager.showAll
             ? Main.osdWindowManager.showAll(gicon, text, null, null)
             : Main.osdWindowManager.show(-1, gicon, text, null, null);
