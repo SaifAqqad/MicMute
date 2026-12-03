@@ -1,0 +1,8 @@
+{
+  "uuid": "micmute@saifaqqad.github.io",
+  "name": "MicMute",
+  "description": "Companion for the MicMute app: native microphone OSD, an always-on-top mute overlay, a panel indicator, and app-focus reporting for linked profiles on GNOME Wayland.",
+  "url": "https://github.com/SaifAqqad/MicMute",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "version-name": "2.0.0"
+}

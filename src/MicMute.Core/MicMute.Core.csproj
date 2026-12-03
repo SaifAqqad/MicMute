@@ -2,4 +2,7 @@
   <PropertyGroup>
     <RootNamespace>MicMute.Core</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/**" LogicalName="MicMute.%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

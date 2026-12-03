@@ -90,12 +90,14 @@ internal static class Bus
         }
     }
 
+#pragma warning disable CS0618 // the callback overload is the simplest fit for fire-and-forget signal handlers
     public static ValueTask<IDisposable> WatchSignalAsync(string? sender, string path, string @interface, string member, Action<Message> handler) =>
         Session.AddMatchAsync(
             new MatchRule { Type = MessageType.Signal, Sender = sender, Path = path, Interface = @interface, Member = member },
             static (message, state) => { ((Action<Message>)state!)(message); return true; },
             static (Exception? ex, bool _, object? _, object? _) => { },
             handler, null, emitOnCapturedContext: false, ObserverFlags.None);
+#pragma warning restore CS0618
 
     /// <summary>Writes an a{sv} dictionary.</summary>
     public static void WriteOptions(ref MessageWriter writer, params (string Key, VariantValue Value)[] entries)
