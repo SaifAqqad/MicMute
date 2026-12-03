@@ -15,6 +15,7 @@ public partial class SettingsWindow : Window
 {
     private SettingsViewModel? _model;
     private CancellationTokenSource? _pageAnimation;
+    private bool _pageAnimationQueued;
 
     public SettingsWindow()
     {
@@ -44,14 +45,20 @@ public partial class SettingsWindow : Window
     {
         if (e.PropertyName is nameof(SettingsViewModel.Page) or nameof(SettingsViewModel.SelectedProfile))
         {
-            // After the bindings have shown the new page.
-            Dispatcher.UIThread.Post(AnimatePageIn, DispatcherPriority.Loaded);
+            // Clicking a profile changes both properties: animate once, after the bindings have
+            // shown the new page. Restarting mid-way is what makes motion look jumpy.
+            if (!_pageAnimationQueued)
+            {
+                _pageAnimationQueued = true;
+                Dispatcher.UIThread.Post(AnimatePageIn, DispatcherPriority.Loaded);
+            }
         }
     }
 
     /// <summary>Scrolls back to the top and slides the newly shown page in.</summary>
     private void AnimatePageIn()
     {
+        _pageAnimationQueued = false;
         Visual? page = _model?.Page switch
         {
             SettingsPage.General => GeneralPage,
@@ -67,7 +74,7 @@ public partial class SettingsWindow : Window
         ContentScroller.Offset = default;
         _pageAnimation?.Cancel();
         _pageAnimation = new CancellationTokenSource();
-        _ = Motion.EnterAsync(page, _pageAnimation.Token);
+        _ = Motion.PageInAsync(page, _pageAnimation.Token);
     }
 
     /// <summary>

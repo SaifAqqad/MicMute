@@ -6,40 +6,40 @@ using Avalonia.Styling;
 
 namespace MicMute.App.Animations;
 
-/// <summary>The settings window's shared motion: content fades in while rising a few pixels.</summary>
+/// <summary>
+/// The settings window's motion. Kept short and small on purpose: content fades in and drifts a
+/// few pixels at most, so switching pages feels smooth rather than busy.
+/// </summary>
 internal static class Motion
 {
-    public static readonly TimeSpan EnterDuration = TimeSpan.FromMilliseconds(240);
+    /// <summary>A page: fades in while settling 4 px.</summary>
+    private static readonly Animation Page = Create(TimeSpan.FromMilliseconds(180), 4);
 
-    private static readonly Animation Enter = new()
+    /// <summary>A tab inside a page: fades in only.</summary>
+    private static readonly Animation Tab = Create(TimeSpan.FromMilliseconds(140), 0);
+
+    public static Task PageInAsync(Visual visual, CancellationToken cancellationToken = default) =>
+        Page.RunAsync(visual, cancellationToken);
+
+    public static Task TabInAsync(Visual visual, CancellationToken cancellationToken = default) =>
+        Tab.RunAsync(visual, cancellationToken);
+
+    private static Animation Create(TimeSpan duration, double rise)
     {
-        Duration = EnterDuration,
-        Easing = new CubicEaseOut(),
-        FillMode = FillMode.Forward,
-        Children =
+        var from = new KeyFrame { Cue = new Cue(0), Setters = { new Setter(Visual.OpacityProperty, 0d) } };
+        var to = new KeyFrame { Cue = new Cue(1), Setters = { new Setter(Visual.OpacityProperty, 1d) } };
+        if (rise > 0)
         {
-            new KeyFrame
-            {
-                Cue = new Cue(0),
-                Setters =
-                {
-                    new Setter(Visual.OpacityProperty, 0d),
-                    new Setter(TranslateTransform.YProperty, 12d),
-                },
-            },
-            new KeyFrame
-            {
-                Cue = new Cue(1),
-                Setters =
-                {
-                    new Setter(Visual.OpacityProperty, 1d),
-                    new Setter(TranslateTransform.YProperty, 0d),
-                },
-            },
-        },
-    };
+            from.Setters.Add(new Setter(TranslateTransform.YProperty, rise));
+            to.Setters.Add(new Setter(TranslateTransform.YProperty, 0d));
+        }
 
-    /// <summary>Plays the entrance animation on a page or tab that just became visible.</summary>
-    public static Task EnterAsync(Visual visual, CancellationToken cancellationToken = default) =>
-        Enter.RunAsync(visual, cancellationToken);
+        return new Animation
+        {
+            Duration = duration,
+            Easing = new QuadraticEaseOut(),
+            FillMode = FillMode.Forward,
+            Children = { from, to },
+        };
+    }
 }

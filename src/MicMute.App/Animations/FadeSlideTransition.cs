@@ -5,7 +5,7 @@ namespace MicMute.App.Animations;
 
 /// <summary>
 /// Tab switch: the old content disappears at once (tabs differ in height, so cross-fading them
-/// overlaps text) and the new one plays <see cref="Motion"/>'s entrance.
+/// overlaps text) and the new one fades in.
 /// </summary>
 public sealed class FadeSlideTransition : IPageTransition
 {
@@ -24,7 +24,7 @@ public sealed class FadeSlideTransition : IPageTransition
         if (to is not null)
         {
             to.IsVisible = true;
-            await Motion.EnterAsync(to, cancellationToken);
+            await Motion.TabInAsync(to, cancellationToken);
         }
     }
 }
