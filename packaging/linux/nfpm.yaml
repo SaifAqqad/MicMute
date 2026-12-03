@@ -9,11 +9,20 @@ maintainer: Saif Alaqqad
 description: Microphone mute control with hotkeys, push-to-talk, OSD and an overlay.
 homepage: https://github.com/SaifAqqad/MicMute
 license: Unlicense
-depends:
-  - libpulse0 | pulseaudio-libs
-recommends:
-  - libx11-6 | libX11
-  - libxi6 | libXi
+# Package names differ between Debian/Ubuntu and Fedora/openSUSE, so each format lists its own.
+overrides:
+  deb:
+    depends:
+      - libpulse0
+    recommends:
+      - libx11-6
+      - libxi6
+  rpm:
+    depends:
+      - (pulseaudio-libs or libpulse0)
+    recommends:
+      - (libX11 or libX11-6)
+      - (libXi or libXi6)
 contents:
   - src: ./publish/linux-x64/
     dst: /usr/lib/micmute/
@@ -24,8 +33,8 @@ contents:
     dst: /usr/share/applications/io.github.SaifAqqad.MicMute.desktop
   - src: ./packaging/linux/io.github.SaifAqqad.MicMute.metainfo.xml
     dst: /usr/share/metainfo/io.github.SaifAqqad.MicMute.metainfo.xml
-  - src: ./packaging/linux/io.github.SaifAqqad.MicMute.png
-    dst: /usr/share/icons/hicolor/96x96/apps/io.github.SaifAqqad.MicMute.png
+  - src: ./packaging/linux/icons/
+    dst: /usr/share/icons/hicolor/
   - src: ./packaging/linux/io.github.SaifAqqad.MicMute.service
     dst: /usr/share/dbus-1/services/io.github.SaifAqqad.MicMute.service
   # Direct input access is opt-in: the rule ships disabled; MicMute's Permissions page enables it.
