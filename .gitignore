@@ -1,0 +1,33 @@
+# Private planning notes (not published)
+docs/PLAN.md
+
+# .NET build output
+bin/
+obj/
+artifacts/
+publish/
+*.user
+*.suo
+*.userprefs
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+TestResults/
+*.trx
+*.coverage
+coverage*.xml
+
+# Packaging output
+Releases/
+*.AppImage
+*.nupkg
+*.snupkg
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local test configs
+/local/
