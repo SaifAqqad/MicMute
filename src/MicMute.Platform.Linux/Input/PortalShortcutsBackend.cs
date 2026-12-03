@@ -14,6 +14,8 @@ namespace MicMute.Platform.Linux.Input;
 /// </summary>
 public sealed class PortalShortcutsBackend : IInputBackend
 {
+    private delegate void RequestBody(ref MessageWriter writer, string handleToken);
+
     private const string Source = "Portal";
     private const string PortalName = "org.freedesktop.portal.Desktop";
     private const string PortalPath = "/org/freedesktop/portal/desktop";
@@ -79,7 +81,7 @@ public sealed class PortalShortcutsBackend : IInputBackend
             _subscriptions.Add(await Bus.WatchSignalAsync(PortalName, PortalPath, Interface, "ShortcutsChanged", OnShortcutsChanged).ConfigureAwait(false));
 
             var token = "micmute_session_" + Random.Shared.Next(100000, 999999);
-            var results = await RequestAsync("CreateSession", "a{sv}", (w, handle) => Bus.WriteOptions(w,
+            var results = await RequestAsync("CreateSession", "a{sv}", (ref MessageWriter w, string handle) => Bus.WriteOptions(ref w,
                 ("handle_token", VariantValue.String(handle)),
                 ("session_handle_token", VariantValue.String(token)))).ConfigureAwait(false);
             if (results is null || !results.TryGetValue("session_handle", out var handle))
@@ -113,7 +115,7 @@ public sealed class PortalShortcutsBackend : IInputBackend
                     _byId[ShortcutId(d)] = d;
             }
 
-            var results = await RequestAsync("BindShortcuts", "oa(sa{sv})sa{sv}", (w, handle) =>
+            var results = await RequestAsync("BindShortcuts", "oa(sa{sv})sa{sv}", (ref MessageWriter w, string handle) =>
             {
                 w.WriteObjectPath(_session);
                 var array = w.WriteArrayStart(DBusType.Struct);
@@ -124,11 +126,11 @@ public sealed class PortalShortcutsBackend : IInputBackend
                     var entries = new List<(string, VariantValue)> { ("description", VariantValue.String("MicMute: " + definition.ToDisplayString(KeyDisplayStyle.Linux))) };
                     if (ToPreferredTrigger(definition) is { } trigger)
                         entries.Add(("preferred_trigger", VariantValue.String(trigger)));
-                    Bus.WriteOptions(w, [.. entries]);
+                    Bus.WriteOptions(ref w, [.. entries]);
                 }
                 w.WriteArrayEnd(array);
                 w.WriteString(string.Empty); // parent window
-                Bus.WriteOptions(w, ("handle_token", VariantValue.String(handle)));
+                Bus.WriteOptions(ref w, ("handle_token", VariantValue.String(handle)));
             }).ConfigureAwait(false);
 
             if (results?.TryGetValue("shortcuts", out var shortcuts) == true)
@@ -149,7 +151,7 @@ public sealed class PortalShortcutsBackend : IInputBackend
     /// Calls a portal method that answers through an org.freedesktop.portal.Request Response signal.
     /// The body must write <c>handle_token</c> = the token it's given, so we can subscribe first.
     /// </summary>
-    private static async Task<Dictionary<string, VariantValue>?> RequestAsync(string method, string signature, Action<MessageWriter, string> body)
+    private static async Task<Dictionary<string, VariantValue>?> RequestAsync(string method, string signature, RequestBody body)
     {
         var token = "micmute_" + Random.Shared.Next(100000, 999999);
         var tcs = new TaskCompletionSource<Dictionary<string, VariantValue>?>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -163,7 +165,7 @@ public sealed class PortalShortcutsBackend : IInputBackend
 
         try
         {
-            await Bus.CallAsync(PortalName, PortalPath, Interface, method, signature, w => body(w, token)).ConfigureAwait(false);
+            await Bus.CallAsync(PortalName, PortalPath, Interface, method, signature, (ref MessageWriter w) => body(ref w, token)).ConfigureAwait(false);
             return await tcs.Task.WaitAsync(TimeSpan.FromMinutes(2)).ConfigureAwait(false);
         }
         finally
