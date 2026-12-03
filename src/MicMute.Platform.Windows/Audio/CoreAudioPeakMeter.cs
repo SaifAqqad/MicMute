@@ -1,10 +1,10 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
+using MicMute.Platform.Windows.Audio.Interop;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
 using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
 using static MicMute.Platform.Windows.Audio.Interop.ComNative;
-using MicMute.Platform.Windows.Audio.Interop;
 
 namespace MicMute.Platform.Windows.Audio;
 
@@ -26,7 +26,9 @@ internal sealed class CoreAudioPeakMeter : ILevelMeter
         try
         {
             if (_meter.GetPeakValue(out var peak) == 0)
+            {
                 LevelChanged?.Invoke(Math.Min((int)Math.Round(peak * 200), 100));
+            }
         }
         catch (Exception ex)
         {

@@ -1,9 +1,9 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
+using MicMute.Platform.Windows.Audio.Interop;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
 using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
-using MicMute.Platform.Windows.Audio.Interop;
 using static MicMute.Platform.Windows.Audio.Interop.ComNative;
 
 namespace MicMute.Platform.Windows.Audio;
@@ -13,7 +13,7 @@ namespace MicMute.Platform.Windows.Audio;
 public sealed partial class CoreAudioBackend : IAudioBackend
 {
     private const string Source = "CoreAudio";
-    private static readonly Guid s_eventContext = new("3B0B3F3A-6C2E-4C8E-9C61-4D6963724D75");
+    private static readonly Guid EventContext = new("3B0B3F3A-6C2E-4C8E-9C61-4D6963724D75");
 
     private readonly IMMDeviceEnumerator _enumerator;
     private readonly CoreAudioNotificationClient _notifications;
@@ -43,12 +43,18 @@ public sealed partial class CoreAudioBackend : IAudioBackend
         var result = new List<AudioDevice>();
         var defaultId = DefaultId(flow);
         if (_enumerator.EnumAudioEndpoints(flow, DEVICE_STATE_ACTIVE, out var collection) != 0)
+        {
             return result;
+        }
+
         collection.GetCount(out var count);
         for (uint i = 0; i < count; i++)
         {
             if (collection.Item(i, out var device) != 0 || device.GetId(out var id) != 0)
+            {
                 continue;
+            }
+
             result.Add(new AudioDevice(id, FriendlyName(device) ?? id, id == defaultId));
         }
         return result;
@@ -60,16 +66,25 @@ public sealed partial class CoreAudioBackend : IAudioBackend
     public AudioDevice? GetDefaultCaptureDevice()
     {
         if (_enumerator.GetDefaultAudioEndpoint(EDataFlow.eCapture, ERole.eConsole, out var device) != 0 || device.GetId(out var id) != 0)
+        {
             return null;
+        }
+
         return new AudioDevice(id, FriendlyName(device) ?? id, true);
     }
 
     private static string? FriendlyName(IMMDevice device)
     {
         if (device.OpenPropertyStore(0 /* STGM_READ */, out var store) != 0)
+        {
             return null;
+        }
+
         if (store.GetValue(PropertyKey.FriendlyName, out var value) != 0)
+        {
             return null;
+        }
+
         try
         {
             return value.vt == PropVariant.VT_LPWSTR ? Marshal.PtrToStringUni(value.value) : null;
@@ -85,16 +100,27 @@ public sealed partial class CoreAudioBackend : IAudioBackend
         lock (_lock)
         {
             if (_endpoints.TryGetValue(id, out var cached))
+            {
                 return cached;
+            }
         }
 
         if (_enumerator.GetDevice(id, out var device) != 0)
+        {
             return null;
+        }
+
         if (device.Activate(IID_IAudioEndpointVolume, CLSCTX_ALL, 0, out var pointer) != 0)
+        {
             return null;
+        }
+
         var endpoint = new CoreAudioEndpoint(this, id, device, Wrap<IAudioEndpointVolume>(pointer));
         lock (_lock)
+        {
             _endpoints[id] = endpoint;
+        }
+
         return endpoint;
     }
 
@@ -103,7 +129,9 @@ public sealed partial class CoreAudioBackend : IAudioBackend
         lock (_lock)
         {
             if (_endpoints.Remove(id, out var endpoint))
+            {
                 endpoint.Dispose();
+            }
         }
     }
 
@@ -111,7 +139,10 @@ public sealed partial class CoreAudioBackend : IAudioBackend
     {
         muted = false;
         if (GetEndpoint(deviceId) is not { } endpoint || endpoint.Volume.GetMute(out var value) != 0)
+        {
             return false;
+        }
+
         muted = value != 0;
         return true;
     }
@@ -120,10 +151,16 @@ public sealed partial class CoreAudioBackend : IAudioBackend
     {
         var endpoint = GetEndpoint(deviceId);
         if (endpoint is null)
+        {
             return false;
-        var hr = endpoint.Volume.SetMute(muted ? 1 : 0, s_eventContext);
+        }
+
+        var hr = endpoint.Volume.SetMute(muted ? 1 : 0, EventContext);
         if (hr == 0 || hr == 1)
+        {
             return true;
+        }
+
         Forget(deviceId); // stale endpoint (device re-plugged): drop it so the next call re-activates
         return false;
     }
@@ -132,13 +169,16 @@ public sealed partial class CoreAudioBackend : IAudioBackend
     {
         volume = 0;
         if (GetEndpoint(deviceId) is not { } endpoint || endpoint.Volume.GetMasterVolumeLevelScalar(out var level) != 0)
+        {
             return false;
+        }
+
         volume = (int)Math.Round(level * 100);
         return true;
     }
 
     public bool TrySetVolume(string deviceId, int volume) =>
-        GetEndpoint(deviceId) is { } endpoint && endpoint.Volume.SetMasterVolumeLevelScalar(Math.Clamp(volume, 0, 100) / 100f, s_eventContext) is 0 or 1;
+        GetEndpoint(deviceId) is { } endpoint && endpoint.Volume.SetMasterVolumeLevelScalar(Math.Clamp(volume, 0, 100) / 100f, EventContext) is 0 or 1;
 
     internal void RaiseDeviceChanged(AudioDeviceChangedEventArgs args) => DeviceChanged?.Invoke(this, args);
 
@@ -147,7 +187,10 @@ public sealed partial class CoreAudioBackend : IAudioBackend
     public ILevelMeter? CreateLevelMeter(string deviceId)
     {
         if (_enumerator.GetDevice(deviceId, out var device) != 0 || device.Activate(IID_IAudioMeterInformation, CLSCTX_ALL, 0, out var pointer) != 0)
+        {
             return null;
+        }
+
         return new CoreAudioPeakMeter(Wrap<IAudioMeterInformation>(pointer));
     }
 
@@ -157,7 +200,10 @@ public sealed partial class CoreAudioBackend : IAudioBackend
         lock (_lock)
         {
             foreach (var endpoint in _endpoints.Values)
+            {
                 endpoint.Dispose();
+            }
+
             _endpoints.Clear();
         }
     }

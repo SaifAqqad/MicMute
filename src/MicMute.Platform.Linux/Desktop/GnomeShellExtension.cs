@@ -1,4 +1,4 @@
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.DBus;
@@ -18,10 +18,10 @@ public static class GnomeShellExtension
     public const string ObjectPath = "/io/github/SaifAqqad/MicMute/Shell";
     public const string Interface = "io.github.SaifAqqad.MicMute.Shell";
 
-    private static volatile bool s_available;
-    private static IDisposable? s_watch;
+    private static volatile bool Available;
+    private static IDisposable? NameWatch;
 
-    public static bool IsAvailable => s_available;
+    public static bool IsAvailable => Available;
 
     public static event Action? AvailabilityChanged;
 
@@ -31,19 +31,28 @@ public static class GnomeShellExtension
     public static async Task StartAsync()
     {
         if (LinuxSession.Desktop != LinuxDesktop.Gnome)
+        {
             return;
-        s_available = await Bus.HasOwnerAsync(ServiceName).ConfigureAwait(false);
-        Log.Info("Gnome", s_available ? "MicMute GNOME Shell extension is active" : "MicMute GNOME Shell extension isn't installed or enabled");
-        s_watch = await Bus.WatchSignalAsync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "NameOwnerChanged", m =>
+        }
+
+        Available = await Bus.HasOwnerAsync(ServiceName).ConfigureAwait(false);
+        Log.Info("Gnome", Available ? "MicMute GNOME Shell extension is active" : "MicMute GNOME Shell extension isn't installed or enabled");
+        NameWatch = await Bus.WatchSignalAsync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "NameOwnerChanged", m =>
         {
             var reader = m.GetBodyReader();
             if (reader.ReadString() != ServiceName)
+            {
                 return;
+            }
+
             reader.ReadString();
             var available = reader.ReadString().Length > 0;
-            if (available == s_available)
+            if (available == Available)
+            {
                 return;
-            s_available = available;
+            }
+
+            Available = available;
             AvailabilityChanged?.Invoke();
         }).ConfigureAwait(false);
         await Bus.WatchSignalAsync(ServiceName, ObjectPath, Interface, "OverlayMoved", m =>
@@ -87,11 +96,14 @@ public static class GnomeShellExtension
 
     private static void Call(string method, string signature, BodyWriter body)
     {
-        if (!s_available)
+        if (!Available)
+        {
             return;
+        }
+
         _ = Bus.CallAsync(ServiceName, ObjectPath, Interface, method, signature, body)
             .ContinueWith(t => Log.Debug("Gnome", $"{method} failed: {t.Exception?.GetBaseException().Message}"), TaskContinuationOptions.OnlyOnFaulted);
     }
 
-    public static void Stop() => s_watch?.Dispose();
+    public static void Stop() => NameWatch?.Dispose();
 }

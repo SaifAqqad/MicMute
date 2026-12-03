@@ -1,8 +1,8 @@
-using System.Text;
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.DBus;
+using System.Text;
 using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.Desktop;
@@ -33,7 +33,10 @@ public sealed class PortalTheme : IThemeService, IDisposable
             {
                 var reader = m.GetBodyReader();
                 if (reader.ReadString() != "org.freedesktop.appearance" || reader.ReadString() != "color-scheme")
+                {
                     return;
+                }
+
                 IsDark = Unwrap(reader.ReadVariantValue()) == 1;
                 Changed?.Invoke();
             }).ConfigureAwait(false);

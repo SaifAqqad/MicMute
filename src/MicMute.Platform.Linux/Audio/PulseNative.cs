@@ -1,4 +1,4 @@
-using MicMute.Platform.Linux.Audio.Native;
+﻿using MicMute.Platform.Linux.Audio.Native;
 using System.Runtime.InteropServices;
 
 namespace MicMute.Platform.Linux.Audio;

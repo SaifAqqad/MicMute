@@ -1,8 +1,8 @@
-using System.Text;
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.DBus;
+using System.Text;
 using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.Desktop;
@@ -48,9 +48,13 @@ public sealed class LinuxOsd(FreedesktopNotifications notifications, IOsdService
         }
 
         if (customOsd is not null)
+        {
             customOsd.Show(request);
+        }
         else
+        {
             notifications.NotifyTransient("MicMute", request.Text, icon);
+        }
     }
 
     public Task<ScreenPosition?> PickPositionAsync(OsdConfig current, bool darkTheme) =>

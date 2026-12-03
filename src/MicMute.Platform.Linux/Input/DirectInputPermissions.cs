@@ -1,9 +1,9 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Hotkeys;
+using MicMute.Core.Platform;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Hotkeys;
-using MicMute.Core.Platform;
 using static MicMute.Platform.Linux.Input.LibC;
 
 namespace MicMute.Platform.Linux.Input;
@@ -40,11 +40,16 @@ public static class DirectInputPermissions
             var error = await process.StandardError.ReadToEndAsync().ConfigureAwait(false);
             await process.WaitForExitAsync().ConfigureAwait(false);
             if (process.ExitCode != 0)
+            {
                 return process.ExitCode is 126 or 127 ? "Authorization was cancelled." : $"pkexec failed: {error.Trim()}";
+            }
 
             // udev applies the ACLs asynchronously.
             for (var i = 0; i < 20 && !EvdevInputBackend.HasAccess(); i++)
+            {
                 await Task.Delay(100).ConfigureAwait(false);
+            }
+
             return EvdevInputBackend.HasAccess() ? null : "The rule was installed but access isn't active yet; log out and back in.";
         }
         catch (Exception ex)

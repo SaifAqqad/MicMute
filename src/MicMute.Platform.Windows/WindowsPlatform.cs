@@ -1,8 +1,4 @@
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using System.Text;
-using Microsoft.Win32;
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Migration;
@@ -11,6 +7,10 @@ using MicMute.Platform.Windows.Audio;
 using MicMute.Platform.Windows.Input;
 using MicMute.Platform.Windows.Native;
 using MicMute.Platform.Windows.Shell;
+using Microsoft.Win32;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
+using System.Text;
 
 namespace MicMute.Platform.Windows;
 
@@ -54,7 +54,10 @@ public static unsafe partial class WindowsPlatform
         var layout = GetKeyboardLayout(0);
         var scan = MapVirtualKeyExW((uint)vk, 4 /* MAPVK_VK_TO_VSC_EX */, layout);
         if (scan == 0)
+        {
             return Key.Unknown;
+        }
+
         var extended = (scan & 0xFF00) is 0xE000 or 0xE100;
         return KeyMaps.FromScanCode((int)(scan & 0xFF) | (extended ? 0x100 : 0));
     }
@@ -77,7 +80,10 @@ public static unsafe partial class WindowsPlatform
                 var interfaceName = new string(monitor.DeviceID); // \\?\DISPLAY#DEL41B0#5&...#{guid}
                 var parts = interfaceName.Split('#');
                 if (parts.Length < 3)
+                {
                     continue;
+                }
+
                 var edid = ReadEdid(parts[1], parts[2]);
                 var (id, serial) = ParseEdid(edid, parts[1]);
                 result.Add(new DisplayInfo(adapterName, id, $"{deviceString}_{serial}"));
@@ -95,7 +101,10 @@ public static unsafe partial class WindowsPlatform
     private static (string Id, string Serial) ParseEdid(byte[]? edid, string model)
     {
         if (edid is null || edid.Length < 128)
+        {
             return ($"edid:{model}", string.Empty);
+        }
+
         var mfg = (edid[8] << 8) | edid[9];
         var vendor = new string([(char)('A' - 1 + ((mfg >> 10) & 0x1F)), (char)('A' - 1 + ((mfg >> 5) & 0x1F)), (char)('A' - 1 + (mfg & 0x1F))]);
         var product = (edid[11] << 8) | edid[10];
@@ -103,10 +112,15 @@ public static unsafe partial class WindowsPlatform
         for (var offset = 54; offset <= 108; offset += 18)
         {
             if (edid[offset] == 0 && edid[offset + 1] == 0 && edid[offset + 3] == 0xFF)
+            {
                 serial = Encoding.ASCII.GetString(edid, offset + 5, 13).Split('\n')[0].Trim();
+            }
         }
         if (serial.Length == 0)
+        {
             serial = BitConverter.ToUInt32(edid, 12).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+
         return ($"edid:{vendor}-{product:X4}-{serial}", serial);
     }
 

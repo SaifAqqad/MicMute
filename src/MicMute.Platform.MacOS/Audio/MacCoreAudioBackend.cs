@@ -1,8 +1,8 @@
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Platform.MacOS.Native;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 namespace MicMute.Platform.MacOS.Audio;
 
@@ -17,20 +17,20 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     private const string Source = "CoreAudio";
     private const string Lib = "/System/Library/Frameworks/CoreAudio.framework/CoreAudio";
 
-    private const uint kAudioObjectSystemObject = 1;
-    private const uint kAudioObjectPropertyScopeGlobal = 0x676C6F62; // 'glob'
-    private const uint kAudioDevicePropertyScopeInput = 0x696E7074;  // 'inpt'
-    private const uint kAudioDevicePropertyScopeOutput = 0x6F757470; // 'outp'
-    private const uint kAudioObjectPropertyElementMain = 0;
-    private const uint kAudioHardwarePropertyDevices = 0x64657623;  // 'dev#'
-    private const uint kAudioHardwarePropertyDefaultInputDevice = 0x64496E20; // 'dIn '
-    private const uint kAudioObjectPropertyName = 0x6C6E616D;       // 'lnam'
-    private const uint kAudioDevicePropertyDeviceUID = 0x75696420;   // 'uid '
-    private const uint kAudioDevicePropertyStreams = 0x73746D23;     // 'stm#'
-    private const uint kAudioDevicePropertyMute = 0x6D757465;        // 'mute'
-    private const uint kAudioDevicePropertyVolumeScalar = 0x766F6C6D; // 'volm'
+    private const uint AudioObjectSystemObject = 1;
+    private const uint AudioObjectPropertyScopeGlobal = 0x676C6F62; // 'glob'
+    private const uint AudioDevicePropertyScopeInput = 0x696E7074;  // 'inpt'
+    private const uint AudioDevicePropertyScopeOutput = 0x6F757470; // 'outp'
+    private const uint AudioObjectPropertyElementMain = 0;
+    private const uint AudioHardwarePropertyDevices = 0x64657623;  // 'dev#'
+    private const uint AudioHardwarePropertyDefaultInputDevice = 0x64496E20; // 'dIn '
+    private const uint AudioObjectPropertyName = 0x6C6E616D;       // 'lnam'
+    private const uint AudioDevicePropertyDeviceUID = 0x75696420;   // 'uid '
+    private const uint AudioDevicePropertyStreams = 0x73746D23;     // 'stm#'
+    private const uint AudioDevicePropertyMute = 0x6D757465;        // 'mute'
+    private const uint AudioDevicePropertyVolumeScalar = 0x766F6C6D; // 'volm'
 
-    private static MacCoreAudioBackend? s_instance;
+    private static MacCoreAudioBackend? Current;
     private readonly Dictionary<string, int> _softMuted = [];
     private readonly HashSet<uint> _listening = [];
     private readonly Func<IDictionary<string, int>> _persistedSoftMutes;
@@ -38,15 +38,17 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     /// <param name="persistedSoftMutes">Saved volumes of soft-muted devices (from state.json), restored after a crash.</param>
     public MacCoreAudioBackend(Func<IDictionary<string, int>>? persistedSoftMutes = null)
     {
-        s_instance = this;
+        Current = this;
         _persistedSoftMutes = persistedSoftMutes ?? (() => _softMuted);
         foreach (var (uid, volume) in _persistedSoftMutes())
+        {
             _softMuted[uid] = volume;
+        }
 
-        var devices = Address(kAudioHardwarePropertyDevices, kAudioObjectPropertyScopeGlobal);
-        AudioObjectAddPropertyListener(kAudioObjectSystemObject, &devices, &OnHardwareChanged, 0);
-        var defaultInput = Address(kAudioHardwarePropertyDefaultInputDevice, kAudioObjectPropertyScopeGlobal);
-        AudioObjectAddPropertyListener(kAudioObjectSystemObject, &defaultInput, &OnHardwareChanged, 0);
+        var devices = Address(AudioHardwarePropertyDevices, AudioObjectPropertyScopeGlobal);
+        AudioObjectAddPropertyListener(AudioObjectSystemObject, &devices, &OnHardwareChanged, 0);
+        var defaultInput = Address(AudioHardwarePropertyDefaultInputDevice, AudioObjectPropertyScopeGlobal);
+        AudioObjectAddPropertyListener(AudioObjectSystemObject, &defaultInput, &OnHardwareChanged, 0);
     }
 
     public string Name => "macOS CoreAudio";
@@ -55,35 +57,44 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
 
     public event EventHandler? DevicesChanged;
 
-    private static AudioPropertyAddress Address(uint selector, uint scope, uint element = kAudioObjectPropertyElementMain) =>
+    private static AudioPropertyAddress Address(uint selector, uint scope, uint element = AudioObjectPropertyElementMain) =>
         new() { Selector = selector, Scope = scope, Element = element };
 
     private static uint[] AllDeviceIds()
     {
-        var address = Address(kAudioHardwarePropertyDevices, kAudioObjectPropertyScopeGlobal);
+        var address = Address(AudioHardwarePropertyDevices, AudioObjectPropertyScopeGlobal);
         uint size;
-        if (AudioObjectGetPropertyDataSize(kAudioObjectSystemObject, &address, 0, null, &size) != 0 || size == 0)
+        if (AudioObjectGetPropertyDataSize(AudioObjectSystemObject, &address, 0, null, &size) != 0 || size == 0)
+        {
             return [];
+        }
+
         var ids = new uint[size / sizeof(uint)];
         fixed (uint* p = ids)
-            AudioObjectGetPropertyData(kAudioObjectSystemObject, &address, 0, null, &size, p);
+        {
+            AudioObjectGetPropertyData(AudioObjectSystemObject, &address, 0, null, &size, p);
+        }
+
         return ids;
     }
 
     private static bool HasStreams(uint device, uint scope)
     {
-        var address = Address(kAudioDevicePropertyStreams, scope);
+        var address = Address(AudioDevicePropertyStreams, scope);
         uint size;
         return AudioObjectGetPropertyDataSize(device, &address, 0, null, &size) == 0 && size > 0;
     }
 
     private static string? StringProperty(uint device, uint selector)
     {
-        var address = Address(selector, kAudioObjectPropertyScopeGlobal);
+        var address = Address(selector, AudioObjectPropertyScopeGlobal);
         nint value = 0;
         var size = (uint)sizeof(nint);
         if (AudioObjectGetPropertyData(device, &address, 0, null, &size, &value) != 0 || value == 0)
+        {
             return null;
+        }
+
         try
         {
             return ObjC.FromCFString(value);
@@ -96,19 +107,19 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
 
     private static uint DefaultInput()
     {
-        var address = Address(kAudioHardwarePropertyDefaultInputDevice, kAudioObjectPropertyScopeGlobal);
+        var address = Address(AudioHardwarePropertyDefaultInputDevice, AudioObjectPropertyScopeGlobal);
         uint id = 0;
         var size = (uint)sizeof(uint);
-        AudioObjectGetPropertyData(kAudioObjectSystemObject, &address, 0, null, &size, &id);
+        AudioObjectGetPropertyData(AudioObjectSystemObject, &address, 0, null, &size, &id);
         return id;
     }
 
     private static uint? FindByUid(string uid) =>
-        AllDeviceIds().Cast<uint?>().FirstOrDefault(id => StringProperty(id!.Value, kAudioDevicePropertyDeviceUID) == uid);
+        AllDeviceIds().Cast<uint?>().FirstOrDefault(id => StringProperty(id!.Value, AudioDevicePropertyDeviceUID) == uid);
 
-    public IReadOnlyList<AudioDevice> GetCaptureDevices() => List(kAudioDevicePropertyScopeInput);
+    public IReadOnlyList<AudioDevice> GetCaptureDevices() => List(AudioDevicePropertyScopeInput);
 
-    public IReadOnlyList<AudioDevice> GetPlaybackDevices() => List(kAudioDevicePropertyScopeOutput);
+    public IReadOnlyList<AudioDevice> GetPlaybackDevices() => List(AudioDevicePropertyScopeOutput);
 
     private List<AudioDevice> List(uint scope)
     {
@@ -117,15 +128,24 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
         foreach (var id in AllDeviceIds())
         {
             if (!HasStreams(id, scope))
+            {
                 continue;
-            var uid = StringProperty(id, kAudioDevicePropertyDeviceUID);
+            }
+
+            var uid = StringProperty(id, AudioDevicePropertyDeviceUID);
             if (uid is null)
+            {
                 continue;
-            if (scope == kAudioDevicePropertyScopeInput)
+            }
+
+            if (scope == AudioDevicePropertyScopeInput)
+            {
                 Listen(id);
-            result.Add(new AudioDevice(uid, StringProperty(id, kAudioObjectPropertyName) ?? uid, id == defaultInput,
-                CanMute: Settable(id, kAudioDevicePropertyMute) != null || Settable(id, kAudioDevicePropertyVolumeScalar) != null,
-                CanSetVolume: Settable(id, kAudioDevicePropertyVolumeScalar) != null));
+            }
+
+            result.Add(new AudioDevice(uid, StringProperty(id, AudioObjectPropertyName) ?? uid, id == defaultInput,
+                CanMute: Settable(id, AudioDevicePropertyMute) != null || Settable(id, AudioDevicePropertyVolumeScalar) != null,
+                CanSetVolume: Settable(id, AudioDevicePropertyVolumeScalar) != null));
         }
         return result;
     }
@@ -133,8 +153,8 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     public AudioDevice? GetDefaultCaptureDevice()
     {
         var id = DefaultInput();
-        var uid = id == 0 ? null : StringProperty(id, kAudioDevicePropertyDeviceUID);
-        return uid is null ? null : new AudioDevice(uid, StringProperty(id, kAudioObjectPropertyName) ?? uid, true);
+        var uid = id == 0 ? null : StringProperty(id, AudioDevicePropertyDeviceUID);
+        return uid is null ? null : new AudioDevice(uid, StringProperty(id, AudioObjectPropertyName) ?? uid, true);
     }
 
     /// <summary>Element where the control is settable (main, then channel 1), or null.</summary>
@@ -142,12 +162,17 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     {
         foreach (var element in new uint[] { 0, 1 })
         {
-            var address = Address(selector, kAudioDevicePropertyScopeInput, element);
+            var address = Address(selector, AudioDevicePropertyScopeInput, element);
             if (AudioObjectHasProperty(device, &address) == 0)
+            {
                 continue;
+            }
+
             byte settable;
             if (AudioObjectIsPropertySettable(device, &address, &settable) == 0 && settable != 0)
+            {
                 return element;
+            }
         }
         return null;
     }
@@ -156,15 +181,18 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     {
         muted = false;
         if (FindByUid(deviceId) is not { } id)
+        {
             return false;
+        }
+
         if (_softMuted.ContainsKey(deviceId))
         {
             muted = true;
             return true;
         }
-        if (Settable(id, kAudioDevicePropertyMute) is { } element)
+        if (Settable(id, AudioDevicePropertyMute) is { } element)
         {
-            var address = Address(kAudioDevicePropertyMute, kAudioDevicePropertyScopeInput, element);
+            var address = Address(AudioDevicePropertyMute, AudioDevicePropertyScopeInput, element);
             uint value = 0;
             var size = 4u;
             if (AudioObjectGetPropertyData(id, &address, 0, null, &size, &value) == 0)
@@ -180,18 +208,22 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     public bool TrySetMute(string deviceId, bool muted)
     {
         if (FindByUid(deviceId) is not { } id)
-            return false;
-
-        if (Settable(id, kAudioDevicePropertyMute) is { } element)
         {
-            var address = Address(kAudioDevicePropertyMute, kAudioDevicePropertyScopeInput, element);
+            return false;
+        }
+
+        if (Settable(id, AudioDevicePropertyMute) is { } element)
+        {
+            var address = Address(AudioDevicePropertyMute, AudioDevicePropertyScopeInput, element);
             var value = muted ? 1u : 0u;
             if (AudioObjectSetPropertyData(id, &address, 0, null, 4, &value) == 0)
+            {
                 return true;
+            }
         }
 
         // Soft mute: volume 0 now, saved volume back on unmute.
-        if (Settable(id, kAudioDevicePropertyVolumeScalar) is null)
+        if (Settable(id, AudioDevicePropertyVolumeScalar) is null)
         {
             Log.Warn(Source, $"'{deviceId}' has no mute or volume control; macOS can't mute it");
             return false;
@@ -213,13 +245,19 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     public bool TryGetVolume(string deviceId, out int volume)
     {
         volume = 0;
-        if (FindByUid(deviceId) is not { } id || Settable(id, kAudioDevicePropertyVolumeScalar) is not { } element)
+        if (FindByUid(deviceId) is not { } id || Settable(id, AudioDevicePropertyVolumeScalar) is not { } element)
+        {
             return false;
-        var address = Address(kAudioDevicePropertyVolumeScalar, kAudioDevicePropertyScopeInput, element);
+        }
+
+        var address = Address(AudioDevicePropertyVolumeScalar, AudioDevicePropertyScopeInput, element);
         float value = 0;
         var size = 4u;
         if (AudioObjectGetPropertyData(id, &address, 0, null, &size, &value) != 0)
+        {
             return false;
+        }
+
         volume = (int)Math.Round(value * 100);
         return true;
     }
@@ -239,9 +277,12 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
         var ok = false;
         foreach (var element in new uint[] { 0, 1, 2 })
         {
-            var address = Address(kAudioDevicePropertyVolumeScalar, kAudioDevicePropertyScopeInput, element);
+            var address = Address(AudioDevicePropertyVolumeScalar, AudioDevicePropertyScopeInput, element);
             if (AudioObjectHasProperty(id, &address) == 0)
+            {
                 continue;
+            }
+
             var value = Math.Clamp(volume, 0, 100) / 100f;
             ok |= AudioObjectSetPropertyData(id, &address, 0, null, 4, &value) == 0;
         }
@@ -256,15 +297,19 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
         lock (_listening)
         {
             if (!_listening.Add(id))
+            {
                 return;
+            }
         }
-        foreach (var selector in new[] { kAudioDevicePropertyMute, kAudioDevicePropertyVolumeScalar })
+        foreach (var selector in new[] { AudioDevicePropertyMute, AudioDevicePropertyVolumeScalar })
         {
             foreach (var element in new uint[] { 0, 1 })
             {
-                var address = Address(selector, kAudioDevicePropertyScopeInput, element);
+                var address = Address(selector, AudioDevicePropertyScopeInput, element);
                 if (AudioObjectHasProperty(id, &address) != 0)
+                {
                     AudioObjectAddPropertyListener(id, &address, &OnDeviceProperty, (nint)id);
+                }
             }
         }
     }
@@ -272,11 +317,17 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     [UnmanagedCallersOnly]
     private static int OnDeviceProperty(uint objectId, uint count, AudioPropertyAddress* addresses, nint clientData)
     {
-        if (s_instance is not { } self)
+        if (Current is not { } self)
+        {
             return 0;
-        var uid = StringProperty(objectId, kAudioDevicePropertyDeviceUID);
+        }
+
+        var uid = StringProperty(objectId, AudioDevicePropertyDeviceUID);
         if (uid is null)
+        {
             return 0;
+        }
+
         ThreadPool.QueueUserWorkItem(_ =>
         {
             self.TryGetMute(uid, out var muted);
@@ -289,8 +340,11 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     [UnmanagedCallersOnly]
     private static int OnHardwareChanged(uint objectId, uint count, AudioPropertyAddress* addresses, nint clientData)
     {
-        if (s_instance is { } self)
+        if (Current is { } self)
+        {
             ThreadPool.QueueUserWorkItem(_ => self.DevicesChanged?.Invoke(self, EventArgs.Empty));
+        }
+
         return 0;
     }
 

@@ -1,10 +1,10 @@
-using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Core.Resources;
 using MicMute.Platform.MacOS.Native;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using static MicMute.Platform.MacOS.Native.ObjC;
 
 namespace MicMute.Platform.MacOS.Shell;
@@ -27,7 +27,10 @@ public sealed unsafe partial class MacWindowTracker : IWindowTracker
     {
         var app = GetForegroundApp();
         if ((app?.ProcessId ?? 0) == _lastPid)
+        {
             return;
+        }
+
         _lastPid = app?.ProcessId ?? 0;
         ForegroundChanged?.Invoke(app);
     }
@@ -59,9 +62,14 @@ public sealed unsafe partial class MacWindowTracker : IWindowTracker
         {
             var app = Send(apps, Sel("objectAtIndex:"), (nint)i);
             if (Describe(app) is not { } info)
+            {
                 continue;
+            }
+
             if (visiblePids is null || visiblePids.Contains(info.ProcessId))
+            {
                 result.Add(info);
+            }
         }
         return result;
     }
@@ -74,7 +82,10 @@ public sealed unsafe partial class MacWindowTracker : IWindowTracker
         var result = new List<(int, int, double, double)>();
         var list = CGWindowListCopyWindowInfo(1 /* OnScreenOnly */ | 16 /* ExcludeDesktopElements */, 0);
         if (list == 0)
+        {
             return result;
+        }
+
         try
         {
             var pidKey = CFString("kCGWindowOwnerPID");
@@ -99,7 +110,9 @@ public sealed unsafe partial class MacWindowTracker : IWindowTracker
                 result.Add((pid, layer, width, height));
             }
             foreach (var key in new[] { pidKey, layerKey, boundsKey, widthKey, heightKey })
+            {
                 CFRelease(key);
+            }
         }
         finally
         {
@@ -112,7 +125,10 @@ public sealed unsafe partial class MacWindowTracker : IWindowTracker
     {
         var front = GetForegroundApp();
         if (front is null)
+        {
             return false;
+        }
+
         var display = CGMainDisplayID();
         var screenWidth = CGDisplayPixelsWide(display);
         var screenHeight = CGDisplayPixelsHigh(display);

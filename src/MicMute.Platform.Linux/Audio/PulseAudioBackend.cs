@@ -1,7 +1,7 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
 using MicMute.Platform.Linux.Audio.Native;
 using System.Runtime.InteropServices;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
 using static MicMute.Platform.Linux.Audio.PulseNative;
 
 namespace MicMute.Platform.Linux.Audio;
@@ -24,13 +24,19 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
     {
         _loop = pa_threaded_mainloop_new();
         if (_loop == 0)
+        {
             throw new InvalidOperationException("pa_threaded_mainloop_new failed");
+        }
+
         _self = GCHandle.Alloc(this);
 
         _context = pa_context_new(pa_threaded_mainloop_get_api(_loop), "MicMute");
         pa_context_set_state_callback(_context, &OnContextState, GCHandle.ToIntPtr(_self));
         if (pa_context_connect(_context, 0, 0, 0) < 0)
+        {
             throw new InvalidOperationException($"Can't connect to the sound server (error {pa_context_errno(_context)})");
+        }
+
         pa_threaded_mainloop_start(_loop);
 
         pa_threaded_mainloop_lock(_loop);
@@ -40,16 +46,24 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
             {
                 var state = pa_context_get_state(_context);
                 if (state == PA_CONTEXT_READY)
+                {
                     break;
+                }
+
                 if (state is PA_CONTEXT_FAILED or PA_CONTEXT_TERMINATED)
+                {
                     throw new InvalidOperationException("Can't connect to the sound server (PulseAudio/PipeWire)");
+                }
+
                 pa_threaded_mainloop_wait(_loop);
             }
 
             pa_context_set_subscribe_callback(_context, &OnSubscription, GCHandle.ToIntPtr(_self));
             var op = pa_context_subscribe(_context, PA_SUBSCRIPTION_MASK_SOURCE | PA_SUBSCRIPTION_MASK_SINK | PA_SUBSCRIPTION_MASK_SERVER, null, 0);
             if (op != 0)
+            {
                 pa_operation_unref(op);
+            }
         }
         finally
         {
@@ -87,9 +101,15 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
     private void Wait(nint operation)
     {
         if (operation == 0)
+        {
             return;
+        }
+
         while (pa_operation_get_state(operation) == PA_OPERATION_RUNNING)
+        {
             pa_threaded_mainloop_wait(_loop);
+        }
+
         pa_operation_unref(operation);
     }
 
@@ -176,7 +196,10 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
     {
         var result = Query(h => pa_context_set_source_mute_by_name(_context, deviceId, muted ? 1 : 0, &OnSuccess, h));
         if (!result.Success)
+        {
             Log.Warn(Source, $"Couldn't {(muted ? "mute" : "unmute")} '{deviceId}'");
+        }
+
         return result.Success;
     }
 
@@ -186,13 +209,17 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
         lock (_channels)
         {
             if (!_channels.TryGetValue(deviceId, out channels))
+            {
                 channels = 0;
+            }
         }
         if (channels == 0)
         {
             GetSources();
             lock (_channels)
+            {
                 channels = _channels.GetValueOrDefault(deviceId, (byte)1);
+            }
         }
 
         var cv = (PulseCVolume*)NativeMemory.AllocZeroed((nuint)sizeof(PulseCVolume));
@@ -298,19 +325,27 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
             // Fetch the new mute/volume asynchronously (we're on the main-loop thread: no waiting here).
             var op = pa_context_get_source_info_by_index(context, index, &OnChangedSourceInfo, userdata);
             if (op != 0)
+            {
                 pa_operation_unref(op);
+            }
+
             return;
         }
 
         if (facility == PA_SUBSCRIPTION_EVENT_SERVER || (facility == PA_SUBSCRIPTION_EVENT_SOURCE && kind is PA_SUBSCRIPTION_EVENT_NEW or PA_SUBSCRIPTION_EVENT_REMOVE))
+        {
             ThreadPool.QueueUserWorkItem(static s => s.DevicesChanged?.Invoke(s, EventArgs.Empty), self, preferLocal: false);
+        }
     }
 
     [UnmanagedCallersOnly]
     private static void OnChangedSourceInfo(nint context, PulseSourceInfo* info, int eol, nint userdata)
     {
         if (eol != 0 || info is null || info->monitor_of_sink != PA_INVALID_INDEX)
+        {
             return;
+        }
+
         var self = Self(userdata);
         var snapshot = Snapshot(info);
         lock (self._channels)
@@ -325,7 +360,10 @@ public sealed unsafe class PulseAudioBackend : IAudioBackend
     public void Dispose()
     {
         if (_disposed)
+        {
             return;
+        }
+
         _disposed = true;
         pa_threaded_mainloop_lock(_loop);
         pa_context_disconnect(_context);

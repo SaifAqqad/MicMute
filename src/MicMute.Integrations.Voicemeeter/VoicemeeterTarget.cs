@@ -1,11 +1,11 @@
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using Microsoft.Win32;
-using MicMute.Core;
+﻿using MicMute.Core;
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
 using MicMute.Core.Microphones;
+using MicMute.Core.Platform;
+using Microsoft.Win32;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 namespace MicMute.Integrations.Voicemeeter;
 
@@ -62,7 +62,10 @@ internal sealed class VoicemeeterTarget : IMicrophoneTarget
     {
         var muted = GetMuted();
         if (muted is null || muted == _last)
+        {
             return;
+        }
+
         _last = muted;
         Changed?.Invoke(muted.Value, GetVolume());
     }

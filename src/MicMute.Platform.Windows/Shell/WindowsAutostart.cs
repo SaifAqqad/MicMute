@@ -1,14 +1,14 @@
+﻿using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
+using MicMute.Core.Resources;
+using MicMute.Platform.Windows.Native;
+using Microsoft.Win32;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security.Principal;
 using System.Text;
-using Microsoft.Win32;
-using MicMute.Core.Config;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
-using MicMute.Core.Resources;
-using MicMute.Platform.Windows.Native;
 using static MicMute.Platform.Windows.Native.Win32;
 
 namespace MicMute.Platform.Windows.Shell;
@@ -59,11 +59,19 @@ public sealed class WindowsAutostart : IAutostartService
         {
             // Only one mechanism at a time.
             using (var run = Registry.CurrentUser.CreateSubKey(RunKey))
+            {
                 run.DeleteValue(ValueName, throwOnMissingValue: false);
+            }
+
             if (TaskExists())
+            {
                 RunSchtasks($"/Delete /TN \"{TaskName}\" /F", out _);
+            }
+
             if (!enabled)
+            {
                 return null;
+            }
 
             if (!elevated)
             {
@@ -147,12 +155,16 @@ public sealed class WindowsAutostart : IAutostartService
             {
                 var command = xml[(start + 9)..end].Trim('"');
                 if (Path.GetDirectoryName(command) is { } dir)
+                {
                     yield return dir;
+                }
             }
         }
         var shortcut = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "MicMute.lnk");
         if (File.Exists(shortcut) && ShortcutTarget(shortcut) is { } target && Path.GetDirectoryName(target) is { } shortcutDir)
+        {
             yield return shortcutDir;
+        }
     }
 
     /// <summary>Reads the target path from a .lnk file (LinkInfo local base path).</summary>
@@ -164,9 +176,15 @@ public sealed class WindowsAutostart : IAutostartService
             var flags = BitConverter.ToUInt32(bytes, 0x14);
             var offset = 0x4C;
             if ((flags & 0x1) != 0)
+            {
                 offset += 2 + BitConverter.ToUInt16(bytes, offset); // skip IDList
+            }
+
             if ((flags & 0x2) == 0)
+            {
                 return null;
+            }
+
             var localPathOffset = BitConverter.ToUInt32(bytes, offset + 0x10);
             var start = offset + (int)localPathOffset;
             var end = Array.IndexOf(bytes, (byte)0, start);

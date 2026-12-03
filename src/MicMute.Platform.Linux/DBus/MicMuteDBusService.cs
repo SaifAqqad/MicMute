@@ -1,6 +1,6 @@
-using System.Text.Json;
-using MicMute.Core.Commands;
+﻿using MicMute.Core.Commands;
 using MicMute.Core.Diagnostics;
+using System.Text.Json;
 using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.DBus;
@@ -80,7 +80,10 @@ public sealed class MicMuteDBusService
     public void NotifyStatus(StatusSnapshot status)
     {
         if (status.State == _lastState && status.Profile == _lastProfile)
+        {
             return;
+        }
+
         _lastState = status.State;
         _lastProfile = status.Profile;
         try
@@ -106,30 +109,30 @@ public sealed class MicMuteDBusService
         switch (request.InterfaceAsString)
         {
             case "org.freedesktop.DBus.Introspectable":
-            {
-                var writer = context.CreateReplyWriter("s");
-                writer.WriteString(Introspection);
-                context.Reply(writer.CreateMessage());
-                return;
-            }
+                {
+                    var writer = context.CreateReplyWriter("s");
+                    writer.WriteString(Introspection);
+                    context.Reply(writer.CreateMessage());
+                    return;
+                }
             case "org.freedesktop.DBus.Properties":
                 HandleProperties(context, member, reader);
                 return;
             case DesktopInterface when member == "DesktopUpdate":
-            {
-                var json = reader.ReadString();
-                try
                 {
-                    var doc = JsonDocument.Parse(json);
-                    DesktopUpdate?.Invoke(doc);
+                    var json = reader.ReadString();
+                    try
+                    {
+                        var doc = JsonDocument.Parse(json);
+                        DesktopUpdate?.Invoke(doc);
+                    }
+                    catch (JsonException ex)
+                    {
+                        Log.Debug("DBus", $"Bad desktop update: {ex.Message}");
+                    }
+                    ReplyEmpty(context);
+                    return;
                 }
-                catch (JsonException ex)
-                {
-                    Log.Debug("DBus", $"Bad desktop update: {ex.Message}");
-                }
-                ReplyEmpty(context);
-                return;
-            }
         }
 
         CommandRequest? command = member switch
@@ -182,7 +185,10 @@ public sealed class MicMuteDBusService
     {
         var request = new CommandRequest { Words = word is null ? [verb] : [verb, word] };
         if (mics.Length > 0)
+        {
             request.Options["mic"] = [.. mics];
+        }
+
         return request;
     }
 
@@ -197,7 +203,10 @@ public sealed class MicMuteDBusService
     {
         var request = new CommandRequest { Words = ["settings"] };
         if (page.Length > 0)
+        {
             request.Options["page"] = [page];
+        }
+
         return request;
     }
 
@@ -248,7 +257,10 @@ public sealed class MicMuteDBusService
     private static void ReplyEmpty(MethodContext context)
     {
         if (context.NoReplyExpected)
+        {
             return;
+        }
+
         var writer = context.CreateReplyWriter(null);
         context.Reply(writer.CreateMessage());
     }

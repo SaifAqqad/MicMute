@@ -1,8 +1,8 @@
-using System.Text;
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.DBus;
+using System.Text;
 using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.Desktop;
@@ -13,7 +13,10 @@ public sealed class LinuxIdle(Func<IIdleService?> evdev) : IIdleService
     public TimeSpan? GetIdleTime()
     {
         if (evdev() is { } direct && direct.GetIdleTime() is { } fromInput)
+        {
             return fromInput;
+        }
+
         try
         {
             if (LinuxSession.Desktop == LinuxDesktop.Gnome)

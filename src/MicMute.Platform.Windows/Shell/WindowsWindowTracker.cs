@@ -1,14 +1,14 @@
+﻿using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
+using MicMute.Core.Resources;
+using MicMute.Platform.Windows.Native;
+using Microsoft.Win32;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security.Principal;
 using System.Text;
-using Microsoft.Win32;
-using MicMute.Core.Config;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
-using MicMute.Core.Resources;
-using MicMute.Platform.Windows.Native;
 using static MicMute.Platform.Windows.Native.Win32;
 
 namespace MicMute.Platform.Windows.Shell;
@@ -17,14 +17,14 @@ namespace MicMute.Platform.Windows.Shell;
 [SupportedOSPlatform("windows")]
 public sealed unsafe class WindowsWindowTracker : IWindowTracker
 {
-    private static WindowsWindowTracker? s_instance;
+    private static WindowsWindowTracker? Current;
     private readonly Thread _thread;
     private uint _threadId;
     private uint _lastPid;
 
     public WindowsWindowTracker()
     {
-        s_instance = this;
+        Current = this;
         _thread = new Thread(Run) { IsBackground = true, Name = "Window tracker" };
         _thread.Start();
     }
@@ -52,11 +52,17 @@ public sealed unsafe class WindowsWindowTracker : IWindowTracker
     [UnmanagedCallersOnly]
     private static void OnWinEvent(nint hook, uint eventType, nint hwnd, int idObject, int idChild, uint thread, uint time)
     {
-        if (s_instance is not { } self || idObject != 0)
+        if (Current is not { } self || idObject != 0)
+        {
             return;
+        }
+
         var app = self.GetForegroundApp();
         if (eventType == EVENT_SYSTEM_FOREGROUND && app?.ProcessId == (int)self._lastPid)
+        {
             return;
+        }
+
         self._lastPid = (uint)(app?.ProcessId ?? 0);
         ThreadPool.QueueUserWorkItem(_ => self.ForegroundChanged?.Invoke(app));
     }
@@ -66,11 +72,17 @@ public sealed unsafe class WindowsWindowTracker : IWindowTracker
     private static AppInfo? Describe(nint hwnd)
     {
         if (hwnd == 0)
+        {
             return null;
+        }
+
         GetWindowThreadProcessId(hwnd, out var pid);
         var path = ProcessPath(pid);
         if (path is null)
+        {
             return null;
+        }
+
         return new AppInfo(Path.GetFileName(path), (int)pid)
         {
             Path = path,
@@ -94,22 +106,27 @@ public sealed unsafe class WindowsWindowTracker : IWindowTracker
             return result;
         }
 
-        s_windows = [];
+        TrackedWindows = [];
         EnumWindows((nint)(delegate* unmanaged<nint, nint, int>)&EnumCallback, 0);
         var apps = new Dictionary<uint, AppInfo>();
-        foreach (var hwnd in s_windows)
+        foreach (var hwnd in TrackedWindows)
         {
             GetWindowThreadProcessId(hwnd, out var pid);
             if (apps.ContainsKey(pid))
+            {
                 continue;
+            }
+
             if (Describe(hwnd) is { } app)
+            {
                 apps[pid] = app;
+            }
         }
         return [.. apps.Values];
     }
 
     [ThreadStatic]
-    private static List<nint>? s_windows;
+    private static List<nint>? TrackedWindows;
 
     [UnmanagedCallersOnly]
     private static int EnumCallback(nint hwnd, nint lParam)
@@ -117,7 +134,10 @@ public sealed unsafe class WindowsWindowTracker : IWindowTracker
         // Visible, not minimized, not a tool window, no owner: an app window (v1 "foreground only").
         if (IsWindowVisible(hwnd) && !IsIconic(hwnd) && GetWindow(hwnd, 4 /* GW_OWNER */) == 0
             && (GetWindowLongPtr(hwnd, GWL_EXSTYLE) & WS_EX_TOOLWINDOW) == 0)
-            s_windows?.Add(hwnd);
+        {
+            TrackedWindows?.Add(hwnd);
+        }
+
         return 1;
     }
 
@@ -125,19 +145,33 @@ public sealed unsafe class WindowsWindowTracker : IWindowTracker
     {
         // D3D exclusive fullscreen / presentation mode.
         if (SHQueryUserNotificationState(out var state) == 0 && state is 3 or 4)
+        {
             return true;
+        }
 
         var hwnd = GetForegroundWindow();
         if (hwnd == 0 || hwnd == GetShellWindow() || hwnd == GetDesktopWindow())
+        {
             return false;
+        }
+
         var cls = ClassName(hwnd);
         if (cls is "Progman" or "WorkerW" or "Shell_TrayWnd")
+        {
             return false;
+        }
+
         if (!GetWindowRect(hwnd, out var rect))
+        {
             return false;
+        }
+
         var info = new MONITORINFO { cbSize = (uint)sizeof(MONITORINFO) };
         if (!GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), ref info))
+        {
             return false;
+        }
+
         return rect.Left <= info.rcMonitor.Left && rect.Top <= info.rcMonitor.Top
             && rect.Right >= info.rcMonitor.Right && rect.Bottom >= info.rcMonitor.Bottom;
     }
@@ -157,6 +191,8 @@ public sealed unsafe class WindowsWindowTracker : IWindowTracker
     public void Dispose()
     {
         if (_threadId != 0)
+        {
             PostThreadMessageW(_threadId, WM_QUIT, 0, 0);
+        }
     }
 }

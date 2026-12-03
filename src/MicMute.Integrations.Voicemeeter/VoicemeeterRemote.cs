@@ -1,11 +1,11 @@
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using Microsoft.Win32;
-using MicMute.Core;
+﻿using MicMute.Core;
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
 using MicMute.Core.Microphones;
+using MicMute.Core.Platform;
+using Microsoft.Win32;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 namespace MicMute.Integrations.Voicemeeter;
 
@@ -37,9 +37,15 @@ public sealed unsafe class VoicemeeterRemote : IDisposable
         _getStringW = (delegate* unmanaged<byte*, char*, int>)NativeLibrary.GetExport(library, "VBVMR_GetParameterStringW");
         var result = _login();
         if (result < 0)
+        {
             throw new InvalidOperationException($"VBVMR_Login failed ({result})");
+        }
+
         if (result == 1)
+        {
             Log.Warn(Source, "Voicemeeter isn't running yet");
+        }
+
         _isDirty(); // first call primes the parameter cache
         _poll = new Timer(_ => Poll(), null, 20, 20);
     }
@@ -51,7 +57,10 @@ public sealed unsafe class VoicemeeterRemote : IDisposable
     {
         var path = FindDll(folder);
         if (path is null || !NativeLibrary.TryLoad(path, out var library))
+        {
             return null;
+        }
+
         try
         {
             return new VoicemeeterRemote(library);
@@ -67,14 +76,19 @@ public sealed unsafe class VoicemeeterRemote : IDisposable
     public static string? FindDll(string? folder)
     {
         if (!string.IsNullOrWhiteSpace(folder) && File.Exists(Path.Combine(folder, "VoicemeeterRemote64.dll")))
+        {
             return Path.Combine(folder, "VoicemeeterRemote64.dll");
+        }
+
         foreach (var view in new[] { RegistryView.Registry32, RegistryView.Registry64 })
         {
             using var hklm = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);
             using var key = hklm.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\VB:Voicemeeter {17359A74-1236-5467}");
             if (key?.GetValue("UninstallString") is string uninstall && Path.GetDirectoryName(uninstall.Trim('"')) is { } dir
                 && File.Exists(Path.Combine(dir, "VoicemeeterRemote64.dll")))
+            {
                 return Path.Combine(dir, "VoicemeeterRemote64.dll");
+            }
         }
         return null;
     }
@@ -86,7 +100,9 @@ public sealed unsafe class VoicemeeterRemote : IDisposable
         {
             int type;
             lock (_lock)
+            {
                 return _getType(&type) == 0 ? type : 0;
+            }
         }
     }
 
@@ -105,7 +121,9 @@ public sealed unsafe class VoicemeeterRemote : IDisposable
         lock (_lock)
         {
             fixed (byte* p = bytes)
+            {
                 return _getFloat(p, &value) == 0 ? value : null;
+            }
         }
     }
 
@@ -115,7 +133,9 @@ public sealed unsafe class VoicemeeterRemote : IDisposable
         lock (_lock)
         {
             fixed (byte* p = bytes)
+            {
                 return _setFloat(p, value) == 0;
+            }
         }
     }
 
@@ -126,7 +146,9 @@ public sealed unsafe class VoicemeeterRemote : IDisposable
         lock (_lock)
         {
             fixed (byte* p = bytes)
+            {
                 return _getStringW(p, buffer) == 0 ? new string(buffer) : null;
+            }
         }
     }
 
@@ -134,16 +156,24 @@ public sealed unsafe class VoicemeeterRemote : IDisposable
     {
         int dirty;
         lock (_lock)
+        {
             dirty = _isDirty();
+        }
+
         if (dirty == 1)
+        {
             ParametersChanged?.Invoke();
+        }
     }
 
     public void Dispose()
     {
         _poll.Dispose();
         lock (_lock)
+        {
             _logout();
+        }
+
         NativeLibrary.Free(_library);
     }
 }

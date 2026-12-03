@@ -1,8 +1,8 @@
-using System.Text;
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.DBus;
+using System.Text;
 using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.Desktop;
@@ -32,13 +32,20 @@ public sealed class FreedesktopNotifications : INotificationService
                     w.WriteString(message);
                     w.WriteArray(Array.Empty<string>());
                     if (transient)
+                    {
                         Bus.WriteOptions(ref w, ("transient", VariantValue.Bool(true)), ("urgency", VariantValue.Byte(0)), ("desktop-entry", VariantValue.String(AppPaths.AppId)));
+                    }
                     else
+                    {
                         Bus.WriteOptions(ref w, ("desktop-entry", VariantValue.String(AppPaths.AppId)));
+                    }
+
                     w.WriteInt32(timeoutMs);
                 }, m => m.GetBodyReader().ReadUInt32()).ConfigureAwait(false);
             if (transient)
+            {
                 _lastTransientId = id;
+            }
         }
         catch (Exception ex)
         {

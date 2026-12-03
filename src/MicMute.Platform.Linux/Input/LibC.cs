@@ -1,4 +1,4 @@
-using MicMute.Platform.Linux.Input.Native;
+﻿using MicMute.Platform.Linux.Input.Native;
 using System.Runtime.InteropServices;
 
 

@@ -1,4 +1,4 @@
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.DBus;
 using Tmds.DBus.Protocol;
@@ -58,11 +58,15 @@ public sealed class StatusNotifierTray : ITrayService
                 reader.ReadString();
                 var newOwner = reader.ReadString();
                 if (name == WatcherName && newOwner.Length > 0)
+                {
                     _ = RegisterAsync(); // the panel restarted
+                }
             }).ConfigureAwait(false);
 
             if (RegisterWithWatcher)
+            {
                 await RegisterAsync().ConfigureAwait(false);
+            }
         }
         catch (Exception ex)
         {
@@ -99,11 +103,20 @@ public sealed class StatusNotifierTray : ITrayService
         }
 
         if (!_registered)
+        {
             return;
+        }
+
         if (iconChanged)
+        {
             Bus.EmitSignal(ItemPath, ItemInterface, "NewIcon");
+        }
+
         if (tooltipChanged)
+        {
             Bus.EmitSignal(ItemPath, ItemInterface, "NewToolTip");
+        }
+
         Bus.EmitSignal(MenuPath, MenuInterface, "LayoutUpdated", "ui", (ref MessageWriter w) =>
         {
             w.WriteUInt32(_revision);
@@ -125,7 +138,10 @@ public sealed class StatusNotifierTray : ITrayService
         var nextId = 1;
         var root = new List<int>();
         foreach (var item in _state.Menu)
+        {
             Add(item, root);
+        }
+
         _layout.Insert(0, (0, new TrayMenuItem { Id = "root", Text = string.Empty }, root));
 
         int Add(TrayMenuItem item, List<int> parent)
@@ -136,9 +152,15 @@ public sealed class StatusNotifierTray : ITrayService
             parent.Add(id);
             _layout.Add((id, item, children));
             foreach (var child in item.Children ?? [])
+            {
                 Add(child, children);
+            }
+
             if (ShowAlternatesAsItems && item.Alternate is { } alternate)
+            {
                 Add(alternate, parent);
+            }
+
             return id;
         }
     }
@@ -151,7 +173,10 @@ public sealed class StatusNotifierTray : ITrayService
         {
             case "Activate":
                 if (_state.ClickToggles)
+                {
                     Activated?.Invoke();
+                }
+
                 ReplyEmpty(context);
                 break;
             case "SecondaryActivate":
@@ -168,7 +193,10 @@ public sealed class StatusNotifierTray : ITrayService
     private static void ReplyEmpty(MethodContext context)
     {
         if (context.NoReplyExpected)
+        {
             return;
+        }
+
         var writer = context.CreateReplyWriter(null);
         context.Reply(writer.CreateMessage());
     }
@@ -177,7 +205,10 @@ public sealed class StatusNotifierTray : ITrayService
     {
         var writer = context.CreateReplyWriter("v");
         lock (_lock)
+        {
             WriteProperty(ref writer, @interface, name);
+        }
+
         context.Reply(writer.CreateMessage());
     }
 
@@ -253,93 +284,100 @@ public sealed class StatusNotifierTray : ITrayService
         switch (member)
         {
             case "GetLayout":
-            {
-                var parentId = reader.ReadInt32();
-                var depth = reader.ReadInt32();
-                var writer = context.CreateReplyWriter("u(ia{sv}av)");
-                lock (_lock)
                 {
-                    writer.WriteUInt32(_revision);
-                    WriteLayoutItem(ref writer, parentId, depth);
-                }
-                context.Reply(writer.CreateMessage());
-                break;
-            }
-            case "GetGroupProperties":
-            {
-                var ids = reader.ReadArrayOfInt32();
-                var writer = context.CreateReplyWriter("a(ia{sv})");
-                var array = writer.WriteArrayStart(DBusType.Struct);
-                lock (_lock)
-                {
-                    foreach (var id in ids.Length == 0 ? [.. _itemsById.Keys] : ids)
+                    var parentId = reader.ReadInt32();
+                    var depth = reader.ReadInt32();
+                    var writer = context.CreateReplyWriter("u(ia{sv}av)");
+                    lock (_lock)
                     {
-                        if (!_itemsById.TryGetValue(id, out var item))
-                            continue;
-                        writer.WriteStructureStart();
-                        writer.WriteInt32(id);
-                        WriteItemProperties(ref writer, item);
+                        writer.WriteUInt32(_revision);
+                        WriteLayoutItem(ref writer, parentId, depth);
                     }
+                    context.Reply(writer.CreateMessage());
+                    break;
                 }
-                writer.WriteArrayEnd(array);
-                context.Reply(writer.CreateMessage());
-                break;
-            }
+            case "GetGroupProperties":
+                {
+                    var ids = reader.ReadArrayOfInt32();
+                    var writer = context.CreateReplyWriter("a(ia{sv})");
+                    var array = writer.WriteArrayStart(DBusType.Struct);
+                    lock (_lock)
+                    {
+                        foreach (var id in ids.Length == 0 ? [.. _itemsById.Keys] : ids)
+                        {
+                            if (!_itemsById.TryGetValue(id, out var item))
+                            {
+                                continue;
+                            }
+
+                            writer.WriteStructureStart();
+                            writer.WriteInt32(id);
+                            WriteItemProperties(ref writer, item);
+                        }
+                    }
+                    writer.WriteArrayEnd(array);
+                    context.Reply(writer.CreateMessage());
+                    break;
+                }
             case "GetProperty":
-            {
-                var id = reader.ReadInt32();
-                var name = reader.ReadString();
-                var writer = context.CreateReplyWriter("v");
-                lock (_lock)
                 {
-                    if (_itemsById.TryGetValue(id, out var item) && name == "label")
-                        writer.WriteVariantString(item.Text);
-                    else
-                        writer.WriteVariantString(string.Empty);
+                    var id = reader.ReadInt32();
+                    var name = reader.ReadString();
+                    var writer = context.CreateReplyWriter("v");
+                    lock (_lock)
+                    {
+                        if (_itemsById.TryGetValue(id, out var item) && name == "label")
+                        {
+                            writer.WriteVariantString(item.Text);
+                        }
+                        else
+                        {
+                            writer.WriteVariantString(string.Empty);
+                        }
+                    }
+                    context.Reply(writer.CreateMessage());
+                    break;
                 }
-                context.Reply(writer.CreateMessage());
-                break;
-            }
             case "Event":
-            {
-                var id = reader.ReadInt32();
-                var eventId = reader.ReadString();
-                OnMenuEvent(id, eventId);
-                ReplyEmpty(context);
-                break;
-            }
-            case "EventGroup":
-            {
-                var end = reader.ReadArrayStart(DBusType.Struct);
-                while (reader.HasNext(end))
                 {
-                    reader.AlignStruct();
                     var id = reader.ReadInt32();
                     var eventId = reader.ReadString();
-                    reader.ReadVariantValue();
-                    reader.ReadUInt32();
                     OnMenuEvent(id, eventId);
+                    ReplyEmpty(context);
+                    break;
                 }
-                var writer = context.CreateReplyWriter("ai");
-                writer.WriteArray(Array.Empty<int>());
-                context.Reply(writer.CreateMessage());
-                break;
-            }
+            case "EventGroup":
+                {
+                    var end = reader.ReadArrayStart(DBusType.Struct);
+                    while (reader.HasNext(end))
+                    {
+                        reader.AlignStruct();
+                        var id = reader.ReadInt32();
+                        var eventId = reader.ReadString();
+                        reader.ReadVariantValue();
+                        reader.ReadUInt32();
+                        OnMenuEvent(id, eventId);
+                    }
+                    var writer = context.CreateReplyWriter("ai");
+                    writer.WriteArray(Array.Empty<int>());
+                    context.Reply(writer.CreateMessage());
+                    break;
+                }
             case "AboutToShow":
-            {
-                var writer = context.CreateReplyWriter("b");
-                writer.WriteBool(false);
-                context.Reply(writer.CreateMessage());
-                break;
-            }
+                {
+                    var writer = context.CreateReplyWriter("b");
+                    writer.WriteBool(false);
+                    context.Reply(writer.CreateMessage());
+                    break;
+                }
             case "AboutToShowGroup":
-            {
-                var writer = context.CreateReplyWriter("aiai");
-                writer.WriteArray(Array.Empty<int>());
-                writer.WriteArray(Array.Empty<int>());
-                context.Reply(writer.CreateMessage());
-                break;
-            }
+                {
+                    var writer = context.CreateReplyWriter("aiai");
+                    writer.WriteArray(Array.Empty<int>());
+                    writer.WriteArray(Array.Empty<int>());
+                    context.Reply(writer.CreateMessage());
+                    break;
+                }
             default:
                 context.ReplyUnknownMethodError();
                 break;
@@ -349,17 +387,26 @@ public sealed class StatusNotifierTray : ITrayService
     private void OnMenuEvent(int id, string eventId)
     {
         if (eventId != "clicked")
+        {
             return;
+        }
+
         TrayMenuItem? item;
         bool alternate;
         lock (_lock)
         {
             if (!_itemsById.TryGetValue(id, out item))
+            {
                 return;
+            }
+
             alternate = _state.Menu.Any(m => ReferenceEquals(m.Alternate, item));
         }
         if (item.Children is { Count: > 0 } || item.IsSeparator)
+        {
             return;
+        }
+
         ItemInvoked?.Invoke(item.Id, alternate);
     }
 
@@ -433,6 +480,8 @@ public sealed class StatusNotifierTray : ITrayService
     {
         _watcherSubscription?.Dispose();
         if (_registered)
+        {
             _ = Bus.Session.ReleaseNameAsync(_serviceName).ContinueWith(_ => { });
+        }
     }
 }

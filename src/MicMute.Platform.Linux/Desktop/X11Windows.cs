@@ -1,9 +1,9 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
+using MicMute.Platform.Linux.DBus;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
-using MicMute.Platform.Linux.DBus;
 using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.Desktop;
@@ -60,14 +60,23 @@ internal sealed unsafe partial class X11Windows : IDisposable
     private long[] GetLongs(nint window, nint atom)
     {
         if (XGetWindowProperty(_display, window, atom, 0, 4096, 0, 0, out _, out var format, out var count, out _, out var data) != 0 || data == 0)
+        {
             return [];
+        }
+
         try
         {
             if (format != 32 || count == 0)
+            {
                 return [];
+            }
+
             var result = new long[(int)count];
             for (var i = 0; i < result.Length; i++)
+            {
                 result[i] = ((long*)data)[i]; // format-32 data is an array of C longs
+            }
+
             return result;
         }
         finally
@@ -79,11 +88,17 @@ internal sealed unsafe partial class X11Windows : IDisposable
     private string? GetClass(nint window)
     {
         if (XGetWindowProperty(_display, window, _classAtom, 0, 256, 0, 0, out _, out var format, out var count, out _, out var data) != 0 || data == 0)
+        {
             return null;
+        }
+
         try
         {
             if (format != 8 || count == 0)
+            {
                 return null;
+            }
+
             var parts = Encoding.UTF8.GetString((byte*)data, (int)count).Split('\0', StringSplitOptions.RemoveEmptyEntries);
             return parts.Length > 1 ? parts[1] : parts.FirstOrDefault();
         }

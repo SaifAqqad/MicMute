@@ -1,8 +1,8 @@
-using System.Diagnostics;
-using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using Microsoft.Win32;
+using System.Diagnostics;
+using System.Runtime.Versioning;
 
 namespace MicMute.Platform.Windows.Shell;
 
@@ -46,7 +46,9 @@ public sealed class AuraSyncLighting : ILightingService
             _paused = value;
             Send(value ? """{"cmd":"pause"}""" : null);
             if (!value && _lastColor is not null)
+            {
                 SetColor(_lastColor);
+            }
         }
     }
 
@@ -54,20 +56,27 @@ public sealed class AuraSyncLighting : ILightingService
     {
         _lastColor = hexColor;
         if (!_paused)
+        {
             Send($$"""{"cmd":"color","color":"{{hexColor}}"}""");
+        }
     }
 
     public void Reset()
     {
         Send("""{"cmd":"reset"}""");
         if (_lastColor is not null && !_paused)
+        {
             SetColor(_lastColor);
+        }
     }
 
     private void Send(string? line)
     {
         if (line is null)
+        {
             return;
+        }
+
         try
         {
             EnsureStarted();
@@ -84,7 +93,10 @@ public sealed class AuraSyncLighting : ILightingService
     private void EnsureStarted()
     {
         if (_process is { HasExited: false })
+        {
             return;
+        }
+
         _process = Process.Start(new ProcessStartInfo(_helperPath)
         {
             UseShellExecute = false,
@@ -95,7 +107,10 @@ public sealed class AuraSyncLighting : ILightingService
         _process.OutputDataReceived += (_, e) =>
         {
             if (e.Data is null)
+            {
                 return;
+            }
+
             Log.Debug(Source, e.Data);
         };
         _process.BeginOutputReadLine();
@@ -110,7 +125,9 @@ public sealed class AuraSyncLighting : ILightingService
             {
                 _process.StandardInput.WriteLine("""{"cmd":"stop"}""");
                 if (!_process.WaitForExit(1000))
+                {
                     _process.Kill();
+                }
             }
         }
         catch

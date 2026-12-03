@@ -1,10 +1,10 @@
-using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Core.Resources;
 using MicMute.Platform.MacOS.Native;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using static MicMute.Platform.MacOS.Native.ObjC;
 
 namespace MicMute.Platform.MacOS.Shell;
@@ -24,7 +24,10 @@ public sealed class MacAutostart : IAutostartService
     public unsafe string? SetEnabled(bool enabled, bool elevated, string arguments)
     {
         if (Service == 0)
+        {
             return "Login items need macOS 13 or later.";
+        }
+
         nint error = 0;
         var ok = SendBool(Service, Sel(enabled ? "registerAndReturnError:" : "unregisterAndReturnError:"), (nint)(&error));
         return ok ? null : FromNSString(Send(error, Sel("localizedDescription"))) ?? "SMAppService failed";

@@ -1,14 +1,14 @@
+﻿using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
+using MicMute.Core.Resources;
+using MicMute.Platform.Windows.Native;
+using Microsoft.Win32;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security.Principal;
 using System.Text;
-using Microsoft.Win32;
-using MicMute.Core.Config;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
-using MicMute.Core.Resources;
-using MicMute.Platform.Windows.Native;
 using static MicMute.Platform.Windows.Native.Win32;
 
 namespace MicMute.Platform.Windows.Shell;
@@ -25,14 +25,19 @@ public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
     public void Prepare(string? device)
     {
         foreach (var kind in Enum.GetValues<SoundKind>())
+        {
             Load(kind, null);
+        }
     }
 
     public void Play(SoundKind kind, string? customFile, string? device, int volume)
     {
         var wav = Load(kind, customFile);
         if (wav is null)
+        {
             return;
+        }
+
         ThreadPool.QueueUserWorkItem(_ => PlayBlocking(wav, device, volume));
     }
 
@@ -42,7 +47,9 @@ public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
         lock (_lock)
         {
             if (_cache.TryGetValue(key, out var cached))
+            {
                 return cached;
+            }
         }
         try
         {
@@ -51,7 +58,10 @@ public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
                 : BuiltInResources.ReadSound(kind);
             var wav = WavFile.Parse(bytes);
             lock (_lock)
+            {
                 _cache[key] = wav;
+            }
+
             return wav;
         }
         catch (Exception ex)
@@ -70,7 +80,9 @@ public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
             if (scale < 1)
             {
                 for (var i = 0; i < pcm.Length; i++)
+                {
                     pcm[i] = (short)(pcm[i] * scale);
+                }
             }
 
             if (_device != 0 && _deviceName != device)
@@ -97,7 +109,10 @@ public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
             }
             nint opened;
             if (waveOutOpen(&opened, FindDevice(device), &format, 0, 0, 0) != 0)
+            {
                 return;
+            }
+
             var handle = opened;
             _device = handle;
             _deviceName = device;
@@ -122,17 +137,25 @@ public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
     private static uint FindDevice(string? name)
     {
         if (string.IsNullOrWhiteSpace(name))
+        {
             return uint.MaxValue; // WAVE_MAPPER
+        }
+
         var count = waveOutGetNumDevs();
         for (uint i = 0; i < count; i++)
         {
             WAVEOUTCAPSW caps;
             if (waveOutGetDevCapsW(i, &caps, (uint)sizeof(WAVEOUTCAPSW)) != 0)
+            {
                 continue;
+            }
+
             var deviceName = new string(caps.szPname);
             // MME names are cut to 31 characters, so match either way round.
             if (name.Contains(deviceName, StringComparison.OrdinalIgnoreCase) || deviceName.Contains(name, StringComparison.OrdinalIgnoreCase))
+            {
                 return i;
+            }
         }
         return uint.MaxValue;
     }
@@ -140,7 +163,9 @@ public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
     public void Dispose()
     {
         if (_device != 0)
+        {
             waveOutClose(_device);
+        }
     }
 
     [LibraryImport("winmm.dll")] private static partial uint waveOutGetNumDevs();

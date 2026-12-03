@@ -1,10 +1,10 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Hotkeys;
+using MicMute.Core.Platform;
 using MicMute.Platform.Linux.Input.Native;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Hotkeys;
-using MicMute.Core.Platform;
 using static MicMute.Platform.Linux.Input.LibC;
 
 namespace MicMute.Platform.Linux.Input;
@@ -33,13 +33,19 @@ internal sealed unsafe class EvdevDevice(EvdevInputBackend owner, string path, i
         {
             var ready = poll(&pfd, 1, 250);
             if (ready <= 0 || _stop)
+            {
                 continue;
+            }
+
             var bytes = read(fd, buffer, sizeof(LinuxInputEvent) * batch);
             if (bytes <= 0)
             {
                 var errno = Marshal.GetLastPInvokeError();
                 if (errno is 11) // EAGAIN
+                {
                     continue;
+                }
+
                 break; // device gone
             }
             var count = (int)(bytes / sizeof(LinuxInputEvent));
@@ -53,7 +59,9 @@ internal sealed unsafe class EvdevDevice(EvdevInputBackend owner, string path, i
                 {
                     Log.Error(EvdevInputBackend.Source, "Input event handling failed", ex);
                     if (Grabbed)
+                    {
                         owner.Uinput?.Forward(buffer[i]); // never swallow keys because of a bug
+                    }
                 }
             }
         }
@@ -64,7 +72,10 @@ internal sealed unsafe class EvdevDevice(EvdevInputBackend owner, string path, i
         _stop = true;
         _thread?.Join(500);
         if (Grabbed)
+        {
             ioctl_int(fd, EVIOCGRAB, 0);
+        }
+
         close(fd);
     }
 }

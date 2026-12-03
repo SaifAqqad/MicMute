@@ -1,4 +1,4 @@
-using MicMute.Core.Hotkeys;
+﻿using MicMute.Core.Hotkeys;
 using MicMute.Platform.Linux.Input;
 
 namespace MicMute.Platform.Linux.Tests;

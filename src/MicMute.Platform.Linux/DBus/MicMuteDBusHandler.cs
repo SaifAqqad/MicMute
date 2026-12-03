@@ -1,6 +1,6 @@
-using System.Text.Json;
-using MicMute.Core.Commands;
+﻿using MicMute.Core.Commands;
 using MicMute.Core.Diagnostics;
+using System.Text.Json;
 using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.DBus;

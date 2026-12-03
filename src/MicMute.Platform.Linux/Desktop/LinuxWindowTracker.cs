@@ -1,9 +1,9 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
+using MicMute.Platform.Linux.DBus;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
-using MicMute.Platform.Linux.DBus;
 using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.Desktop;
@@ -35,26 +35,34 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
     public async Task StartAsync()
     {
         if (LinuxSession.Desktop == LinuxDesktop.Kde)
+        {
             await LoadKWinScriptAsync().ConfigureAwait(false);
+        }
 
         if (LinuxSession.IsX11 && !_haveDesktopData)
         {
             _x11 = X11Windows.TryOpen();
             if (_x11 is not null)
+            {
                 _x11Poll = new Timer(_ => PollX11(), null, 0, 500);
+            }
         }
     }
 
     public AppInfo? GetForegroundApp()
     {
         lock (_lock)
+        {
             return _focused;
+        }
     }
 
     public bool IsForegroundFullscreen()
     {
         lock (_lock)
+        {
             return _focusedFullscreen;
+        }
     }
 
     public IReadOnlyList<AppInfo> GetRunningApps(bool includeBackground)
@@ -62,7 +70,9 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
         if (!includeBackground && CanTrackForeground)
         {
             lock (_lock)
+            {
                 return [.. _visible];
+            }
         }
         // No window information (e.g. GNOME without the extension): fall back to running processes.
         return GetProcesses();
@@ -89,9 +99,14 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
                 foreach (var w in windows.EnumerateArray())
                 {
                     if (w.TryGetProperty("minimized", out var min) && min.ValueKind == JsonValueKind.True)
+                    {
                         continue;
+                    }
+
                     if (ToApp(w) is { } app)
+                    {
                         visible.Add(app);
+                    }
                 }
             }
 
@@ -107,7 +122,10 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
         var name = pid > 0 ? ProcessName(pid) : null;
         name ??= !string.IsNullOrEmpty(wmClass) ? wmClass : appId;
         if (string.IsNullOrEmpty(name))
+        {
             return null;
+        }
+
         return new AppInfo(name, pid)
         {
             AppId = !string.IsNullOrEmpty(appId) ? appId : wmClass,
@@ -133,7 +151,9 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
             _visible = visible;
         }
         if (changed)
+        {
             ForegroundChanged?.Invoke(focused);
+        }
     }
 
     private async Task LoadKWinScriptAsync()
@@ -207,7 +227,10 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
         try
         {
             if (_x11 is null)
+            {
                 return;
+            }
+
             var active = _x11.GetActiveWindow();
             AppInfo? focused = null;
             var fullscreen = false;
@@ -220,7 +243,9 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
             {
                 var app = _x11.Describe((nint)window, out _, out var hidden);
                 if (app is not null && !hidden)
+                {
                     visible.Add(app);
+                }
             }
             SetState(focused, fullscreen, visible, fromDesktop: false);
         }
@@ -239,14 +264,23 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
         foreach (var dir in Directory.EnumerateDirectories("/proc"))
         {
             if (!int.TryParse(Path.GetFileName(dir), out var pid))
+            {
                 continue;
+            }
+
             try
             {
                 if (uid >= 0 && GetProcessUid(pid) != uid)
+                {
                     continue;
+                }
+
                 var name = ProcessName(pid);
                 if (string.IsNullOrEmpty(name))
+                {
                     continue;
+                }
+
                 result.Add(new AppInfo(name, pid) { Path = ExePath(pid), AppId = FlatpakId(pid) });
             }
             catch (IOException)
@@ -263,14 +297,20 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
     public static string? ProcessName(int pid)
     {
         if (ExePath(pid) is { } exe)
+        {
             return Path.GetFileName(exe.EndsWith(" (deleted)", StringComparison.Ordinal) ? exe[..^10] : exe);
+        }
+
         try
         {
             var cmdline = File.ReadAllBytes($"/proc/{pid}/cmdline");
             var end = Array.IndexOf(cmdline, (byte)0);
             var argv0 = Encoding.UTF8.GetString(cmdline, 0, end < 0 ? cmdline.Length : end);
             if (argv0.Length > 0)
+            {
                 return Path.GetFileName(argv0);
+            }
+
             return File.ReadAllText($"/proc/{pid}/comm").Trim();
         }
         catch
@@ -297,11 +337,16 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
         {
             var path = $"/proc/{pid}/root/.flatpak-info";
             if (!File.Exists(path))
+            {
                 return null;
+            }
+
             foreach (var line in File.ReadLines(path))
             {
                 if (line.StartsWith("name=", StringComparison.Ordinal))
+                {
                     return line[5..];
+                }
             }
         }
         catch
@@ -315,7 +360,9 @@ public sealed partial class LinuxWindowTracker : IWindowTracker
         foreach (var line in File.ReadLines($"/proc/{pid}/status"))
         {
             if (line.StartsWith("Uid:", StringComparison.Ordinal))
+            {
                 return int.Parse(line.Split('\t', StringSplitOptions.RemoveEmptyEntries)[1], System.Globalization.CultureInfo.InvariantCulture);
+            }
         }
         return -1;
     }

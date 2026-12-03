@@ -1,10 +1,10 @@
-using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Core.Resources;
 using MicMute.Platform.MacOS.Native;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using static MicMute.Platform.MacOS.Native.ObjC;
 
 namespace MicMute.Platform.MacOS.Shell;
@@ -22,7 +22,10 @@ public sealed class MacTheme : IThemeService, IDisposable
         {
             var dark = Read();
             if (dark == IsDark)
+            {
                 return;
+            }
+
             IsDark = dark;
             Changed?.Invoke();
         }, null, 2000, 2000);

@@ -1,4 +1,4 @@
-using Tmds.DBus.Protocol;
+﻿using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.DBus;
 

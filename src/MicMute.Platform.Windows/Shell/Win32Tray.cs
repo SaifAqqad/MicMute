@@ -1,9 +1,9 @@
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Core.Resources;
 using MicMute.Platform.Windows.Native;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using static MicMute.Platform.Windows.Native.Win32;
 
 namespace MicMute.Platform.Windows.Shell;
@@ -21,7 +21,7 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
     private const uint UpdateMessage = WM_APP + 2;
     private const uint NotifyMessage = WM_APP + 3;
 
-    private static Win32Tray? s_instance;
+    private static Win32Tray? Current;
     private readonly Lock _lock = new();
     private readonly Dictionary<int, TrayMenuItem> _commands = [];
     private readonly Queue<(string Title, string Message)> _notifications = new();
@@ -37,7 +37,7 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
     public Win32Tray(Func<bool> isTaskbarDark)
     {
         _isTaskbarDark = isTaskbarDark;
-        s_instance = this;
+        Current = this;
         var ready = new ManualResetEventSlim();
         _thread = new Thread(() => Run(ready)) { IsBackground = true, Name = "Tray" };
         _thread.SetApartmentState(ApartmentState.STA);
@@ -57,14 +57,20 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
     public void Update(TrayState state)
     {
         lock (_lock)
+        {
             _state = state;
+        }
+
         PostMessageW(_hwnd, UpdateMessage, 0, 0);
     }
 
     public void Notify(string title, string message)
     {
         lock (_lock)
+        {
             _notifications.Enqueue((title, message));
+        }
+
         PostMessageW(_hwnd, NotifyMessage, 0, 0);
     }
 
@@ -99,7 +105,7 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
 
     [UnmanagedCallersOnly]
     private static nint WndProcStatic(nint hwnd, uint msg, nint wParam, nint lParam) =>
-        s_instance?.WndProc(hwnd, msg, wParam, lParam) ?? DefWindowProcW(hwnd, msg, wParam, lParam);
+        Current?.WndProc(hwnd, msg, wParam, lParam) ?? DefWindowProcW(hwnd, msg, wParam, lParam);
 
     private nint WndProc(nint hwnd, uint msg, nint wParam, nint lParam)
     {
@@ -120,11 +126,18 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
                     {
                         bool toggles;
                         lock (_lock)
+                        {
                             toggles = _state.ClickToggles;
+                        }
+
                         if (toggles)
+                        {
                             Activated?.Invoke();
+                        }
                         else
+                        {
                             ShowMenu();
+                        }
                     }
                     else if (evt is WM_CONTEXTMENU or WM_RBUTTONUP)
                     {
@@ -166,7 +179,10 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
         };
         string tooltip;
         lock (_lock)
+        {
             tooltip = _state.Tooltip;
+        }
+
         Copy(tooltip, data.szTip, 127);
         return data;
     }
@@ -175,7 +191,10 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
     {
         var length = Math.Min(text.Length, max);
         for (var i = 0; i < length; i++)
+        {
             destination[i] = text[i];
+        }
+
         destination[length] = '\0';
     }
 
@@ -185,7 +204,9 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
         var data = Data(NIF_MESSAGE | NIF_ICON | NIF_TIP | NIF_SHOWTIP);
         _added = Shell_NotifyIconW(NIM_ADD, &data);
         if (_added)
+        {
             Shell_NotifyIconW(NIM_SETVERSION, &data);
+        }
     }
 
     private void UpdateIcon()
@@ -211,7 +232,10 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
     {
         MicState? state;
         lock (_lock)
+        {
             state = _state.State;
+        }
+
         var color = _isTaskbarDark() ? "white" : "black";
         var file = state switch
         {
@@ -223,9 +247,15 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
         var size = GetSystemMetrics(SM_CXSMICON);
         var icon = LoadImageW(0, path, IMAGE_ICON, size, size, LR_LOADFROMFILE);
         if (icon == 0)
+        {
             return;
+        }
+
         if (_icon != 0)
+        {
             DestroyIcon(_icon);
+        }
+
         _icon = icon;
     }
 
@@ -237,7 +267,9 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
             lock (_lock)
             {
                 if (!_notifications.TryDequeue(out next))
+                {
                     return;
+                }
             }
             var data = Data(NIF_INFO);
             Copy(next.Title, data.szInfoTitle, 63);
@@ -251,7 +283,9 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
     {
         IReadOnlyList<TrayMenuItem> items;
         lock (_lock)
+        {
             items = _state.Menu;
+        }
 
         _commands.Clear();
         var nextId = 1;
@@ -289,7 +323,9 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
                 var flags = MF_STRING | (item.Enabled ? 0 : MF_GRAYED) | (item.Checked == true ? MF_CHECKED : 0) | (item.Radio ? MFT_RADIOCHECK : 0);
                 AppendMenuW(handle, flags, (nuint)id, item.Text);
                 if (item.IsDefault)
+                {
                     SetMenuDefaultItem(handle, (uint)id, 0);
+                }
             }
             return handle;
         }
@@ -301,6 +337,8 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
         PostMessageW(_hwnd, WM_QUIT, 0, 0);
         _thread?.Join(1000);
         if (_icon != 0)
+        {
             DestroyIcon(_icon);
+        }
     }
 }

@@ -1,4 +1,4 @@
-using MicMute.Core.Commands;
+﻿using MicMute.Core.Commands;
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
@@ -76,11 +76,20 @@ public static class LinuxPlatform
 
         // Auto
         if (LinuxSession.IsX11 && X11InputBackend.IsAvailable())
+        {
             return EvdevInputBackend.HasAccess() ? new EvdevInputBackend() : new X11InputBackend();
+        }
+
         if (EvdevInputBackend.HasAccess())
+        {
             return new EvdevInputBackend();
+        }
+
         if (await PortalShortcutsBackend.IsAvailableAsync().ConfigureAwait(false))
+        {
             return new PortalShortcutsBackend();
+        }
+
         return new EvdevInputBackend(); // reports NeedsPermission so the UI can offer access
     }
 }

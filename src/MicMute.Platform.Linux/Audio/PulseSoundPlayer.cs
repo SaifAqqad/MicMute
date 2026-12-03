@@ -1,9 +1,9 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
+using MicMute.Core.Resources;
 using MicMute.Platform.Linux.Audio.Native;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
-using MicMute.Core.Resources;
 using static MicMute.Platform.Linux.Audio.PulseNative;
 
 namespace MicMute.Platform.Linux.Audio;
@@ -25,7 +25,9 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
     public void Prepare(string? device)
     {
         foreach (var kind in Enum.GetValues<SoundKind>())
+        {
             EnsureUploaded(kind, null);
+        }
     }
 
     public void Play(SoundKind kind, string? customFile, string? device, int volume)
@@ -35,7 +37,10 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
         if (sample is null)
         {
             if (customFile is not null)
+            {
                 PlayExternal(customFile, sink, volume);
+            }
+
             return;
         }
 
@@ -45,7 +50,9 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
         {
             var op = pa_context_play_sample(_backend.Context, sample, sink, paVolume, null, 0);
             if (op != 0)
+            {
                 pa_operation_unref(op);
+            }
         }
         finally
         {
@@ -56,7 +63,10 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
     private string? ResolveSink(string? device)
     {
         if (string.IsNullOrWhiteSpace(device))
+        {
             return null;
+        }
+
         var sinks = _backend.GetPlaybackDevices();
         return (sinks.FirstOrDefault(s => s.Name.Equals(device, StringComparison.OrdinalIgnoreCase))
             ?? sinks.FirstOrDefault(s => s.Name.Contains(device, StringComparison.OrdinalIgnoreCase))
@@ -69,20 +79,28 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
         lock (_lock)
         {
             if (_uploaded.TryGetValue(key, out var existing))
+            {
                 return existing;
+            }
         }
 
         try
         {
             if (customFile is not null && !customFile.EndsWith(".wav", StringComparison.OrdinalIgnoreCase))
+            {
                 return null;
+            }
+
             var bytes = customFile is null ? BuiltInResources.ReadSound(kind) : File.ReadAllBytes(customFile);
             var wav = WavFile.Parse(bytes);
             var pcm = wav.ToPcm16();
             var name = $"micmute-{BuiltInResources.SoundName(kind)}-{(uint)key.GetHashCode():x8}";
             Upload(name, wav.Channels, wav.SampleRate, pcm);
             lock (_lock)
+            {
                 _uploaded[key] = name;
+            }
+
             return name;
         }
         catch (Exception ex)
@@ -100,7 +118,10 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
             var spec = new PulseSampleSpec { format = PA_SAMPLE_S16LE, rate = (uint)rate, channels = (byte)channels };
             var stream = pa_stream_new(_backend.Context, name, &spec, 0);
             if (stream == 0)
+            {
                 throw new InvalidOperationException("pa_stream_new failed");
+            }
+
             var length = (nuint)(pcm.Length * sizeof(short));
             if (pa_stream_connect_upload(stream, length) < 0)
             {
@@ -120,7 +141,10 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
                 pa_threaded_mainloop_lock(_backend.Loop);
             }
             fixed (short* data = pcm)
+            {
                 pa_stream_write(stream, data, length, 0, 0, PA_SEEK_RELATIVE);
+            }
+
             pa_stream_finish_upload(stream);
             pa_stream_unref(stream);
         }

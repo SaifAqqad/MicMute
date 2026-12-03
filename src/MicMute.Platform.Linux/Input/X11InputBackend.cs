@@ -1,8 +1,8 @@
-using MicMute.Platform.Linux.Input.Native;
-using System.Runtime.InteropServices;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Platform;
+using MicMute.Platform.Linux.Input.Native;
+using System.Runtime.InteropServices;
 
 namespace MicMute.Platform.Linux.Input;
 
@@ -96,7 +96,10 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
                 XNextEvent(display, ev);
                 var cookie = (XGenericEventCookie*)ev;
                 if (cookie->type != GenericEvent || cookie->extension != opcode || XGetEventData(display, cookie) == 0)
+                {
                     continue;
+                }
+
                 try
                 {
                     var raw = (XIRawEvent*)cookie->data;
@@ -116,7 +119,9 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
         finally
         {
             if (display != 0)
+            {
                 XCloseDisplay(display);
+            }
         }
     }
 
@@ -125,7 +130,9 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
         Interlocked.Exchange(ref _lastInput, Environment.TickCount64);
         var engine = _engine;
         if (engine is null)
+        {
             return;
+        }
 
         switch (type)
         {
@@ -133,7 +140,10 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
             case XI_RawKeyRelease:
                 var key = KeyMaps.FromX11KeyCode(detail);
                 if (key != Key.Unknown)
+                {
                     engine.Process(new InputEvent(key, type == XI_RawKeyPress, IsRepeat: (flags & 0x10000) != 0, TimestampMs: Environment.TickCount64));
+                }
+
                 break;
             case XI_RawButtonPress:
             case XI_RawButtonRelease:
@@ -151,7 +161,10 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
                     _ => Key.Unknown,
                 };
                 if (button == Key.Unknown || (KeyInfo.IsWheel(button) && type == XI_RawButtonRelease))
+                {
                     return;
+                }
+
                 engine.Process(new InputEvent(button, type == XI_RawButtonPress, TimestampMs: Environment.TickCount64));
                 break;
         }
@@ -176,7 +189,10 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
         Status = status;
         StatusMessage = message;
         if (message is not null)
+        {
             Log.Info(Source, message);
+        }
+
         StatusChanged?.Invoke();
     }
 

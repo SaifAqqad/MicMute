@@ -1,4 +1,4 @@
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.DBus;
@@ -61,7 +61,10 @@ public sealed class GnomeExtensionOverlay : IOverlayService
     public void ToggleVisible()
     {
         if (_config is null)
+        {
             return;
+        }
+
         _visible = !_visible;
         Push();
     }
@@ -76,7 +79,10 @@ public sealed class GnomeExtensionOverlay : IOverlayService
     private void Push()
     {
         if (_config is not { } config)
+        {
             return;
+        }
+
         var shown = _visible && (!_locked || config.ShowWhen == OverlayShowWhen.Always
             || (config.ShowWhen == OverlayShowWhen.Muted) == (_state == MicState.Muted));
         var position = config.Positions.FirstOrDefault() ?? new ScreenPosition { X = 0.96, Y = 0.05 };
@@ -89,7 +95,10 @@ public sealed class GnomeExtensionOverlay : IOverlayService
     private void OnMoved(double x, double y)
     {
         if (_config is null)
+        {
             return;
+        }
+
         var first = _config.Positions.FirstOrDefault(p => p.DisplayId is null or "gnome-primary");
         if (first is null)
         {

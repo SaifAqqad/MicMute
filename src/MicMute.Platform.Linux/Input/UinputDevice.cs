@@ -1,10 +1,10 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Hotkeys;
+using MicMute.Core.Platform;
 using MicMute.Platform.Linux.Input.Native;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Hotkeys;
-using MicMute.Core.Platform;
 using static MicMute.Platform.Linux.Input.LibC;
 
 namespace MicMute.Platform.Linux.Input;
@@ -19,21 +19,31 @@ internal sealed unsafe class UinputDevice : IDisposable
     {
         _fd = open("/dev/uinput", O_WRONLY | O_NONBLOCK | O_CLOEXEC);
         if (_fd < 0)
+        {
             throw new IOException($"open(/dev/uinput) failed: errno {Marshal.GetLastPInvokeError()}");
+        }
 
         ioctl_int(_fd, UI_SET_EVBIT, EV_KEY);
         ioctl_int(_fd, UI_SET_EVBIT, EV_REL);
         ioctl_int(_fd, UI_SET_EVBIT, EV_SYN);
         ioctl_int(_fd, UI_SET_EVBIT, EV_MSC);
         for (var code = 1; code < 0x300; code++)
+        {
             ioctl_int(_fd, UI_SET_KEYBIT, code);
+        }
+
         foreach (var rel in new[] { REL_X, REL_Y, REL_WHEEL, REL_HWHEEL, REL_WHEEL_HI_RES, REL_HWHEEL_HI_RES })
+        {
             ioctl_int(_fd, UI_SET_RELBIT, rel);
+        }
 
         var setup = new UinputSetup { bustype = 0x06 /* BUS_VIRTUAL */, vendor = 0x4d4d, product = 0x0001, version = 1 };
         var name = Encoding.ASCII.GetBytes("MicMute virtual keyboard");
         for (var i = 0; i < name.Length; i++)
+        {
             setup.name[i] = name[i];
+        }
+
         if (ioctl(_fd, UI_DEV_SETUP, &setup) < 0 || ioctl_int(_fd, UI_DEV_CREATE, 0) < 0)
         {
             close(_fd);
@@ -47,7 +57,9 @@ internal sealed unsafe class UinputDevice : IDisposable
         copy.tv_sec = 0;
         copy.tv_usec = 0;
         lock (_writeLock)
+        {
             write(_fd, &copy, sizeof(LinuxInputEvent));
+        }
     }
 
     public void Dispose()

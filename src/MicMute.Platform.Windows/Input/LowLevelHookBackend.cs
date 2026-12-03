@@ -1,9 +1,9 @@
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Platform;
 using MicMute.Platform.Windows.Native;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using static MicMute.Platform.Windows.Native.Win32;
 
 namespace MicMute.Platform.Windows.Input;
@@ -20,7 +20,7 @@ public sealed class LowLevelHookBackend : IInputBackend, IIdleService
     private const string Source = "Hook";
     private const ushort MenuMaskVk = 0xE8; // unassigned VK, as AutoHotkey v2 uses
 
-    private static LowLevelHookBackend? s_instance;
+    private static LowLevelHookBackend? Current;
     private HotkeyEngine? _engine;
     private Thread? _thread;
     private uint _threadId;
@@ -51,7 +51,7 @@ public sealed class LowLevelHookBackend : IInputBackend, IIdleService
     {
         _threadId = GetCurrentThreadId();
         var module = GetModuleHandleW(null);
-        s_instance = this;
+        Current = this;
         unsafe
         {
             // Static function pointers (NativeAOT-friendly); one hook instance per process.
@@ -84,30 +84,40 @@ public sealed class LowLevelHookBackend : IInputBackend, IIdleService
 
     [UnmanagedCallersOnly]
     private static nint KeyboardHook(int code, nint wParam, nint lParam) =>
-        s_instance is { } self ? self.KeyboardProc(code, wParam, lParam) : CallNextHookEx(0, code, wParam, lParam);
+        Current is { } self ? self.KeyboardProc(code, wParam, lParam) : CallNextHookEx(0, code, wParam, lParam);
 
     [UnmanagedCallersOnly]
     private static nint MouseHook(int code, nint wParam, nint lParam) =>
-        s_instance is { } self ? self.MouseProc(code, wParam, lParam) : CallNextHookEx(0, code, wParam, lParam);
+        Current is { } self ? self.MouseProc(code, wParam, lParam) : CallNextHookEx(0, code, wParam, lParam);
 
     private unsafe nint KeyboardProc(int code, nint wParam, nint lParam)
     {
         if (code != HC_ACTION || _engine is null)
+        {
             return CallNextHookEx(0, code, wParam, lParam);
+        }
 
         var data = (KBDLLHOOKSTRUCT*)lParam;
         var injected = (data->flags & LLKHF_INJECTED) != 0;
         if (data->dwExtraInfo == InjectedMarker)
+        {
             return CallNextHookEx(0, code, wParam, lParam);
+        }
+
         if (!injected)
+        {
             Interlocked.Exchange(ref _lastPhysicalInput, (long)GetTickCount64());
+        }
 
         var isDown = (data->flags & LLKHF_UP) == 0;
         var key = MapKey(data->vkCode, data->scanCode, (data->flags & LLKHF_EXTENDED) != 0);
         var result = _engine.Process(new InputEvent(key, isDown, IsInjected: injected, TimestampMs: data->time));
 
         if (result.SendMenuMask)
+        {
             SendKeyTap(MenuMaskVk);
+        }
+
         return result.Suppress ? 1 : CallNextHookEx(0, code, wParam, lParam);
     }
 
@@ -130,7 +140,10 @@ public sealed class LowLevelHookBackend : IInputBackend, IIdleService
             case 0x2C: return Key.PrintScreen;
         }
         if (vk is >= 0xA6 and <= 0xB7)
+        {
             return KeyMaps.FromWindowsVirtualKey((int)vk); // media / browser keys
+        }
+
         var key = KeyMaps.FromScanCode((int)scan | (extended ? 0x100 : 0));
         return key != Key.Unknown ? key : KeyMaps.FromWindowsVirtualKey((int)vk);
     }
@@ -138,12 +151,16 @@ public sealed class LowLevelHookBackend : IInputBackend, IIdleService
     private unsafe nint MouseProc(int code, nint wParam, nint lParam)
     {
         if (code != HC_ACTION || _engine is null)
+        {
             return CallNextHookEx(0, code, wParam, lParam);
+        }
 
         var data = (MSLLHOOKSTRUCT*)lParam;
         var injected = (data->flags & LLMHF_INJECTED) != 0;
         if (!injected)
+        {
             Interlocked.Exchange(ref _lastPhysicalInput, (long)GetTickCount64());
+        }
 
         var message = (uint)wParam;
         var high = (short)(data->mouseData >> 16);
@@ -162,7 +179,9 @@ public sealed class LowLevelHookBackend : IInputBackend, IIdleService
             _ => (Key.Unknown, false),
         };
         if (key == Key.Unknown)
+        {
             return CallNextHookEx(0, code, wParam, lParam);
+        }
 
         var result = _engine.Process(new InputEvent(key, down, IsInjected: injected, TimestampMs: data->time));
         return result.Suppress ? 1 : CallNextHookEx(0, code, wParam, lParam);
@@ -174,7 +193,10 @@ public sealed class LowLevelHookBackend : IInputBackend, IIdleService
     public void Stop()
     {
         if (_threadId != 0)
+        {
             PostThreadMessageW(_threadId, WM_QUIT, 0, 0);
+        }
+
         _thread?.Join(1000);
         _threadId = 0;
         _engine?.ReleaseAll();

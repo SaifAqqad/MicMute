@@ -1,10 +1,10 @@
-using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Core.Resources;
 using MicMute.Platform.MacOS.Native;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using static MicMute.Platform.MacOS.Native.ObjC;
 
 namespace MicMute.Platform.MacOS.Shell;
@@ -17,15 +17,15 @@ namespace MicMute.Platform.MacOS.Shell;
 [SupportedOSPlatform("macos")]
 public sealed unsafe class StatusBarTray : ITrayService
 {
-    private static StatusBarTray? s_instance;
-    private static nint s_targetClass;
+    private static StatusBarTray? Current;
+    private static nint TargetClass;
     private readonly Dictionary<long, (TrayMenuItem Item, bool Alternate)> _items = [];
     private nint _statusItem;
     private nint _target;
 
     public StatusBarTray()
     {
-        s_instance = this;
+        Current = this;
         OnMainThread(() =>
         {
             EnsureTargetClass();
@@ -48,27 +48,38 @@ public sealed unsafe class StatusBarTray : ITrayService
 
     private static void EnsureTargetClass()
     {
-        if (s_targetClass != 0)
+        if (TargetClass != 0)
+        {
             return;
-        s_targetClass = objc_allocateClassPair(Class("NSObject"), "MicMuteMenuTarget", 0);
-        class_addMethod(s_targetClass, Sel("menuItemClicked:"), (nint)(delegate* unmanaged<nint, nint, nint, void>)&OnMenuItem, "v@:@");
-        objc_registerClassPair(s_targetClass);
+        }
+
+        TargetClass = objc_allocateClassPair(Class("NSObject"), "MicMuteMenuTarget", 0);
+        class_addMethod(TargetClass, Sel("menuItemClicked:"), (nint)(delegate* unmanaged<nint, nint, nint, void>)&OnMenuItem, "v@:@");
+        objc_registerClassPair(TargetClass);
     }
 
     [UnmanagedCallersOnly]
     private static void OnMenuItem(nint self, nint selector, nint sender)
     {
-        if (s_instance is not { } tray)
+        if (Current is not { } tray)
+        {
             return;
+        }
+
         var tag = SendInt(sender, Sel("tag"));
         if (tray._items.TryGetValue(tag, out var entry))
+        {
             ThreadPool.QueueUserWorkItem(_ => tray.ItemInvoked?.Invoke(entry.Item.Id, entry.Alternate));
+        }
     }
 
     public void Update(TrayState state) => OnMainThread(() =>
     {
         if (_statusItem == 0)
+        {
             return;
+        }
+
         var symbol = state.State switch
         {
             MicState.Muted => "mic.slash.fill",
@@ -100,7 +111,10 @@ public sealed unsafe class StatusBarTray : ITrayService
             }
             var menuItem = CreateItem(item, false, ref nextTag);
             if (item.Children is { Count: > 0 } children)
+            {
                 Send(menuItem, Sel("setSubmenu:"), BuildMenu(children, ref nextTag));
+            }
+
             Send(menu, Sel("addItem:"), menuItem);
 
             if (item.Alternate is { } alternate)
@@ -121,7 +135,10 @@ public sealed unsafe class StatusBarTray : ITrayService
         Send(menuItem, Sel("setTarget:"), _target);
         Send(menuItem, Sel("setEnabled:"), item.Enabled ? 1 : 0);
         if (item.Checked is { } isChecked)
+        {
             SendLong(menuItem, Sel("setState:"), isChecked ? 1 : 0);
+        }
+
         var tag = nextTag++;
         SendLong(menuItem, Sel("setTag:"), tag);
         _items[tag] = (item, alternate);
@@ -131,6 +148,8 @@ public sealed unsafe class StatusBarTray : ITrayService
     public void Dispose() => OnMainThread(() =>
     {
         if (_statusItem != 0)
+        {
             Send(Send(Class("NSStatusBar"), Sel("systemStatusBar")), Sel("removeStatusItem:"), _statusItem);
+        }
     });
 }

@@ -1,9 +1,9 @@
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Platform;
 using MicMute.Platform.MacOS.Native;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 namespace MicMute.Platform.MacOS.Input;
 
@@ -19,16 +19,16 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     private const string CG = "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics";
     private const string AppServices = "/System/Library/Frameworks/ApplicationServices.framework/ApplicationServices";
 
-    private const int kCGSessionEventTap = 1;
-    private const int kCGHeadInsertEventTap = 0;
-    private const int kCGEventTapOptionDefault = 0;
-    private const int kCGEventTapOptionListenOnly = 1;
-    private const int kCGKeyboardEventKeycode = 9;
-    private const int kCGKeyboardEventAutorepeat = 8;
-    private const int kCGMouseEventButtonNumber = 3;
-    private const int kCGScrollWheelEventDeltaAxis1 = 11;
-    private const int kCGScrollWheelEventDeltaAxis2 = 12;
-    private const int kCGEventSourceUserData = 42;
+    private const int CGSessionEventTap = 1;
+    private const int CGHeadInsertEventTap = 0;
+    private const int CGEventTapOptionDefault = 0;
+    private const int CGEventTapOptionListenOnly = 1;
+    private const int CGKeyboardEventKeycode = 9;
+    private const int CGKeyboardEventAutorepeat = 8;
+    private const int CGMouseEventButtonNumber = 3;
+    private const int CGScrollWheelEventDeltaAxis1 = 11;
+    private const int CGScrollWheelEventDeltaAxis2 = 12;
+    private const int CGEventSourceUserData = 42;
     private const uint TapDisabledByTimeout = 0xFFFFFFFE;
     private const uint TapDisabledByUserInput = 0xFFFFFFFF;
     public const long InjectedMarker = 0x4D4D4D4D;
@@ -37,7 +37,7 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     private const uint LeftMouseDown = 1, LeftMouseUp = 2, RightMouseDown = 3, RightMouseUp = 4;
     private const uint KeyDown = 10, KeyUp = 11, FlagsChanged = 12, ScrollWheel = 22, OtherMouseDown = 25, OtherMouseUp = 26;
 
-    private static EventTapBackend? s_instance;
+    private static EventTapBackend? Current;
     private HotkeyEngine? _engine;
     private Thread? _thread;
     private nint _tap;
@@ -77,7 +77,7 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     public void Start(HotkeyEngine engine)
     {
         _engine = engine;
-        s_instance = this;
+        Current = this;
         _thread = new Thread(Run) { IsBackground = true, Name = "Event tap" };
         _thread.Start();
     }
@@ -93,9 +93,11 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
 
         ulong mask = 0;
         foreach (var type in new[] { LeftMouseDown, LeftMouseUp, RightMouseDown, RightMouseUp, KeyDown, KeyUp, FlagsChanged, ScrollWheel, OtherMouseDown, OtherMouseUp })
+        {
             mask |= 1UL << (int)type;
+        }
 
-        _tap = CGEventTapCreate(kCGSessionEventTap, kCGHeadInsertEventTap, blocking ? kCGEventTapOptionDefault : kCGEventTapOptionListenOnly, mask, &TapCallback, 0);
+        _tap = CGEventTapCreate(CGSessionEventTap, CGHeadInsertEventTap, blocking ? CGEventTapOptionDefault : CGEventTapOptionListenOnly, mask, &TapCallback, 0);
         if (_tap == 0)
         {
             SetStatus(InputBackendStatus.NeedsPermission, "macOS refused the event tap. Check Input Monitoring / Accessibility permissions.");
@@ -113,8 +115,11 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     [UnmanagedCallersOnly]
     private static nint TapCallback(nint proxy, uint type, nint cgEvent, nint refcon)
     {
-        if (s_instance is not { } self)
+        if (Current is not { } self)
+        {
             return cgEvent;
+        }
+
         try
         {
             if (type is TapDisabledByTimeout or TapDisabledByUserInput)
@@ -136,64 +141,75 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     {
         var engine = _engine;
         if (engine is null)
+        {
             return false;
-        var injected = CGEventGetIntegerValueField(cgEvent, kCGEventSourceUserData) == InjectedMarker;
+        }
+
+        var injected = CGEventGetIntegerValueField(cgEvent, CGEventSourceUserData) == InjectedMarker;
         if (injected)
+        {
             return false;
+        }
 
         switch (type)
         {
             case KeyDown:
             case KeyUp:
-            {
-                var key = KeyMaps.FromMacKeyCode((int)CGEventGetIntegerValueField(cgEvent, kCGKeyboardEventKeycode));
-                var repeat = CGEventGetIntegerValueField(cgEvent, kCGKeyboardEventAutorepeat) != 0;
-                return key != Key.Unknown && engine.Process(new InputEvent(key, type == KeyDown, IsRepeat: repeat, TimestampMs: Environment.TickCount64)).Suppress;
-            }
-            case FlagsChanged:
-            {
-                var key = KeyMaps.FromMacKeyCode((int)CGEventGetIntegerValueField(cgEvent, kCGKeyboardEventKeycode));
-                var flags = CGEventGetFlags(cgEvent);
-                var bit = key switch
                 {
-                    Key.ShiftLeft => 0x02UL,
-                    Key.ShiftRight => 0x04UL,
-                    Key.ControlLeft => 0x01UL,
-                    Key.ControlRight => 0x2000UL,
-                    Key.AltLeft => 0x20UL,
-                    Key.AltRight => 0x40UL,
-                    Key.MetaLeft => 0x08UL,
-                    Key.MetaRight => 0x10UL,
-                    Key.CapsLock => 0x10000UL,
-                    _ => 0UL,
-                };
-                if (bit == 0)
-                    return false;
-                var down = (flags & bit) != 0 && (_flags & bit) == 0;
-                var up = (flags & bit) == 0 && (_flags & bit) != 0;
-                _flags = flags;
-                if (!down && !up)
-                    return false;
-                return engine.Process(new InputEvent(key, down, TimestampMs: Environment.TickCount64)).Suppress;
-            }
+                    var key = KeyMaps.FromMacKeyCode((int)CGEventGetIntegerValueField(cgEvent, CGKeyboardEventKeycode));
+                    var repeat = CGEventGetIntegerValueField(cgEvent, CGKeyboardEventAutorepeat) != 0;
+                    return key != Key.Unknown && engine.Process(new InputEvent(key, type == KeyDown, IsRepeat: repeat, TimestampMs: Environment.TickCount64)).Suppress;
+                }
+            case FlagsChanged:
+                {
+                    var key = KeyMaps.FromMacKeyCode((int)CGEventGetIntegerValueField(cgEvent, CGKeyboardEventKeycode));
+                    var flags = CGEventGetFlags(cgEvent);
+                    var bit = key switch
+                    {
+                        Key.ShiftLeft => 0x02UL,
+                        Key.ShiftRight => 0x04UL,
+                        Key.ControlLeft => 0x01UL,
+                        Key.ControlRight => 0x2000UL,
+                        Key.AltLeft => 0x20UL,
+                        Key.AltRight => 0x40UL,
+                        Key.MetaLeft => 0x08UL,
+                        Key.MetaRight => 0x10UL,
+                        Key.CapsLock => 0x10000UL,
+                        _ => 0UL,
+                    };
+                    if (bit == 0)
+                    {
+                        return false;
+                    }
+
+                    var down = (flags & bit) != 0 && (_flags & bit) == 0;
+                    var up = (flags & bit) == 0 && (_flags & bit) != 0;
+                    _flags = flags;
+                    if (!down && !up)
+                    {
+                        return false;
+                    }
+
+                    return engine.Process(new InputEvent(key, down, TimestampMs: Environment.TickCount64)).Suppress;
+                }
             case OtherMouseDown:
             case OtherMouseUp:
             case LeftMouseDown:
             case LeftMouseUp:
             case RightMouseDown:
             case RightMouseUp:
-            {
-                var button = KeyMaps.FromMacMouseButton((int)CGEventGetIntegerValueField(cgEvent, kCGMouseEventButtonNumber));
-                var down = type is LeftMouseDown or RightMouseDown or OtherMouseDown;
-                return button != Key.Unknown && engine.Process(new InputEvent(button, down, TimestampMs: Environment.TickCount64)).Suppress;
-            }
+                {
+                    var button = KeyMaps.FromMacMouseButton((int)CGEventGetIntegerValueField(cgEvent, CGMouseEventButtonNumber));
+                    var down = type is LeftMouseDown or RightMouseDown or OtherMouseDown;
+                    return button != Key.Unknown && engine.Process(new InputEvent(button, down, TimestampMs: Environment.TickCount64)).Suppress;
+                }
             case ScrollWheel:
-            {
-                var vertical = CGEventGetIntegerValueField(cgEvent, kCGScrollWheelEventDeltaAxis1);
-                var horizontal = CGEventGetIntegerValueField(cgEvent, kCGScrollWheelEventDeltaAxis2);
-                var key = vertical > 0 ? Key.WheelUp : vertical < 0 ? Key.WheelDown : horizontal > 0 ? Key.WheelLeft : horizontal < 0 ? Key.WheelRight : Key.Unknown;
-                return key != Key.Unknown && engine.Process(new InputEvent(key, true)).Suppress;
-            }
+                {
+                    var vertical = CGEventGetIntegerValueField(cgEvent, CGScrollWheelEventDeltaAxis1);
+                    var horizontal = CGEventGetIntegerValueField(cgEvent, CGScrollWheelEventDeltaAxis2);
+                    var key = vertical > 0 ? Key.WheelUp : vertical < 0 ? Key.WheelDown : horizontal > 0 ? Key.WheelLeft : horizontal < 0 ? Key.WheelRight : Key.Unknown;
+                    return key != Key.Unknown && engine.Process(new InputEvent(key, true)).Suppress;
+                }
         }
         return false;
     }
@@ -203,7 +219,10 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     public void Stop()
     {
         if (_runLoop != 0)
+        {
             ObjC.CFRunLoopStop(_runLoop);
+        }
+
         _runLoop = 0;
         _engine?.ReleaseAll();
         SetStatus(InputBackendStatus.Stopped, null);
@@ -216,7 +235,10 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
         Status = status;
         StatusMessage = message;
         if (message is not null)
+        {
             Log.Info(Source, message);
+        }
+
         StatusChanged?.Invoke();
     }
 

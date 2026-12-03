@@ -1,8 +1,8 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
 using System.Buffers.Binary;
 using System.Net.Sockets;
 using System.Text;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
 
 namespace MicMute.Integrations.OpenRgb;
 
@@ -59,7 +59,9 @@ public sealed class OpenRgbLighting : ILightingService
     {
         Volatile.Write(ref _pending, new PendingColor(hexColor, deviceFilter));
         if (_signal.CurrentCount == 0)
+        {
             _signal.Release();
+        }
     }
 
     public void Reset()
@@ -88,7 +90,10 @@ public sealed class OpenRgbLighting : ILightingService
             await _signal.WaitAsync(_cts.Token).ConfigureAwait(false);
             var pending = Interlocked.Exchange(ref _pending, null);
             if (pending is null)
+            {
                 continue;
+            }
+
             var request = pending;
             try
             {
@@ -111,7 +116,10 @@ public sealed class OpenRgbLighting : ILightingService
         foreach (var (index, name, leds) in _controllers)
         {
             if (!string.IsNullOrEmpty(filter) && !name.Contains(filter, StringComparison.OrdinalIgnoreCase))
+            {
                 continue;
+            }
+
             await SendAsync(index, SetCustomMode, []).ConfigureAwait(false);
             var payload = new byte[4 + 2 + (leds * 4)];
             BinaryPrimitives.WriteUInt32LittleEndian(payload, (uint)payload.Length);
@@ -129,7 +137,10 @@ public sealed class OpenRgbLighting : ILightingService
     private async Task EnsureConnectedAsync()
     {
         if (_stream is not null && _client is { Connected: true })
+        {
             return;
+        }
+
         _client = new TcpClient { NoDelay = true };
         await _client.ConnectAsync(_host, _port).WaitAsync(TimeSpan.FromSeconds(2)).ConfigureAwait(false);
         _stream = _client.GetStream();
@@ -152,7 +163,10 @@ public sealed class OpenRgbLighting : ILightingService
     private static string ReadName(byte[] data)
     {
         if (data.Length < 10)
+        {
             return string.Empty;
+        }
+
         var length = BinaryPrimitives.ReadUInt16LittleEndian(data.AsSpan(8));
         return Encoding.UTF8.GetString(data, 10, Math.Max(0, Math.Min(length, data.Length - 10) - 1));
     }
@@ -164,7 +178,9 @@ public sealed class OpenRgbLighting : ILightingService
         {
             var offset = data.Length - 2 - (k * 4);
             if (offset >= 0 && BinaryPrimitives.ReadUInt16LittleEndian(data.AsSpan(offset)) == k)
+            {
                 return k;
+            }
         }
         return 0;
     }
@@ -178,7 +194,9 @@ public sealed class OpenRgbLighting : ILightingService
         BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(12), (uint)payload.Length);
         await _stream!.WriteAsync(header).ConfigureAwait(false);
         if (payload.Length > 0)
+        {
             await _stream.WriteAsync(payload).ConfigureAwait(false);
+        }
     }
 
     private async Task<byte[]> ReceiveAsync(uint expectedPacket)
@@ -192,7 +210,9 @@ public sealed class OpenRgbLighting : ILightingService
             var payload = new byte[size];
             await _stream.ReadExactlyAsync(payload).AsTask().WaitAsync(TimeSpan.FromSeconds(3)).ConfigureAwait(false);
             if (packet == expectedPacket)
+            {
                 return payload;
+            }
         }
     }
 
@@ -200,7 +220,10 @@ public sealed class OpenRgbLighting : ILightingService
     {
         hex = hex.TrimStart('#');
         if (hex.Length != 6 || !uint.TryParse(hex, System.Globalization.NumberStyles.HexNumber, null, out var value))
+        {
             return (255, 87, 45);
+        }
+
         return ((byte)(value >> 16), (byte)(value >> 8), (byte)value);
     }
 

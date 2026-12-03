@@ -1,5 +1,5 @@
+﻿using MicMute.Platform.Linux.Audio;
 using System.Diagnostics;
-using MicMute.Platform.Linux.Audio;
 
 namespace MicMute.Platform.Linux.Tests;
 
@@ -16,7 +16,10 @@ public sealed class PulseAudioBackendTests : IDisposable
     public PulseAudioBackendTests()
     {
         if (!OperatingSystem.IsLinux() || Pactl("info") is null)
+        {
             return;
+        }
+
         _moduleId = LoadVirtualSource(TestSource, "MicMuteTestSource");
         Thread.Sleep(200);
     }
@@ -24,7 +27,9 @@ public sealed class PulseAudioBackendTests : IDisposable
     public void Dispose()
     {
         if (!string.IsNullOrEmpty(_moduleId))
+        {
             Pactl($"unload-module {_moduleId}");
+        }
     }
 
     /// <summary>module-null-source on PulseAudio; a virtual-source null sink on PipeWire (which lacks module-null-source).</summary>
@@ -38,7 +43,10 @@ public sealed class PulseAudioBackendTests : IDisposable
         {
             using var p = Process.Start(new ProcessStartInfo("pactl", args) { RedirectStandardOutput = true, RedirectStandardError = true });
             if (p is null)
+            {
                 return null;
+            }
+
             var output = p.StandardOutput.ReadToEnd();
             p.WaitForExit(5000);
             return p.ExitCode == 0 ? output : null;
@@ -55,7 +63,10 @@ public sealed class PulseAudioBackendTests : IDisposable
         while (sw.ElapsedMilliseconds < 3000)
         {
             if (condition())
+            {
                 return true;
+            }
+
             Thread.Sleep(20);
         }
         return false;
@@ -92,7 +103,9 @@ public sealed class PulseAudioBackendTests : IDisposable
         backend.DeviceChanged += (_, e) =>
         {
             if (e.DeviceId == TestSource)
+            {
                 lastMuted = e.Muted;
+            }
         };
 
         Pactl($"set-source-mute {TestSource} 1");

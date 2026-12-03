@@ -1,10 +1,10 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Hotkeys;
+using MicMute.Core.Platform;
 using MicMute.Platform.Linux.Input.Native;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Hotkeys;
-using MicMute.Core.Platform;
 using static MicMute.Platform.Linux.Input.LibC;
 
 namespace MicMute.Platform.Linux.Input;
@@ -76,7 +76,9 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         }
 
         foreach (var path in Directory.EnumerateFiles(InputDirectory, "event*"))
+        {
             TryOpen(path);
+        }
 
         _watcher = new FileSystemWatcher(InputDirectory, "event*") { EnableRaisingEvents = true };
         _watcher.Created += (_, e) => Task.Delay(300).ContinueWith(_ => TryOpen(e.FullPath)); // let udev apply permissions
@@ -102,7 +104,10 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
             _devices.Clear();
         }
         foreach (var device in devices)
+        {
             device.Dispose();
+        }
+
         _uinput?.Dispose();
         _uinput = null;
         _engine?.ReleaseAll();
@@ -120,23 +125,33 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         Status = status;
         StatusMessage = message;
         if (message is not null)
+        {
             Log.Info(Source, message);
+        }
+
         StatusChanged?.Invoke();
     }
 
     private void TryOpen(string path)
     {
         if (!_running)
+        {
             return;
+        }
+
         lock (_lock)
         {
             if (_devices.ContainsKey(path))
+            {
                 return;
+            }
         }
 
         var fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
         if (fd < 0)
+        {
             return;
+        }
 
         var kind = Classify(fd, out var name);
         if (kind == EvdevDeviceKind.None || name.Contains("MicMute virtual", StringComparison.Ordinal))
@@ -149,7 +164,10 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         var grab = _uinput is not null && kind.HasFlag(EvdevDeviceKind.Keyboard) && ioctl_int(fd, EVIOCGRAB, 1) == 0;
         var device = new EvdevDevice(this, path, fd, name, grab);
         lock (_lock)
+        {
             _devices[path] = device;
+        }
+
         Log.Debug(Source, $"Opened {path} ({name}, {kind}{(grab ? ", grabbed" : string.Empty)})");
         device.Start();
     }
@@ -160,7 +178,9 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         lock (_lock)
         {
             if (!_devices.Remove(path, out device))
+            {
                 return;
+            }
         }
         device.Dispose();
     }
@@ -174,21 +194,29 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         fixed (byte* p = evBits)
         {
             if (ioctl(fd, EVIOCGBIT(0, evBits.Length), p) < 0)
+            {
                 return EvdevDeviceKind.None;
+            }
         }
         if (!TestBit(evBits, EV_KEY))
+        {
             return EvdevDeviceKind.None;
+        }
 
         Span<byte> keyBits = stackalloc byte[(KEY_MAX / 8) + 1];
         fixed (byte* p = keyBits)
         {
             if (ioctl(fd, EVIOCGBIT(EV_KEY, keyBits.Length), p) < 0)
+            {
                 return EvdevDeviceKind.None;
+            }
         }
 
         var kind = EvdevDeviceKind.None;
         if (TestBit(keyBits, KEY_A) && TestBit(keyBits, KEY_SPACE))
+        {
             kind |= EvdevDeviceKind.Keyboard;
+        }
         else
         {
             for (var code = 1; code <= 0xff; code++)
@@ -201,7 +229,10 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
             }
         }
         if (TestBit(keyBits, BTN_LEFT) || TestBit(keyBits, BTN_SIDE))
+        {
             kind |= EvdevDeviceKind.Mouse;
+        }
+
         return kind;
     }
 
@@ -209,7 +240,9 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
     {
         var engine = _engine;
         if (engine is null)
+        {
             return;
+        }
 
         if (ev.type == EV_KEY)
         {
@@ -219,7 +252,10 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
                 ? InputResult.Pass
                 : engine.Process(new InputEvent(key, ev.value != 0, IsRepeat: ev.value == 2, TimestampMs: (ev.tv_sec * 1000) + (ev.tv_usec / 1000)));
             if (device.Grabbed && !result.Suppress)
+            {
                 _uinput?.Forward(ev);
+            }
+
             return;
         }
 
@@ -231,12 +267,17 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
                 var key = ev.code == REL_WHEEL ? (ev.value > 0 ? Key.WheelUp : Key.WheelDown) : (ev.value > 0 ? Key.WheelRight : Key.WheelLeft);
                 var result = engine.Process(new InputEvent(key, true));
                 if (device.Grabbed && !result.Suppress)
+                {
                     _uinput?.Forward(ev);
+                }
+
                 return;
             }
         }
 
         if (device.Grabbed)
+        {
             _uinput?.Forward(ev);
+        }
     }
 }

@@ -1,4 +1,4 @@
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.DBus;
 using Tmds.DBus.Protocol;
@@ -24,11 +24,17 @@ internal sealed class StatusNotifierHandler(StatusNotifierTray tray, string path
                 var reader = request.GetBodyReader();
                 var targetInterface = reader.ReadString();
                 if (member == "Get")
+                {
                     tray.ReplyProperty(context, targetInterface, reader.ReadString());
+                }
                 else if (member == "GetAll")
+                {
                     tray.ReplyAllProperties(context, targetInterface);
+                }
                 else
+                {
                     context.ReplyUnknownMethodError();
+                }
             }
             else if (path == StatusNotifierTray.ItemPath)
             {

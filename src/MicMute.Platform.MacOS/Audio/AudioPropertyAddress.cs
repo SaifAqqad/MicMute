@@ -1,8 +1,8 @@
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform;
 using MicMute.Platform.MacOS.Native;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 namespace MicMute.Platform.MacOS.Audio;
 

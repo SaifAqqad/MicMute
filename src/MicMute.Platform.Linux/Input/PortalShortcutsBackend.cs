@@ -1,8 +1,8 @@
-using System.Text;
-using MicMute.Core.Diagnostics;
+﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.DBus;
+using System.Text;
 using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.Input;
@@ -103,7 +103,10 @@ public sealed class PortalShortcutsBackend : IInputBackend
     private async Task BindAsync()
     {
         if (_engine is null || _session is null)
+        {
             return;
+        }
+
         await _bindLock.WaitAsync().ConfigureAwait(false);
         try
         {
@@ -112,7 +115,9 @@ public sealed class PortalShortcutsBackend : IInputBackend
             {
                 _byId.Clear();
                 foreach (var d in definitions)
+                {
                     _byId[ShortcutId(d)] = d;
+                }
             }
 
             var results = await RequestAsync("BindShortcuts", "oa(sa{sv})sa{sv}", (ref MessageWriter w, string handle) =>
@@ -125,7 +130,10 @@ public sealed class PortalShortcutsBackend : IInputBackend
                     w.WriteString(ShortcutId(definition));
                     var entries = new List<(string, VariantValue)> { ("description", VariantValue.String("MicMute: " + definition.ToDisplayString(KeyDisplayStyle.Linux))) };
                     if (ToPreferredTrigger(definition) is { } trigger)
+                    {
                         entries.Add(("preferred_trigger", VariantValue.String(trigger)));
+                    }
+
                     Bus.WriteOptions(ref w, [.. entries]);
                 }
                 w.WriteArrayEnd(array);
@@ -134,7 +142,10 @@ public sealed class PortalShortcutsBackend : IInputBackend
             }).ConfigureAwait(false);
 
             if (results?.TryGetValue("shortcuts", out var shortcuts) == true)
+            {
                 ReadBound(shortcuts);
+            }
+
             Log.Info(Source, $"Bound {definitions.Count} shortcut(s) with the desktop");
         }
         catch (Exception ex)
@@ -181,19 +192,30 @@ public sealed class PortalShortcutsBackend : IInputBackend
         var id = reader.ReadString();
         var timestamp = (long)reader.ReadUInt64();
         if (session != _session)
+        {
             return;
+        }
+
         HotkeyDefinition? definition;
         lock (_byId)
+        {
             _byId.TryGetValue(id, out definition);
+        }
+
         if (definition is not null)
+        {
             _engine?.Trigger(definition, kind, timestamp);
+        }
     }
 
     private void OnShortcutsChanged(Message message)
     {
         var reader = message.GetBodyReader();
         if (reader.ReadObjectPathAsString() != _session)
+        {
             return;
+        }
+
         ReadBound(reader.ReadVariantValue());
     }
 
@@ -217,13 +239,22 @@ public sealed class PortalShortcutsBackend : IInputBackend
     public void Stop()
     {
         if (_engine is not null)
+        {
             _engine.RegistrationsChanged -= ScheduleRebind;
+        }
+
         _rebind?.Dispose();
         foreach (var subscription in _subscriptions)
+        {
             subscription.Dispose();
+        }
+
         _subscriptions.Clear();
         if (_session is not null)
+        {
             _ = Bus.CallAsync(PortalName, _session, "org.freedesktop.portal.Session", "Close").ContinueWith(_ => { });
+        }
+
         _session = null;
         SetStatus(InputBackendStatus.Stopped, null);
     }
@@ -235,7 +266,10 @@ public sealed class PortalShortcutsBackend : IInputBackend
         Status = status;
         StatusMessage = message;
         if (message is not null)
+        {
             Log.Info(Source, message);
+        }
+
         StatusChanged?.Invoke();
     }
 
@@ -245,7 +279,10 @@ public sealed class PortalShortcutsBackend : IInputBackend
         var sb = new StringBuilder("micmute-");
         sb.Append(string.Join('-', definition.Keys.Select(k => k.ToString().ToLowerInvariant())));
         if (definition.Combo)
+        {
             sb.Append("-combo");
+        }
+
         return sb.ToString();
     }
 
@@ -253,7 +290,9 @@ public sealed class PortalShortcutsBackend : IInputBackend
     public static string? ToPreferredTrigger(HotkeyDefinition definition)
     {
         if (definition.IsModifierOnly || definition.Combo || definition.Keys.Any(KeyInfo.IsMouseButton) || definition.Keys.Any(KeyInfo.IsWheel))
+        {
             return null;
+        }
 
         var parts = new List<string>();
         foreach (var modifier in definition.Modifiers.Select(KeyInfo.FamilyOf).Distinct())
@@ -308,7 +347,10 @@ public sealed class PortalShortcutsBackend : IInputBackend
             _ => null,
         };
         if (keysym is null)
+        {
             return null;
+        }
+
         parts.Add(keysym);
         return string.Join('+', parts);
     }

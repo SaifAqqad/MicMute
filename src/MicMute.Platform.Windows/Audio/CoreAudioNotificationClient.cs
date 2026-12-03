@@ -1,10 +1,10 @@
+﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
+using MicMute.Platform.Windows.Audio.Interop;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
 using System.Runtime.Versioning;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
 using static MicMute.Platform.Windows.Audio.Interop.ComNative;
-using MicMute.Platform.Windows.Audio.Interop;
 
 namespace MicMute.Platform.Windows.Audio;
 
@@ -14,7 +14,10 @@ internal sealed partial class CoreAudioNotificationClient(CoreAudioBackend owner
     private void Changed(string? id)
     {
         if (id is not null)
+        {
             owner.Forget(id);
+        }
+
         ThreadPool.QueueUserWorkItem(_ => owner.RaiseDevicesChanged());
     }
 
@@ -39,7 +42,10 @@ internal sealed partial class CoreAudioNotificationClient(CoreAudioBackend owner
     public int OnDefaultDeviceChanged(EDataFlow flow, ERole role, string? defaultDeviceId)
     {
         if (flow == EDataFlow.eCapture && role == ERole.eConsole)
+        {
             Changed(null);
+        }
+
         return 0;
     }
 

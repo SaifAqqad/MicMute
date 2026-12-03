@@ -1,10 +1,10 @@
-using Tmds.DBus.Protocol;
+﻿using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.DBus;
 
 internal static class Bus
 {
-    private static readonly Lazy<DBusConnection> s_session = new(() =>
+    private static readonly Lazy<DBusConnection> SessionConnection = new(() =>
     {
         // Our own (non-autoconnect) connection: exporting objects and owning names isn't allowed on
         // the shared DBusConnection.Session.
@@ -15,7 +15,7 @@ internal static class Bus
         return connection;
     }, LazyThreadSafetyMode.ExecutionAndPublication);
 
-    public static DBusConnection Session => s_session.Value;
+    public static DBusConnection Session => SessionConnection.Value;
 
     public static string UniqueName => Session.UniqueName ?? string.Empty;
 
