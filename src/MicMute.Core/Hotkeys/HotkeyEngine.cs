@@ -58,6 +58,35 @@ public sealed class HotkeyEngine
     /// <summary>Raised on the hook thread for every non-injected event (used by the hotkey recorder).</summary>
     public event Action<InputEvent>? RawInput;
 
+    /// <summary>Raised after hotkeys are registered or unregistered (desktop-bound backends rebind).</summary>
+    public event Action? RegistrationsChanged;
+
+    /// <summary>Distinct registered hotkeys.</summary>
+    public IReadOnlyList<HotkeyDefinition> Definitions
+    {
+        get
+        {
+            lock (_lock)
+                return _groups.Values.OrderBy(g => g.Order).Select(g => g.Definition).ToList();
+        }
+    }
+
+    /// <summary>
+    /// Fires a registered hotkey directly (used by backends where the desktop matches keys itself,
+    /// e.g. the XDG GlobalShortcuts portal). Honors <see cref="Paused"/>.
+    /// </summary>
+    public void Trigger(HotkeyDefinition definition, HotkeyEventKind kind, long timestampMs = 0)
+    {
+        List<Action>? callbacks = null;
+        lock (_lock)
+        {
+            if (_paused || !_groups.TryGetValue(definition, out var group))
+                return;
+            Fire(group, kind, timestampMs, ref callbacks);
+        }
+        Run(callbacks);
+    }
+
     /// <summary>When set, every event goes to <see cref="RawInput"/> only and is suppressed (hotkey recording).</summary>
     public bool Recording { get; set; }
 
@@ -120,6 +149,7 @@ public sealed class HotkeyEngine
             group.Bindings.Add(binding);
             binding.Group = group;
         }
+        RegistrationsChanged?.Invoke();
         return binding;
     }
 
@@ -146,6 +176,7 @@ public sealed class HotkeyEngine
                     _armed = null;
             }
         }
+        RegistrationsChanged?.Invoke();
     }
 
     /// <summary>Releases every active hotkey (e.g. the backend lost its hook, or hotkeys were paused).</summary>
