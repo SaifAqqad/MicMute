@@ -54,12 +54,12 @@ public sealed class AppPaths
         {
             var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            var exeDir = AppContext.BaseDirectory;
+            var portableDir = PortableRoot(AppContext.BaseDirectory);
             var portable = configOverride is null
-                && (File.Exists(Path.Combine(exeDir, ConfigFileName)) || File.Exists(Path.Combine(exeDir, "portable")));
+                && (File.Exists(Path.Combine(portableDir, ConfigFileName)) || File.Exists(Path.Combine(portableDir, "portable")));
             var configDir = configOverride is not null
                 ? Path.GetDirectoryName(Path.GetFullPath(configOverride))!
-                : portable ? exeDir : Path.Combine(appData, AppName);
+                : portable ? portableDir : Path.Combine(appData, AppName);
             return new AppPaths
             {
                 ConfigDirectory = configDir,
@@ -117,4 +117,18 @@ public sealed class AppPaths
         LogDirectory = Path.Combine(directory, "logs"),
         RuntimeDirectory = directory,
     };
+
+    /// <summary>
+    /// The folder a portable install keeps its config in. Velopack runs the app from a
+    /// <c>current</c> folder that each update replaces, so the config lives one level up, next to Update.exe.
+    /// </summary>
+    private static string PortableRoot(string exeDir)
+    {
+        var dir = Path.TrimEndingDirectorySeparator(exeDir);
+        var parent = Path.GetDirectoryName(dir);
+        return Path.GetFileName(dir).Equals("current", StringComparison.OrdinalIgnoreCase)
+            && parent is not null && File.Exists(Path.Combine(parent, "Update.exe"))
+            ? parent
+            : exeDir;
+    }
 }

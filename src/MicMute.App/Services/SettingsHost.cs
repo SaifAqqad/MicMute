@@ -155,24 +155,4 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
         host.Services.Osd?.PickPositionAsync(osd, dark) ?? Task.FromResult<ScreenPosition?>(null);
 
     public MigrationReport? TakeMigrationReport() => host.TakeMigrationReport();
-
-    public async Task<string?> CheckForUpdatesAsync()
-    {
-        try
-        {
-            var latest = await AppHost.LatestVersionAsync();
-            if (latest is null)
-            {
-                return "Couldn't read the latest release.";
-            }
-
-            return AppHost.IsNewer(latest, Version)
-                ? $"MicMute {latest} is available. Download it from GitHub or update with your package manager."
-                : $"You're on the latest version ({Version}).";
-        }
-        catch (Exception ex)
-        {
-            return $"Couldn't check for updates: {ex.Message}";
-        }
-    }
 }

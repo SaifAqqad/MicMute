@@ -49,6 +49,13 @@ internal sealed partial class AppHost : IAppShell
     public void Exit(int exitCode = 0)
     {
         Log.Info(Source, "Exiting");
+        ReleaseResources();
+        Dispatcher.UIThread.Post(() => (_app.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown(exitCode));
+    }
+
+    /// <summary>Restores the microphones, saves state and removes the tray icon before the process ends.</summary>
+    private void ReleaseResources()
+    {
         try
         {
             _dispatcher.Invoke(() =>
@@ -69,8 +76,6 @@ internal sealed partial class AppHost : IAppShell
         {
             light.Dispose();
         }
-
-        Dispatcher.UIThread.Post(() => (_app.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown(exitCode));
     }
 
     /// <summary>Opens a file or URL with the default app.</summary>

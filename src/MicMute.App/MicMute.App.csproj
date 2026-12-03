@@ -18,6 +18,7 @@
     <PackageReference Include="Devolutions.AvaloniaTheme.MacOS" />
     <PackageReference Include="Devolutions.AvaloniaTheme.Linux" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Velopack" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../MicMute.Core/MicMute.Core.csproj" />

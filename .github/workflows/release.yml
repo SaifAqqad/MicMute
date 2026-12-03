@@ -8,6 +8,13 @@ on:
 permissions:
   contents: write
 
+env:
+  # Velopack: the app reads releases.<channel>.json from each GitHub release to update itself.
+  VPK_VERSION: 1.2.161
+  PACK_ID: SaifAqqad.MicMute
+  REPO_URL: https://github.com/SaifAqqad/MicMute
+  GITHUB_TOKEN: ${{ github.token }}
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -25,8 +32,25 @@ jobs:
           Remove-Item publish/win-x64/*.pdb -ErrorAction SilentlyContinue
           Compress-Archive publish/win-x64/* "micmute-$v-win-x64.zip"
           (Get-FileHash "micmute-$v-win-x64.zip").Hash | Out-File "micmute-$v-win-x64.zip.sha256"
+      - name: Velopack setup and update feed
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          dotnet tool install -g vpk --version $env:VPK_VERSION
+          # Previous release lets vpk build a delta package; there's none before the first release.
+          vpk download github --repoUrl $env:REPO_URL --token $env:GITHUB_TOKEN --channel win --pre -o velopack --skip-updates -x
+          if ($LASTEXITCODE -ne 0) { Write-Host "No previous release to diff against" }
+          vpk pack -u $env:PACK_ID -v $v -p publish/win-x64 -e MicMute.exe --packTitle MicMute --packAuthors SaifAqqad `
+            -i src/MicMute.App/Assets/micmute.ico --shortcuts StartMenuRoot -o velopack --skip-updates -x
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Upload only this version's files and the feed, not the previous package fetched above.
+          New-Item -ItemType Directory velopack-upload | Out-Null
+          (Get-Content velopack/assets.win.json | ConvertFrom-Json) | ForEach-Object { Copy-Item "velopack/$($_.RelativeFileName)" velopack-upload/ }
+          Copy-Item velopack/releases.win.json, velopack/RELEASES* velopack-upload/
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: 'micmute-*' }
+      - uses: actions/upload-artifact@v4
+        with: { name: velopack-windows, path: 'velopack-upload/*' }
 
   linux:
     runs-on: ubuntu-latest
@@ -55,8 +79,18 @@ jobs:
           ~/go/bin/nfpm pkg --packager rpm --config packaging/linux/nfpm.yaml --target .
       - name: GNOME extension zip
         run: cd gnome-extension && zip -r ../micmute@saifaqqad.github.io.shell-extension.zip micmute@saifaqqad.github.io
+      - name: Velopack AppImage and update feed
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          dotnet tool install -g vpk --version "$VPK_VERSION"
+          vpk download github --repoUrl "$REPO_URL" --token "$GITHUB_TOKEN" --channel linux --pre -o velopack --skip-updates -x || echo "No previous release to diff against"
+          vpk pack -u "$PACK_ID" -v "$v" -p publish/linux-x64 -e MicMute --packTitle MicMute --packAuthors SaifAqqad \
+            -i packaging/linux/io.github.SaifAqqad.MicMute.png --categories 'AudioVideo;Audio' -o velopack --skip-updates -x
+          packaging/velopack-stage.sh linux
       - uses: actions/upload-artifact@v4
         with: { name: linux, path: "micmute*" }
+      - uses: actions/upload-artifact@v4
+        with: { name: velopack-linux, path: 'velopack-upload/*' }
 
   macos:
     runs-on: macos-latest
@@ -79,8 +113,20 @@ jobs:
           packaging/macos/build-app.sh publish/osx-universal "$v" out
           (cd out && ditto -c -k --keepParent MicMute.app "../micmute-$v-osx-universal.zip")
           shasum -a 256 "micmute-$v-osx-universal.zip" > "micmute-$v-osx-universal.zip.sha256"
+      - name: Velopack update feed
+        # Untested on real Macs so far: the plain zip above stays the main download if this fails.
+        continue-on-error: true
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          dotnet tool install -g vpk --version "$VPK_VERSION"
+          vpk download github --repoUrl "$REPO_URL" --token "$GITHUB_TOKEN" --channel osx --pre -o velopack --skip-updates -x || echo "No previous release to diff against"
+          vpk pack -u "$PACK_ID" -v "$v" -p out/MicMute.app -e MicMute --packTitle MicMute --packAuthors SaifAqqad \
+            --noInst -o velopack --skip-updates -x
+          packaging/velopack-stage.sh osx
       - uses: actions/upload-artifact@v4
         with: { name: macos, path: 'micmute-*' }
+      - uses: actions/upload-artifact@v4
+        with: { name: velopack-macos, path: 'velopack-upload/*', if-no-files-found: ignore }
 
   release:
     needs: [windows, linux, macos]

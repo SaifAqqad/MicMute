@@ -32,6 +32,11 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
     foreach (var (name, page, tab) in new[] { ("hotkeys", SettingsPage.Profile, 0), ("feedback", SettingsPage.Profile, 1), ("automation", SettingsPage.Profile, 2), ("actions", SettingsPage.Profile, 3), ("general", SettingsPage.General, 0), ("permissions", SettingsPage.Permissions, 0), ("about", SettingsPage.About, 0) })
     {
         var vm = new SettingsViewModel(new PreviewHost(), config) { Page = page };
+        if (page == SettingsPage.About)
+        {
+            vm.CheckUpdatesCommand.Execute(null);
+        }
+
         var window = new SettingsWindow { DataContext = vm, Width = 1080, Height = 740 };
         window.Show();
         Dispatcher.UIThread.RunJobs();

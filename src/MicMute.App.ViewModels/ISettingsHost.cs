@@ -69,5 +69,9 @@ public interface ISettingsHost
     /// <summary>Shown once after a MicMute 1.x import.</summary>
     MigrationReport? TakeMigrationReport();
 
-    Task<string?> CheckForUpdatesAsync();
+    Task<UpdateCheckResult> CheckForUpdatesAsync();
+
+    /// <summary>Downloads the update found by the last check, then restarts into it.</summary>
+    /// <returns>An error message; on success MicMute restarts instead of returning.</returns>
+    Task<string?> InstallUpdateAsync(Action<int> progress);
 }

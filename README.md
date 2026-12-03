@@ -19,9 +19,13 @@
 ## Install
 | Platform | How |
 |---|---|
-| Windows | `scoop install micmute` (Extras) · `winget install SaifAqqad.MicMute` · or the zip from [Releases](https://github.com/SaifAqqad/MicMute/releases) |
+| Windows | `SaifAqqad.MicMute-win-Setup.exe` from [Releases](https://github.com/SaifAqqad/MicMute/releases) (updates itself) · `scoop install micmute` (Extras) · `winget install SaifAqqad.MicMute` · or the portable zip |
 | macOS 13+ | `brew install saifaqqad/tap/micmute` · or the zip from Releases. MicMute isn't notarized: open it once via **System Settings ▸ Privacy & Security ▸ Open Anyway**. |
-| Linux | `.deb` / `.rpm` / `tar.gz` from Releases, or `micmute-bin` on the AUR |
+| Linux | `SaifAqqad.MicMute.AppImage` from Releases (updates itself) · `.deb` / `.rpm` / `tar.gz` from Releases · `micmute-bin` on the AUR |
+
+With *Check for updates* on, the Windows setup and AppImage installs download new versions in the background and install them the next time
+MicMute starts (or right away from Settings ▸ About). Package-manager installs are updated by the package manager;
+MicMute only tells you a new version is out.
 
 ### Coming from MicMute 1.x
 Start MicMute 2 and it finds your old `config.json` (next to the exe, in Scoop's persist folder, or wherever your

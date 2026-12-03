@@ -64,6 +64,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial string? UpdateStatus { get; set; }
 
+    /// <summary>True after a check found an update MicMute can install itself.</summary>
+    [ObservableProperty]
+    public partial bool CanInstallUpdate { get; set; }
+
     public bool IsProfilePage => Page == SettingsPage.Profile;
 
     public bool IsGeneralPage => Page == SettingsPage.General;
@@ -308,7 +312,21 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private async Task CheckUpdates()
     {
         UpdateStatus = "Checking…";
-        UpdateStatus = await _host.CheckForUpdatesAsync() ?? "MicMute is up to date.";
+        var result = await _host.CheckForUpdatesAsync();
+        UpdateStatus = result.Message;
+        CanInstallUpdate = result.CanInstall;
+    }
+
+    [RelayCommand]
+    private async Task InstallUpdate()
+    {
+        CanInstallUpdate = false;
+        UpdateStatus = "Downloading…";
+        // Progress<T> reports on the UI thread it was created on.
+        var progress = new Progress<int>(percent => UpdateStatus = $"Downloading… {percent}%");
+        var error = await _host.InstallUpdateAsync(((IProgress<int>)progress).Report);
+        UpdateStatus = error;
+        CanInstallUpdate = error is not null;
     }
 
     // ---- Permissions

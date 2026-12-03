@@ -51,5 +51,6 @@ internal sealed class PreviewHost : ISettingsHost
     public void OpenLogs() { }
     public Task<ScreenPosition?> PickOsdPositionAsync(OsdConfig osd, bool dark) => Task.FromResult<ScreenPosition?>(null);
     public MigrationReport? TakeMigrationReport() => null;
-    public Task<string?> CheckForUpdatesAsync() => Task.FromResult<string?>(null);
+    public Task<UpdateCheckResult> CheckForUpdatesAsync() => Task.FromResult(new UpdateCheckResult("MicMute 2.0.1 is available.", CanInstall: true));
+    public Task<string?> InstallUpdateAsync(Action<int> progress) => Task.FromResult<string?>(null);
 }

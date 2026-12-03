@@ -1,32 +1,37 @@
 ﻿using MicMute.Core.Diagnostics;
-using System.Text.Json;
 
 namespace MicMute.App.Services;
 
-/// <summary>Checking GitHub releases for a newer MicMute.</summary>
+/// <summary>Background update checks and installing updates.</summary>
 internal sealed partial class AppHost
 {
-    private const string LatestReleaseUrl = "https://api.github.com/repos/SaifAqqad/MicMute/releases/latest";
+    public Updater Updater { get; } = new(AppEntry.Version);
 
-    public static async Task<string?> LatestVersionAsync()
+    /// <summary>Saves state and removes the tray icon, then exits so the downloaded update installs.</summary>
+    public void InstallUpdateAndRestart()
     {
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("MicMute");
-        using var release = JsonDocument.Parse(await http.GetStringAsync(LatestReleaseUrl));
-        return release.RootElement.GetProperty("tag_name").GetString()?.TrimStart('v');
+        ReleaseResources();
+        Updater.InstallAndRestart();
     }
 
-    public static bool IsNewer(string latest, string current) =>
-        Version.TryParse(latest.Split('-')[0], out var a) && Version.TryParse(current.Split('-')[0], out var b) && a > b;
-
+    /// <summary>Downloads new releases in the background when MicMute can update itself; otherwise only tells the user.</summary>
     private async Task CheckForUpdatesInBackgroundAsync()
     {
         try
         {
-            if (await LatestVersionAsync() is { } latest && IsNewer(latest, AppEntry.Version))
+            if (await Updater.CheckAsync() is not { } latest)
+            {
+                return;
+            }
+
+            if (!Updater.CanSelfUpdate)
             {
                 _platform.Notifications?.Notify("MicMute", $"MicMute {latest} is available. Open Settings ▸ About to update.");
+                return;
             }
+
+            await Updater.DownloadAsync();
+            _platform.Notifications?.Notify("MicMute", $"MicMute {latest} is ready. It installs the next time MicMute starts, or from Settings ▸ About.");
         }
         catch (Exception ex)
         {
