@@ -8,9 +8,7 @@ rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp -R "$src"/. "$app/Contents/MacOS/"
 sed "s/\${VERSION}/$version/g" "$(dirname "$0")/Info.plist" > "$app/Contents/Info.plist"
-if command -v iconutil >/dev/null && [ -d "$(dirname "$0")/MicMute.iconset" ]; then
-  iconutil -c icns "$(dirname "$0")/MicMute.iconset" -o "$app/Contents/Resources/MicMute.icns"
-fi
+cp "$(dirname "$0")/MicMute.icns" "$app/Contents/Resources/MicMute.icns"
 # Ad-hoc signature: required on Apple Silicon. Permissions reset after updates because of it.
 codesign --force --deep --sign - "$app"
 echo "Built $app"

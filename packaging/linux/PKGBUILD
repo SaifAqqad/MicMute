@@ -20,6 +20,7 @@ package() {
   ln -s /usr/lib/micmute/MicMute "$pkgdir/usr/bin/micmute"
   install -Dm644 micmute/share/io.github.SaifAqqad.MicMute.desktop "$pkgdir/usr/share/applications/io.github.SaifAqqad.MicMute.desktop"
   install -Dm644 micmute/share/io.github.SaifAqqad.MicMute.metainfo.xml "$pkgdir/usr/share/metainfo/io.github.SaifAqqad.MicMute.metainfo.xml"
-  install -Dm644 micmute/share/io.github.SaifAqqad.MicMute.png "$pkgdir/usr/share/icons/hicolor/96x96/apps/io.github.SaifAqqad.MicMute.png"
+  install -dm755 "$pkgdir/usr/share/icons/hicolor"
+  cp -r micmute/share/icons/. "$pkgdir/usr/share/icons/hicolor/"
   install -Dm644 micmute/share/io.github.SaifAqqad.MicMute.service "$pkgdir/usr/share/dbus-1/services/io.github.SaifAqqad.MicMute.service"
 }
