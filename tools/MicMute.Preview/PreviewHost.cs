@@ -1,0 +1,55 @@
+﻿using MicMute.App.ViewModels;
+using MicMute.Core.Config;
+using MicMute.Core.Hotkeys;
+using MicMute.Core.Migration;
+using MicMute.Core.Platform;
+using MicMute.Core.Runtime;
+
+namespace MicMute.Preview;
+
+/// <summary>Sample data for rendering the settings window without a running app.</summary>
+internal sealed class PreviewHost : ISettingsHost
+{
+    public string Version => "2.0.0-alpha.1";
+    public string ConfigPath => "/home/you/.config/micmute/config.json";
+    public string PlatformName => "Linux · GNOME";
+    public KeyDisplayStyle KeyStyle => KeyDisplayStyle.Default;
+    public bool IsWindows => false;
+    public bool IsLinux => true;
+    public bool IsMacOS => false;
+    public MicState CurrentState => MicState.Muted;
+    public string ActiveProfile => "Default";
+    public bool AutostartEnabled => true;
+    public bool AutostartElevated => false;
+    public bool SupportsElevatedAutostart => false;
+    public event Action? StatusChanged { add { } remove { } }
+    public IReadOnlyList<DeviceOption> GetMicrophoneOptions() =>
+    [
+        new(DeviceSelector.Default, "Default microphone"),
+        new(DeviceSelector.All, "All microphones"),
+        new(DeviceSelector.Named("Headset Microphone (Razer Barracuda X)"), "Headset Microphone (Razer Barracuda X)"),
+        new(DeviceSelector.Named("AmazonBasics Desktop Mini Mic"), "AmazonBasics Desktop Mini Mic"),
+    ];
+    public IReadOnlyList<string> GetOutputDevices() => ["Speakers (Realtek Audio)", "Headphones"];
+    public IReadOnlyList<AppOption> GetRunningApps(bool includeBackground) => [new("discord", "Discord (discord)"), new("firefox", "Firefox (firefox)")];
+    public string? ExplainUnsupported(HotkeyDefinition hotkey) => null;
+    public IDisposable StartRecording(Action<Key, bool> onKey) => new DisposableAction(() => { });
+    public void Save(AppConfig config) { }
+    public void ToggleMicrophone() { }
+    public string? SetAutostart(bool enabled, bool elevated) => null;
+    public IReadOnlyList<PermissionItem> GetPermissions() =>
+    [
+        new("input", "Hotkeys: Desktop shortcuts", "Using your desktop's global shortcuts", PermissionStatus.Ok),
+        new("evdev", "Direct input access", "Lets every hotkey work on Wayland, including single modifiers and mouse buttons.", PermissionStatus.Recommended, "Grant access"),
+        new("gnome-extension", "MicMute GNOME extension", "Adds GNOME's own OSD, an overlay above fullscreen apps and linked-app detection.", PermissionStatus.Recommended, "Install"),
+        new("tray", "Tray icon", "Your panel shows MicMute's tray icon.", PermissionStatus.Ok),
+        new("openrgb", "OpenRGB", "Start OpenRGB with its SDK server enabled to use RGB lighting actions.", PermissionStatus.Info, "Get OpenRGB"),
+    ];
+    public Task RunPermissionActionAsync(string id) => Task.CompletedTask;
+    public void OpenConfigFile() { }
+    public void OpenUrl(string url) { }
+    public void OpenLogs() { }
+    public Task<ScreenPosition?> PickOsdPositionAsync(OsdConfig osd, bool dark) => Task.FromResult<ScreenPosition?>(null);
+    public MigrationReport? TakeMigrationReport() => null;
+    public Task<string?> CheckForUpdatesAsync() => Task.FromResult<string?>(null);
+}

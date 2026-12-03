@@ -1,30 +1,9 @@
-using MicMute.Core.Config;
+﻿using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform;
 
 namespace MicMute.App.ViewModels;
-
-public sealed record DeviceOption(DeviceSelector Selector, string DisplayName, string? Detail = null)
-{
-    public override string ToString() => DisplayName;
-}
-
-public sealed record AppOption(string Match, string DisplayName)
-{
-    public override string ToString() => DisplayName;
-}
-
-public enum PermissionStatus
-{
-    Ok,
-    Recommended,
-    Required,
-    Info,
-}
-
-/// <summary>One row of the Permissions &amp; integrations page.</summary>
-public sealed record PermissionItem(string Id, string Title, string Description, PermissionStatus Status, string? ActionText = null);
 
 /// <summary>What the settings UI needs from the running app (implemented by the app host).</summary>
 public interface ISettingsHost

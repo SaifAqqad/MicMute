@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:MicMute.App.ViewModels"
-             xmlns:c="using:MicMute.App.Controls"
+             xmlns:conv="using:MicMute.App.Converters"
              x:Class="MicMute.App.Views.PermissionsPage"
              x:DataType="vm:SettingsViewModel">
   <StackPanel Classes="page">
@@ -19,13 +19,13 @@
             <Grid ColumnDefinitions="Auto,*,Auto">
               <Panel Width="22" Height="22" Margin="0,0,16,0" VerticalAlignment="Center">
                 <PathIcon Data="{StaticResource Icon.Check}" Foreground="{StaticResource MM.Live}"
-                          IsVisible="{Binding Status, Converter={x:Static c:EnumEquals.Ok}}" />
+                          IsVisible="{Binding Status, Converter={x:Static conv:EnumEquals.Ok}}" />
                 <PathIcon Data="{StaticResource Icon.Warning}" Foreground="{StaticResource MM.Warning}"
-                          IsVisible="{Binding Status, Converter={x:Static c:EnumEquals.Recommended}}" />
+                          IsVisible="{Binding Status, Converter={x:Static conv:EnumEquals.Recommended}}" />
                 <PathIcon Data="{StaticResource Icon.Warning}" Foreground="{StaticResource MM.Muted}"
-                          IsVisible="{Binding Status, Converter={x:Static c:EnumEquals.Required}}" />
+                          IsVisible="{Binding Status, Converter={x:Static conv:EnumEquals.Required}}" />
                 <PathIcon Data="{StaticResource Icon.Info}" Foreground="{DynamicResource MM.TextSecondary}"
-                          IsVisible="{Binding Status, Converter={x:Static c:EnumEquals.Info}}" />
+                          IsVisible="{Binding Status, Converter={x:Static conv:EnumEquals.Info}}" />
               </Panel>
               <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
                 <TextBlock Text="{Binding Title}" FontSize="14" />

@@ -1,7 +1,7 @@
-using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MicMute.Core.Hotkeys;
+using System.Collections.ObjectModel;
 
 namespace MicMute.App.ViewModels;
 
@@ -68,7 +68,9 @@ public sealed partial class HotkeyViewModel : ObservableObject
         if (Hotkey is { IsEmpty: false } hk)
         {
             foreach (var key in hk.Keys)
+            {
                 Keycaps.Add(KeyInfo.DisplayName(key, _host.KeyStyle));
+            }
         }
         Passthrough = Hotkey?.Passthrough ?? false;
         Wildcard = Hotkey?.Wildcard ?? false;
@@ -85,7 +87,10 @@ public sealed partial class HotkeyViewModel : ObservableObject
     private void ApplyOptions()
     {
         if (_suppressApply || Hotkey is not { IsEmpty: false } hk)
+        {
             return;
+        }
+
         Set(HotkeyRecorder.WithOptions(hk, Passthrough, Wildcard));
     }
 
@@ -100,9 +105,13 @@ public sealed partial class HotkeyViewModel : ObservableObject
     private void ToggleRecording()
     {
         if (IsRecording)
+        {
             StopRecording(commit: true);
+        }
         else
+        {
             StartRecording();
+        }
     }
 
     private void StartRecording()
@@ -117,14 +126,20 @@ public sealed partial class HotkeyViewModel : ObservableObject
         _recording = _host.StartRecording((key, down) =>
         {
             if (!down)
+            {
                 return;
+            }
+
             if (key is Key.Enter or Key.Escape && _recorded.Count > 0)
             {
                 StopRecording(commit: key == Key.Enter);
                 return;
             }
             if (_recorded.Contains(key) || _recorded.Count >= 5)
+            {
                 return;
+            }
+
             _recorded.Add(key);
             Keycaps.Add(KeyInfo.DisplayName(NeutralModifiers ? KeyInfo.ToNeutral(key) : key, _host.KeyStyle));
         });
@@ -152,7 +167,10 @@ public sealed partial class HotkeyViewModel : ObservableObject
     private void StopRecording(bool commit)
     {
         if (!IsRecording)
+        {
             return;
+        }
+
         _countdown?.Cancel();
         _recording?.Dispose();
         _recording = null;

@@ -1,4 +1,4 @@
-using Avalonia.Threading;
+﻿using Avalonia.Threading;
 using MicMute.App.ViewModels;
 using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
@@ -40,9 +40,14 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
         try
         {
             foreach (var device in host.Services.Audio.GetCaptureDevices())
+            {
                 options.Add(new DeviceOption(DeviceSelector.Named(device.Name, device.Id), device.Name, device.IsDefault ? "Default" : null));
+            }
+
             foreach (var provider in host.Services.TargetProviders)
+            {
                 options.AddRange(provider.ListTargets().Select(t => new DeviceOption(t.Selector, t.DisplayName)));
+            }
         }
         catch (Exception ex)
         {
@@ -66,7 +71,10 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
     public IReadOnlyList<AppOption> GetRunningApps(bool includeBackground)
     {
         if (host.Services.Windows is not { } windows)
+        {
             return [];
+        }
+
         try
         {
             return windows.GetRunningApps(includeBackground)
@@ -91,23 +99,20 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
         void OnRaw(InputEvent e)
         {
             if (!e.IsRepeat)
+            {
                 Dispatcher.UIThread.Post(() => onKey(e.Key, e.IsDown));
+            }
         }
 
         host.Engine.RawInput += OnRaw;
         host.Engine.Recording = true;
         Views.SettingsWindow.RecordingHandler = onKey;
-        return new Stop(() =>
+        return new RecordingSubscription(() =>
         {
             host.Engine.Recording = false;
             host.Engine.RawInput -= OnRaw;
             Views.SettingsWindow.RecordingHandler = null;
         });
-    }
-
-    private sealed class Stop(Action action) : IDisposable
-    {
-        public void Dispose() => action();
     }
 
     public void Save(AppConfig config) => host.ApplySettings(config);
@@ -118,7 +123,10 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
         {
             var status = host.CoreDispatcher.Invoke(() => host.Service.Controllers.Select(c => c.State).ToList());
             if (status.Count == 0 || status.All(s => s == MicState.Unavailable))
+            {
                 return MicState.Unavailable;
+            }
+
             return status.Any(s => s == MicState.Online) ? MicState.Online : MicState.Muted;
         }
     }
@@ -154,7 +162,10 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
         {
             var latest = await AppHost.LatestVersionAsync();
             if (latest is null)
+            {
                 return "Couldn't read the latest release.";
+            }
+
             return AppHost.IsNewer(latest, Version)
                 ? $"MicMute {latest} is available. Download it from GitHub or update with your package manager."
                 : $"You're on the latest version ({Version}).";

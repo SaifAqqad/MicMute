@@ -1,233 +1,9 @@
-using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MicMute.Core.Config;
+using System.Collections.ObjectModel;
 
 namespace MicMute.App.ViewModels;
-
-public sealed record Choice<T>(T Value, string Label, string? Description = null)
-{
-    public override string ToString() => Label;
-}
-
-/// <summary>One microphone of a profile: device, hotkey mode and hotkeys.</summary>
-public sealed partial class MicrophoneViewModel : ObservableObject
-{
-    private readonly ISettingsHost _host;
-    private readonly Action _changed;
-
-    public MicrophoneViewModel(ISettingsHost host, MicrophoneConfig config, IReadOnlyList<DeviceOption> devices, Action changed, Action<MicrophoneViewModel> remove)
-    {
-        _host = host;
-        Config = config;
-        _changed = changed;
-        Remove = new RelayCommand(() => remove(this));
-        Devices = new ObservableCollection<DeviceOption>(devices);
-        if (!Devices.Any(d => d.Selector.Equals(config.Device)))
-            Devices.Add(new DeviceOption(config.Device, config.Device.DisplayName + " (not connected)"));
-        SelectedDevice = Devices.First(d => d.Selector.Equals(config.Device));
-        Mode = Modes.First(m => m.Value == config.Mode);
-        MuteHotkey = new HotkeyViewModel(host, MuteLabel, config.MuteHotkey, hk => { Config.MuteHotkey = hk; _changed(); });
-        UnmuteHotkey = new HotkeyViewModel(host, "Unmute hotkey", config.UnmuteHotkey, hk => { Config.UnmuteHotkey = hk; _changed(); });
-    }
-
-    public MicrophoneConfig Config { get; }
-
-    public IRelayCommand Remove { get; }
-
-    public ObservableCollection<DeviceOption> Devices { get; }
-
-    public static IReadOnlyList<Choice<HotkeyMode>> Modes { get; } =
-    [
-        new(HotkeyMode.Toggle, "Toggle", "One hotkey mutes and unmutes"),
-        new(HotkeyMode.PushToTalk, "Push to talk", "Unmuted while the hotkey is held"),
-        new(HotkeyMode.PushToMute, "Push to mute", "Muted while the hotkey is held"),
-        new(HotkeyMode.Separate, "Separate", "Different hotkeys to mute and unmute"),
-    ];
-
-    [ObservableProperty]
-    public partial DeviceOption SelectedDevice { get; set; }
-
-    [ObservableProperty]
-    public partial Choice<HotkeyMode> Mode { get; set; }
-
-    public HotkeyViewModel MuteHotkey { get; }
-
-    public HotkeyViewModel UnmuteHotkey { get; }
-
-    public bool IsSeparate => Mode.Value == HotkeyMode.Separate;
-
-    public bool IsPushMode => Mode.Value is HotkeyMode.PushToTalk or HotkeyMode.PushToMute;
-
-    public string MuteLabel => Mode.Value switch
-    {
-        HotkeyMode.Separate => "Mute hotkey",
-        HotkeyMode.PushToTalk => "Push-to-talk hotkey",
-        HotkeyMode.PushToMute => "Push-to-mute hotkey",
-        _ => "Toggle hotkey",
-    };
-
-    public bool Hybrid
-    {
-        get => Config.Hybrid;
-        set
-        {
-            if (SetProperty(Config.Hybrid, value, Config, (c, v) => c.Hybrid = v))
-                _changed();
-        }
-    }
-
-    public string Title => SelectedDevice.DisplayName;
-
-    partial void OnSelectedDeviceChanged(DeviceOption value)
-    {
-        if (value is null)
-            return;
-        Config.Device = value.Selector;
-        OnPropertyChanged(nameof(Title));
-        _changed();
-    }
-
-    partial void OnModeChanged(Choice<HotkeyMode> value)
-    {
-        if (value is null)
-            return;
-        Config.Mode = value.Value;
-        if (value.Value != HotkeyMode.Separate)
-            Config.UnmuteHotkey = null;
-        if (MuteHotkey is not null)
-            MuteHotkey.Label = MuteLabel;
-        OnPropertyChanged(nameof(IsSeparate));
-        OnPropertyChanged(nameof(IsPushMode));
-        OnPropertyChanged(nameof(MuteLabel));
-        _changed();
-    }
-}
-
-/// <summary>A microphone action (Program / PowerShell / Shell / Aura Sync / OpenRGB).</summary>
-public sealed partial class ActionViewModel(ActionConfig config, Action changed, Action<ActionViewModel> remove) : ObservableObject
-{
-    public ActionConfig Config { get; } = config;
-
-    private IRelayCommand? _remove;
-
-    public IRelayCommand Remove => _remove ??= new RelayCommand(() => remove(this));
-
-    public string Kind => Config switch
-    {
-        ProgramActionConfig => "Program",
-        PowershellActionConfig => "PowerShell",
-        ShellActionConfig => "Shell script",
-        AuraSyncActionConfig => "Aura Sync",
-        OpenRgbActionConfig => "OpenRGB",
-        _ => Config.Type,
-    };
-
-    public string Summary => Config switch
-    {
-        ProgramActionConfig p => string.IsNullOrWhiteSpace(p.Program) ? "No program selected" : Path.GetFileName(p.Program) + (p.Args.Length > 0 ? " " + p.Args : string.Empty),
-        PowershellActionConfig ps => FirstLine(ps.Script),
-        ShellActionConfig sh => $"{(string.IsNullOrEmpty(sh.Shell) ? "sh" : sh.Shell)}: {FirstLine(sh.Script)}",
-        AuraSyncActionConfig a => $"Muted {a.MuteColor} · Unmuted {a.UnmuteColor}",
-        OpenRgbActionConfig o => $"Muted {o.MuteColor} · Unmuted {o.UnmuteColor}",
-        _ => string.Empty,
-    };
-
-    public bool IsProgram => Config is ProgramActionConfig;
-
-    public bool IsScript => Config is PowershellActionConfig or ShellActionConfig;
-
-    public bool IsLighting => Config is AuraSyncActionConfig or OpenRgbActionConfig;
-
-    public bool Enabled
-    {
-        get => Config.Enabled;
-        set
-        {
-            if (SetProperty(Config.Enabled, value, Config, (c, v) => c.Enabled = v))
-                changed();
-        }
-    }
-
-    public string Program
-    {
-        get => (Config as ProgramActionConfig)?.Program ?? string.Empty;
-        set => Update<ProgramActionConfig>(c => c.Program = value);
-    }
-
-    public string Args
-    {
-        get => (Config as ProgramActionConfig)?.Args ?? string.Empty;
-        set => Update<ProgramActionConfig>(c => c.Args = value);
-    }
-
-    public string Script
-    {
-        get => Config switch { PowershellActionConfig p => p.Script, ShellActionConfig s => s.Script, _ => string.Empty };
-        set
-        {
-            if (Config is PowershellActionConfig p)
-                p.Script = value;
-            else if (Config is ShellActionConfig s)
-                s.Script = value;
-            Changed();
-        }
-    }
-
-    public string Shell
-    {
-        get => (Config as ShellActionConfig)?.Shell ?? string.Empty;
-        set => Update<ShellActionConfig>(c => c.Shell = value);
-    }
-
-    public string MuteColor
-    {
-        get => Config switch { AuraSyncActionConfig a => a.MuteColor, OpenRgbActionConfig o => o.MuteColor, _ => "#DC3545" };
-        set
-        {
-            if (Config is AuraSyncActionConfig a)
-                a.MuteColor = value;
-            else if (Config is OpenRgbActionConfig o)
-                o.MuteColor = value;
-            Changed();
-        }
-    }
-
-    public string UnmuteColor
-    {
-        get => Config switch { AuraSyncActionConfig a => a.UnmuteColor, OpenRgbActionConfig o => o.UnmuteColor, _ => "#007BFF" };
-        set
-        {
-            if (Config is AuraSyncActionConfig a)
-                a.UnmuteColor = value;
-            else if (Config is OpenRgbActionConfig o)
-                o.UnmuteColor = value;
-            Changed();
-        }
-    }
-
-    private void Update<T>(Action<T> update)
-        where T : ActionConfig
-    {
-        if (Config is T typed)
-        {
-            update(typed);
-            Changed();
-        }
-    }
-
-    private void Changed()
-    {
-        OnPropertyChanged(string.Empty);
-        changed();
-    }
-
-    private static string FirstLine(string text)
-    {
-        var line = text.Split('\n').Select(l => l.Trim()).FirstOrDefault(l => l.Length > 0 && !l.StartsWith('#')) ?? "(empty)";
-        return line.Length > 60 ? line[..57] + "…" : line;
-    }
-}
 
 /// <summary>A profile: microphones, feedback, automation and actions.</summary>
 public sealed partial class ProfileViewModel : ObservableObject
@@ -274,7 +50,10 @@ public sealed partial class ProfileViewModel : ObservableObject
         set
         {
             if (string.IsNullOrWhiteSpace(value) || value == Config.Name)
+            {
                 return;
+            }
+
             Renamed?.Invoke(this, Config.Name, value.Trim());
         }
     }
@@ -321,7 +100,10 @@ public sealed partial class ProfileViewModel : ObservableObject
     private void RemoveMic(MicrophoneViewModel mic)
     {
         if (Microphones.Count <= 1)
+        {
             return;
+        }
+
         Config.Microphones.Remove(mic.Config);
         Microphones.Remove(mic);
         Changed();
@@ -400,7 +182,10 @@ public sealed partial class ProfileViewModel : ObservableObject
         var position = await _host.PickOsdPositionAsync(Config.Osd, true);
         Config.Osd.Position = position;
         if (position is not null)
+        {
             Config.Osd.UseSystemOsd = false;
+        }
+
         OnPropertyChanged(nameof(OsdPositionText));
         OnPropertyChanged(nameof(OsdUseSystem));
         _changed();
@@ -502,7 +287,10 @@ public sealed partial class ProfileViewModel : ObservableObject
             _ => null,
         };
         if (string.IsNullOrWhiteSpace(match) || list.Contains(match, StringComparer.OrdinalIgnoreCase))
+        {
             return;
+        }
+
         list.Add(match);
         config.Add(new AppMatcher(match));
         _changed();
@@ -518,7 +306,10 @@ public sealed partial class ProfileViewModel : ObservableObject
     private void Set<T>(T current, T value, Action<T> apply, [System.Runtime.CompilerServices.CallerMemberName] string? property = null)
     {
         if (EqualityComparer<T>.Default.Equals(current, value))
+        {
             return;
+        }
+
         apply(value);
         OnPropertyChanged(property);
         _changed();

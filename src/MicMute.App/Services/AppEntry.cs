@@ -1,10 +1,10 @@
-using System.Reflection;
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using MicMute.Core.Commands;
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Ipc;
+using System.Reflection;
 
 namespace MicMute.App.Services;
 
@@ -42,14 +42,19 @@ internal static class AppEntry
         {
             existing!.Dispose();
             if (!options.Background)
+            {
                 CliClient.Run(paths, new CommandRequest { Words = ["settings"] }, noStart: true, null);
+            }
+
             return 0;
         }
 
         SetUpLogging(paths, options);
         Log.Info("Main", $"MicMute {Version} on {System.Runtime.InteropServices.RuntimeInformation.OSDescription}");
         foreach (var ignored in options.Ignored)
+        {
             Log.Info("Main", $"Ignoring launch option {ignored}");
+        }
 
         App.Startup = app => AppHost.StartAsync(app, options, paths);
         try
@@ -68,9 +73,15 @@ internal static class AppEntry
         Log.MinimumLevel = options.Debug ? LogLevel.Debug : LogLevel.Info;
         Log.AddFileSink(Path.Combine(paths.LogDirectory, "micmute.log"));
         if (!string.IsNullOrWhiteSpace(options.LogFile))
+        {
             Log.AddFileSink(options.LogFile, rotate: false);
+        }
+
         if (options.Debug)
+        {
             Log.AddConsoleSink();
+        }
+
         AppDomain.CurrentDomain.UnhandledException += (_, e) => Log.Error("Main", "Unhandled exception", e.ExceptionObject as Exception);
         TaskScheduler.UnobservedTaskException += (_, e) =>
         {

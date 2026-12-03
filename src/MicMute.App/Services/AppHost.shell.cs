@@ -1,0 +1,95 @@
+﻿using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Threading;
+using MicMute.App.ViewModels;
+using MicMute.App.Views;
+using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform;
+using System.Diagnostics;
+
+namespace MicMute.App.Services;
+
+/// <summary>The UI entry points the core asks for: settings, logs, config file, help and exit.</summary>
+internal sealed partial class AppHost : IAppShell
+{
+    private SettingsWindow? _settings;
+
+    public void ShowSettings(string? page = null) => Dispatcher.UIThread.Post(() =>
+    {
+        _settings ??= CreateSettingsWindow();
+        if (page is not null && _settings.DataContext is SettingsViewModel model && Enum.TryParse<SettingsPage>(page, ignoreCase: true, out var target))
+        {
+            model.Page = target;
+        }
+
+        _settings.Activate();
+    });
+
+    private SettingsWindow CreateSettingsWindow()
+    {
+        var model = new SettingsViewModel(new SettingsHost(this), _service.Config);
+        var window = new SettingsWindow { DataContext = model };
+        window.Closed += (_, _) =>
+        {
+            model.Flush();
+            model.Dispose();
+            _settings = null;
+        };
+        window.Show();
+        return window;
+    }
+
+    public void ShowAbout(bool checkForUpdates = false) => ShowSettings("about");
+
+    public void ShowLogs() => OpenPath(Path.Combine(_paths.LogDirectory, "micmute.log"));
+
+    public void OpenConfigFile() => OpenPath(_paths.ConfigFile);
+
+    public void OpenHelp() => OpenPath("https://github.com/SaifAqqad/MicMute#readme");
+
+    public void Exit(int exitCode = 0)
+    {
+        Log.Info(Source, "Exiting");
+        try
+        {
+            _dispatcher.Invoke(() =>
+            {
+                _service.Dispose();
+                return 0;
+            });
+        }
+        catch (Exception ex)
+        {
+            Log.Error(Source, "Shutdown failed", ex);
+        }
+
+        _control?.Dispose();
+        _store.SaveState(_state);
+        _platform.Tray?.Dispose();
+        foreach (var light in _platform.Lighting)
+        {
+            light.Dispose();
+        }
+
+        Dispatcher.UIThread.Post(() => (_app.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown(exitCode));
+    }
+
+    /// <summary>Opens a file or URL with the default app.</summary>
+    public static void OpenPath(string path)
+    {
+        try
+        {
+            if (OperatingSystem.IsWindows())
+            {
+                Process.Start(new ProcessStartInfo(path) { UseShellExecute = true })?.Dispose();
+            }
+            else
+            {
+                Process.Start(OperatingSystem.IsMacOS() ? "open" : "xdg-open", [path])?.Dispose();
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warn(Source, $"Can't open {path}: {ex.Message}");
+        }
+    }
+}

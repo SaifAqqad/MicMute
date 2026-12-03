@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
@@ -17,7 +17,9 @@ public partial class App : Application
     {
         base.OnFrameworkInitializationCompleted();
         if (Startup is { } startup && ApplicationLifetime is IClassicDesktopStyleApplicationLifetime)
+        {
             _ = startup(this);
+        }
     }
 
     public void ApplyTheme(ThemePreference theme) => RequestedThemeVariant = theme switch

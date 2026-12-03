@@ -1,19 +1,11 @@
-using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MicMute.Core.Config;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform;
+using System.Collections.ObjectModel;
 
 namespace MicMute.App.ViewModels;
-
-public enum SettingsPage
-{
-    Profile,
-    General,
-    Permissions,
-    About,
-}
 
 /// <summary>
 /// The settings window. Works on a copy of the config and saves automatically (debounced), like
@@ -150,10 +142,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private void OnRenamed(ProfileViewModel profile, string oldName, string newName)
     {
         if (_config.Profiles.Any(p => p.Name == newName))
+        {
             return;
+        }
+
         profile.Config.Name = newName;
         if (_config.DefaultProfile == oldName)
+        {
             _config.DefaultProfile = newName;
+        }
+
         profile.NotifyRenamed();
         ScheduleSave();
     }
@@ -164,7 +162,9 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         var index = Profiles.Count + 1;
         string name;
         do
+        {
             name = $"Profile {index++}";
+        }
         while (_config.Profiles.Any(p => p.Name == name));
 
         var config = ProfileConfig.CreateDefault(name);
@@ -183,7 +183,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         var name = profile.Name + " copy";
         var n = 2;
         while (_config.Profiles.Any(p => p.Name == name))
+        {
             name = $"{profile.Name} copy {n++}";
+        }
+
         copy.Name = name;
         copy.LinkedApps.Clear();
         _config.Profiles.Add(copy);
@@ -198,7 +201,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         profile ??= SelectedProfile;
         if (profile.Name == _config.DefaultProfile || Profiles.Count <= 1)
+        {
             return;
+        }
+
         _config.Profiles.Remove(profile.Config);
         Profiles.Remove(profile);
         SelectedProfile = Profiles[0];
@@ -319,13 +325,18 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         Permissions.Clear();
         foreach (var item in _host.GetPermissions())
+        {
             Permissions.Add(item);
+        }
     }
 
     private void Set<T>(T current, T value, Action<T> apply, [System.Runtime.CompilerServices.CallerMemberName] string? property = null)
     {
         if (EqualityComparer<T>.Default.Equals(current, value))
+        {
             return;
+        }
+
         apply(value);
         OnPropertyChanged(property);
         ScheduleSave();

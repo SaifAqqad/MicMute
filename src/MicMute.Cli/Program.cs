@@ -1,4 +1,4 @@
-// micmute-cli: console front-end for MicMute (Windows' MicMute.exe is a GUI app and can't print to a
+﻿// micmute-cli: console front-end for MicMute (Windows' MicMute.exe is a GUI app and can't print to a
 // terminal). Exposed as `micmute` by Scoop/winget. Forwards commands to the running instance and
 // starts MicMute.exe in the background when needed.
 using MicMute.Core.Commands;

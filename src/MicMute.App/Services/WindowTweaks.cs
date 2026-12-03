@@ -1,6 +1,6 @@
-using System.Runtime.InteropServices;
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using MicMute.Core.Diagnostics;
+using System.Runtime.InteropServices;
 
 namespace MicMute.App.Services;
 
@@ -13,7 +13,9 @@ internal static partial class WindowTweaks
         {
             var handle = window.TryGetPlatformHandle();
             if (handle is null)
+            {
                 return;
+            }
 
             if (OperatingSystem.IsWindows())
             {
@@ -48,7 +50,10 @@ internal static partial class WindowTweaks
     {
         var display = XOpenDisplay(0);
         if (display == 0)
+        {
             return;
+        }
+
         try
         {
             const int ShapeInput = 2, ShapeSet = 0;
@@ -67,15 +72,6 @@ internal static partial class WindowTweaks
         {
             XCloseDisplay(display);
         }
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct XRectangle
-    {
-        public short x;
-        public short y;
-        public ushort width;
-        public ushort height;
     }
 
     [LibraryImport("user32.dll")] private static partial nint GetWindowLongPtrW(nint hwnd, int index);
