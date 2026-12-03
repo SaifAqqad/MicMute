@@ -1,0 +1,346 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using MicMute.Core.Config;
+using MicMute.Core.Migration;
+using MicMute.Core.Platform;
+
+namespace MicMute.App.ViewModels;
+
+public enum SettingsPage
+{
+    Profile,
+    General,
+    Permissions,
+    About,
+}
+
+/// <summary>
+/// The settings window. Works on a copy of the config and saves automatically (debounced), like
+/// native settings apps; there's no Save button.
+/// </summary>
+public sealed partial class SettingsViewModel : ObservableObject, IDisposable
+{
+    private readonly ISettingsHost _host;
+    private readonly AppConfig _config;
+    private readonly Timer _saveTimer;
+    private readonly IReadOnlyList<DeviceOption> _devices;
+
+    public SettingsViewModel(ISettingsHost host, AppConfig config)
+    {
+        _host = host;
+        _config = ConfigStore.Deserialize(ConfigStore.Serialize(config)); // private working copy
+        _devices = host.GetMicrophoneOptions();
+        _saveTimer = new Timer(_ => _host.Save(ConfigStore.Deserialize(ConfigStore.Serialize(_config))), null, Timeout.Infinite, Timeout.Infinite);
+
+        Profiles = new ObservableCollection<ProfileViewModel>(_config.Profiles.Select(CreateProfile));
+        SelectedProfile = Profiles.FirstOrDefault(p => p.Name == host.ActiveProfile) ?? Profiles[0];
+        UpdateBadges();
+        Permissions = new ObservableCollection<PermissionItem>(host.GetPermissions());
+        MigrationReport = host.TakeMigrationReport();
+        host.StatusChanged += OnStatusChanged;
+    }
+
+    public string Version => _host.Version;
+
+    public string ConfigPath => _host.ConfigPath;
+
+    public string PlatformName => _host.PlatformName;
+
+    public bool IsWindows => _host.IsWindows;
+
+    public bool IsLinux => _host.IsLinux;
+
+    public bool IsMacOS => _host.IsMacOS;
+
+    public ObservableCollection<ProfileViewModel> Profiles { get; }
+
+    public ObservableCollection<PermissionItem> Permissions { get; }
+
+    public MigrationReport? MigrationReport { get; private set; }
+
+    public bool ShowMigrationReport => MigrationReport is not null;
+
+    public IEnumerable<MigrationNote> MigrationNotes => MigrationReport?.Notes.Where(n => n.Kind != MigrationNoteKind.Info) ?? [];
+
+    [ObservableProperty]
+    public partial ProfileViewModel SelectedProfile { get; set; }
+
+    [ObservableProperty]
+    public partial SettingsPage Page { get; set; } = SettingsPage.Profile;
+
+    [ObservableProperty]
+    public partial string? UpdateStatus { get; set; }
+
+    public bool IsProfilePage => Page == SettingsPage.Profile;
+
+    public bool IsGeneralPage => Page == SettingsPage.General;
+
+    public bool IsPermissionsPage => Page == SettingsPage.Permissions;
+
+    public bool IsAboutPage => Page == SettingsPage.About;
+
+    public MicState MicState => _host.CurrentState;
+
+    public bool IsMuted => _host.CurrentState == MicState.Muted;
+
+    public string MicStateText => _host.CurrentState switch
+    {
+        MicState.Muted => "Muted",
+        MicState.Online => "Live",
+        _ => "Unavailable",
+    };
+
+    public string ActiveProfileName => _host.ActiveProfile;
+
+    private void OnStatusChanged()
+    {
+        OnPropertyChanged(nameof(MicState));
+        OnPropertyChanged(nameof(IsMuted));
+        OnPropertyChanged(nameof(MicStateText));
+        OnPropertyChanged(nameof(ActiveProfileName));
+        UpdateBadges();
+    }
+
+    partial void OnPageChanged(SettingsPage value)
+    {
+        OnPropertyChanged(nameof(IsProfilePage));
+        OnPropertyChanged(nameof(IsGeneralPage));
+        OnPropertyChanged(nameof(IsPermissionsPage));
+        OnPropertyChanged(nameof(IsAboutPage));
+        if (value == SettingsPage.Permissions)
+            RefreshPermissions();
+    }
+
+    partial void OnSelectedProfileChanged(ProfileViewModel value)
+    {
+        if (value is not null)
+            Page = SettingsPage.Profile;
+    }
+
+    [RelayCommand]
+    private void Navigate(string page) => Page = Enum.Parse<SettingsPage>(page);
+
+    [RelayCommand]
+    private void ToggleMicrophone() => _host.ToggleMicrophone();
+
+    [RelayCommand]
+    private void DismissMigrationReport()
+    {
+        MigrationReport = null;
+        OnPropertyChanged(nameof(ShowMigrationReport));
+    }
+
+    private ProfileViewModel CreateProfile(ProfileConfig config)
+    {
+        var vm = new ProfileViewModel(_host, config, _devices, ScheduleSave);
+        vm.Renamed += OnRenamed;
+        return vm;
+    }
+
+    private void UpdateBadges()
+    {
+        foreach (var profile in Profiles)
+        {
+            profile.IsDefault = profile.Name == _config.DefaultProfile;
+            profile.IsActive = profile.Name == _host.ActiveProfile;
+        }
+    }
+
+    private void OnRenamed(ProfileViewModel profile, string oldName, string newName)
+    {
+        if (_config.Profiles.Any(p => p.Name == newName))
+            return;
+        profile.Config.Name = newName;
+        if (_config.DefaultProfile == oldName)
+            _config.DefaultProfile = newName;
+        profile.NotifyRenamed();
+        ScheduleSave();
+    }
+
+    [RelayCommand]
+    private void AddProfile()
+    {
+        var index = Profiles.Count + 1;
+        string name;
+        do
+            name = $"Profile {index++}";
+        while (_config.Profiles.Any(p => p.Name == name));
+
+        var config = ProfileConfig.CreateDefault(name);
+        _config.Profiles.Add(config);
+        var vm = CreateProfile(config);
+        Profiles.Add(vm);
+        SelectedProfile = vm;
+        ScheduleSave();
+    }
+
+    [RelayCommand]
+    private void DuplicateProfile(ProfileViewModel? profile)
+    {
+        profile ??= SelectedProfile;
+        var copy = ConfigStore.Deserialize(ConfigStore.Serialize(new AppConfig { Profiles = [profile.Config] })).Profiles[0];
+        var name = profile.Name + " copy";
+        var n = 2;
+        while (_config.Profiles.Any(p => p.Name == name))
+            name = $"{profile.Name} copy {n++}";
+        copy.Name = name;
+        copy.LinkedApps.Clear();
+        _config.Profiles.Add(copy);
+        var vm = CreateProfile(copy);
+        Profiles.Add(vm);
+        SelectedProfile = vm;
+        ScheduleSave();
+    }
+
+    [RelayCommand]
+    private void DeleteProfile(ProfileViewModel? profile)
+    {
+        profile ??= SelectedProfile;
+        if (profile.Name == _config.DefaultProfile || Profiles.Count <= 1)
+            return;
+        _config.Profiles.Remove(profile.Config);
+        Profiles.Remove(profile);
+        SelectedProfile = Profiles[0];
+        ScheduleSave();
+    }
+
+    [RelayCommand]
+    private void SetDefaultProfile(ProfileViewModel? profile)
+    {
+        profile ??= SelectedProfile;
+        _config.DefaultProfile = profile.Name;
+        UpdateBadges();
+        ScheduleSave();
+    }
+
+    private void ScheduleSave() => _saveTimer.Change(400, Timeout.Infinite);
+
+    // ---- General settings
+
+    public static IReadOnlyList<Choice<ThemePreference>> Themes { get; } =
+    [
+        new(ThemePreference.System, "Use system setting"),
+        new(ThemePreference.Light, "Light"),
+        new(ThemePreference.Dark, "Dark"),
+    ];
+
+    public Choice<ThemePreference> Theme
+    {
+        get => Themes.First(t => t.Value == _config.Theme);
+        set => Set(_config.Theme, value?.Value ?? ThemePreference.System, v => _config.Theme = v);
+    }
+
+    public bool MuteOnStartup { get => _config.MuteOnStartup; set => Set(_config.MuteOnStartup, value, v => _config.MuteOnStartup = v); }
+
+    public bool SwitchProfileOsd { get => _config.SwitchProfileOsd; set => Set(_config.SwitchProfileOsd, value, v => _config.SwitchProfileOsd = v); }
+
+    public bool ForceMicrophoneState { get => _config.ForceMicrophoneState; set => Set(_config.ForceMicrophoneState, value, v => _config.ForceMicrophoneState = v); }
+
+    public bool NotifyForAdminApps { get => _config.NotifyForAdminApps; set => Set(_config.NotifyForAdminApps, value, v => _config.NotifyForAdminApps = v); }
+
+    public bool CheckForUpdates { get => _config.UpdateCheck == UpdateCheckMode.On; set => Set(_config.UpdateCheck, value ? UpdateCheckMode.On : UpdateCheckMode.Off, v => _config.UpdateCheck = v); }
+
+    public bool VoicemeeterEnabled { get => _config.Integrations.Voicemeeter.Enabled; set => Set(_config.Integrations.Voicemeeter.Enabled, value, v => _config.Integrations.Voicemeeter.Enabled = v); }
+
+    public bool VoicemeeterInAll { get => _config.Integrations.Voicemeeter.IncludeInAllMicrophones; set => Set(_config.Integrations.Voicemeeter.IncludeInAllMicrophones, value, v => _config.Integrations.Voicemeeter.IncludeInAllMicrophones = v); }
+
+    public string OpenRgbHost { get => _config.Integrations.OpenRgb.Host; set => Set(_config.Integrations.OpenRgb.Host, value, v => _config.Integrations.OpenRgb.Host = v); }
+
+    public static IReadOnlyList<Choice<LinuxHotkeyBackend>> LinuxBackends { get; } =
+    [
+        new(LinuxHotkeyBackend.Auto, "Automatic", "X11 on X11 sessions; otherwise Direct input if allowed, else Desktop shortcuts"),
+        new(LinuxHotkeyBackend.Evdev, "Direct input", "Every hotkey works, including single modifiers and mouse buttons. Needs one-time input access."),
+        new(LinuxHotkeyBackend.Portal, "Desktop shortcuts", "No extra permissions; your desktop confirms the keys. No single-modifier hotkeys."),
+        new(LinuxHotkeyBackend.X11, "X11", "X11 sessions only. No permissions needed; keys can't be blocked."),
+        new(LinuxHotkeyBackend.None, "Commands only", "Bind `micmute toggle` etc. in your desktop's keyboard settings."),
+    ];
+
+    public Choice<LinuxHotkeyBackend> LinuxBackend
+    {
+        get => LinuxBackends.First(b => b.Value == _config.Hotkeys.LinuxBackend);
+        set => Set(_config.Hotkeys.LinuxBackend, value?.Value ?? LinuxHotkeyBackend.Auto, v => _config.Hotkeys.LinuxBackend = v);
+    }
+
+    public bool StartOnBoot
+    {
+        get => _host.AutostartEnabled;
+        set
+        {
+            var error = _host.SetAutostart(value, value && StartElevated);
+            AutostartError = error;
+            OnPropertyChanged();
+        }
+    }
+
+    public bool SupportsElevatedAutostart => _host.SupportsElevatedAutostart;
+
+    public bool StartElevated
+    {
+        get => _host.AutostartElevated;
+        set
+        {
+            AutostartError = _host.SetAutostart(true, value);
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(StartOnBoot));
+        }
+    }
+
+    [ObservableProperty]
+    public partial string? AutostartError { get; set; }
+
+    [RelayCommand]
+    private void OpenConfigFile() => _host.OpenConfigFile();
+
+    [RelayCommand]
+    private void OpenLogs() => _host.OpenLogs();
+
+    [RelayCommand]
+    private void OpenUrl(string url) => _host.OpenUrl(url);
+
+    [RelayCommand]
+    private async Task CheckUpdates()
+    {
+        UpdateStatus = "Checking…";
+        UpdateStatus = await _host.CheckForUpdatesAsync() ?? "MicMute is up to date.";
+    }
+
+    // ---- Permissions
+
+    [RelayCommand]
+    private async Task RunPermissionAction(PermissionItem item)
+    {
+        await _host.RunPermissionActionAsync(item.Id);
+        RefreshPermissions();
+    }
+
+    [RelayCommand]
+    private void RefreshPermissions()
+    {
+        Permissions.Clear();
+        foreach (var item in _host.GetPermissions())
+            Permissions.Add(item);
+    }
+
+    private void Set<T>(T current, T value, Action<T> apply, [System.Runtime.CompilerServices.CallerMemberName] string? property = null)
+    {
+        if (EqualityComparer<T>.Default.Equals(current, value))
+            return;
+        apply(value);
+        OnPropertyChanged(property);
+        ScheduleSave();
+    }
+
+    /// <summary>Writes pending changes immediately (window closing).</summary>
+    public void Flush()
+    {
+        _saveTimer.Change(Timeout.Infinite, Timeout.Infinite);
+        _host.Save(ConfigStore.Deserialize(ConfigStore.Serialize(_config)));
+    }
+
+    public void Dispose()
+    {
+        _host.StatusChanged -= OnStatusChanged;
+        _saveTimer.Dispose();
+    }
+}

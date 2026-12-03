@@ -1,0 +1,184 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using MicMute.Core.Hotkeys;
+
+namespace MicMute.App.ViewModels;
+
+/// <summary>A recordable hotkey: keycap display, Record/Stop with a 3-second window, option toggles.</summary>
+public sealed partial class HotkeyViewModel : ObservableObject
+{
+    private const int RecordSeconds = 3;
+    private readonly ISettingsHost _host;
+    private readonly Action<HotkeyDefinition?> _apply;
+    private readonly List<Key> _recorded = [];
+    private IDisposable? _recording;
+    private CancellationTokenSource? _countdown;
+
+    public HotkeyViewModel(ISettingsHost host, string label, HotkeyDefinition? hotkey, Action<HotkeyDefinition?> apply)
+    {
+        _host = host;
+        _apply = apply;
+        Label = label;
+        Hotkey = hotkey;
+        NeutralModifiers = hotkey is null || hotkey.Keys.Any(KeyInfo.IsNeutralModifier) || !hotkey.Keys.Any(KeyInfo.IsModifier);
+        Refresh();
+    }
+
+    public string Label { get; set; }
+
+    public HotkeyDefinition? Hotkey { get; private set; }
+
+    public ObservableCollection<string> Keycaps { get; } = [];
+
+    [ObservableProperty]
+    public partial bool IsRecording { get; set; }
+
+    [ObservableProperty]
+    public partial int SecondsLeft { get; set; }
+
+    [ObservableProperty]
+    public partial string? Warning { get; set; }
+
+    [ObservableProperty]
+    public partial string? Error { get; set; }
+
+    [ObservableProperty]
+    public partial bool Passthrough { get; set; }
+
+    [ObservableProperty]
+    public partial bool Wildcard { get; set; }
+
+    [ObservableProperty]
+    public partial bool NeutralModifiers { get; set; }
+
+    public bool HasHotkey => Hotkey is { IsEmpty: false };
+
+    /// <summary>A v1 hotkey that couldn't be converted and must be recorded again.</summary>
+    public string? LegacyToReRecord => Hotkey is { IsEmpty: true, Legacy: { } legacy } ? legacy : null;
+
+    public string Placeholder => IsRecording ? "Press the keys…" : "Not set";
+
+    private bool _suppressApply;
+
+    private void Refresh()
+    {
+        _suppressApply = true;
+        Keycaps.Clear();
+        if (Hotkey is { IsEmpty: false } hk)
+        {
+            foreach (var key in hk.Keys)
+                Keycaps.Add(KeyInfo.DisplayName(key, _host.KeyStyle));
+        }
+        Passthrough = Hotkey?.Passthrough ?? false;
+        Wildcard = Hotkey?.Wildcard ?? false;
+        Warning = Hotkey is { IsEmpty: false } h ? _host.ExplainUnsupported(h) : null;
+        OnPropertyChanged(nameof(HasHotkey));
+        OnPropertyChanged(nameof(LegacyToReRecord));
+        _suppressApply = false;
+    }
+
+    partial void OnPassthroughChanged(bool value) => ApplyOptions();
+
+    partial void OnWildcardChanged(bool value) => ApplyOptions();
+
+    private void ApplyOptions()
+    {
+        if (_suppressApply || Hotkey is not { IsEmpty: false } hk)
+            return;
+        Set(HotkeyRecorder.WithOptions(hk, Passthrough, Wildcard));
+    }
+
+    private void Set(HotkeyDefinition? hotkey)
+    {
+        Hotkey = hotkey;
+        Refresh();
+        _apply(hotkey);
+    }
+
+    [RelayCommand]
+    private void ToggleRecording()
+    {
+        if (IsRecording)
+            StopRecording(commit: true);
+        else
+            StartRecording();
+    }
+
+    private void StartRecording()
+    {
+        _recorded.Clear();
+        Error = null;
+        Keycaps.Clear();
+        IsRecording = true;
+        OnPropertyChanged(nameof(Placeholder));
+        SecondsLeft = RecordSeconds;
+
+        _recording = _host.StartRecording((key, down) =>
+        {
+            if (!down)
+                return;
+            if (key is Key.Enter or Key.Escape && _recorded.Count > 0)
+            {
+                StopRecording(commit: key == Key.Enter);
+                return;
+            }
+            if (_recorded.Contains(key) || _recorded.Count >= 5)
+                return;
+            _recorded.Add(key);
+            Keycaps.Add(KeyInfo.DisplayName(NeutralModifiers ? KeyInfo.ToNeutral(key) : key, _host.KeyStyle));
+        });
+
+        _countdown = new CancellationTokenSource();
+        _ = CountdownAsync(_countdown.Token);
+    }
+
+    private async Task CountdownAsync(CancellationToken token)
+    {
+        try
+        {
+            while (SecondsLeft > 0)
+            {
+                await Task.Delay(1000, token);
+                SecondsLeft--;
+            }
+            StopRecording(commit: true);
+        }
+        catch (TaskCanceledException)
+        {
+        }
+    }
+
+    private void StopRecording(bool commit)
+    {
+        if (!IsRecording)
+            return;
+        _countdown?.Cancel();
+        _recording?.Dispose();
+        _recording = null;
+        IsRecording = false;
+        OnPropertyChanged(nameof(Placeholder));
+
+        if (!commit || _recorded.Count == 0)
+        {
+            Refresh();
+            return;
+        }
+
+        var hotkey = HotkeyRecorder.TryBuild(_recorded, new RecorderOptions(NeutralModifiers, Passthrough, Wildcard), out var error);
+        if (hotkey is null)
+        {
+            Error = error;
+            Refresh();
+            return;
+        }
+        Set(hotkey);
+    }
+
+    [RelayCommand]
+    private void Clear()
+    {
+        Error = null;
+        Set(null);
+    }
+}
