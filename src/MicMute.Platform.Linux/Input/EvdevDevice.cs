@@ -9,14 +9,75 @@ using static MicMute.Platform.Linux.Input.LibC;
 
 namespace MicMute.Platform.Linux.Input;
 
-internal sealed unsafe class EvdevDevice(EvdevInputBackend owner, string path, int fd, string name, bool grabbed) : IDisposable
+/// <summary>
+/// One /dev/input/event* device read on its own thread. A grabbed device's events reach other apps
+/// only through <see cref="Output"/>: the shared virtual keyboard, or a virtual mouse of its own.
+/// </summary>
+internal sealed unsafe class EvdevDevice(EvdevInputBackend owner, string path, int fd, string name, EvdevDeviceKind kind, UinputDevice? output) : IDisposable
 {
+    private readonly Lock _grabLock = new();
     private Thread? _thread;
     private volatile bool _stop;
+    private volatile UinputDevice? _output = output;
+    private bool _ownsOutput;
 
-    public bool Grabbed { get; } = grabbed;
+    /// <summary>Where events go after the engine passes them; null when the device isn't grabbed.</summary>
+    public UinputDevice? Output => _output;
+
+    public EvdevDeviceKind Kind { get; } = kind;
 
     public string Path { get; } = path;
+
+    /// <summary>Grabs a mouse so blocking mouse hotkeys work, re-emitting its other events through a virtual mouse.</summary>
+    public void GrabMouse()
+    {
+        lock (_grabLock)
+        {
+            if (_output is not null || _stop)
+            {
+                return;
+            }
+
+            UinputDevice mouse;
+            try
+            {
+                mouse = new UinputDevice(mouse: true);
+            }
+            catch (Exception ex)
+            {
+                Log.Warn(EvdevInputBackend.Source, $"Can't create a virtual mouse for {name}: {ex.Message}");
+                return;
+            }
+
+            if (ioctl_int(fd, EVIOCGRAB, 1) != 0)
+            {
+                mouse.Dispose();
+                return;
+            }
+
+            _ownsOutput = true;
+            _output = mouse;
+            Log.Debug(EvdevInputBackend.Source, $"Grabbed {name} for mouse hotkeys");
+        }
+    }
+
+    /// <summary>Gives a mouse grabbed by <see cref="GrabMouse"/> back to the desktop.</summary>
+    public void ReleaseMouse()
+    {
+        lock (_grabLock)
+        {
+            if (!_ownsOutput || _output is not { } mouse)
+            {
+                return;
+            }
+
+            ioctl_int(fd, EVIOCGRAB, 0);
+            _output = null;
+            _ownsOutput = false;
+            mouse.Dispose();
+            Log.Debug(EvdevInputBackend.Source, $"Released {name}");
+        }
+    }
 
     public void Start()
     {
@@ -58,10 +119,7 @@ internal sealed unsafe class EvdevDevice(EvdevInputBackend owner, string path, i
                 catch (Exception ex)
                 {
                     Log.Error(EvdevInputBackend.Source, "Input event handling failed", ex);
-                    if (Grabbed)
-                    {
-                        owner.Uinput?.Forward(buffer[i]); // never swallow keys because of a bug
-                    }
+                    _output?.Forward(buffer[i]); // never swallow keys because of a bug
                 }
             }
         }
@@ -71,9 +129,19 @@ internal sealed unsafe class EvdevDevice(EvdevInputBackend owner, string path, i
     {
         _stop = true;
         _thread?.Join(500);
-        if (Grabbed)
+        lock (_grabLock)
         {
-            ioctl_int(fd, EVIOCGRAB, 0);
+            if (_output is not null)
+            {
+                ioctl_int(fd, EVIOCGRAB, 0);
+            }
+
+            if (_ownsOutput)
+            {
+                _output?.Dispose();
+            }
+
+            _output = null;
         }
 
         close(fd);

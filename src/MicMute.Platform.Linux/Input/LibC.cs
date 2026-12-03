@@ -18,6 +18,7 @@ internal static unsafe partial class LibC
     public const ushort EV_SYN = 0x00;
     public const ushort EV_KEY = 0x01;
     public const ushort EV_REL = 0x02;
+    public const ushort EV_ABS = 0x03;
     public const ushort EV_MSC = 0x04;
     public const ushort SYN_REPORT = 0;
     public const ushort REL_X = 0x00;

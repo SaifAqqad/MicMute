@@ -14,8 +14,13 @@ internal sealed unsafe class UinputDevice : IDisposable
 {
     private readonly int _fd;
     private readonly Lock _writeLock = new();
+    private bool _disposed;
 
-    public UinputDevice()
+    /// <param name="mouse">
+    /// A virtual mouse for one grabbed mouse: only mouse buttons, so desktops treat it as a pointer
+    /// (with pointer acceleration) rather than a keyboard.
+    /// </param>
+    public UinputDevice(bool mouse = false)
     {
         _fd = open("/dev/uinput", O_WRONLY | O_NONBLOCK | O_CLOEXEC);
         if (_fd < 0)
@@ -27,7 +32,7 @@ internal sealed unsafe class UinputDevice : IDisposable
         ioctl_int(_fd, UI_SET_EVBIT, EV_REL);
         ioctl_int(_fd, UI_SET_EVBIT, EV_SYN);
         ioctl_int(_fd, UI_SET_EVBIT, EV_MSC);
-        for (var code = 1; code < 0x300; code++)
+        for (var code = mouse ? BTN_LEFT : 1; code < (mouse ? BTN_LEFT + 8 : 0x300); code++)
         {
             ioctl_int(_fd, UI_SET_KEYBIT, code);
         }
@@ -38,7 +43,7 @@ internal sealed unsafe class UinputDevice : IDisposable
         }
 
         var setup = new UinputSetup { bustype = 0x06 /* BUS_VIRTUAL */, vendor = 0x4d4d, product = 0x0001, version = 1 };
-        var name = Encoding.ASCII.GetBytes("MicMute virtual keyboard");
+        var name = Encoding.ASCII.GetBytes(mouse ? "MicMute virtual mouse" : "MicMute virtual keyboard");
         for (var i = 0; i < name.Length; i++)
         {
             setup.name[i] = name[i];
@@ -58,13 +63,27 @@ internal sealed unsafe class UinputDevice : IDisposable
         copy.tv_usec = 0;
         lock (_writeLock)
         {
-            write(_fd, &copy, sizeof(LinuxInputEvent));
+            // A device thread may still hold this device after a mouse is released; never write
+            // to a closed (and possibly reused) descriptor.
+            if (!_disposed)
+            {
+                write(_fd, &copy, sizeof(LinuxInputEvent));
+            }
         }
     }
 
     public void Dispose()
     {
-        ioctl_int(_fd, UI_DEV_DESTROY, 0);
-        close(_fd);
+        lock (_writeLock)
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            _disposed = true;
+            ioctl_int(_fd, UI_DEV_DESTROY, 0);
+            close(_fd);
+        }
     }
 }

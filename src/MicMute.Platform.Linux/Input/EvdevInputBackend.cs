@@ -14,6 +14,8 @@ namespace MicMute.Platform.Linux.Input;
 /// Listen-only by default. When <see cref="EnableBlocking"/> is set and /dev/uinput is writable,
 /// keyboards are grabbed (EVIOCGRAB) and every event the hotkey engine doesn't suppress is
 /// re-emitted through a virtual uinput device, so non-passthrough hotkeys really block the key.
+/// Mice are grabbed the same way, each through its own virtual mouse, but only while a blocking
+/// hotkey uses a mouse button or the wheel: re-emitting every motion event isn't free.
 /// Also tracks physical idle time for the AFK timeout.
 /// </summary>
 public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
@@ -25,9 +27,9 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
     private readonly Stopwatch _clock = Stopwatch.StartNew();
     private HotkeyEngine? _engine;
     private FileSystemWatcher? _watcher;
-    internal UinputDevice? Uinput => _uinput;
-
     private UinputDevice? _uinput;
+    private Timer? _grabTimer;
+    private bool _grabMice;
     private long _lastInputMs;
     private volatile bool _running;
 
@@ -80,6 +82,10 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
             TryOpen(path);
         }
 
+        _grabTimer = new Timer(_ => UpdateMouseGrabs());
+        engine.RegistrationsChanged += ScheduleMouseGrabUpdate;
+        UpdateMouseGrabs();
+
         _watcher = new FileSystemWatcher(InputDirectory, "event*") { EnableRaisingEvents = true };
         _watcher.Created += (_, e) => Task.Delay(300).ContinueWith(_ => TryOpen(e.FullPath)); // let udev apply permissions
         _watcher.Deleted += (_, e) => Close(e.FullPath);
@@ -97,6 +103,14 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         _running = false;
         _watcher?.Dispose();
         _watcher = null;
+        if (_engine is not null)
+        {
+            _engine.RegistrationsChanged -= ScheduleMouseGrabUpdate;
+        }
+
+        _grabTimer?.Dispose();
+        _grabTimer = null;
+        _grabMice = false;
         List<EvdevDevice> devices;
         lock (_lock)
         {
@@ -160,16 +174,60 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
             return;
         }
 
-        // Only keyboards are grabbed: grabbing mice would mean re-injecting every motion event.
+        // Keyboards are always grabbed; mice only while a blocking mouse hotkey needs it (UpdateMouseGrabs).
         var grab = _uinput is not null && kind.HasFlag(EvdevDeviceKind.Keyboard) && ioctl_int(fd, EVIOCGRAB, 1) == 0;
-        var device = new EvdevDevice(this, path, fd, name, grab);
+        var device = new EvdevDevice(this, path, fd, name, kind, grab ? _uinput : null);
+        bool grabMouse;
         lock (_lock)
         {
             _devices[path] = device;
+            grabMouse = _grabMice;
         }
 
         Log.Debug(Source, $"Opened {path} ({name}, {kind}{(grab ? ", grabbed" : string.Empty)})");
+        if (grabMouse && IsGrabbableMouse(device))
+        {
+            device.GrabMouse();
+        }
+
         device.Start();
+    }
+
+    /// <summary>Plain mice only. Keyboards with a pointer are already grabbed with the keyboard.</summary>
+    private static bool IsGrabbableMouse(EvdevDevice device) =>
+        device.Kind.HasFlag(EvdevDeviceKind.RelativeMouse) && !device.Kind.HasFlag(EvdevDeviceKind.Keyboard);
+
+    /// <summary>Hotkeys are registered one by one when a profile loads; regrab once they settle.</summary>
+    private void ScheduleMouseGrabUpdate() => _grabTimer?.Change(150, Timeout.Infinite);
+
+    private void UpdateMouseGrabs()
+    {
+        var grab = _running && _uinput is not null && _engine is { } engine
+            && engine.Definitions.Any(d => !d.Passthrough && d.Keys.Any(k => KeyInfo.IsMouseButton(k) || KeyInfo.IsWheel(k)));
+        List<EvdevDevice> mice;
+        lock (_lock)
+        {
+            if (grab == _grabMice)
+            {
+                return;
+            }
+
+            _grabMice = grab;
+            mice = [.. _devices.Values.Where(IsGrabbableMouse)];
+        }
+
+        Log.Info(Source, grab ? $"Blocking mouse hotkeys: grabbing {mice.Count} mouse device(s)" : "No blocking mouse hotkeys: releasing mice");
+        foreach (var mouse in mice)
+        {
+            if (grab)
+            {
+                mouse.GrabMouse();
+            }
+            else
+            {
+                mouse.ReleaseMouse();
+            }
+        }
     }
 
     private void Close(string path)
@@ -231,6 +289,17 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         if (TestBit(keyBits, BTN_LEFT) || TestBit(keyBits, BTN_SIDE))
         {
             kind |= EvdevDeviceKind.Mouse;
+
+            // Touchpads and tablets report absolute axes; the virtual mouse can't re-emit those.
+            Span<byte> relBits = stackalloc byte[(REL_MAX / 8) + 1];
+            fixed (byte* p = relBits)
+            {
+                if (TestBit(evBits, EV_REL) && !TestBit(evBits, EV_ABS)
+                    && ioctl(fd, EVIOCGBIT(EV_REL, relBits.Length), p) >= 0 && TestBit(relBits, REL_X) && TestBit(relBits, REL_Y))
+                {
+                    kind |= EvdevDeviceKind.RelativeMouse;
+                }
+            }
         }
 
         return kind;
@@ -244,6 +313,7 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
             return;
         }
 
+        var output = device.Output;
         if (ev.type == EV_KEY)
         {
             Interlocked.Exchange(ref _lastInputMs, _clock.ElapsedMilliseconds);
@@ -251,9 +321,9 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
             var result = key == Key.Unknown
                 ? InputResult.Pass
                 : engine.Process(new InputEvent(key, ev.value != 0, IsRepeat: ev.value == 2, TimestampMs: (ev.tv_sec * 1000) + (ev.tv_usec / 1000)));
-            if (device.Grabbed && !result.Suppress)
+            if (!result.Suppress)
             {
-                _uinput?.Forward(ev);
+                output?.Forward(ev);
             }
 
             return;
@@ -266,18 +336,15 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
             {
                 var key = ev.code == REL_WHEEL ? (ev.value > 0 ? Key.WheelUp : Key.WheelDown) : (ev.value > 0 ? Key.WheelRight : Key.WheelLeft);
                 var result = engine.Process(new InputEvent(key, true));
-                if (device.Grabbed && !result.Suppress)
+                if (!result.Suppress)
                 {
-                    _uinput?.Forward(ev);
+                    output?.Forward(ev);
                 }
 
                 return;
             }
         }
 
-        if (device.Grabbed)
-        {
-            _uinput?.Forward(ev);
-        }
+        output?.Forward(ev);
     }
 }

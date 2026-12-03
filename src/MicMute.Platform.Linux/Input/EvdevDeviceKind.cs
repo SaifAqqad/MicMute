@@ -14,4 +14,7 @@ internal enum EvdevDeviceKind
     None = 0,
     Keyboard = 1,
     Mouse = 2,
+
+    /// <summary>A plain relative-motion mouse (not a touchpad or tablet) that can be grabbed and re-emitted.</summary>
+    RelativeMouse = 4,
 }
