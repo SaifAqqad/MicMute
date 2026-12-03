@@ -1,0 +1,95 @@
+# MicMute
+
+Cross-platform (Windows, macOS, Linux) microphone mute app with hotkeys, push-to-talk, OSD, overlay,
+profiles and integrations. C# / .NET 10, Avalonia 12 UI, NativeAOT. It succeeds the AutoHotkey app
+MicMute 1.x, and must import a 1.x `config.json` once without losing settings.
+
+## Commands
+
+```bash
+dotnet build MicMute.slnx                       # warnings are errors
+dotnet test --solution MicMute.slnx             # Microsoft.Testing.Platform runner (see global.json)
+dotnet format style MicMute.slnx --severity warn --verify-no-changes   # must report nothing
+dotnet format whitespace MicMute.slnx           # BOM + CRLF per .editorconfig
+dotnet run --project src/MicMute.App            # the app; `-- --help` lists CLI options
+dotnet run --project tools/MicMute.Preview -- <dir>   # renders every settings page (light/dark) to PNGs
+dotnet publish src/MicMute.App -c Release -r linux-x64 -o <dir>   # NativeAOT; must stay warning-free
+python3 packaging/icon/make_icon.py             # regenerates every app icon file from code
+```
+
+Check UI changes by rendering previews and looking at the PNGs. Check AOT/trim safety with a
+`dotnet publish`, since a plain build doesn't run the AOT analysis fully.
+
+## Layout
+
+| Project | Role |
+|---|---|
+| `src/MicMute.Core` | Platform-free runtime: config + 1.x migration, hotkey parser/engine, microphone controllers, actions, IPC, `MicMuteService`. All platform access goes through interfaces in `Platform/`. |
+| `src/MicMute.Platform.{Windows,Linux,MacOS}` | Platform implementations (audio, input, tray, OSD, window tracking, autostart…). Each assembly is marked `[SupportedOSPlatform]`. |
+| `src/MicMute.Integrations.{Voicemeeter,OpenRgb}` | Microphone targets and lighting integrations. |
+| `src/MicMute.AuraHelper` | Out-of-process ASUS Aura Sync COM host (Windows). |
+| `src/MicMute.App.ViewModels` | Settings view models. No Avalonia dependency; talks to the app through `ISettingsHost`. |
+| `src/MicMute.App` | Avalonia app and composition root (`Services/AppHost*.cs`), views, OSD/overlay windows, `Updater` (Velopack). |
+| `src/MicMute.Cli` | `micmute-cli` shim that forwards commands to the running app. |
+| `tests/MicMute.Core.Tests` | Core tests with fakes in `Fakes/`; 1.x config fixtures in `TestData/v1`. |
+| `tests/MicMute.Platform.Linux.Tests` | Linux-only; PulseAudio tests skip without a sound server. |
+| `tools/MicMute.Preview` | Headless renderer for the settings UI (`PreviewHost` fakes `ISettingsHost`). |
+| `gnome-extension/` | Optional GNOME Shell companion (OSD, overlay, focused-window tracking). |
+| `packaging/` | Linux (nfpm, desktop/metainfo, udev rule, hicolor icons, PKGBUILD), macOS (`build-app.sh`, `.icns`, cask), Windows (Scoop/winget), icon generator. |
+
+## How it fits together
+
+- `AppHost` builds `PlatformServices` (optional services are null when a platform lacks them),
+  loads or imports the config, and starts `MicMuteService`.
+- `MicMuteService` and everything it owns run on one `EventLoopDispatcher` thread. The UI runs on
+  Avalonia's thread. Marshal between them; don't touch core state from UI callbacks directly.
+- The app is single-instance: a second launch or `micmute-cli` talks to the running instance over
+  `Ipc/ControlChannel` (named pipe / Unix socket).
+- Linux has two hotkey backends the user picks between: evdev "Direct input" (every key, incl. single
+  modifiers like Right Shift; needs the udev rule) and the XDG GlobalShortcuts portal.
+
+## Code style
+
+Enforced by `.editorconfig` and `TreatWarningsAsErrors`:
+
+- One top-level type per file. Split big classes into partials named `Type.topic.cs` (lowercase
+  topic, e.g. `AppHost.updates.cs`), each with its own `<summary>`.
+- File-scoped namespaces matching folders. Braces on every block.
+- `_camelCase` instance fields. PascalCase for static fields and constants, native constants too
+  (`CGSessionEventTap`, not `kCGSessionEventTap`).
+- XML doc comments on types and on members whose purpose isn't obvious. Comments say why, not what.
+- Calling OS-specific APIs from cross-platform code: guard with `OperatingSystem.IsX()` and put the
+  call in a method marked `[SupportedOSPlatform("x")]`. Lambdas inside a guard don't inherit it
+  (CA1416), so move them into the annotated method.
+- NativeAOT: no reflection-based serialization. JSON goes through the source-generated
+  `ConfigJsonContext` / `CommandJsonContext`.
+- Files are UTF-8 with BOM and CRLF in the working tree; git stores LF (`.gitattributes`).
+
+## Config and migration
+
+- v2 config: `AppConfig` and friends in `Core/Config`, stored by `ConfigStore`.
+- 1.x import: `Migration/LegacyConfigImporter` reads AutoHotkey-written JSON leniently
+  (`TolerantJson`: case-insensitive keys, numbers as strings, 0/1 booleans), and `AhkHotkeyParser`
+  converts AHK hotkey strings. The original file is kept as `config.v1.backup.json`.
+- Any change to config shape or import rules needs a fixture-backed test in `Migration/`.
+
+## Releases
+
+- Pushing a `v*` tag runs `.github/workflows/release.yml`: NativeAOT builds per OS, zip/tar.gz,
+  deb/rpm (nfpm), a universal macOS `.app`, and Velopack setup/AppImage/update feeds. Tags with a
+  `-` (e.g. `v2.0.0-alpha.2`) publish as pre-releases.
+- Velopack pack ID is `SaifAqqad.MicMute`; the app updates itself from the `releases.<channel>.json`
+  assets on GitHub. Portable and package-manager installs only get a "new version" notice.
+- Bump `<Version>` in `Directory.Build.props` along with the tag.
+- Identifiers: reverse-DNS `io.github.SaifAqqad.MicMute` (Linux, macOS bundle), `SaifAqqad.MicMute`
+  (Windows/Velopack/winget), GNOME extension `micmute@saifaqqad.github.io`.
+- Icon files are generated by `packaging/icon/make_icon.py`; edit the script, not the outputs.
+
+## Repo rules
+
+- The repo is public. Commit in focused batches with clear messages; don't name other projects or
+  sources in commits or code.
+- `docs/PLAN.md` is private planning notes and is gitignored. Don't commit it.
+- Use the `.slnx` solution, not `.sln`.
+- Run `dotnet format style … --verify-no-changes` and the tests before committing; CI builds and
+  tests on Windows, Linux and macOS.
