@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MicMute.App.ViewModels"
+             xmlns:c="using:MicMute.App.Controls"
+             x:Class="MicMute.App.Views.GeneralPage"
+             x:DataType="vm:SettingsViewModel">
+  <StackPanel Classes="page">
+    <TextBlock Classes="title" Text="General" />
+    <TextBlock Classes="caption" FontSize="13" Margin="0,4,0,0" Text="These settings apply to every profile." />
+
+    <TextBlock Classes="section" Text="Startup" />
+    <c:SettingCard Icon="{StaticResource Icon.Rocket}" Header="Start MicMute when I sign in">
+      <ToggleSwitch IsChecked="{Binding StartOnBoot}" OnContent="" OffContent="" />
+    </c:SettingCard>
+    <c:SettingCard Header="Start as administrator" IsVisible="{Binding SupportsElevatedAutostart}"
+                   Description="Needed for hotkeys to work while an app running as administrator is focused.">
+      <ToggleSwitch IsChecked="{Binding StartElevated}" OnContent="" OffContent="" IsEnabled="{Binding StartOnBoot}" />
+    </c:SettingCard>
+    <Border Classes="banner warning" IsVisible="{Binding AutostartError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+      <TextBlock Text="{Binding AutostartError}" TextWrapping="Wrap" />
+    </Border>
+    <c:SettingCard Icon="{StaticResource Icon.MicOff}" Header="Mute when starting or switching profiles">
+      <ToggleSwitch IsChecked="{Binding MuteOnStartup}" OnContent="" OffContent="" />
+    </c:SettingCard>
+
+    <TextBlock Classes="section" Text="Behavior" />
+    <c:SettingCard Icon="{StaticResource Icon.Bell}" Header="Show the profile name when switching profiles">
+      <ToggleSwitch IsChecked="{Binding SwitchProfileOsd}" OnContent="" OffContent="" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Shield}" Header="Force microphone state"
+                   Description="Undo mute changes made by other apps. Some apps' own mute buttons will stop working.">
+      <ToggleSwitch IsChecked="{Binding ForceMicrophoneState}" OnContent="" OffContent="" />
+    </c:SettingCard>
+    <c:SettingCard Header="Warn about apps running as administrator" IsVisible="{Binding IsWindows}"
+                   Description="Hotkeys don't reach elevated apps unless MicMute runs elevated too.">
+      <ToggleSwitch IsChecked="{Binding NotifyForAdminApps}" OnContent="" OffContent="" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Keyboard}" Header="Hotkey method" IsVisible="{Binding IsLinux}"
+                   Description="{Binding LinuxBackend.Description}">
+      <ComboBox ItemsSource="{x:Static vm:SettingsViewModel.LinuxBackends}" SelectedItem="{Binding LinuxBackend}" MinWidth="200" />
+    </c:SettingCard>
+
+    <TextBlock Classes="section" Text="Appearance" />
+    <c:SettingCard Icon="{StaticResource Icon.Palette}" Header="Theme" Description="For this window and MicMute's on-screen display.">
+      <ComboBox ItemsSource="{x:Static vm:SettingsViewModel.Themes}" SelectedItem="{Binding Theme}" MinWidth="200" />
+    </c:SettingCard>
+
+    <TextBlock Classes="section" Text="Integrations" />
+    <c:SettingCard Icon="{StaticResource Icon.Volume}" Header="Voicemeeter" IsVisible="{Binding IsWindows}"
+                   Description="Control Voicemeeter strips and buses like microphones.">
+      <ToggleSwitch IsChecked="{Binding VoicemeeterEnabled}" OnContent="" OffContent="" />
+    </c:SettingCard>
+    <c:SettingCard Header="Include Voicemeeter in &quot;All Microphones&quot;" IsVisible="{Binding IsWindows}">
+      <ToggleSwitch IsChecked="{Binding VoicemeeterInAll}" OnContent="" OffContent="" IsEnabled="{Binding VoicemeeterEnabled}" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Palette}" Header="OpenRGB server" Description="Used by RGB lighting actions (and Aura Sync where the ASUS SDK isn't available).">
+      <TextBox Text="{Binding OpenRgbHost}" Width="180" />
+    </c:SettingCard>
+
+    <TextBlock Classes="section" Text="Updates &amp; files" />
+    <c:SettingCard Icon="{StaticResource Icon.Rocket}" Header="Check for updates when MicMute starts">
+      <ToggleSwitch IsChecked="{Binding CheckForUpdates}" OnContent="" OffContent="" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Code}" Header="Configuration file" Description="{Binding ConfigPath}">
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <Button Content="Open" Command="{Binding OpenConfigFileCommand}" />
+        <Button Content="Logs" Command="{Binding OpenLogsCommand}" />
+      </StackPanel>
+    </c:SettingCard>
+  </StackPanel>
+</UserControl>

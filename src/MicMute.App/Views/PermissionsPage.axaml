@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MicMute.App.ViewModels"
+             xmlns:c="using:MicMute.App.Controls"
+             x:Class="MicMute.App.Views.PermissionsPage"
+             x:DataType="vm:SettingsViewModel">
+  <StackPanel Classes="page">
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel>
+        <TextBlock Classes="title" Text="Permissions &amp; integrations" />
+        <TextBlock Classes="caption" FontSize="13" Margin="0,4,0,0" Text="What MicMute can do on this computer, and how to enable the rest." />
+      </StackPanel>
+      <Button Grid.Column="1" Content="Refresh" Command="{Binding RefreshPermissionsCommand}" VerticalAlignment="Top" />
+    </Grid>
+    <ItemsControl ItemsSource="{Binding Permissions}" Margin="0,18,0,0">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:PermissionItem">
+          <Border Classes="card">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Panel Width="22" Height="22" Margin="0,0,16,0" VerticalAlignment="Center">
+                <PathIcon Data="{StaticResource Icon.Check}" Foreground="{StaticResource MM.Live}"
+                          IsVisible="{Binding Status, Converter={x:Static c:EnumEquals.Ok}}" />
+                <PathIcon Data="{StaticResource Icon.Warning}" Foreground="{StaticResource MM.Warning}"
+                          IsVisible="{Binding Status, Converter={x:Static c:EnumEquals.Recommended}}" />
+                <PathIcon Data="{StaticResource Icon.Warning}" Foreground="{StaticResource MM.Muted}"
+                          IsVisible="{Binding Status, Converter={x:Static c:EnumEquals.Required}}" />
+                <PathIcon Data="{StaticResource Icon.Info}" Foreground="{DynamicResource MM.TextSecondary}"
+                          IsVisible="{Binding Status, Converter={x:Static c:EnumEquals.Info}}" />
+              </Panel>
+              <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title}" FontSize="14" />
+                <TextBlock Classes="caption" Text="{Binding Description}" />
+              </StackPanel>
+              <Button Grid.Column="2" Margin="16,0,0,0" Classes="accent" Content="{Binding ActionText}"
+                      IsVisible="{Binding ActionText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                      Command="{Binding $parent[UserControl].((vm:SettingsViewModel)DataContext).RunPermissionActionCommand}"
+                      CommandParameter="{Binding}" />
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

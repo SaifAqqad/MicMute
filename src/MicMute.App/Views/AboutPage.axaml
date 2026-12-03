@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MicMute.App.ViewModels"
+             xmlns:c="using:MicMute.App.Controls"
+             x:Class="MicMute.App.Views.AboutPage"
+             x:DataType="vm:SettingsViewModel">
+  <StackPanel Classes="page">
+    <Border Classes="card" Padding="28,24">
+      <StackPanel Orientation="Horizontal" Spacing="20">
+        <Image Source="avares://MicMute/Assets/micmute.png" Width="72" Height="72" />
+        <StackPanel VerticalAlignment="Center" Spacing="4">
+          <TextBlock Text="MicMute" FontSize="28" FontWeight="SemiBold" />
+          <TextBlock Classes="caption" FontSize="13">
+            <Run Text="{Binding Version, StringFormat='Version {0}'}" /><Run Text=" · " /><Run Text="{Binding PlatformName}" />
+          </TextBlock>
+          <TextBlock Classes="caption" FontSize="13" Text="Super simple mic control with all the tweaks you could ever want." />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <c:SettingCard Icon="{StaticResource Icon.Rocket}" Header="Updates" Description="{Binding UpdateStatus}">
+      <Button Content="Check for updates" Command="{Binding CheckUpdatesCommand}" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Info}" Header="Help &amp; documentation">
+      <Button Content="Open" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/SaifAqqad/MicMute#readme" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Code}" Header="Source code &amp; issues" Description="Released into the public domain (Unlicense).">
+      <Button Content="GitHub" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/SaifAqqad/MicMute" />
+    </c:SettingCard>
+    <TextBlock Classes="caption" Margin="4,18,0,0"
+               Text="Icons: Material Design Icons (Apache 2.0). Built with Avalonia. Thanks to everyone who used and improved MicMute 1.x." />
+  </StackPanel>
+</UserControl>

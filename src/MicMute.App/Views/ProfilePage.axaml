@@ -1,0 +1,285 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MicMute.App.ViewModels"
+             xmlns:c="using:MicMute.App.Controls"
+             x:Class="MicMute.App.Views.ProfilePage"
+             x:DataType="vm:ProfileViewModel">
+  <StackPanel Classes="page">
+    <!-- Header -->
+    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+      <StackPanel Spacing="4">
+        <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" FontSize="26" FontWeight="SemiBold"
+                 Background="Transparent" BorderThickness="0" Padding="0" MinWidth="200" HorizontalAlignment="Left"
+                 ToolTip.Tip="Click to rename" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Border CornerRadius="99" Padding="9,2" Background="{StaticResource MM.LiveSoft}" IsVisible="{Binding IsActive}">
+            <TextBlock Text="Active" FontSize="12" Foreground="{StaticResource MM.Live}" FontWeight="SemiBold" />
+          </Border>
+          <Border CornerRadius="99" Padding="9,2" Background="{DynamicResource MM.Subtle}" IsVisible="{Binding IsDefault}">
+            <TextBlock Text="Default profile" FontSize="12" />
+          </Border>
+        </StackPanel>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Top">
+        <Button Classes="subtle" ToolTip.Tip="Make default" IsVisible="{Binding !IsDefault}"
+                Command="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).SetDefaultProfileCommand}" CommandParameter="{Binding}">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <PathIcon Data="{StaticResource Icon.Star}" Width="14" Height="14" />
+            <TextBlock Text="Make default" />
+          </StackPanel>
+        </Button>
+        <Button Classes="subtle" ToolTip.Tip="Duplicate profile"
+                Command="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).DuplicateProfileCommand}" CommandParameter="{Binding}">
+          <PathIcon Data="{StaticResource Icon.Copy}" Width="15" Height="15" />
+        </Button>
+        <Button Classes="subtle" ToolTip.Tip="Delete profile" IsVisible="{Binding !IsDefault}"
+                Command="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).DeleteProfileCommand}" CommandParameter="{Binding}">
+          <PathIcon Data="{StaticResource Icon.Delete}" Width="15" Height="15" Foreground="{StaticResource MM.Muted}" />
+        </Button>
+      </StackPanel>
+    </Grid>
+
+    <TabControl Classes="sections" Margin="0,8,0,0">
+      <!-- ============ Microphones & hotkeys ============ -->
+      <TabItem Header="Hotkeys">
+        <StackPanel Margin="0,8,0,0">
+          <ItemsControl ItemsSource="{Binding Microphones}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:MicrophoneViewModel">
+                <StackPanel Margin="0,0,0,18">
+                  <Grid ColumnDefinitions="*,Auto" Margin="2,12,0,8">
+                    <TextBlock Classes="section" Margin="0" Text="{Binding Title}" />
+                    <Button Grid.Column="1" Classes="subtle" Command="{Binding Remove}" ToolTip.Tip="Remove this microphone"
+                            IsVisible="{Binding $parent[ItemsControl].((vm:ProfileViewModel)DataContext).HasMultipleMicrophones}">
+                      <PathIcon Data="{StaticResource Icon.Delete}" Width="14" Height="14" />
+                    </Button>
+                  </Grid>
+                  <c:SettingCard Icon="{StaticResource Icon.Mic}" Header="Microphone" Description="Default follows your system's input device.">
+                    <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" MinWidth="280" MaxWidth="340" />
+                  </c:SettingCard>
+                  <c:SettingCard Icon="{StaticResource Icon.Tune}" Header="Hotkey type" Description="{Binding Mode.Description}">
+                    <ComboBox ItemsSource="{x:Static vm:MicrophoneViewModel.Modes}" SelectedItem="{Binding Mode}" MinWidth="200" />
+                  </c:SettingCard>
+                  <c:SettingCard Icon="{StaticResource Icon.Timer}" Header="Hybrid push-to-talk"
+                                 Description="A quick tap (under 200 ms) toggles; holding works as push-to-talk."
+                                 IsVisible="{Binding IsPushMode}">
+                    <ToggleSwitch IsChecked="{Binding Hybrid}" OnContent="" OffContent="" />
+                  </c:SettingCard>
+                  <c:HotkeyBox DataContext="{Binding MuteHotkey}" />
+                  <Panel IsVisible="{Binding IsSeparate}">
+                    <c:HotkeyBox DataContext="{Binding UnmuteHotkey}" />
+                  </Panel>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Command="{Binding AddMicrophoneCommand}" HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <PathIcon Data="{StaticResource Icon.Plus}" Width="14" Height="14" />
+              <TextBlock Text="Control another microphone" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </TabItem>
+
+      <!-- ============ Feedback ============ -->
+      <TabItem Header="Feedback">
+        <StackPanel Margin="0,8,0,0">
+          <TextBlock Classes="section" Text="Sound" />
+          <c:SettingCard Icon="{StaticResource Icon.Volume}" Header="Play a sound when muting and unmuting">
+            <ToggleSwitch IsChecked="{Binding SoundEnabled}" OnContent="" OffContent="" />
+          </c:SettingCard>
+          <c:SettingCard Header="Output device" IsEnabled="{Binding SoundEnabled}">
+            <ComboBox ItemsSource="{Binding OutputDevices}" SelectedItem="{Binding OutputDevice}" MinWidth="260" MaxWidth="340" />
+          </c:SettingCard>
+          <c:SettingCard Header="Volume" IsEnabled="{Binding SoundEnabled}">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Slider Minimum="0" Maximum="100" Value="{Binding SoundVolume}" Width="200" />
+              <TextBlock Text="{Binding SoundVolume, StringFormat='{}{0:0}%'}" VerticalAlignment="Center" MinWidth="40" />
+            </StackPanel>
+          </c:SettingCard>
+          <c:SettingCard Header="Use custom sounds" IsEnabled="{Binding SoundEnabled}"
+                         Description="Put mute, unmute, ptt_on and ptt_off (.wav/.mp3/.ogg) in the 'sounds' folder next to config.json.">
+            <ToggleSwitch IsChecked="{Binding UseCustomSounds}" OnContent="" OffContent="" />
+          </c:SettingCard>
+
+          <TextBlock Classes="section" Text="On-screen display" />
+          <c:SettingCard Icon="{StaticResource Icon.Bell}" Header="Show an on-screen display when muting and unmuting">
+            <ToggleSwitch IsChecked="{Binding OsdEnabled}" OnContent="" OffContent="" />
+          </c:SettingCard>
+          <c:SettingCard Header="Use the system's on-screen display" IsEnabled="{Binding OsdEnabled}"
+                         Description="Uses your desktop's own OSD where available (KDE Plasma, GNOME with the MicMute extension).">
+            <ToggleSwitch IsChecked="{Binding OsdUseSystem}" OnContent="" OffContent="" />
+          </c:SettingCard>
+          <c:SettingCard Header="Position" Description="{Binding OsdPositionText}" IsEnabled="{Binding OsdEnabled}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Button Content="Choose…" Command="{Binding PickOsdPositionCommand}" />
+              <Button Classes="subtle" Content="Reset" Command="{Binding ResetOsdPositionCommand}" />
+            </StackPanel>
+          </c:SettingCard>
+          <c:SettingCard Header="Hide over fullscreen apps and games" IsEnabled="{Binding OsdEnabled}"
+                         Description="Some games lose focus when a window appears on top.">
+            <ToggleSwitch IsChecked="{Binding OsdExcludeFullscreen}" OnContent="" OffContent="" />
+          </c:SettingCard>
+
+          <TextBlock Classes="section" Text="Overlay" />
+          <c:SettingCard Icon="{StaticResource Icon.Monitor}" Header="Always-on-top microphone overlay"
+                         Description="Ctrl+Alt+F9 shows or hides it; Ctrl+Alt+F10 unlocks it so you can drag it.">
+            <ToggleSwitch IsChecked="{Binding OverlayEnabled}" OnContent="" OffContent="" IsEnabled="{Binding OverlayAvailable}" />
+          </c:SettingCard>
+          <StackPanel IsVisible="{Binding OverlayEnabled}">
+            <c:SettingCard Header="Show">
+              <ComboBox ItemsSource="{x:Static vm:ProfileViewModel.OverlayShowOptions}" SelectedItem="{Binding OverlayShowWhen}" MinWidth="200" />
+            </c:SettingCard>
+            <c:SettingCard Header="Size">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Slider Minimum="24" Maximum="128" Value="{Binding OverlaySize}" Width="200" />
+                <TextBlock Text="{Binding OverlaySize, StringFormat='{}{0:0} px'}" VerticalAlignment="Center" MinWidth="48" />
+              </StackPanel>
+            </c:SettingCard>
+            <c:SettingCard Header="Light overlay">
+              <ToggleSwitch IsChecked="{Binding OverlayLightTheme}" OnContent="" OffContent="" />
+            </c:SettingCard>
+            <c:SettingCard Header="Voice activity indicator" Description="A green dot appears while your microphone picks up sound.">
+              <ToggleSwitch IsChecked="{Binding ActivityIndicator}" OnContent="" OffContent="" />
+            </c:SettingCard>
+            <c:SettingCard Header="Activity sensitivity" IsVisible="{Binding ActivityIndicator}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Slider Minimum="0" Maximum="100" Value="{Binding ActivityThreshold}" Width="200" />
+                <TextBlock Text="{Binding ActivityThreshold, StringFormat='{}{0:0}%'}" VerticalAlignment="Center" MinWidth="40" />
+              </StackPanel>
+            </c:SettingCard>
+            <c:SettingCard Header="Use custom icons" Description="overlay_mute and overlay_unmute (.png/.ico/.jpg) in the 'icons' folder.">
+              <ToggleSwitch IsChecked="{Binding OverlayCustomIcons}" OnContent="" OffContent="" />
+            </c:SettingCard>
+          </StackPanel>
+        </StackPanel>
+      </TabItem>
+
+      <!-- ============ Automation ============ -->
+      <TabItem Header="Automation">
+        <StackPanel Margin="0,8,0,0">
+          <TextBlock Classes="section" Text="Push to talk" />
+          <c:SettingCard Icon="{StaticResource Icon.Timer}" Header="Release delay"
+                         Description="How long the microphone stays open after you let go of a push-to-talk key.">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Slider Minimum="0" Maximum="1000" SmallChange="10" LargeChange="50" Value="{Binding PttDelay}" Width="200" />
+              <TextBlock Text="{Binding PttDelay, StringFormat='{}{0:0} ms'}" VerticalAlignment="Center" MinWidth="58" />
+            </StackPanel>
+          </c:SettingCard>
+
+          <TextBlock Classes="section" Text="Microphone" />
+          <c:SettingCard Icon="{StaticResource Icon.Timer}" Header="Mute when I'm away"
+                         Description="Mutes after a period without keyboard or mouse input.">
+            <ToggleSwitch IsChecked="{Binding AfkEnabled}" OnContent="" OffContent="" />
+          </c:SettingCard>
+          <c:SettingCard Header="Away after" IsVisible="{Binding AfkEnabled}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <NumericUpDown Value="{Binding AfkMinutes}" Minimum="0.1" Maximum="600" Increment="1" FormatString="0.#" Width="130" />
+              <TextBlock Text="minutes" VerticalAlignment="Center" />
+            </StackPanel>
+          </c:SettingCard>
+          <c:SettingCard Icon="{StaticResource Icon.Volume}" Header="Lock microphone volume"
+                         Description="Keeps other apps from changing your input volume.">
+            <ToggleSwitch IsChecked="{Binding VolumeLockEnabled}" OnContent="" OffContent="" />
+          </c:SettingCard>
+          <c:SettingCard Header="Locked volume" IsVisible="{Binding VolumeLockEnabled}">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Slider Minimum="1" Maximum="100" Value="{Binding VolumeLock}" Width="200" />
+              <TextBlock Text="{Binding VolumeLock, StringFormat='{}{0:0}%'}" VerticalAlignment="Center" MinWidth="40" />
+            </StackPanel>
+          </c:SettingCard>
+
+          <TextBlock Classes="section" Text="Apps" />
+          <c:SettingCard Icon="{StaticResource Icon.Apps}" Header="Linked apps"
+                         Description="Switch to this profile while one of these apps is open, and back to the default when it closes.">
+            <c:SettingCard.Footer>
+              <c:AppList Apps="{Binding LinkedApps}" Suggestions="{Binding RunningApps}"
+                         AddCommand="{Binding AddLinkedAppCommand}" RemoveCommand="{Binding RemoveLinkedAppCommand}" />
+            </c:SettingCard.Footer>
+          </c:SettingCard>
+          <c:SettingCard Header="Only visible windows count" Description="Minimized or background apps don't switch the profile.">
+            <ToggleSwitch IsChecked="{Binding LinkedAppsForegroundOnly}" OnContent="" OffContent="" />
+          </c:SettingCard>
+          <c:SettingCard Icon="{StaticResource Icon.Exit}" Header="Exit MicMute when these apps are focused"
+                         Description="For games whose anti-cheat dislikes global hotkey tools.">
+            <c:SettingCard.Footer>
+              <c:AppList Apps="{Binding AutoExitApps}" Suggestions="{Binding RunningApps}"
+                         AddCommand="{Binding AddAutoExitAppCommand}" RemoveCommand="{Binding RemoveAutoExitAppCommand}" />
+            </c:SettingCard.Footer>
+          </c:SettingCard>
+          <c:SettingCard Icon="{StaticResource Icon.Keyboard}" Header="Pause hotkeys while these apps are focused">
+            <c:SettingCard.Footer>
+              <c:AppList Apps="{Binding PauseHotkeysApps}" Suggestions="{Binding RunningApps}"
+                         AddCommand="{Binding AddPauseAppCommand}" RemoveCommand="{Binding RemovePauseAppCommand}" />
+            </c:SettingCard.Footer>
+          </c:SettingCard>
+        </StackPanel>
+      </TabItem>
+
+      <!-- ============ Actions ============ -->
+      <TabItem Header="Actions">
+        <StackPanel Margin="0,8,0,0">
+          <TextBlock Classes="caption" Margin="2,8,0,12" FontSize="13"
+                     Text="Run something whenever the microphone is muted or unmuted. Use ${microphone.name}, ${microphone.state}, ${microphone.isMuted} and ${microphone.hotkeyTriggered} in arguments and scripts, or the MICMUTE_* environment variables." />
+          <ItemsControl ItemsSource="{Binding Actions}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ActionViewModel">
+                <Border Classes="card">
+                  <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                      <PathIcon Data="{StaticResource Icon.Code}" Width="18" Height="18" Margin="0,0,14,0" />
+                      <StackPanel Grid.Column="1">
+                        <TextBlock Text="{Binding Kind}" FontWeight="SemiBold" />
+                        <TextBlock Classes="caption" Text="{Binding Summary}" TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+                      <ToggleSwitch Grid.Column="2" IsChecked="{Binding Enabled}" OnContent="" OffContent="" />
+                      <Button Grid.Column="3" Classes="subtle" Command="{Binding Remove}" ToolTip.Tip="Remove">
+                        <PathIcon Data="{StaticResource Icon.Delete}" Width="14" Height="14" />
+                      </Button>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" IsVisible="{Binding IsProgram}">
+                      <TextBox Text="{Binding Program}" PlaceholderText="Program path" />
+                      <TextBox Grid.Column="1" Text="{Binding Args}" PlaceholderText="Arguments" />
+                    </Grid>
+                    <StackPanel Spacing="8" IsVisible="{Binding IsScript}">
+                      <TextBox Text="{Binding Shell}" PlaceholderText="Shell (sh, bash, zsh, fish, cmd)" MaxWidth="240" HorizontalAlignment="Left"
+                               IsVisible="{Binding Shell, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                      <TextBox Text="{Binding Script}" AcceptsReturn="True" FontFamily="Cascadia Code,JetBrains Mono,Menlo,DejaVu Sans Mono,monospace"
+                               FontSize="13" MinHeight="140" TextWrapping="NoWrap" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="18" IsVisible="{Binding IsLighting}">
+                      <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Muted" />
+                        <ColorPicker Color="{Binding MuteColor, Converter={x:Static c:HexColorConverter.Instance}}" />
+                      </StackPanel>
+                      <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="Unmuted" />
+                        <ColorPicker Color="{Binding UnmuteColor, Converter={x:Static c:HexColorConverter.Instance}}" />
+                      </StackPanel>
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <DropDownButton HorizontalAlignment="Left" Margin="0,8,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <PathIcon Data="{StaticResource Icon.Plus}" Width="14" Height="14" />
+              <TextBlock Text="Add action" />
+            </StackPanel>
+            <DropDownButton.Flyout>
+              <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                <MenuItem Header="Run a program" Command="{Binding AddActionCommand}" CommandParameter="Program" />
+                <MenuItem Header="Shell script" Command="{Binding AddActionCommand}" CommandParameter="Shell" />
+                <MenuItem Header="PowerShell script" Command="{Binding AddActionCommand}" CommandParameter="Powershell" />
+                <MenuItem Header="RGB lighting (OpenRGB)" Command="{Binding AddActionCommand}" CommandParameter="OpenRGB" />
+                <MenuItem Header="ASUS Aura Sync" Command="{Binding AddActionCommand}" CommandParameter="AuraSync" />
+              </MenuFlyout>
+            </DropDownButton.Flyout>
+          </DropDownButton>
+        </StackPanel>
+      </TabItem>
+    </TabControl>
+  </StackPanel>
+</UserControl>

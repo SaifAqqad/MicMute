@@ -1,0 +1,48 @@
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using MicMute.Core.Hotkeys;
+using Key = MicMute.Core.Hotkeys.Key;
+
+namespace MicMute.App.Views;
+
+public partial class SettingsWindow : Window
+{
+    public SettingsWindow()
+    {
+        InitializeComponent();
+        // Tunnel so recording sees keys before focused controls do.
+        AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);
+        AddHandler(KeyUpEvent, OnKey, RoutingStrategies.Tunnel);
+        AddHandler(PointerPressedEvent, OnPointer, RoutingStrategies.Tunnel);
+    }
+
+    /// <summary>
+    /// Set while a hotkey is being recorded. Keys typed into this window are forwarded too, so
+    /// recording works even when the hotkey method can't see raw input (desktop shortcuts portal).
+    /// </summary>
+    internal static Action<Key, bool>? RecordingHandler { get; set; }
+
+    private static void OnKey(object? sender, KeyEventArgs e)
+    {
+        if (RecordingHandler is not { } handler)
+            return;
+        // Avalonia's PhysicalKey names follow the same W3C codes as MicMute's Key enum.
+        if (Enum.TryParse<Key>(e.PhysicalKey.ToString(), out var key) && key != Key.Unknown)
+            handler(key, e.RoutedEvent == KeyDownEvent);
+        e.Handled = true;
+    }
+
+    private static void OnPointer(object? sender, PointerPressedEventArgs e)
+    {
+        if (RecordingHandler is not { } handler)
+            return;
+        var properties = e.GetCurrentPoint(null).Properties;
+        if (properties.IsXButton1Pressed)
+            handler(Key.MouseX1, true);
+        else if (properties.IsXButton2Pressed)
+            handler(Key.MouseX2, true);
+        else if (properties.IsMiddleButtonPressed)
+            handler(Key.MouseMiddle, true);
+    }
+}
