@@ -114,7 +114,7 @@ jobs:
             if [[ "$archs" == *arm64* && "$archs" == *x86_64* ]]; then continue; fi
             lipo -create "$f" "publish/osx-x64/$n" -output "publish/osx-universal/$n"
           done
-          rm -f publish/osx-universal/*.dSYM -r
+          rm -rf publish/osx-universal/*.dSYM
           packaging/macos/build-app.sh publish/osx-universal "$v" out
           (cd out && ditto -c -k --keepParent MicMute.app "../micmute-$v-osx-universal.zip")
           shasum -a 256 "micmute-$v-osx-universal.zip" > "micmute-$v-osx-universal.zip.sha256"

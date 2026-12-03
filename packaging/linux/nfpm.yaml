@@ -35,6 +35,7 @@ contents:
     dst: /usr/share/metainfo/io.github.SaifAqqad.MicMute.metainfo.xml
   - src: ./packaging/linux/icons/
     dst: /usr/share/icons/hicolor/
+    type: tree
   - src: ./packaging/linux/io.github.SaifAqqad.MicMute.service
     dst: /usr/share/dbus-1/services/io.github.SaifAqqad.MicMute.service
   # Direct input access is opt-in: the rule ships disabled; MicMute's Permissions page enables it.
@@ -42,3 +43,4 @@ contents:
     dst: /usr/share/micmute/70-micmute-input.rules
   - src: ./gnome-extension/micmute@saifaqqad.github.io/
     dst: /usr/share/gnome-shell/extensions/micmute@saifaqqad.github.io/
+    type: tree
