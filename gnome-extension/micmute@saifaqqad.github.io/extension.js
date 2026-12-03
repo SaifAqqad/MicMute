@@ -62,7 +62,7 @@ class Overlay {
             x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.START});
         this._actor.add_child(this._icon);
         this._actor.add_child(this._dot);
-        Main.layoutManager.addTopChrome(this._actor, {affectsInputRegion: true, trackFullscreen: false});
+        Main.layoutManager.addTopChrome(this._actor, {trackFullscreen: false});
         this._dragging = false;
         this._actor.connect('button-press-event', (_a, event) => {
             if (this._locked)
