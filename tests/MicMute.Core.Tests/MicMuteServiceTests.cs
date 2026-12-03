@@ -1,0 +1,327 @@
+using MicMute.Core.Commands;
+using MicMute.Core.Config;
+using MicMute.Core.Hotkeys;
+using MicMute.Core.Platform;
+using MicMute.Core.Runtime;
+using MicMute.Core.Tests.Fakes;
+
+namespace MicMute.Core.Tests;
+
+public sealed class MicMuteServiceTests : IDisposable
+{
+    private readonly FakeAudioBackend _audio = new FakeAudioBackend()
+        .Add("headset", "Headset Microphone (Razer Barracuda X)")
+        .Add("webcam", "Microphone (C920 HD Pro Webcam)");
+
+    private readonly ManualDispatcher _dispatcher = new();
+    private readonly FakeInput _input = new();
+    private readonly FakeTray _tray = new();
+    private readonly FakeOsd _osd = new();
+    private readonly FakeSound _sound = new();
+    private readonly FakeWindows _windows = new();
+    private readonly FakeIdle _idle = new();
+    private readonly FakeShell _shell = new();
+    private MicMuteService? _service;
+
+    public void Dispose() => _service?.Dispose();
+
+    private static HotkeyDefinition Hk(string ahk) => AhkHotkeyParser.Parse(ahk);
+
+    private static ProfileConfig Profile(string name, params MicrophoneConfig[] mics)
+    {
+        var profile = new ProfileConfig { Name = name, Microphones = [.. mics] };
+        profile.Sound.Enabled = true;
+        profile.Osd.Enabled = true;
+        return profile;
+    }
+
+    private static MicrophoneConfig Mic(string device, string hotkey, HotkeyMode mode = HotkeyMode.Toggle) =>
+        new() { Device = DeviceSelector.Named(device), MuteHotkey = Hk(hotkey), Mode = mode };
+
+    private MicMuteService Start(AppConfig config, string? profile = null)
+    {
+        config.Normalize();
+        var platform = new PlatformServices
+        {
+            Name = "Fake", Audio = _audio, Input = _input, Tray = _tray, Osd = _osd, Sound = _sound, Windows = _windows, Idle = _idle,
+        };
+        _service = new MicMuteService(platform, _dispatcher, new HotkeyEngine(), config) { Shell = _shell };
+        _service.Start(profile);
+        return _service;
+    }
+
+    [Fact]
+    public void HotkeyTogglesWithSoundOsdAndTray()
+    {
+        Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"))] });
+
+        _input.Press(Key.ControlLeft, Key.KeyM);
+
+        Assert.True(_audio.IsMuted("headset"));
+        Assert.Equal([SoundKind.Mute], _sound.Played);
+        Assert.Equal("Microphone Muted", Assert.Single(_osd.Shown).Text);
+        Assert.Equal(OsdAccent.Muted, _osd.Shown[0].Accent);
+        Assert.Equal(MicState.Muted, _tray.Last!.State);
+        Assert.Equal("Microphone Muted", _tray.Last.Tooltip);
+    }
+
+    [Fact]
+    public void SharedHotkeyGivesFeedbackOnceAndForcesState()
+    {
+        var service = Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"), Mic("Webcam", "^M"))] });
+
+        _input.Press(Key.ControlLeft, Key.KeyM);
+
+        Assert.True(_audio.IsMuted("headset"));
+        Assert.True(_audio.IsMuted("webcam"));
+        Assert.Single(_sound.Played);
+        Assert.Equal("Microphone Muted", Assert.Single(_osd.Shown).Text); // generic text for a shared hotkey
+        Assert.All(service.Controllers, c => Assert.True(c.Options.ForceState));
+        Assert.Null(_tray.Last!.State); // static icon with several microphones
+    }
+
+    [Fact]
+    public void SeparateMicrophoneHotkeysNameTheMicrophone()
+    {
+        Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"), Mic("Webcam", "^W"))] });
+
+        _input.Press(Key.ControlLeft, Key.KeyM);
+
+        Assert.Equal("Headset Micr… Muted", Assert.Single(_osd.Shown).Text);
+    }
+
+    [Fact]
+    public void PushToTalkPlaysPttSounds()
+    {
+        Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "*RShift", HotkeyMode.PushToTalk))] });
+
+        _input.Down(Key.ShiftRight);
+        Assert.False(_audio.IsMuted("headset"));
+        _input.Up(Key.ShiftRight);
+        _dispatcher.Advance(100);
+
+        Assert.True(_audio.IsMuted("headset"));
+        Assert.Equal([SoundKind.PttOn, SoundKind.PttOff], _sound.Played);
+        Assert.False(_tray.Last!.ClickToggles);
+        Assert.False(_tray.Find("toggle")!.Enabled);
+    }
+
+    [Fact]
+    public void SwitchingProfilesUnmutesTheOldMicrophonesAndShowsTheProfileOsd()
+    {
+        var service = Start(new AppConfig { Profiles = [Profile("A", Mic("Headset", "^M")), Profile("B", Mic("Webcam", "^W"))] });
+        service.Controllers[0].SetMuted(true);
+
+        _tray.Invoke("profile:B");
+
+        Assert.False(_audio.IsMuted("headset"));
+        Assert.Equal("B", service.ActiveProfile!.Name);
+        Assert.Equal("Profile: B", _osd.Shown[^1].Text);
+        Assert.True(_tray.Find("profile:B")!.Checked);
+
+        _input.Press(Key.ControlLeft, Key.KeyM); // old profile's hotkey is gone
+        Assert.False(_audio.IsMuted("headset"));
+    }
+
+    [Fact]
+    public void MuteOnStartupMutesAtStart()
+    {
+        Start(new AppConfig { MuteOnStartup = true, Profiles = [Profile("A", Mic("Headset", "^M"))] });
+
+        Assert.True(_audio.IsMuted("headset"));
+        Assert.Empty(_sound.Played);
+    }
+
+    [Fact]
+    public void LinkedAppsSwitchProfilesAndBack()
+    {
+        var gaming = Profile("Gaming", Mic("Webcam", "^W"));
+        gaming.LinkedApps = [new AppMatcher("game.exe")];
+        var service = Start(new AppConfig { DefaultProfile = "Default", Profiles = [Profile("Default", Mic("Headset", "^M")), gaming] });
+
+        var game = new AppInfo("game", 42);
+        _windows.Visible.Add(game);
+        _windows.Focus(game);
+        Assert.Equal("Gaming", service.ActiveProfile!.Name);
+
+        _windows.Visible.Clear();
+        _dispatcher.Advance(3000);
+        Assert.Equal("Default", service.ActiveProfile!.Name);
+    }
+
+    [Fact]
+    public void BackgroundLinkedAppsNeedForegroundOnlyOff()
+    {
+        var discord = Profile("Discord", Mic("Webcam", "^W"));
+        discord.LinkedApps = [new AppMatcher("discord.exe")];
+        var service = Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M")), discord] });
+        _windows.Background.Add(new AppInfo("Discord", 7));
+
+        _dispatcher.Advance(3000);
+        Assert.Equal("Default", service.ActiveProfile!.Name);
+
+        discord.LinkedAppsForegroundOnly = false;
+        _dispatcher.Advance(3000);
+        Assert.Equal("Discord", service.ActiveProfile!.Name);
+    }
+
+    [Fact]
+    public void AutoExitAppsExitMicMute()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.AutoExitApps = [new AppMatcher("VALORANT-Win64-Shipping.exe")];
+        Start(new AppConfig { Profiles = [profile] });
+
+        _windows.Focus(new AppInfo("VALORANT-Win64-Shipping.exe", 1));
+
+        Assert.Contains("exit:0", _shell.Calls);
+    }
+
+    [Fact]
+    public void PauseHotkeysWhileAppIsFocused()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.PauseHotkeysApps = [new AppMatcher("game")];
+        var service = Start(new AppConfig { Profiles = [profile] });
+
+        _windows.Focus(new AppInfo("game", 1));
+        _input.Press(Key.ControlLeft, Key.KeyM);
+        Assert.False(_audio.IsMuted("headset"));
+        Assert.True(service.HotkeysPaused);
+
+        _windows.Focus(new AppInfo("explorer", 2));
+        _input.Press(Key.ControlLeft, Key.KeyM);
+        Assert.True(_audio.IsMuted("headset"));
+    }
+
+    [Fact]
+    public void AfkTimeoutMutes()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.AfkTimeoutMs = 60_000;
+        Start(new AppConfig { Profiles = [profile] });
+
+        _idle.Idle = TimeSpan.FromSeconds(30);
+        _dispatcher.Advance(1000);
+        Assert.False(_audio.IsMuted("headset"));
+
+        _idle.Idle = TimeSpan.FromSeconds(61);
+        _dispatcher.Advance(1000);
+        Assert.True(_audio.IsMuted("headset"));
+    }
+
+    [Fact]
+    public void OsdRespectsExcludeFullscreen()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.Osd.ExcludeFullscreen = true;
+        Start(new AppConfig { Profiles = [profile] });
+        _windows.Fullscreen = true;
+
+        _input.Press(Key.ControlLeft, Key.KeyM);
+
+        Assert.Empty(_osd.Shown);
+        Assert.Single(_sound.Played);
+    }
+
+    [Fact]
+    public void TrayClickTogglesAndAlternateOpensConfig()
+    {
+        Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"))] });
+
+        _tray.Click();
+        Assert.True(_audio.IsMuted("headset"));
+
+        _tray.Invoke("settings", alternate: true);
+        _tray.Invoke("settings");
+        Assert.Equal(["config", "settings:"], _shell.Calls);
+    }
+
+    [Fact]
+    public void ShutdownUnmutes()
+    {
+        var service = Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"))] });
+        service.Controllers[0].SetMuted(true);
+
+        service.Shutdown();
+
+        Assert.False(_audio.IsMuted("headset"));
+    }
+
+    // ------------------------------------------------------------------ Commands
+
+    private CommandResponse Run(params string[] args) => _service!.Execute(CommandLineParser.Parse(args).Command!);
+
+    [Fact]
+    public void CommandsControlMicrophones()
+    {
+        Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"), Mic("Webcam", "^W"))] });
+
+        Assert.Equal(0, Run("mute", "--mic", "2").ExitCode);
+        Assert.True(_audio.IsMuted("webcam"));
+        Assert.False(_audio.IsMuted("headset"));
+
+        Assert.Equal(0, Run("status").ExitCode);           // one is unmuted
+        Run("mute");
+        Assert.Equal(1, Run("status").ExitCode);           // all muted
+        Run("toggle", "--mic", "name~C920", "--quiet");
+        Assert.False(_audio.IsMuted("webcam"));
+        Assert.Contains("\"state\":\"unmuted\"", Run("status", "--json").Output);
+    }
+
+    [Fact]
+    public void PttCommandsWorkWithToggleMicrophones()
+    {
+        var service = Start(new AppConfig { MuteOnStartup = true, Profiles = [Profile("Default", Mic("Headset", "^M"))] });
+
+        Run("ptt", "press");
+        Assert.False(_audio.IsMuted("headset"));
+        Run("ptt", "release");
+        Assert.False(_audio.IsMuted("headset"));
+        _dispatcher.Advance(100);
+        Assert.True(_audio.IsMuted("headset"));
+    }
+
+    [Fact]
+    public void PttTimeoutReleases()
+    {
+        Start(new AppConfig { MuteOnStartup = true, Profiles = [Profile("Default", Mic("Headset", "^M"))] });
+
+        Run("ptt", "press", "--timeout", "5000");
+        _dispatcher.Advance(5000);
+
+        Assert.True(_audio.IsMuted("headset"));
+    }
+
+    [Fact]
+    public void ProfileCommands()
+    {
+        var service = Start(new AppConfig { Profiles = [Profile("A", Mic("Headset", "^M")), Profile("B", Mic("Webcam", "^W"))] });
+
+        Run("profile", "next");
+        Assert.Equal("B", service.ActiveProfile!.Name);
+        Run("profile", "a");
+        Assert.Equal("A", service.ActiveProfile!.Name);
+        Assert.Contains("* A (default)", Run("profile", "list").Output);
+        Assert.Equal(1, Run("profile", "Nope").ExitCode);
+    }
+
+    [Fact]
+    public void UnknownMicrophonesAndCommandsFail()
+    {
+        Start(new AppConfig { Profiles = [Profile("A", Mic("Headset", "^M"))] });
+
+        Assert.Equal(2, Run("mute", "--mic", "does-not-exist").ExitCode);
+        Assert.Equal(64, _service!.Execute(new CommandRequest { Words = ["dance"] }).ExitCode);
+    }
+
+    [Fact]
+    public void CommandsCanTargetDevicesOutsideTheProfile()
+    {
+        Start(new AppConfig { Profiles = [Profile("A", Mic("Headset", "^M"))] });
+
+        Run("mute", "--mic", "Microphone (C920 HD Pro Webcam)");
+
+        Assert.True(_audio.IsMuted("webcam"));
+    }
+}
