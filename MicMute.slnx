@@ -12,5 +12,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MicMute.Core.Tests/MicMute.Core.Tests.csproj" />
+    <Project Path="tests/MicMute.Platform.Linux.Tests/MicMute.Platform.Linux.Tests.csproj" />
   </Folder>
 </Solution>
