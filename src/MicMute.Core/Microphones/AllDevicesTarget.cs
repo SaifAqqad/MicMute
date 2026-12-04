@@ -54,6 +54,10 @@ public sealed class AllDevicesTarget : IMicrophoneTarget
         return null;
     }
 
+    public bool AnyDeviceIs(bool muted) =>
+        _devices.Any(d => _backend.TryGetMute(d.Id, out var current) && current == muted)
+        || _extra.Any(e => e.GetMuted() == muted);
+
     public bool SetMuted(bool muted)
     {
         _lastState = muted;

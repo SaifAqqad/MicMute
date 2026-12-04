@@ -18,6 +18,12 @@ public interface IMicrophoneTarget : IDisposable
     /// <summary>Current mute state, or null when the device is unavailable.</summary>
     bool? GetMuted();
 
+    /// <summary>
+    /// Whether a device is muted (or live, for <paramref name="muted"/> false) right now, read from the
+    /// device rather than from a change event, which can arrive after MicMute changed it again.
+    /// </summary>
+    bool AnyDeviceIs(bool muted) => GetMuted() == muted;
+
     /// <returns>False when the device is unavailable (every device failed, for multi-targets).</returns>
     bool SetMuted(bool muted);
 

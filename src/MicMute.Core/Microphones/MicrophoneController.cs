@@ -271,6 +271,13 @@ public sealed class MicrophoneController : IDisposable
             return;
         }
 
+        // Events are delivered asynchronously, so this may be the echo of an earlier change of ours
+        // (e.g. the unmute of a push-to-talk press arriving after the release muted again).
+        if (State != MicState.Unavailable && !_target.AnyDeviceIs(muted))
+        {
+            return;
+        }
+
         if (Options.ForceState && State != MicState.Unavailable)
         {
             Log.Debug(Source, $"Force state: reverting external change on {FullName}");
@@ -279,6 +286,14 @@ public sealed class MicrophoneController : IDisposable
         }
 
         State = external;
+        if (_target.IsMulti)
+        {
+            // "All Microphones" follows the change on every device, so none is left live while the
+            // state says muted (or the other way round).
+            Log.Debug(Source, $"External change on one of {FullName}: applying it to all");
+            _target.SetMuted(muted);
+        }
+
         StateChanged?.Invoke(this, new MicStateChange(State, false, false));
     });
 

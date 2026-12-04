@@ -299,6 +299,22 @@ public sealed class MicMuteServiceTests : IDisposable
         Assert.Equal(["about:True"], _shell.Calls);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AllMicrophonesFollowOtherAppsUnlessTheMuteStateIsLocked(bool locked)
+    {
+        var mic = new MicrophoneConfig { Device = DeviceSelector.All, MuteHotkey = Hk("^M") };
+        var service = Start(new AppConfig { ForceMicrophoneState = locked, Profiles = [Profile("Default", mic)] });
+
+        _audio.External("headset", muted: true);
+
+        // Either way every device ends up in the same state: reverted when locked, followed when not.
+        Assert.Equal(!locked, _audio.IsMuted("headset"));
+        Assert.Equal(!locked, _audio.IsMuted("webcam"));
+        Assert.Equal(locked ? MicState.Online : MicState.Muted, service.Controllers[0].State);
+    }
+
     [Fact]
     public void ShutdownUnmutes()
     {

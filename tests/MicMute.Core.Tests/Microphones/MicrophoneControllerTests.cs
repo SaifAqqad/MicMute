@@ -156,6 +156,33 @@ public class MicrophoneControllerTests
     }
 
     [Fact]
+    public void ExternalChangesAreAdoptedWhenNotForced()
+    {
+        var mic = Create(HotkeyMode.Toggle);
+
+        _audio.External("headset", muted: true);
+
+        Assert.Equal(MicState.Muted, mic.State);
+        Assert.Single(_changes);
+    }
+
+    [Fact]
+    public void LateEchoOfOurOwnChangeIsIgnored()
+    {
+        var mic = Create(HotkeyMode.PushToTalk, device: DeviceSelector.All);
+        mic.OnHotkey(HotkeyRole.Mute, HotkeyEventKind.Pressed, 0);
+        mic.OnHotkey(HotkeyRole.Mute, HotkeyEventKind.Released, 500);
+        _dispatcher.Advance(100);
+        Assert.Equal(MicState.Muted, mic.State);
+
+        _audio.StaleEvent("webcam", muted: false); // the press's unmute, delivered after the release
+
+        Assert.Equal(MicState.Muted, mic.State);
+        Assert.True(_audio.IsMuted("headset"));
+        Assert.True(_audio.IsMuted("webcam"));
+    }
+
+    [Fact]
     public void VolumeLockReappliesTheLockedVolume()
     {
         Create(HotkeyMode.Toggle, volumeLock: 80);

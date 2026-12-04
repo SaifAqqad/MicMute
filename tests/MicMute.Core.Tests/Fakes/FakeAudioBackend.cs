@@ -52,6 +52,10 @@ public sealed class FakeAudioBackend : IAudioBackend
         DeviceChanged?.Invoke(this, new AudioDeviceChangedEventArgs(id, _devices[id].Muted, _devices[id].Volume));
     }
 
+    /// <summary>A change event that arrives late: it reports a state the device is no longer in.</summary>
+    public void StaleEvent(string id, bool muted) =>
+        DeviceChanged?.Invoke(this, new AudioDeviceChangedEventArgs(id, muted, _devices[id].Volume));
+
     public IReadOnlyList<AudioDevice> GetCaptureDevices() =>
         _devices.Values.Select(d => d.Device with { IsDefault = d.Device.Id == DefaultId }).ToList();
 

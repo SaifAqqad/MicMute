@@ -173,7 +173,7 @@ public sealed partial class MicMuteService : IDisposable
             var options = new ControllerOptions
             {
                 PttDelayMs = profile.PttDelayMs,
-                ForceState = Config.ForceMicrophoneState || micConfig.Device.Kind == DeviceKind.All,
+                ForceState = Config.ForceMicrophoneState,
                 VolumeLock = profile.VolumeLock,
             };
             var controller = new MicrophoneController(micConfig, target, options, _dispatcher);
