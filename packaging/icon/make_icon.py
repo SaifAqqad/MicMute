@@ -144,6 +144,49 @@ def write_icns(path: Path, images: dict[int, Image.Image]) -> None:
     path.write_bytes(b"icns" + struct.pack(">I", len(chunks) + 8) + chunks)
 
 
+def write_ico(path: Path, images: dict[int, Image.Image]) -> None:
+    """
+    Windows .ico the way the shell expects it: 32-bit DIB frames below 256 px, PNG at 256, and
+    planes = 1. Pillow writes every frame as PNG with planes = 0; Windows weighs planes x bit count
+    when it picks a frame from an exe, so that can make it scale up a small frame (a blurry Start
+    menu and taskbar icon).
+    """
+    entries = []
+    for size, image in sorted(images.items()):
+        image = image.convert("RGBA")
+        if size >= 256:
+            buf = io.BytesIO()
+            image.save(buf, "PNG", optimize=True)
+            data = buf.getvalue()
+        else:
+            pixels = image.tobytes("raw", "BGRA")
+            stride = size * 4
+            xor = b"".join(pixels[y * stride:(y + 1) * stride] for y in reversed(range(size)))  # bottom-up
+            mask_stride = ((size + 31) // 32) * 4
+            alpha = image.getchannel("A").tobytes()
+            rows = []
+            for y in reversed(range(size)):
+                row = bytearray(mask_stride)
+                for x in range(size):
+                    if alpha[y * size + x] == 0:
+                        row[x // 8] |= 0x80 >> (x % 8)
+                rows.append(bytes(row))
+            mask = b"".join(rows)
+            header = struct.pack("<IiiHHIIiiII", 40, size, size * 2, 1, 32, 0, len(xor) + len(mask), 0, 0, 0, 0)
+            data = header + xor + mask
+        entries.append((size, data))
+
+    offset = 6 + 16 * len(entries)
+    directory = struct.pack("<HHH", 0, 1, len(entries))
+    blobs = b""
+    for size, data in entries:
+        dim = 0 if size >= 256 else size
+        directory += struct.pack("<BBBBHHII", dim, dim, 0, 0, 1, 32, len(data), offset)
+        offset += len(data)
+        blobs += data
+    path.write_bytes(directory + blobs)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--palette", default="orange", choices=PALETTES)
@@ -166,12 +209,14 @@ def main() -> int:
         return render(source or (small if size <= 32 else master), size)
 
     # Windows .ico (app, Velopack setup, settings window) and the in-app PNG.
-    ico_sizes = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256]
-    frames = [at(s) for s in ico_sizes]
-    frames[-1].save(ROOT / "src/MicMute.App/Assets/micmute.ico", format="ICO", sizes=[(s, s) for s in ico_sizes], append_images=frames[:-1])
+    # Includes the 125%/150%/200% steps of the 16, 24, 32 and 48 px shell sizes so Windows downscales
+    # as little as possible.
+    ico_sizes = [16, 20, 24, 30, 32, 36, 40, 48, 60, 64, 72, 80, 96, 128, 256]
+    frames = {s: at(s) for s in ico_sizes}
+    write_ico(ROOT / "src/MicMute.App/Assets/micmute.ico", frames)
     at(256).save(ROOT / "src/MicMute.App/Assets/micmute.png", optimize=True)
     # Built-in copy: the Windows tray shows app.ico until the mic state is known.
-    frames[-1].save(ROOT / "src/MicMute.Core/Resources/Icons/app.ico", format="ICO", sizes=[(s, s) for s in ico_sizes], append_images=frames[:-1])
+    write_ico(ROOT / "src/MicMute.Core/Resources/Icons/app.ico", frames)
 
     # Linux: hicolor icon theme sizes + scalable SVG.
     linux = ROOT / "packaging/linux/icons"
