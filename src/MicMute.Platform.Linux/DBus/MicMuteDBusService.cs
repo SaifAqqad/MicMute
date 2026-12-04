@@ -67,7 +67,16 @@ public sealed class MicMuteDBusService
         try
         {
             Bus.Session.AddMethodHandler(new MicMuteDBusHandler(this));
-            await Bus.Session.RequestNameAsync(ServiceName).ConfigureAwait(false);
+            // Never take the name over: the default options replace the current owner without
+            // queueing it, so a second process (e.g. one started with another XDG_RUNTIME_DIR, which
+            // the single-instance socket doesn't see) would leave the running instance cut off from
+            // the GNOME extension's window updates for good.
+            if (!await Bus.Session.TryRequestNameAsync(ServiceName, RequestNameOptions.None).ConfigureAwait(false))
+            {
+                Log.Warn("DBus", $"{ServiceName} is owned by another MicMute process; desktop integration stays with it");
+                return;
+            }
+
             Log.Info("DBus", $"Exported {ServiceName}");
         }
         catch (Exception ex)
