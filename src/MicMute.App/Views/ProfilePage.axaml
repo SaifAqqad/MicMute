@@ -323,32 +323,68 @@
       <TabItem Header="{l:Localize {x:Static res:StringsKeys.profile_tab_apps}}">
         <StackPanel>
           <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.apps_switchSection}}" Margin="2,8,0,8" />
-          <c:SettingCard Icon="{StaticResource Icon.Apps}" Header="{l:Localize {x:Static res:StringsKeys.apps_linked}}"
-                         Description="{l:Localize {x:Static res:StringsKeys.apps_linked_desc}}">
-            <c:SettingCard.Footer>
-              <c:AppList Apps="{Binding LinkedApps}" Suggestions="{Binding RunningApps}" RefreshCommand="{Binding RefreshRunningAppsCommand}"
-                         AddCommand="{Binding AddLinkedAppCommand}" RemoveCommand="{Binding RemoveLinkedAppCommand}" />
-            </c:SettingCard.Footer>
-          </c:SettingCard>
-          <c:SettingCard Header="{l:Localize {x:Static res:StringsKeys.apps_visibleOnly}}" Description="{l:Localize {x:Static res:StringsKeys.apps_visibleOnly_desc}}">
-            <ToggleSwitch IsChecked="{Binding LinkedAppsForegroundOnly}" />
-          </c:SettingCard>
+          <Border Classes="card appGroup">
+            <StackPanel>
+              <Grid ColumnDefinitions="Auto,*" Margin="18,16,18,14">
+                <Border Classes="iconBubble" Margin="0,0,14,0" VerticalAlignment="Top">
+                  <PathIcon Data="{StaticResource Icon.Apps}" />
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.apps_linked}}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                  <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.apps_linked_desc}}" />
+                </StackPanel>
+              </Grid>
+              <Border Classes="appTray">
+                <c:AppList Apps="{Binding LinkedApps}" Suggestions="{Binding RunningApps}" RefreshCommand="{Binding RefreshRunningAppsCommand}"
+                           AddCommand="{Binding AddLinkedAppCommand}" RemoveCommand="{Binding RemoveLinkedAppCommand}" />
+              </Border>
+              <Border Classes="appOption">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.apps_visibleOnly}}" FontSize="14" TextWrapping="Wrap" />
+                  <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.apps_visibleOnly_desc}}" />
+                </StackPanel>
+                <ToggleSwitch Grid.Column="1" IsChecked="{Binding LinkedAppsForegroundOnly}" Margin="16,0,0,0" />
+              </Grid>
+              </Border>
+            </StackPanel>
+          </Border>
 
           <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.apps_gamesSection}}" />
-          <c:SettingCard Icon="{StaticResource Icon.Keyboard}" Header="{l:Localize {x:Static res:StringsKeys.apps_pauseHotkeys}}"
-                         Description="{l:Localize {x:Static res:StringsKeys.apps_pauseHotkeys_desc}}">
-            <c:SettingCard.Footer>
-              <c:AppList Apps="{Binding PauseHotkeysApps}" Suggestions="{Binding RunningApps}" RefreshCommand="{Binding RefreshRunningAppsCommand}"
-                         AddCommand="{Binding AddPauseAppCommand}" RemoveCommand="{Binding RemovePauseAppCommand}" />
-            </c:SettingCard.Footer>
-          </c:SettingCard>
-          <c:SettingCard Icon="{StaticResource Icon.Exit}" Header="{l:Localize {x:Static res:StringsKeys.apps_autoExit}}"
-                         Description="{l:Localize {x:Static res:StringsKeys.apps_autoExit_desc}}">
-            <c:SettingCard.Footer>
-              <c:AppList Apps="{Binding AutoExitApps}" Suggestions="{Binding RunningApps}" RefreshCommand="{Binding RefreshRunningAppsCommand}"
-                         AddCommand="{Binding AddAutoExitAppCommand}" RemoveCommand="{Binding RemoveAutoExitAppCommand}" />
-            </c:SettingCard.Footer>
-          </c:SettingCard>
+          <Border Classes="card appGroup">
+            <StackPanel>
+              <Grid ColumnDefinitions="Auto,*" Margin="18,16,18,14">
+                <Border Classes="iconBubble" Margin="0,0,14,0" VerticalAlignment="Top">
+                  <PathIcon Data="{StaticResource Icon.Keyboard}" />
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.apps_pauseHotkeys}}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                  <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.apps_pauseHotkeys_desc}}" />
+                </StackPanel>
+              </Grid>
+              <Border Classes="appTray last">
+                <c:AppList Apps="{Binding PauseHotkeysApps}" Suggestions="{Binding RunningApps}" RefreshCommand="{Binding RefreshRunningAppsCommand}"
+                           AddCommand="{Binding AddPauseAppCommand}" RemoveCommand="{Binding RemovePauseAppCommand}" />
+              </Border>
+            </StackPanel>
+          </Border>
+          <Border Classes="card appGroup">
+            <StackPanel>
+              <Grid ColumnDefinitions="Auto,*" Margin="18,16,18,14">
+                <Border Classes="iconBubble" Margin="0,0,14,0" VerticalAlignment="Top">
+                  <PathIcon Data="{StaticResource Icon.Exit}" />
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.apps_autoExit}}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                  <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.apps_autoExit_desc}}" />
+                </StackPanel>
+              </Grid>
+              <Border Classes="appTray last">
+                <c:AppList Apps="{Binding AutoExitApps}" Suggestions="{Binding RunningApps}" RefreshCommand="{Binding RefreshRunningAppsCommand}"
+                           AddCommand="{Binding AddAutoExitAppCommand}" RemoveCommand="{Binding RemoveAutoExitAppCommand}" />
+              </Border>
+            </StackPanel>
+          </Border>
         </StackPanel>
       </TabItem>
 

@@ -510,10 +510,10 @@
     <value>Switch profiles automatically</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>Use this profile for these apps</value>
+    <value>Apps that switch to this profile</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>Switches to this profile while one of these apps is open, and back to the default profile when it closes.</value>
+    <value>Opening one of these apps switches to this profile. Closing it switches back to the default profile.</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>Only count apps with a visible window</value>
@@ -525,13 +525,13 @@
     <value>Games and anti-cheat</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>Turn off hotkeys in these apps</value>
+    <value>Apps that turn off hotkeys</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>Hotkeys do nothing while one of these apps is focused.</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>Close MicMute for these apps</value>
+    <value>Apps that close MicMute</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>For games whose anti-cheat blocks hotkey tools: MicMute exits when one of these apps is focused.</value>

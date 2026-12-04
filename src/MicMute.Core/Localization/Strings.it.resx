@@ -505,10 +505,10 @@
     <value>Cambia profilo automaticamente</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>Usa questo profilo per queste app</value>
+    <value>App che attivano questo profilo</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>Passa a questo profilo finché una di queste app è aperta e torna al profilo predefinito quando si chiude.</value>
+    <value>Aprendo una di queste app si passa a questo profilo. Chiudendola si torna al profilo predefinito.</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>Conta solo le app con una finestra visibile</value>
@@ -520,13 +520,13 @@
     <value>Giochi e anti-cheat</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>Disattiva le scorciatoie in queste app</value>
+    <value>App che disattivano le scorciatoie</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>Le scorciatoie non fanno nulla mentre una di queste app è in primo piano.</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>Chiudi MicMute per queste app</value>
+    <value>App che chiudono MicMute</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>Per i giochi il cui anti-cheat blocca gli strumenti di scorciatoia: MicMute si chiude quando una di queste app è in primo piano.</value>

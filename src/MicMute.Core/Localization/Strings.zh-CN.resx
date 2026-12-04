@@ -507,10 +507,10 @@
     <value>自动切换配置文件</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>以下应用使用此配置文件</value>
+    <value>切换到此配置文件的应用</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>其中任一应用打开时切换到此配置文件，关闭后恢复默认配置文件。</value>
+    <value>打开其中任一应用时切换到此配置文件，关闭后恢复默认配置文件。</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>只计算有可见窗口的应用</value>
@@ -522,13 +522,13 @@
     <value>游戏与反作弊</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>在以下应用中停用快捷键</value>
+    <value>停用快捷键的应用</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>其中任一应用处于前台时，快捷键不起作用。</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>遇到以下应用时关闭 MicMute</value>
+    <value>关闭 MicMute 的应用</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>适用于反作弊会拦截快捷键工具的游戏：其中任一应用处于前台时 MicMute 会退出。</value>

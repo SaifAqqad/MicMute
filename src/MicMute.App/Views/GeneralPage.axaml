@@ -51,7 +51,7 @@
     </c:SettingCard>
 
     <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.general_integrations}}" />
-    <c:SettingCard Icon="{StaticResource Icon.Volume}" Header="Voicemeeter" IsVisible="{Binding IsWindows}"
+    <c:SettingCard Icon="{StaticResource Icon.Mixer}" Header="Voicemeeter" IsVisible="{Binding IsWindows}"
                    Description="{l:Localize {x:Static res:StringsKeys.general_voicemeeter_desc}}">
       <ToggleSwitch IsChecked="{Binding VoicemeeterEnabled}" />
     </c:SettingCard>

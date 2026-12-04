@@ -198,7 +198,27 @@
     <Setter Property="CornerRadius" Value="10" />
     <Setter Property="Background" Value="{DynamicResource MM.AccentSoft}" />
   </Style>
-  <Style Selector="Border.iconBubble > PathIcon">
+  <!-- Profile ▸ Apps: a header row, then the app chips in an inset tray lined up with the text. -->
+  <Style Selector="Border.card.appGroup">
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="Border.appTray">
+    <Setter Property="Background" Value="{DynamicResource MM.Code}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Padding" Value="68,12,18,6" />
+    <Setter Property="MinHeight" Value="52" />
+  </Style>
+  <!-- The card's radius minus its 1px border, so the tray fills the rounded bottom. -->
+  <Style Selector="Border.appTray.last">
+    <Setter Property="CornerRadius" Value="0,0,11,11" />
+  </Style>
+  <Style Selector="Border.appOption">
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Padding" Value="68,12,18,12" />
+  </Style>
+  <Style Selector="Border.iconBubble PathIcon">
     <Setter Property="Width" Value="18" />
     <Setter Property="Height" Value="18" />
     <Setter Property="Foreground" Value="{DynamicResource MM.AccentText}" />
@@ -369,6 +389,27 @@
   </Style>
 
   <!-- Mute status card: the whole card is the mute button. -->
+  <!-- Sidebar brand: the app icon with a soft accent glow, and the version as a pill. -->
+  <Style Selector="Border.brandIcon">
+    <Setter Property="Width" Value="48" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="BoxShadow" Value="0 6 18 -4 #66FF572D" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.versionPill">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="CornerRadius" Value="99" />
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="Background" Value="{DynamicResource MM.Subtle}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Border.versionPill > TextBlock">
+    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.TextSecondary}" />
+  </Style>
+
   <Style Selector="Button.status">
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />

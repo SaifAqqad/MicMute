@@ -505,10 +505,10 @@
     <value>Profile automatisch wechseln</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>Dieses Profil für diese Apps verwenden</value>
+    <value>Apps, die zu diesem Profil wechseln</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>Wechselt zu diesem Profil, solange eine dieser Apps geöffnet ist, und zurück zum Standardprofil, wenn sie geschlossen wird.</value>
+    <value>Wird eine dieser Apps geöffnet, wechselt MicMute zu diesem Profil. Wird sie geschlossen, geht es zurück zum Standardprofil.</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>Nur Apps mit sichtbarem Fenster zählen</value>
@@ -520,13 +520,13 @@
     <value>Spiele und Anti-Cheat</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>Tastenkürzel in diesen Apps deaktivieren</value>
+    <value>Apps, die Tastenkürzel deaktivieren</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>Tastenkürzel tun nichts, solange eine dieser Apps im Vordergrund ist.</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>MicMute für diese Apps beenden</value>
+    <value>Apps, die MicMute beenden</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>Für Spiele, deren Anti-Cheat Tastenkürzel-Tools blockiert: MicMute beendet sich, wenn eine dieser Apps im Vordergrund ist.</value>

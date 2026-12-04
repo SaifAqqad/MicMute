@@ -505,10 +505,10 @@
     <value>Автоматическая смена профилей</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>Использовать этот профиль для этих приложений</value>
+    <value>Приложения, включающие этот профиль</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>Переключается на этот профиль, пока открыто одно из этих приложений, и возвращается к профилю по умолчанию, когда оно закрывается.</value>
+    <value>Когда открывается одно из этих приложений, включается этот профиль. Когда оно закрывается, снова включается профиль по умолчанию.</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>Учитывать только приложения с видимым окном</value>
@@ -520,13 +520,13 @@
     <value>Игры и античит</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>Отключать горячие клавиши в этих приложениях</value>
+    <value>Приложения, отключающие горячие клавиши</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>Горячие клавиши не действуют, пока одно из этих приложений активно.</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>Закрывать MicMute для этих приложений</value>
+    <value>Приложения, закрывающие MicMute</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>Для игр, античит которых блокирует программы горячих клавиш: MicMute закрывается, когда одно из этих приложений становится активным.</value>

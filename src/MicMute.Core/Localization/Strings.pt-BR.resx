@@ -505,10 +505,10 @@
     <value>Trocar de perfil automaticamente</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>Usar este perfil com estes apps</value>
+    <value>Apps que ativam este perfil</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>Muda para este perfil enquanto um destes apps estiver aberto e volta ao perfil padrão quando ele fecha.</value>
+    <value>Abrir um destes apps muda para este perfil. Fechá-lo volta ao perfil padrão.</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>Contar só apps com janela visível</value>
@@ -520,13 +520,13 @@
     <value>Jogos e anti-cheat</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>Desligar atalhos nestes apps</value>
+    <value>Apps que desligam os atalhos</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>Os atalhos não fazem nada enquanto um destes apps está em primeiro plano.</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>Fechar o MicMute com estes apps</value>
+    <value>Apps que fecham o MicMute</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>Para jogos cujo anti-cheat bloqueia ferramentas de atalhos: o MicMute fecha quando um destes apps fica em primeiro plano.</value>

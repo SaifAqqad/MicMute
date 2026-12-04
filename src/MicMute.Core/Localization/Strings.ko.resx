@@ -505,10 +505,10 @@
     <value>프로필 자동 전환</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>이 앱들에 이 프로필 사용</value>
+    <value>이 프로필로 전환하는 앱</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>이 앱 중 하나가 열려 있는 동안 이 프로필로 전환하고, 닫히면 기본 프로필로 돌아갑니다.</value>
+    <value>이 앱 중 하나를 열면 이 프로필로 전환되고, 닫으면 기본 프로필로 돌아갑니다.</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>창이 보이는 앱만 포함</value>
@@ -520,13 +520,13 @@
     <value>게임 및 안티 치트</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>이 앱에서는 단축키 끄기</value>
+    <value>단축키를 끄는 앱</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>이 앱 중 하나가 포커스를 가진 동안 단축키가 동작하지 않습니다.</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>이 앱에서는 MicMute 종료</value>
+    <value>MicMute를 종료하는 앱</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>안티 치트가 단축키 도구를 차단하는 게임용: 이 앱 중 하나에 포커스가 가면 MicMute가 종료됩니다.</value>

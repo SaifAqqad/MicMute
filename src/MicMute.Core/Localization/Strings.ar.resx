@@ -505,10 +505,10 @@
     <value>تبديل ملف الإعدادات تلقائيًا</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>استخدام ملف الإعدادات هذا لهذه التطبيقات</value>
+    <value>التطبيقات التي تفعّل ملف الإعدادات هذا</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>ينتقل إلى ملف الإعدادات هذا ما دام أحد هذه التطبيقات مفتوحًا، ويعود إلى الملف الافتراضي عند إغلاقه.</value>
+    <value>عند فتح أحد هذه التطبيقات يتم التبديل إلى ملف الإعدادات هذا، وعند إغلاقه يعود إلى الملف الافتراضي.</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>احتساب التطبيقات ذات النافذة الظاهرة فقط</value>
@@ -520,13 +520,13 @@
     <value>الألعاب وأنظمة مكافحة الغش</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>إيقاف الاختصارات في هذه التطبيقات</value>
+    <value>التطبيقات التي توقف الاختصارات</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>لا تعمل الاختصارات ما دام أحد هذه التطبيقات في المقدمة.</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>إغلاق MicMute من أجل هذه التطبيقات</value>
+    <value>التطبيقات التي تغلق MicMute</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>للألعاب التي يحظر نظام مكافحة الغش فيها أدوات الاختصارات: يُغلق MicMute عندما يصبح أحد هذه التطبيقات في المقدمة.</value>

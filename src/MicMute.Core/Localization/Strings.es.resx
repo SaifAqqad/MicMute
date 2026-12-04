@@ -505,10 +505,10 @@
     <value>Cambiar de perfil automáticamente</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>Usar este perfil con estas apps</value>
+    <value>Apps que activan este perfil</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>Cambia a este perfil mientras una de estas apps esté abierta, y vuelve al perfil predeterminado cuando se cierre.</value>
+    <value>Al abrir una de estas apps se cambia a este perfil. Al cerrarla, se vuelve al perfil predeterminado.</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>Contar solo apps con una ventana visible</value>
@@ -520,13 +520,13 @@
     <value>Juegos y antitrampas</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>Desactivar atajos en estas apps</value>
+    <value>Apps que desactivan los atajos</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>Los atajos no hacen nada mientras una de estas apps está en primer plano.</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>Cerrar MicMute con estas apps</value>
+    <value>Apps que cierran MicMute</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>Para juegos cuyo antitrampas bloquea herramientas de atajos: MicMute se cierra cuando una de estas apps pasa a primer plano.</value>

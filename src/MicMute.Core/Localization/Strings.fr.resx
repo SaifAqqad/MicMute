@@ -505,10 +505,10 @@
     <value>Changer de profil automatiquement</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>Utiliser ce profil pour ces apps</value>
+    <value>Apps qui activent ce profil</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>Passe à ce profil tant qu'une de ces apps est ouverte, puis revient au profil par défaut à sa fermeture.</value>
+    <value>Ouvrir l'une de ces apps passe à ce profil. La fermer revient au profil par défaut.</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>Ne compter que les apps avec une fenêtre visible</value>
@@ -520,13 +520,13 @@
     <value>Jeux et anti-triche</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>Désactiver les raccourcis dans ces apps</value>
+    <value>Apps qui désactivent les raccourcis</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>Les raccourcis ne font rien tant qu'une de ces apps est au premier plan.</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>Fermer MicMute pour ces apps</value>
+    <value>Apps qui ferment MicMute</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>Pour les jeux dont l'anti-triche bloque les outils de raccourcis : MicMute se ferme quand une de ces apps passe au premier plan.</value>

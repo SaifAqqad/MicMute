@@ -505,10 +505,10 @@
     <value>プロファイルを自動で切り替え</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>これらのアプリでこのプロファイルを使う</value>
+    <value>このプロファイルに切り替えるアプリ</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>これらのアプリが開いている間はこのプロファイルに切り替え、閉じると既定のプロファイルに戻ります。</value>
+    <value>これらのアプリのどれかを開くとこのプロファイルに切り替わり、閉じると既定のプロファイルに戻ります。</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>ウィンドウが表示されているアプリだけを対象にする</value>
@@ -520,13 +520,13 @@
     <value>ゲームとチート対策</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>これらのアプリではホットキーを無効にする</value>
+    <value>ホットキーを無効にするアプリ</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>これらのアプリが前面にある間、ホットキーは何もしません。</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>これらのアプリでは MicMute を終了する</value>
+    <value>MicMute を終了するアプリ</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>チート対策がホットキーツールをブロックするゲーム向け：これらのアプリが前面になると MicMute を終了します。</value>

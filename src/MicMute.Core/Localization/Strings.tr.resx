@@ -505,10 +505,10 @@
     <value>Profilleri otomatik değiştir</value>
   </data>
   <data name="apps.linked" xml:space="preserve">
-    <value>Bu uygulamalar için bu profili kullan</value>
+    <value>Bu profile geçiren uygulamalar</value>
   </data>
   <data name="apps.linked.desc" xml:space="preserve">
-    <value>Bu uygulamalardan biri açıkken bu profile geçer, kapandığında varsayılan profile döner.</value>
+    <value>Bu uygulamalardan biri açılınca bu profile geçilir. Kapanınca varsayılan profile dönülür.</value>
   </data>
   <data name="apps.visibleOnly" xml:space="preserve">
     <value>Yalnızca görünür penceresi olan uygulamaları say</value>
@@ -520,13 +520,13 @@
     <value>Oyunlar ve hile önleme</value>
   </data>
   <data name="apps.pauseHotkeys" xml:space="preserve">
-    <value>Bu uygulamalarda kısayolları kapat</value>
+    <value>Kısayolları kapatan uygulamalar</value>
   </data>
   <data name="apps.pauseHotkeys.desc" xml:space="preserve">
     <value>Bu uygulamalardan biri odaktayken kısayollar hiçbir şey yapmaz.</value>
   </data>
   <data name="apps.autoExit" xml:space="preserve">
-    <value>Bu uygulamalar için MicMute'u kapat</value>
+    <value>MicMute'u kapatan uygulamalar</value>
   </data>
   <data name="apps.autoExit.desc" xml:space="preserve">
     <value>Hile önleme sistemi kısayol araçlarını engelleyen oyunlar için: bu uygulamalardan biri odağa geldiğinde MicMute kapanır.</value>

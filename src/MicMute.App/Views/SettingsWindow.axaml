@@ -19,17 +19,21 @@
       <Border Background="{DynamicResource MM.Sidebar}" BorderBrush="{DynamicResource MM.CardStroke}" BorderThickness="0,0,1,0">
         <DockPanel Margin="14,18,14,14">
           <!-- Brand -->
-          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="6,0,0,18">
-            <Image Source="avares://MicMute/Assets/micmute.png" Width="34" Height="34" />
-            <StackPanel VerticalAlignment="Center">
-              <TextBlock Text="MicMute" FontSize="18" FontWeight="SemiBold" />
-              <TextBlock Classes="caption">
-                <TextBlock.Text>
-                  <l:Localize Key="{x:Static res:StringsKeys.app_version}"><l:Argument Value="{Binding Version}" /></l:Localize>
-                </TextBlock.Text>
-              </TextBlock>
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="4,2,0,22">
+            <Border Classes="brandIcon">
+              <Image Source="avares://MicMute/Assets/micmute.png" Width="48" Height="48" />
+            </Border>
+            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="5">
+              <TextBlock Text="MicMute" FontSize="19" FontWeight="SemiBold" />
+              <Border Classes="versionPill">
+                <TextBlock>
+                  <TextBlock.Text>
+                    <l:Localize Key="{x:Static res:StringsKeys.app_version}"><l:Argument Value="{Binding Version}" /></l:Localize>
+                  </TextBlock.Text>
+                </TextBlock>
+              </Border>
             </StackPanel>
-          </StackPanel>
+          </Grid>
 
           <!-- Microphone status: the whole card mutes and unmutes. -->
           <Button DockPanel.Dock="Top" Classes="status" Classes.muted="{Binding IsMuted}" Margin="0,0,0,20"
