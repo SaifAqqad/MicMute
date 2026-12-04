@@ -196,8 +196,7 @@ public sealed partial class MicMuteService
             return CommandResponse.Fail($"Profile '{arg}' not found. Profiles: {string.Join(", ", names)}");
         }
 
-        _linkedProfile = null;
-        SwitchProfile(target);
+        SwitchProfileByUser(target);
         return CommandResponse.Ok($"Profile: {target}");
     }
 

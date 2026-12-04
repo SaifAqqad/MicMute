@@ -152,6 +152,29 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void SwitchingAwayFromALinkedProfileSticksUntilTheAppCloses()
+    {
+        var gaming = Profile("Gaming", Mic("Webcam", "^W"));
+        gaming.LinkedApps = [new AppMatcher("game.exe")];
+        var service = Start(new AppConfig { DefaultProfile = "Default", Profiles = [Profile("Default", Mic("Headset", "^M")), gaming] });
+        var game = new AppInfo("game", 42);
+        _windows.Visible.Add(game);
+        _windows.Focus(game);
+        Assert.Equal("Gaming", service.ActiveProfile!.Name);
+
+        _tray.Invoke("profile:Default");
+        _dispatcher.Advance(3000);
+        _windows.Focus(game);
+        Assert.Equal("Default", service.ActiveProfile!.Name); // not thrown back
+
+        _windows.Visible.Clear();
+        _dispatcher.Advance(3000);
+        _windows.Visible.Add(game);
+        _windows.Focus(game);
+        Assert.Equal("Gaming", service.ActiveProfile!.Name); // relaunching switches again
+    }
+
+    [Fact]
     public void BackgroundLinkedAppsNeedForegroundOnlyOff()
     {
         var discord = Profile("Discord", Mic("Webcam", "^W"));

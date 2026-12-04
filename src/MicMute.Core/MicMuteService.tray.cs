@@ -219,8 +219,7 @@ public sealed partial class MicMuteService
             default:
                 if (id.StartsWith("profile:", StringComparison.Ordinal))
                 {
-                    _linkedProfile = null;
-                    SwitchProfile(id["profile:".Length..]);
+                    SwitchProfileByUser(id["profile:".Length..]);
                 }
                 else if (id.StartsWith("toggle:", StringComparison.Ordinal)
                     && int.TryParse(id["toggle:".Length..], out var index) && index >= 0 && index < _controllers.Count

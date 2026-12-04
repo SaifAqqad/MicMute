@@ -52,12 +52,37 @@ public sealed partial class MicMuteService
         StatusChanged?.Invoke();
     }
 
+    // Linked profiles the user switched away from while their app was running. They stay left
+    // until those apps close, so the next launch switches again.
+    private readonly HashSet<string> _dismissedLinked = new(StringComparer.Ordinal);
+
+    /// <summary>A profile switch the user asked for (tray, CLI, settings): it wins over linked apps.</summary>
+    public void SwitchProfileByUser(string name)
+    {
+        if (_platform.Windows is { } windows)
+        {
+            foreach (var profile in Config.Profiles.Where(p => p.LinkedApps.Count > 0 && p.Name != name && IsAnyRunning(windows, p)))
+            {
+                if (_dismissedLinked.Add(profile.Name))
+                {
+                    Log.Info(Source, $"Profile '{profile.Name}' stays off until its linked apps close");
+                }
+            }
+        }
+
+        _dismissedLinked.Remove(name);
+        _linkedProfile = null;
+        SwitchProfile(name);
+    }
+
     private void CheckLinkedApps()
     {
         if (_platform.Windows is not { } windows)
         {
             return;
         }
+
+        _dismissedLinked.RemoveWhere(name => Config.FindProfile(name) is not { } p || !IsAnyRunning(windows, p));
 
         if (_linkedProfile is { } linked)
         {
@@ -70,7 +95,7 @@ public sealed partial class MicMuteService
             return;
         }
 
-        foreach (var profile in Config.Profiles.Where(p => p.LinkedApps.Count > 0))
+        foreach (var profile in Config.Profiles.Where(p => p.LinkedApps.Count > 0 && !_dismissedLinked.Contains(p.Name)))
         {
             if (IsAnyRunning(windows, profile))
             {
