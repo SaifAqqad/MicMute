@@ -5,8 +5,7 @@
 <h1 align="center">MicMute</h1>
 
 <p align="center">
-  Mute your microphone from anywhere with a hotkey, push-to-talk or a command,<br />
-  and always know whether you're live. For Windows, macOS and Linux.
+  Super simple mic control with all the tweaks you could ever want — on Windows, macOS and Linux.
 </p>
 
 <p align="center">
