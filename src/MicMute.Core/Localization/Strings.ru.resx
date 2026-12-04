@@ -1011,6 +1011,24 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>Добавляет всплывающее окно GNOME, плавающий индикатор поверх полноэкранных приложений и определение связанных приложений в Wayland.</value>
   </data>
+  <data name="permissions.gnome.choice" xml:space="preserve">
+    <value>«Установить» загружает его из GNOME Extensions и сразу включает. «Установить напрямую» использует копию из MicMute, которая всегда соответствует этой версии, но заработает только после выхода из системы и повторного входа — как и каждое обновление.</value>
+  </data>
+  <data name="permissions.gnome.installDirect" xml:space="preserve">
+    <value>Установить напрямую</value>
+  </data>
+  <data name="permissions.gnome.installed" xml:space="preserve">
+    <value>Установлено, но не работает. Включите его или, если вы только что его установили, выйдите из системы и войдите снова.</value>
+  </data>
+  <data name="permissions.gnome.turnOn" xml:space="preserve">
+    <value>Включить</value>
+  </data>
+  <data name="permissions.gnome.pendingLogin" xml:space="preserve">
+    <value>Установлено. Расширение заработает после выхода из системы и повторного входа.</value>
+  </data>
+  <data name="permissions.gnome.installFailed" xml:space="preserve">
+    <value>Не удалось установить расширение GNOME: {0}</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>Мониторинг ввода</value>
   </data>

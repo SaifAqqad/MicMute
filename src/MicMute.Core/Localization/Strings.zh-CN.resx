@@ -1013,6 +1013,24 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>添加 GNOME 自带的屏幕提示、全屏应用上方的悬浮指示器，以及 Wayland 上的关联应用检测。</value>
   </data>
+  <data name="permissions.gnome.choice" xml:space="preserve">
+    <value>“安装”会从 GNOME Extensions 获取并立即启用。“直接安装”使用 MicMute 自带、始终与此版本匹配的副本，但需要注销并重新登录后才会启动，每次更新也是如此。</value>
+  </data>
+  <data name="permissions.gnome.installDirect" xml:space="preserve">
+    <value>直接安装</value>
+  </data>
+  <data name="permissions.gnome.installed" xml:space="preserve">
+    <value>已安装但未运行。请启用它；如果刚刚安装，请注销并重新登录。</value>
+  </data>
+  <data name="permissions.gnome.turnOn" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="permissions.gnome.pendingLogin" xml:space="preserve">
+    <value>已安装。注销并重新登录后即会启动。</value>
+  </data>
+  <data name="permissions.gnome.installFailed" xml:space="preserve">
+    <value>无法安装 GNOME 扩展：{0}</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>输入监控</value>
   </data>

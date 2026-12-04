@@ -6,6 +6,10 @@
     <PackageReference Include="Tmds.DBus.Protocol" />
     <ProjectReference Include="../MicMute.Core/MicMute.Core.csproj" />
   </ItemGroup>
+  <!-- The GNOME Shell extension ships inside the app too, for installing it without extensions.gnome.org. -->
+  <ItemGroup>
+    <EmbeddedResource Include="../../gnome-extension/micmute@saifaqqad.github.io/**" LogicalName="GnomeExtension/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
   <!-- Every API in this assembly is linux-only -->
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">

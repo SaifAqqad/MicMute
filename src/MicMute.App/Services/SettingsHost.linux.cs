@@ -1,5 +1,6 @@
 ﻿using MicMute.App.ViewModels;
 using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
 using MicMute.Core.Localization;
 using MicMute.Platform.Linux.Desktop;
 using MicMute.Platform.Linux.Input;
@@ -27,9 +28,39 @@ internal sealed partial class SettingsHost
             return;
         }
 
-        items.Add(GnomeShellExtension.IsAvailable
-            ? new PermissionItem("gnome-extension", Localizer.Current.Get(StringsKeys.permissions_gnome), Localizer.Current.Get(StringsKeys.permissions_gnome_ok), PermissionStatus.Ok)
-            : new PermissionItem("gnome-extension", Localizer.Current.Get(StringsKeys.permissions_gnome), Localizer.Current.Get(StringsKeys.permissions_gnome_missing), PermissionStatus.Recommended, Localizer.Current.Get(StringsKeys.common_install)));
+        items.Add(GnomeExtensionPermission());
+    }
+
+    /// <summary>
+    /// Running, waiting for the next login, installed but off, or missing. When missing, the user picks
+    /// between extensions.gnome.org (starts at once, updates itself) and the copy bundled with the app
+    /// (starts at the next login); the description spells out that trade-off.
+    /// </summary>
+    [SupportedOSPlatform("linux")]
+    private static PermissionItem GnomeExtensionPermission()
+    {
+        var title = Localizer.Current.Get(StringsKeys.permissions_gnome);
+        if (GnomeShellExtension.IsAvailable)
+        {
+            return new PermissionItem("gnome-extension", title, Localizer.Current.Get(StringsKeys.permissions_gnome_ok), PermissionStatus.Ok);
+        }
+
+        if (GnomeShellExtension.IsPendingLogin)
+        {
+            return new PermissionItem("gnome-extension", title, Localizer.Current.Get(StringsKeys.permissions_gnome_pendingLogin), PermissionStatus.Info);
+        }
+
+        if (GnomeShellExtension.IsInstalled)
+        {
+            return new PermissionItem("gnome-extension-enable", title, Localizer.Current.Get(StringsKeys.permissions_gnome_installed), PermissionStatus.Recommended,
+                Localizer.Current.Get(StringsKeys.permissions_gnome_turnOn));
+        }
+
+        var description = Localizer.Current.Get(StringsKeys.permissions_gnome_missing);
+        return GnomeShellExtension.CanInstallLocally
+            ? new PermissionItem("gnome-extension", title, description + "\n" + Localizer.Current.Get(StringsKeys.permissions_gnome_choice), PermissionStatus.Recommended,
+                Localizer.Current.Get(StringsKeys.common_install), "gnome-extension-local", Localizer.Current.Get(StringsKeys.permissions_gnome_installDirect))
+            : new PermissionItem("gnome-extension", title, description, PermissionStatus.Recommended, Localizer.Current.Get(StringsKeys.common_install));
     }
 
     [SupportedOSPlatform("linux")]
@@ -54,9 +85,70 @@ internal sealed partial class SettingsHost
                 }
 
                 break;
+            case "gnome-extension-local":
+                await InstallGnomeExtensionLocallyAsync();
+                break;
+            case "gnome-extension-enable":
+                await EnableGnomeExtensionAsync();
+                break;
         }
 
         return null;
+    }
+
+    [SupportedOSPlatform("linux")]
+    private async Task InstallGnomeExtensionLocallyAsync()
+    {
+        try
+        {
+            if (await GnomeShellExtension.InstallLocallyAsync())
+            {
+                await WaitForGnomeExtensionAsync();
+                return;
+            }
+
+            host.Services.Notifications?.Notify("MicMute", Localizer.Current.Get(StringsKeys.permissions_gnome_pendingLogin));
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("Gnome", $"Direct install of the GNOME Shell extension failed: {ex.Message}");
+            host.Services.Notifications?.Notify("MicMute", Localizer.Current.Get(StringsKeys.permissions_gnome_installFailed, MessageArguments.FromValues(ex.Message)));
+        }
+    }
+
+    /// <summary>GNOME Shell can only turn on an extension it found at login; otherwise the user has to log in again.</summary>
+    [SupportedOSPlatform("linux")]
+    private async Task EnableGnomeExtensionAsync()
+    {
+        bool enabled;
+        try
+        {
+            enabled = await GnomeShellExtension.EnableAsync();
+        }
+        catch (Exception ex)
+        {
+            Log.Debug("Gnome", $"EnableExtension failed: {ex.Message}");
+            enabled = false;
+        }
+
+        if (enabled)
+        {
+            await WaitForGnomeExtensionAsync();
+        }
+        else
+        {
+            host.Services.Notifications?.Notify("MicMute", Localizer.Current.Get(StringsKeys.permissions_gnome_pendingLogin));
+        }
+    }
+
+    /// <summary>The extension claims its bus name a moment after GNOME enables it; wait so the refreshed row shows it running.</summary>
+    [SupportedOSPlatform("linux")]
+    private static async Task WaitForGnomeExtensionAsync()
+    {
+        for (var i = 0; i < 20 && !GnomeShellExtension.IsAvailable; i++)
+        {
+            await Task.Delay(100);
+        }
     }
 
     [SupportedOSPlatform("linux")]

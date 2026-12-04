@@ -1011,6 +1011,24 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>GNOME 標準の画面表示、全画面アプリの上に出るフローティング表示、Wayland での関連付けアプリ検出を追加します。</value>
   </data>
+  <data name="permissions.gnome.choice" xml:space="preserve">
+    <value>「インストール」は GNOME Extensions から入手してすぐに有効にします。「直接インストール」は MicMute に同梱された、このバージョンに常に合ったコピーを使いますが、ログアウトして再ログインするまで動作せず、更新のたびにも同じです。</value>
+  </data>
+  <data name="permissions.gnome.installDirect" xml:space="preserve">
+    <value>直接インストール</value>
+  </data>
+  <data name="permissions.gnome.installed" xml:space="preserve">
+    <value>インストール済みですが動作していません。有効にするか、インストールした直後ならログアウトして再ログインしてください。</value>
+  </data>
+  <data name="permissions.gnome.turnOn" xml:space="preserve">
+    <value>有効にする</value>
+  </data>
+  <data name="permissions.gnome.pendingLogin" xml:space="preserve">
+    <value>インストールしました。ログアウトして再ログインすると動作します。</value>
+  </data>
+  <data name="permissions.gnome.installFailed" xml:space="preserve">
+    <value>GNOME 拡張機能をインストールできませんでした：{0}</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>入力監視</value>
   </data>

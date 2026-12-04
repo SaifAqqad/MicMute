@@ -387,9 +387,15 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     // ---- Permissions
 
     [RelayCommand]
-    private async Task RunPermissionAction(PermissionItem item)
+    private Task RunPermissionAction(PermissionItem item) => RunPermissionActionAsync(item.Id);
+
+    [RelayCommand]
+    private Task RunSecondaryPermissionAction(PermissionItem item) =>
+        item.SecondaryActionId is { } id ? RunPermissionActionAsync(id) : Task.CompletedTask;
+
+    private async Task RunPermissionActionAsync(string id)
     {
-        if (await _host.RunPermissionActionAsync(item.Id) is { } backend)
+        if (await _host.RunPermissionActionAsync(id) is { } backend)
         {
             LinuxBackend = LinuxBackends.First(b => b.Value == backend);
             Flush(); // apply now, so the refreshed list below shows the new method

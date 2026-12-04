@@ -11,7 +11,7 @@ namespace MicMute.Platform.Linux.Desktop;
 /// GNOME a real OSD, an always-on-top overlay and focus/window reporting that Wayland doesn't
 /// expose to apps. The extension owns <see cref="ServiceName"/> while enabled.
 /// </summary>
-public static class GnomeShellExtension
+public static partial class GnomeShellExtension
 {
     public const string Uuid = "micmute@saifaqqad.github.io";
     public const string ServiceName = "io.github.SaifAqqad.MicMute.Shell";
@@ -35,6 +35,7 @@ public static class GnomeShellExtension
             return;
         }
 
+        RefreshLocalInstall();
         Available = await Bus.HasOwnerAsync(ServiceName).ConfigureAwait(false);
         Log.Info("Gnome", Available ? "MicMute GNOME Shell extension is active" : "MicMute GNOME Shell extension isn't installed or enabled");
         NameWatch = await Bus.WatchSignalAsync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "NameOwnerChanged", m =>

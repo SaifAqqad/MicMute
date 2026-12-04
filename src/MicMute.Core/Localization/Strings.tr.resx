@@ -1011,6 +1011,24 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>GNOME'un kendi ekran bildirimini, tam ekran uygulamaların üstünde yüzen göstergeyi ve Wayland'de bağlı uygulama algılamayı ekler.</value>
   </data>
+  <data name="permissions.gnome.choice" xml:space="preserve">
+    <value>“Yükle” uzantıyı GNOME Extensions'tan alır ve hemen başlatır. “Doğrudan yükle” MicMute ile gelen ve her zaman bu sürümle uyumlu kopyayı kullanır, ancak oturumu kapatıp yeniden açana kadar başlamaz; her güncelleme için de bu geçerlidir.</value>
+  </data>
+  <data name="permissions.gnome.installDirect" xml:space="preserve">
+    <value>Doğrudan yükle</value>
+  </data>
+  <data name="permissions.gnome.installed" xml:space="preserve">
+    <value>Yüklü ama çalışmıyor. Açın ya da yeni yüklediyseniz oturumu kapatıp yeniden açın.</value>
+  </data>
+  <data name="permissions.gnome.turnOn" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="permissions.gnome.pendingLogin" xml:space="preserve">
+    <value>Yüklendi. Oturumu kapatıp yeniden açtığınızda başlar.</value>
+  </data>
+  <data name="permissions.gnome.installFailed" xml:space="preserve">
+    <value>GNOME uzantısı yüklenemedi: {0}</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>Giriş İzleme</value>
   </data>

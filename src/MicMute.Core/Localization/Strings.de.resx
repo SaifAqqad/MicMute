@@ -1011,6 +1011,24 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>Fügt die GNOME-eigene Bildschirmanzeige, eine schwebende Anzeige über Vollbild-Apps und die Erkennung verknüpfter Apps unter Wayland hinzu.</value>
   </data>
+  <data name="permissions.gnome.choice" xml:space="preserve">
+    <value>„Installieren“ lädt sie aus GNOME Extensions und startet sie sofort. „Direkt installieren“ nutzt die mit MicMute gelieferte Kopie, die immer zu dieser Version passt, startet aber erst, nachdem du dich ab- und wieder angemeldet hast – das gilt auch für jedes Update.</value>
+  </data>
+  <data name="permissions.gnome.installDirect" xml:space="preserve">
+    <value>Direkt installieren</value>
+  </data>
+  <data name="permissions.gnome.installed" xml:space="preserve">
+    <value>Installiert, aber nicht aktiv. Schalte sie ein oder melde dich ab und wieder an, falls du sie gerade installiert hast.</value>
+  </data>
+  <data name="permissions.gnome.turnOn" xml:space="preserve">
+    <value>Einschalten</value>
+  </data>
+  <data name="permissions.gnome.pendingLogin" xml:space="preserve">
+    <value>Installiert. Sie startet, nachdem du dich ab- und wieder angemeldet hast.</value>
+  </data>
+  <data name="permissions.gnome.installFailed" xml:space="preserve">
+    <value>Die GNOME-Erweiterung konnte nicht installiert werden: {0}</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>Eingabeüberwachung</value>
   </data>

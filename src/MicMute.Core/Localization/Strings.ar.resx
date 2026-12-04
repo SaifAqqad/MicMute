@@ -1011,6 +1011,24 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>تضيف العرض الخاص بـ GNOME على الشاشة، ومؤشرًا عائمًا فوق التطبيقات بملء الشاشة، واكتشاف التطبيقات المرتبطة على Wayland.</value>
   </data>
+  <data name="permissions.gnome.choice" xml:space="preserve">
+    <value>«تثبيت» يجلبها من GNOME Extensions ويشغّلها فورًا. «تثبيت مباشر» يستخدم النسخة المرفقة مع MicMute والمتوافقة دائمًا مع هذا الإصدار، لكنها لا تعمل إلا بعد تسجيل الخروج ثم الدخول مجددًا، وكذلك كل تحديث.</value>
+  </data>
+  <data name="permissions.gnome.installDirect" xml:space="preserve">
+    <value>تثبيت مباشر</value>
+  </data>
+  <data name="permissions.gnome.installed" xml:space="preserve">
+    <value>مثبّتة لكنها لا تعمل. فعّلها، أو سجّل الخروج ثم الدخول مجددًا إن كنت ثبّتها للتو.</value>
+  </data>
+  <data name="permissions.gnome.turnOn" xml:space="preserve">
+    <value>تفعيل</value>
+  </data>
+  <data name="permissions.gnome.pendingLogin" xml:space="preserve">
+    <value>ثُبّتت. ستعمل بعد تسجيل الخروج ثم الدخول مجددًا.</value>
+  </data>
+  <data name="permissions.gnome.installFailed" xml:space="preserve">
+    <value>تعذّر تثبيت إضافة GNOME: {0}</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>مراقبة الإدخال</value>
   </data>

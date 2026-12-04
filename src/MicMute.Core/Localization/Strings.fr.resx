@@ -1011,6 +1011,24 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>Ajoute l'affichage à l'écran propre à GNOME, un indicateur flottant au-dessus des apps en plein écran et la détection des apps associées sous Wayland.</value>
   </data>
+  <data name="permissions.gnome.choice" xml:space="preserve">
+    <value>« Installer » la récupère depuis GNOME Extensions et la lance aussitôt. « Installer directement » utilise la copie fournie avec MicMute, toujours assortie à cette version, mais elle ne démarre qu'après la fermeture et la réouverture de votre session, comme chaque mise à jour.</value>
+  </data>
+  <data name="permissions.gnome.installDirect" xml:space="preserve">
+    <value>Installer directement</value>
+  </data>
+  <data name="permissions.gnome.installed" xml:space="preserve">
+    <value>Installée mais inactive. Activez-la, ou fermez puis rouvrez votre session si vous venez de l'installer.</value>
+  </data>
+  <data name="permissions.gnome.turnOn" xml:space="preserve">
+    <value>Activer</value>
+  </data>
+  <data name="permissions.gnome.pendingLogin" xml:space="preserve">
+    <value>Installée. Elle démarrera après la fermeture et la réouverture de votre session.</value>
+  </data>
+  <data name="permissions.gnome.installFailed" xml:space="preserve">
+    <value>Impossible d'installer l'extension GNOME : {0}</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>Surveillance de l'entrée</value>
   </data>

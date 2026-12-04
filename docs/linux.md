@@ -25,9 +25,17 @@ focused. The optional [MicMute GNOME Shell extension](../gnome-extension/) fills
 * The overlay stays on top, including over fullscreen games
 * Profiles can switch with the focused app
 
-Install it from **Settings ▸ Permissions**, or download `micmute@saifaqqad.github.io.shell-extension.zip`
-from [Releases](https://github.com/SaifAqqad/MicMute/releases). After installing or updating it, log out
-and back in (Wayland).
+Install it from **Settings ▸ Permissions**, which offers two ways:
+
+* **Install** gets it from GNOME Extensions. It starts right away and GNOME keeps it updated.
+* **Install directly** uses the copy that comes with MicMute, so it always matches your version and
+  needs nothing from extensions.gnome.org. GNOME only picks up new extensions at login, so it starts
+  after you log out and back in. MicMute updates this copy when MicMute itself updates, and each update
+  also takes effect at the next login.
+
+You can also download `micmute@saifaqqad.github.io.shell-extension.zip` from
+[Releases](https://github.com/SaifAqqad/MicMute/releases) and install it with
+`gnome-extensions install`, then log out and back in.
 
 ## Bind MicMute to a key in your desktop
 

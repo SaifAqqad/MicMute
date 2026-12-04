@@ -1011,6 +1011,24 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>GNOME 자체 화면 표시, 전체 화면 앱 위의 플로팅 표시기, Wayland에서 연결된 앱 감지를 추가합니다.</value>
   </data>
+  <data name="permissions.gnome.choice" xml:space="preserve">
+    <value>'설치'는 GNOME Extensions에서 받아 바로 실행합니다. '직접 설치'는 MicMute에 포함된, 이 버전과 항상 맞는 사본을 사용하지만 로그아웃 후 다시 로그인해야 실행되며, 업데이트할 때마다 마찬가지입니다.</value>
+  </data>
+  <data name="permissions.gnome.installDirect" xml:space="preserve">
+    <value>직접 설치</value>
+  </data>
+  <data name="permissions.gnome.installed" xml:space="preserve">
+    <value>설치되었지만 실행 중이 아닙니다. 켜거나, 방금 설치했다면 로그아웃 후 다시 로그인하세요.</value>
+  </data>
+  <data name="permissions.gnome.turnOn" xml:space="preserve">
+    <value>켜기</value>
+  </data>
+  <data name="permissions.gnome.pendingLogin" xml:space="preserve">
+    <value>설치되었습니다. 로그아웃 후 다시 로그인하면 실행됩니다.</value>
+  </data>
+  <data name="permissions.gnome.installFailed" xml:space="preserve">
+    <value>GNOME 확장을 설치하지 못했습니다: {0}</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>입력 모니터링</value>
   </data>
