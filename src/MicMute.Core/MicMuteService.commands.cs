@@ -268,22 +268,28 @@ public sealed partial class MicMuteService
 
         switch (action.ToLowerInvariant())
         {
+            case "show" when _overlayActive:
+                SetOverlayHidden(false);
+                break;
             case "show":
                 if (ActiveProfile is { } p && _controllers.Count == 1)
                 {
-                    overlay.Show(p.Overlay, _controllers[0].State, null, null);
+                    ShowOverlay(overlay, p.Overlay, _controllers[0].State);
+                    UpdateTray();
                 }
 
                 break;
             case "hide":
-                overlay.Hide();
+                SetOverlayHidden(true);
                 break;
             case "toggle":
-                overlay.ToggleVisible();
+                SetOverlayHidden(!_overlayHidden);
                 break;
             case "lock":
+                SetOverlayUnlocked(false);
+                break;
             case "unlock":
-                overlay.ToggleLock();
+                SetOverlayUnlocked(true);
                 break;
             default:
                 return CommandResponse.Fail("Usage: micmute overlay show|hide|toggle|lock|unlock", UsageError);

@@ -14,6 +14,7 @@ internal sealed partial class SettingsHost
                 return new UpdateCheckResult($"You're on the latest version ({Version}).");
             }
 
+            host.CoreDispatcher.Post(() => host.Service.SetAvailableUpdate(latest));
             return host.Updater.CanSelfUpdate
                 ? new UpdateCheckResult($"MicMute {latest} is available.", CanInstall: true)
                 : new UpdateCheckResult($"MicMute {latest} is available. Download it from GitHub or update with your package manager.");

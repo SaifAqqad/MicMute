@@ -24,6 +24,7 @@ internal sealed partial class AppHost
                 return;
             }
 
+            _dispatcher.Post(() => _service.SetAvailableUpdate(latest));
             if (!Updater.CanSelfUpdate)
             {
                 _platform.Notifications?.Notify("MicMute", $"MicMute {latest} is available. Open Settings ▸ About to update.");

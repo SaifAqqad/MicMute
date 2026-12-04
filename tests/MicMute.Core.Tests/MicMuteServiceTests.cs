@@ -21,6 +21,7 @@ public sealed class MicMuteServiceTests : IDisposable
     private readonly FakeWindows _windows = new();
     private readonly FakeIdle _idle = new();
     private readonly FakeShell _shell = new();
+    private readonly FakeOverlay _overlay = new();
     private MicMuteService? _service;
 
     public void Dispose() => _service?.Dispose();
@@ -44,6 +45,7 @@ public sealed class MicMuteServiceTests : IDisposable
         var platform = new PlatformServices
         {
             Name = "Fake", Audio = _audio, Input = _input, Tray = _tray, Osd = _osd, Sound = _sound, Windows = _windows, Idle = _idle,
+            Overlay = _overlay,
         };
         _service = new MicMuteService(platform, _dispatcher, new HotkeyEngine(), config) { Shell = _shell };
         _service.Start(profile);
@@ -235,6 +237,66 @@ public sealed class MicMuteServiceTests : IDisposable
         _tray.Invoke("settings", alternate: true);
         _tray.Invoke("settings");
         Assert.Equal(["config", "settings:"], _shell.Calls);
+    }
+
+    [Fact]
+    public void TrayMenuNamesTheNextActionAndHidesASingleProfile()
+    {
+        Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"))] });
+        Assert.Equal("Mute microphone", _tray.Find("toggle")!.Text);
+        Assert.Null(_tray.Find("profiles"));
+        Assert.Null(_tray.Find("overlay"));
+
+        _tray.Invoke("toggle");
+
+        Assert.True(_audio.IsMuted("headset"));
+        Assert.Equal("Unmute microphone", _tray.Find("toggle")!.Text);
+    }
+
+    [Fact]
+    public void TrayTogglesEachMicrophoneOnItsOwn()
+    {
+        Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"), Mic("Webcam", "^W"))] });
+
+        _tray.Invoke("toggle:1");
+
+        Assert.False(_audio.IsMuted("headset"));
+        Assert.True(_audio.IsMuted("webcam"));
+        Assert.StartsWith("Unmute", _tray.Find("toggle:1")!.Text, StringComparison.Ordinal);
+        Assert.StartsWith("Mute", _tray.Find("toggle:0")!.Text, StringComparison.Ordinal);
+        Assert.Contains("Muted", _tray.Last!.Tooltip, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TrayShowsTheOverlayStateAndKeepsItInSyncWithCommands()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.Overlay.Enabled = true;
+        var service = Start(new AppConfig { Profiles = [profile] });
+        Assert.False(_tray.Find("overlay:hide")!.Checked);
+
+        _tray.Invoke("overlay:hide");
+        Assert.True(_tray.Find("overlay:hide")!.Checked);
+
+        service.Execute(new CommandRequest { Words = ["overlay", "hide"] }); // already hidden: no-op
+        service.Execute(new CommandRequest { Words = ["overlay", "unlock"] });
+        Assert.True(_tray.Find("overlay:move")!.Checked);
+        Assert.False(_tray.Find("overlay:hide")!.Checked); // unlocking shows it
+
+        Assert.Equal(["hide", "show", "toggle-visible", "toggle-lock"], _overlay.Calls); // "hide" is the startup teardown
+    }
+
+    [Fact]
+    public void TrayOffersAnAvailableUpdate()
+    {
+        var service = Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"))] });
+        Assert.Null(_tray.Find("update"));
+
+        service.SetAvailableUpdate("2.0.0");
+        _tray.Invoke("update");
+
+        Assert.Equal("Update to 2.0.0…", _tray.Find("update")!.Text);
+        Assert.Equal(["about:True"], _shell.Calls);
     }
 
     [Fact]

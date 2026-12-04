@@ -33,9 +33,6 @@ public sealed class StatusNotifierTray : ITrayService
     /// <summary>Register with the StatusNotifierWatcher on start (off for diagnostics).</summary>
     public bool RegisterWithWatcher { get; init; } = true;
 
-    /// <summary>Holding Shift isn't observable through dbusmenu, so alternates are added as extra items.</summary>
-    public bool ShowAlternatesAsItems { get; init; } = true;
-
     public event Action<string, bool>? ItemInvoked;
 
     public event Action? Activated;
@@ -151,14 +148,10 @@ public sealed class StatusNotifierTray : ITrayService
             _itemsById[id] = item;
             parent.Add(id);
             _layout.Add((id, item, children));
+            // Alternates (Shift/Option-click) have no dbusmenu equivalent and are left out.
             foreach (var child in item.Children ?? [])
             {
                 Add(child, children);
-            }
-
-            if (ShowAlternatesAsItems && item.Alternate is { } alternate)
-            {
-                Add(alternate, parent);
             }
 
             return id;
@@ -172,6 +165,7 @@ public sealed class StatusNotifierTray : ITrayService
         switch (member)
         {
             case "Activate":
+            case "SecondaryActivate": // middle click
                 if (_state.ClickToggles)
                 {
                     Activated?.Invoke();
@@ -179,7 +173,6 @@ public sealed class StatusNotifierTray : ITrayService
 
                 ReplyEmpty(context);
                 break;
-            case "SecondaryActivate":
             case "ContextMenu":
             case "Scroll":
                 ReplyEmpty(context);
@@ -189,6 +182,74 @@ public sealed class StatusNotifierTray : ITrayService
                 break;
         }
     }
+
+    internal static void ReplyIntrospection(MethodContext context, string path)
+    {
+        var writer = context.CreateReplyWriter("s");
+        writer.WriteString(path == ItemPath ? ItemIntrospection : MenuIntrospection);
+        context.Reply(writer.CreateMessage());
+    }
+
+    private const string CommonIntrospection = """
+          <interface name="org.freedesktop.DBus.Introspectable">
+            <method name="Introspect"><arg name="xml" type="s" direction="out"/></method>
+          </interface>
+          <interface name="org.freedesktop.DBus.Properties">
+            <method name="Get"><arg type="s" direction="in"/><arg type="s" direction="in"/><arg type="v" direction="out"/></method>
+            <method name="GetAll"><arg type="s" direction="in"/><arg type="a{sv}" direction="out"/></method>
+          </interface>
+        """;
+
+    // Activate is deliberately not listed (the method still works). GNOME's AppIndicator extension
+    // introspects the item and, when Activate is listed, holds every left click for the double-click
+    // time to tell it apart from a double click, so the menu opened noticeably later than on right
+    // click. Hosts that call Activate without introspecting (Plasma, waybar…) still get click-to-toggle,
+    // and GNOME users toggle with a middle click (SecondaryActivate).
+    private const string ItemIntrospection = $$"""
+        <node>
+        {{CommonIntrospection}}
+          <interface name="{{ItemInterface}}">
+            <method name="ContextMenu"><arg name="x" type="i" direction="in"/><arg name="y" type="i" direction="in"/></method>
+            <method name="SecondaryActivate"><arg name="x" type="i" direction="in"/><arg name="y" type="i" direction="in"/></method>
+            <method name="Scroll"><arg name="delta" type="i" direction="in"/><arg name="orientation" type="s" direction="in"/></method>
+            <property name="Category" type="s" access="read"/>
+            <property name="Id" type="s" access="read"/>
+            <property name="Title" type="s" access="read"/>
+            <property name="Status" type="s" access="read"/>
+            <property name="WindowId" type="i" access="read"/>
+            <property name="IconName" type="s" access="read"/>
+            <property name="IconThemePath" type="s" access="read"/>
+            <property name="OverlayIconName" type="s" access="read"/>
+            <property name="AttentionIconName" type="s" access="read"/>
+            <property name="ToolTip" type="(sa(iiay)ss)" access="read"/>
+            <property name="ItemIsMenu" type="b" access="read"/>
+            <property name="Menu" type="o" access="read"/>
+            <signal name="NewIcon"/>
+            <signal name="NewToolTip"/>
+          </interface>
+        </node>
+        """;
+
+    private const string MenuIntrospection = $$"""
+        <node>
+        {{CommonIntrospection}}
+          <interface name="{{MenuInterface}}">
+            <method name="GetLayout"><arg type="i" direction="in"/><arg type="i" direction="in"/><arg type="as" direction="in"/><arg type="u" direction="out"/><arg type="(ia{sv}av)" direction="out"/></method>
+            <method name="GetGroupProperties"><arg type="ai" direction="in"/><arg type="as" direction="in"/><arg type="a(ia{sv})" direction="out"/></method>
+            <method name="GetProperty"><arg type="i" direction="in"/><arg type="s" direction="in"/><arg type="v" direction="out"/></method>
+            <method name="Event"><arg type="i" direction="in"/><arg type="s" direction="in"/><arg type="v" direction="in"/><arg type="u" direction="in"/></method>
+            <method name="EventGroup"><arg type="a(isvu)" direction="in"/><arg type="ai" direction="out"/></method>
+            <method name="AboutToShow"><arg type="i" direction="in"/><arg type="b" direction="out"/></method>
+            <method name="AboutToShowGroup"><arg type="ai" direction="in"/><arg type="ai" direction="out"/><arg type="ai" direction="out"/></method>
+            <property name="Version" type="u" access="read"/>
+            <property name="TextDirection" type="s" access="read"/>
+            <property name="Status" type="s" access="read"/>
+            <property name="IconThemePath" type="as" access="read"/>
+            <signal name="LayoutUpdated"><arg type="u"/><arg type="i"/></signal>
+            <signal name="ItemsPropertiesUpdated"><arg type="a(ia{sv})"/><arg type="a(ias)"/></signal>
+          </interface>
+        </node>
+        """;
 
     private static void ReplyEmpty(MethodContext context)
     {
@@ -392,22 +453,19 @@ public sealed class StatusNotifierTray : ITrayService
         }
 
         TrayMenuItem? item;
-        bool alternate;
         lock (_lock)
         {
             if (!_itemsById.TryGetValue(id, out item))
             {
                 return;
             }
-
-            alternate = _state.Menu.Any(m => ReferenceEquals(m.Alternate, item));
         }
         if (item.Children is { Count: > 0 } || item.IsSeparator)
         {
             return;
         }
 
-        ItemInvoked?.Invoke(item.Id, alternate);
+        ItemInvoked?.Invoke(item.Id, false);
     }
 
     private void WriteLayoutItem(ref MessageWriter w, int id, int depth)

@@ -1,0 +1,37 @@
+﻿using MicMute.Core.Config;
+using MicMute.Core.Platform;
+
+namespace MicMute.Core.Tests.Fakes;
+
+public sealed class FakeOverlay : IOverlayService
+{
+    public List<string> Calls { get; } = [];
+
+    public bool IsSupported => true;
+
+    public string? UnsupportedReason => null;
+
+    public event Action? PositionsChanged;
+
+    public void Show(OverlayConfig config, MicState state, string? customMuteIcon, string? customUnmuteIcon) => Calls.Add("show");
+
+    public void Hide() => Calls.Add("hide");
+
+    public void SetState(MicState state)
+    {
+    }
+
+    public void SetActivity(bool active)
+    {
+    }
+
+    public void ToggleVisible() => Calls.Add("toggle-visible");
+
+    public void ToggleLock() => Calls.Add("toggle-lock");
+
+    public void Move() => PositionsChanged?.Invoke();
+
+    public void Dispose()
+    {
+    }
+}

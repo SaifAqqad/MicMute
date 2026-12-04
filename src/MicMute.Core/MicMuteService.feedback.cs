@@ -89,6 +89,46 @@ public sealed partial class MicMuteService
     /// <summary>Custom overlay icons: overlay_mute|overlay_unmute.{ico,png,jpg}.</summary>
     public Func<bool, string?> FindCustomOverlayIcon { get; set; } = _ => null;
 
+    // Mirrors the overlay's own hidden/locked flags so the tray can show them as checkmarks.
+    // Show() clears "hidden"; the lock survives profile switches, like in the overlay itself.
+    private bool _overlayActive;
+    private bool _overlayHidden;
+    private bool _overlayUnlocked;
+
+    private void ShowOverlay(IOverlayService overlay, OverlayConfig config, MicState state)
+    {
+        overlay.Show(config, state,
+            config.UseCustomIcons ? FindCustomOverlayIcon(true) : null,
+            config.UseCustomIcons ? FindCustomOverlayIcon(false) : null);
+        _overlayActive = true;
+        _overlayHidden = false;
+    }
+
+    private void SetOverlayHidden(bool hidden)
+    {
+        if (_platform.Overlay is not { } overlay || !_overlayActive || hidden == _overlayHidden)
+        {
+            return;
+        }
+
+        overlay.ToggleVisible();
+        _overlayHidden = hidden;
+        UpdateTray();
+    }
+
+    private void SetOverlayUnlocked(bool unlocked)
+    {
+        if (_platform.Overlay is not { } overlay || !_overlayActive || unlocked == _overlayUnlocked)
+        {
+            return;
+        }
+
+        overlay.ToggleLock();
+        _overlayUnlocked = unlocked;
+        _overlayHidden = false; // toggling the lock always shows the overlay
+        UpdateTray();
+    }
+
     private void SetupOverlay(ProfileConfig profile)
     {
         if (_platform.Overlay is not { IsSupported: true } overlay || !profile.Overlay.Enabled || _controllers.Count != 1)
@@ -97,9 +137,7 @@ public sealed partial class MicMuteService
         }
 
         var controller = _controllers[0];
-        overlay.Show(profile.Overlay, controller.State,
-            profile.Overlay.UseCustomIcons ? FindCustomOverlayIcon(true) : null,
-            profile.Overlay.UseCustomIcons ? FindCustomOverlayIcon(false) : null);
+        ShowOverlay(overlay, profile.Overlay, controller.State);
 
         if (!profile.Overlay.ActivityIndicator.Enabled)
         {

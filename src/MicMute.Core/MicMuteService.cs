@@ -285,7 +285,7 @@ public sealed partial class MicMuteService : IDisposable
 
         if (Config.Hotkeys.OverlayLock is { IsEmpty: false } lockKey)
         {
-            _globalHotkeys.Add(_engine.Register(lockKey, (kind, _) => { if (kind == HotkeyEventKind.Pressed) { OverlayCommand("lock"); } }));
+            _globalHotkeys.Add(_engine.Register(lockKey, (kind, _) => { if (kind == HotkeyEventKind.Pressed) { OverlayCommand(_overlayUnlocked ? "lock" : "unlock"); } }));
         }
     }
 
@@ -301,6 +301,7 @@ public sealed partial class MicMuteService : IDisposable
         _meter?.Dispose();
         _meter = null;
         _platform.Overlay?.Hide();
+        _overlayActive = false;
 
         foreach (var controller in _controllers)
         {

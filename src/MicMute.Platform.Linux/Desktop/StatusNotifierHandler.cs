@@ -19,7 +19,11 @@ internal sealed class StatusNotifierHandler(StatusNotifierTray tray, string path
             var iface = request.InterfaceAsString;
             var member = request.MemberAsString;
 
-            if (iface == "org.freedesktop.DBus.Properties")
+            if (iface == "org.freedesktop.DBus.Introspectable" && member == "Introspect")
+            {
+                StatusNotifierTray.ReplyIntrospection(context, path);
+            }
+            else if (iface == "org.freedesktop.DBus.Properties")
             {
                 var reader = request.GetBodyReader();
                 var targetInterface = reader.ReadString();
