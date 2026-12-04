@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/MicMute.App/MicMute.App.csproj" />
     <Project Path="src/MicMute.App.ViewModels/MicMute.App.ViewModels.csproj" />
     <Project Path="src/MicMute.AuraHelper/MicMute.AuraHelper.csproj" />
     <Project Path="src/MicMute.Cli/MicMute.Cli.csproj" />
@@ -15,7 +16,6 @@
     <Project Path="tests/MicMute.Platform.Linux.Tests/MicMute.Platform.Linux.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
-    <Project Path="src/MicMute.App/MicMute.App.csproj" />
     <Project Path="tools/MicMute.Preview/MicMute.Preview.csproj" />
   </Folder>
 </Solution>
