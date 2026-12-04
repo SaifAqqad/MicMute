@@ -190,12 +190,21 @@ internal sealed partial class AppHost
     /// <summary>Saves settings from the UI and applies them (swapping the Linux hotkey method if it changed).</summary>
     internal void ApplySettings(AppConfig config)
     {
-        _store.Save(config);
         Dispatcher.UIThread.Post(() => _app.ApplyTheme(config.Theme));
-        var backendChanged = config.Hotkeys.LinuxBackend != _service.Config.Hotkeys.LinuxBackend;
         _dispatcher.Post(() =>
         {
-            if (backendChanged && OperatingSystem.IsLinux())
+            // The settings window never edits where the overlay was dragged, and its copy of the
+            // config may predate a drag: keep the live positions.
+            foreach (var profile in config.Profiles)
+            {
+                if (_service.Config.FindProfile(profile.Name) is { } live)
+                {
+                    profile.Overlay.Positions = [.. live.Overlay.Positions];
+                }
+            }
+
+            _store.Save(config);
+            if (config.Hotkeys.LinuxBackend != _service.Config.Hotkeys.LinuxBackend && OperatingSystem.IsLinux())
             {
                 SwapLinuxInput(config.Hotkeys.LinuxBackend);
             }
