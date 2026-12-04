@@ -176,6 +176,9 @@
           </Border>
 
           <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.overlay_section}}" />
+          <Border Classes="banner warning" IsVisible="{Binding OverlayUnavailableReason, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding OverlayUnavailableReason}" TextWrapping="Wrap" />
+          </Border>
           <c:SettingCard Icon="{StaticResource Icon.Monitor}" Header="{l:Localize {x:Static res:StringsKeys.overlay_enable}}"
                          Description="{l:Localize {x:Static res:StringsKeys.overlay_enable_desc}}">
             <ToggleSwitch IsChecked="{Binding OverlayEnabled}" IsEnabled="{Binding OverlayAvailable}" />

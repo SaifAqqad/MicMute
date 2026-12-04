@@ -54,6 +54,9 @@ public interface ISettingsHost
     /// <summary>The desktop has its own on-screen pop-up that MicMute can use.</summary>
     bool HasSystemOsd { get; }
 
+    /// <summary>Why the overlay can't be shown on this desktop right now (GNOME without the extension), or null.</summary>
+    string? OverlayUnavailableReason { get; }
+
     /// <returns>Error message or null.</returns>
     string? SetAutostart(bool enabled, bool elevated);
 

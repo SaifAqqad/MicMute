@@ -58,8 +58,9 @@ internal sealed partial class SettingsHost
 
         var description = Localizer.Current.Get(StringsKeys.permissions_gnome_missing);
         return GnomeShellExtension.CanInstallLocally
-            ? new PermissionItem("gnome-extension", title, description + "\n" + Localizer.Current.Get(StringsKeys.permissions_gnome_choice), PermissionStatus.Recommended,
-                Localizer.Current.Get(StringsKeys.common_install), "gnome-extension-local", Localizer.Current.Get(StringsKeys.permissions_gnome_installDirect))
+            ? new PermissionItem("gnome-extension", title, description, PermissionStatus.Recommended,
+                Localizer.Current.Get(StringsKeys.common_install), "gnome-extension-local", Localizer.Current.Get(StringsKeys.permissions_gnome_installDirect),
+                Localizer.Current.Get(StringsKeys.permissions_gnome_choice))
             : new PermissionItem("gnome-extension", title, description, PermissionStatus.Recommended, Localizer.Current.Get(StringsKeys.common_install));
     }
 

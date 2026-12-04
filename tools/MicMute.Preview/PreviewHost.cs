@@ -1,9 +1,11 @@
 ﻿using MicMute.App.ViewModels;
 using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform;
 using MicMute.Core.Runtime;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.Preview;
 
@@ -23,6 +25,7 @@ internal sealed class PreviewHost : ISettingsHost
     public bool AutostartElevated => false;
     public bool SupportsElevatedAutostart => false;
     public bool HasSystemOsd => true;
+    public string? OverlayUnavailableReason => Localizer.Current.Get(StringsKeys.overlay_gnomeNeedsExtension);
     public event Action? StatusChanged { add { } remove { } }
     public IReadOnlyList<DeviceOption> GetMicrophoneOptions() =>
     [
@@ -42,7 +45,7 @@ internal sealed class PreviewHost : ISettingsHost
     [
         new("input", "Hotkeys: Desktop shortcuts", "Using your desktop's global shortcuts", PermissionStatus.Ok),
         new("evdev", "Direct input access", "Lets every hotkey work on Wayland, including single modifiers and mouse buttons.", PermissionStatus.Recommended, "Grant access"),
-        new("gnome-extension", "MicMute GNOME extension", "Adds GNOME's own OSD, an overlay above fullscreen apps and linked-app detection on Wayland.\nInstall gets it from GNOME Extensions and starts it right away. Install directly uses the copy that comes with MicMute, which always matches this version, but it only starts after you log out and back in, and so does each update.", PermissionStatus.Recommended, "Install", "gnome-extension-local", "Install directly"),
+        new("gnome-extension", "MicMute GNOME extension", "Adds GNOME's own OSD, an overlay above fullscreen apps and linked-app detection on Wayland.", PermissionStatus.Recommended, "Install", "gnome-extension-local", "Install directly", "Install gets it from GNOME Extensions and starts it right away. Install directly uses the copy that comes with MicMute, which always matches this version, but it only starts after you log out and back in, and so does each update."),
         new("tray", "Tray icon", "Your panel shows MicMute's tray icon.", PermissionStatus.Ok),
         new("openrgb", "OpenRGB", "Start OpenRGB with its SDK server enabled to use RGB lighting actions.", PermissionStatus.Info, "Get OpenRGB"),
     ];

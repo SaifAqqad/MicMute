@@ -87,6 +87,9 @@ public sealed partial class ProfileViewModel : ObservableObject
 
     public bool OverlayAvailable => Microphones.Count == 1;
 
+    /// <summary>Why the desktop can't show the overlay (GNOME without the MicMute extension), or null.</summary>
+    public string? OverlayUnavailableReason => _host.OverlayUnavailableReason;
+
     private MicrophoneViewModel CreateMic(MicrophoneConfig config, IReadOnlyList<DeviceOption> devices) =>
         new(_host, config, devices, Changed, RemoveMic);
 

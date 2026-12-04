@@ -146,6 +146,8 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
 
     public bool HasSystemOsd => host.Services.Osd?.HasSystemOsd ?? false;
 
+    public string? OverlayUnavailableReason => host.Services.Overlay?.UnsupportedReason;
+
     // SetEnabled returns null on success, so "?." + "??" would report every success as unsupported.
     public string? SetAutostart(bool enabled, bool elevated) =>
         host.Services.Autostart is { } autostart
