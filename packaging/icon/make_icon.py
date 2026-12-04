@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 PALETTES = {
     # top-left, bottom-right of the plate
+    "orange": ("#FF9A5A", "#F04A1D"),  # around the app's accent (MicMute 1.x's orange, #FF572D)
     "indigo": ("#7B7CFF", "#4B2FD6"),
     "ocean": ("#38BDF8", "#4F46E5"),
     "coral": ("#FF8A65", "#E1306C"),
@@ -145,7 +146,7 @@ def write_icns(path: Path, images: dict[int, Image.Image]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--palette", default="ocean", choices=PALETTES)
+    parser.add_argument("--palette", default="orange", choices=PALETTES)
     parser.add_argument("--slash", action="store_true", help="draw the mute slash")
     parser.add_argument("--detail", default="split", choices=["plain", "grille", "split", "waves"])
     parser.add_argument("--preview", type=Path, help="only render a 512px preview into this folder")
