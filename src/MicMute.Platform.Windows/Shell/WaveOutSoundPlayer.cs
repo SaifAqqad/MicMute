@@ -18,9 +18,8 @@ namespace MicMute.Platform.Windows.Shell;
 public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
 {
     private readonly Dictionary<string, WavFile> _cache = [];
-    private nint _device;
-    private string? _deviceName;
     private readonly Lock _lock = new();
+    private Playback? _current;
 
     public void Prepare(string? device)
     {
@@ -85,12 +84,7 @@ public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
                 }
             }
 
-            if (_device != 0 && _deviceName != device)
-            {
-                waveOutReset(_device);
-                waveOutClose(_device);
-                _device = 0;
-            }
+            Stop(); // a new sound silences the previous one (v1)
 
             var format = new WAVEFORMATEX
             {
@@ -101,37 +95,56 @@ public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
                 nBlockAlign = (ushort)(wav.Channels * 2),
                 nAvgBytesPerSec = (uint)(wav.SampleRate * wav.Channels * 2),
             };
-            if (_device != 0)
-            {
-                waveOutReset(_device); // a new sound silences the previous one (v1)
-                waveOutClose(_device);
-                _device = 0;
-            }
             nint opened;
             if (waveOutOpen(&opened, FindDevice(device), &format, 0, 0, 0) != 0)
             {
                 return;
             }
 
-            var handle = opened;
-            _device = handle;
-            _deviceName = device;
-
             var buffer = Marshal.AllocHGlobal(pcm.Length * 2);
             Marshal.Copy(pcm, 0, buffer, pcm.Length);
             var header = (WAVEHDR*)NativeMemory.AllocZeroed((nuint)sizeof(WAVEHDR));
             header->lpData = buffer;
             header->dwBufferLength = (uint)(pcm.Length * 2);
-            waveOutPrepareHeader(handle, header, (uint)sizeof(WAVEHDR));
-            waveOutWrite(handle, header, (uint)sizeof(WAVEHDR));
+            var playback = new Playback(opened, header, buffer);
+            _current = playback;
+            waveOutPrepareHeader(opened, header, (uint)sizeof(WAVEHDR));
+            waveOutWrite(opened, header, (uint)sizeof(WAVEHDR));
             var duration = pcm.Length * 1000 / Math.Max(1, wav.SampleRate * wav.Channels);
-            Task.Delay(duration + 200).ContinueWith(_ =>
-            {
-                waveOutUnprepareHeader(handle, header, (uint)sizeof(WAVEHDR));
-                NativeMemory.Free(header);
-                Marshal.FreeHGlobal(buffer);
-            });
+            _ = Task.Delay(duration + 500).ContinueWith(_ => Finish(playback), TaskScheduler.Default);
         }
+    }
+
+    /// <summary>Closes a finished sound, unless a newer one already replaced (and closed) it.</summary>
+    private void Finish(Playback playback)
+    {
+        lock (_lock)
+        {
+            if (ReferenceEquals(_current, playback))
+            {
+                Stop();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Stops and releases the current sound. Must hold <see cref="_lock"/>. waveOutReset returns the
+    /// buffer to us before it's unprepared and freed, so the driver never reads freed memory, even
+    /// when playback started late (Bluetooth, a device waking up).
+    /// </summary>
+    private void Stop()
+    {
+        if (_current is not { } playback)
+        {
+            return;
+        }
+
+        _current = null;
+        waveOutReset(playback.Device);
+        waveOutUnprepareHeader(playback.Device, playback.Header, (uint)sizeof(WAVEHDR));
+        waveOutClose(playback.Device);
+        NativeMemory.Free(playback.Header);
+        Marshal.FreeHGlobal(playback.Buffer);
     }
 
     private static uint FindDevice(string? name)
@@ -162,10 +175,20 @@ public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
 
     public void Dispose()
     {
-        if (_device != 0)
+        lock (_lock)
         {
-            waveOutClose(_device);
+            Stop();
         }
+    }
+
+    /// <summary>An open waveOut device with the one buffer it's playing.</summary>
+    private sealed class Playback(nint device, WAVEHDR* header, nint buffer)
+    {
+        public nint Device { get; } = device;
+
+        public WAVEHDR* Header { get; } = header;
+
+        public nint Buffer { get; } = buffer;
     }
 
     [LibraryImport("winmm.dll")] private static partial uint waveOutGetNumDevs();
