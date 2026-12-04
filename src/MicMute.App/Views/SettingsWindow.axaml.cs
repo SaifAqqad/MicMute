@@ -23,6 +23,7 @@ public partial class SettingsWindow : Window
         InitializeComponent();
         // The host rebuilds the window when the language changes, so this is read once.
         FlowDirection = InterfaceLanguage.IsRightToLeft ? Avalonia.Media.FlowDirection.RightToLeft : Avalonia.Media.FlowDirection.LeftToRight;
+        SetUpTitleBar();
         DataContextChanged += OnDataContextChanged;
         // Tunnel so recording sees keys before focused controls do.
         AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);

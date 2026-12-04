@@ -27,6 +27,9 @@ internal static class Program
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>()
         .UsePlatformDetect()
         .WithInterFont()
+#pragma warning disable AVALONIA_X11_CSD // Lets the settings window draw its own title bar on GNOME; other windows are unaffected.
+        .With(new X11PlatformOptions { EnableDrawnDecorations = true })
+#pragma warning restore AVALONIA_X11_CSD
         .With(new FontManagerOptions
         {
             DefaultFamilyName = DefaultFontFamily,

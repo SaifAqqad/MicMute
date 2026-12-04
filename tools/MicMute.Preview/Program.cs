@@ -66,6 +66,7 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
         }
 
         // "-full" pages are tall enough to show the whole tab.
+        SettingsWindow.DrawsOwnTitleBar = false;
         var window = new SettingsWindow { DataContext = vm, Width = 1080, Height = name.EndsWith("-full", StringComparison.Ordinal) ? 1400 : 760 };
         window.Show();
         Dispatcher.UIThread.RunJobs();

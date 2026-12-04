@@ -1,0 +1,61 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- GNOME's symbolic window icons, on a 16-unit grid. -->
+  <StreamGeometry x:Key="Icon.WindowMinimize">M4,10H12V11.5H4Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.WindowMaximize">F0 M4,4H12V12H4Z M5.5,5.5V10.5H10.5V5.5Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.WindowRestore">F0 M6,3.5H12.5V10H11V5H6Z M3.5,6H10V12.5H3.5Z M5,7.5V11H8.5V7.5Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.WindowClose">M4.7,3.6L8,6.9L11.3,3.6L12.4,4.7L9.1,8L12.4,11.3L11.3,12.4L8,9.1L4.7,12.4L3.6,11.3L6.9,8L3.6,4.7Z</StreamGeometry>
+
+  <!-- An Adwaita title bar button: a round, faintly filled button that darkens on hover. -->
+  <ControlTheme x:Key="MM.AdwaitaCaptionButton" TargetType="Button">
+    <Setter Property="Width" Value="34" />
+    <Setter Property="Height" Value="34" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="(WindowDecorationProperties.ElementRole)" Value="DecorationsElement" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <Ellipse Name="PART_Circle" Width="24" Height="24" Fill="{TemplateBinding Foreground}" Opacity="0.1" />
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Ellipse#PART_Circle">
+      <Setter Property="Opacity" Value="0.15" />
+    </Style>
+    <Style Selector="^:pressed /template/ Ellipse#PART_Circle">
+      <Setter Property="Opacity" Value="0.3" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+  </ControlTheme>
+
+  <!--
+    GNOME title bar: no frame or shadow (the window manager doesn't know about a drawn shadow on
+    XWayland, so tiling and snapping would be off by its width). The template is built in code
+    from the user's button layout; these styles apply to its named parts.
+  -->
+  <ControlTheme x:Key="MM.AdwaitaDecorations" TargetType="WindowDrawnDecorations">
+    <Setter Property="DefaultTitleBarHeight" Value="46" />
+    <Setter Property="DefaultFrameThickness" Value="0" />
+    <Setter Property="DefaultShadowThickness" Value="0" />
+    <Style Selector="^:maximized /template/ Path#PART_MaximizeIcon">
+      <Setter Property="Data" Value="{StaticResource Icon.WindowRestore}" />
+    </Style>
+    <Style Selector="^:not(:has-minimize) /template/ Button#PART_MinimizeButton">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:not(:has-maximize) /template/ Button#PART_MaximizeButton">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:not(:has-close) /template/ Button#PART_CloseButton">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:fullscreen /template/ Grid#PART_ButtonBar">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -26,6 +26,10 @@ public static class LinuxPlatform
 
         var theme = new PortalTheme();
         await theme.StartAsync().ConfigureAwait(false);
+        if (LinuxSession.Desktop == LinuxDesktop.Gnome)
+        {
+            await WindowButtonLayout.LoadAsync().ConfigureAwait(false);
+        }
 
         var tray = new StatusNotifierTray();
         await tray.StartAsync().ConfigureAwait(false);
