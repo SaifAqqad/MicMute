@@ -363,7 +363,12 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task RunPermissionAction(PermissionItem item)
     {
-        await _host.RunPermissionActionAsync(item.Id);
+        if (await _host.RunPermissionActionAsync(item.Id) is { } backend)
+        {
+            LinuxBackend = LinuxBackends.First(b => b.Value == backend);
+            Flush(); // apply now, so the refreshed list below shows the new method
+        }
+
         RefreshPermissions();
     }
 

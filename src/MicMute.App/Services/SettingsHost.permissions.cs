@@ -1,4 +1,5 @@
 ﻿using MicMute.App.ViewModels;
+using MicMute.Core.Config;
 using MicMute.Core.Platform;
 
 namespace MicMute.App.Services;
@@ -28,7 +29,7 @@ internal sealed partial class SettingsHost
         return items;
     }
 
-    public async Task RunPermissionActionAsync(string id)
+    public async Task<LinuxHotkeyBackend?> RunPermissionActionAsync(string id)
     {
         if (id == "openrgb")
         {
@@ -36,12 +37,14 @@ internal sealed partial class SettingsHost
         }
         else if (OperatingSystem.IsLinux())
         {
-            await RunLinuxPermissionActionAsync(id);
+            return await RunLinuxPermissionActionAsync(id);
         }
         else if (OperatingSystem.IsMacOS())
         {
             RunMacPermissionAction(id);
         }
+
+        return null;
     }
 
     private PermissionItem InputPermission()

@@ -59,7 +59,11 @@ public interface ISettingsHost
 
     IReadOnlyList<PermissionItem> GetPermissions();
 
-    Task RunPermissionActionAsync(string id);
+    /// <returns>
+    /// A hotkey method to switch to now that it's allowed, or null. The settings window applies it
+    /// to its own copy of the config, so its next save doesn't switch back.
+    /// </returns>
+    Task<LinuxHotkeyBackend?> RunPermissionActionAsync(string id);
 
     void OpenConfigFile();
 

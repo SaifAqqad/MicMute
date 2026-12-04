@@ -34,14 +34,13 @@ internal sealed partial class SettingsHost
     }
 
     [SupportedOSPlatform("linux")]
-    private async Task RunLinuxPermissionActionAsync(string id)
+    private async Task<LinuxHotkeyBackend?> RunLinuxPermissionActionAsync(string id)
     {
         switch (id)
         {
             case "evdev":
             case "input":
-                await GrantDirectInputAsync();
-                break;
+                return await GrantDirectInputAsync() ? LinuxHotkeyBackend.Evdev : null;
             case "gnome-extension":
                 try
                 {
@@ -54,21 +53,22 @@ internal sealed partial class SettingsHost
 
                 break;
         }
+
+        return null;
     }
 
     [SupportedOSPlatform("linux")]
-    private async Task GrantDirectInputAsync()
+    /// <returns>True when access was granted; the caller switches hotkeys to Direct input.</returns>
+    private async Task<bool> GrantDirectInputAsync()
     {
         var error = await DirectInputPermissions.InstallUdevRuleAsync();
         if (error is not null)
         {
             host.Services.Notifications?.Notify("MicMute", error);
-            return;
+            return false;
         }
 
         host.Services.Notifications?.Notify("MicMute", "Direct input access granted. Switching hotkeys to Direct input.");
-        var config = ConfigStore.Deserialize(ConfigStore.Serialize(host.Service.Config));
-        config.Hotkeys.LinuxBackend = LinuxHotkeyBackend.Evdev;
-        host.ApplySettings(config);
+        return true;
     }
 }

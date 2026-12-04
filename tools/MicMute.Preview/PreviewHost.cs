@@ -46,7 +46,7 @@ internal sealed class PreviewHost : ISettingsHost
         new("tray", "Tray icon", "Your panel shows MicMute's tray icon.", PermissionStatus.Ok),
         new("openrgb", "OpenRGB", "Start OpenRGB with its SDK server enabled to use RGB lighting actions.", PermissionStatus.Info, "Get OpenRGB"),
     ];
-    public Task RunPermissionActionAsync(string id) => Task.CompletedTask;
+    public Task<LinuxHotkeyBackend?> RunPermissionActionAsync(string id) => Task.FromResult<LinuxHotkeyBackend?>(null);
     public void OpenConfigFile() { }
     public void OpenUrl(string url) { }
     public void OpenLogs() { }
