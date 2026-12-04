@@ -20,14 +20,14 @@
           <SolidColorBrush x:Key="MM.KeycapStroke" Color="#29000000" />
           <SolidColorBrush x:Key="MM.Subtle" Color="#0B000000" />
           <SolidColorBrush x:Key="MM.Selection" Color="#0F000000" />
-          <SolidColorBrush x:Key="MM.AccentSoft" Color="#1F5B5BD6" />
-          <SolidColorBrush x:Key="MM.AccentText" Color="#4B48C8" />
+          <SolidColorBrush x:Key="MM.AccentSoft" Color="#1FFF572D" />
+          <SolidColorBrush x:Key="MM.AccentText" Color="#B8360F" />
           <SolidColorBrush x:Key="MM.Input" Color="#FFFFFF" />
           <SolidColorBrush x:Key="MM.InputStroke" Color="#24000000" />
           <SolidColorBrush x:Key="MM.Code" Color="#F4F4F8" />
           <SolidColorBrush x:Key="MM.Backdrop" Color="#66101018" />
           <SolidColorBrush x:Key="MM.WarningBg" Color="#FFF4D6" />
-          <SolidColorBrush x:Key="MM.InfoBg" Color="#EBEBFC" />
+          <SolidColorBrush x:Key="MM.InfoBg" Color="#FFEEE8" />
           <!-- Fluent overrides: solid inputs with a visible outline. -->
           <SolidColorBrush x:Key="TextControlBackground" Color="#FFFFFF" />
           <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FBFBFD" />
@@ -56,14 +56,14 @@
           <SolidColorBrush x:Key="MM.KeycapStroke" Color="#33FFFFFF" />
           <SolidColorBrush x:Key="MM.Subtle" Color="#0EFFFFFF" />
           <SolidColorBrush x:Key="MM.Selection" Color="#12FFFFFF" />
-          <SolidColorBrush x:Key="MM.AccentSoft" Color="#2E7C78FF" />
-          <SolidColorBrush x:Key="MM.AccentText" Color="#B4B2FF" />
+          <SolidColorBrush x:Key="MM.AccentSoft" Color="#2EFF6038" />
+          <SolidColorBrush x:Key="MM.AccentText" Color="#FF8A65" />
           <SolidColorBrush x:Key="MM.Input" Color="#1A1A1E" />
           <SolidColorBrush x:Key="MM.InputStroke" Color="#24FFFFFF" />
           <SolidColorBrush x:Key="MM.Code" Color="#18181B" />
           <SolidColorBrush x:Key="MM.Backdrop" Color="#99000000" />
           <SolidColorBrush x:Key="MM.WarningBg" Color="#3A3220" />
-          <SolidColorBrush x:Key="MM.InfoBg" Color="#24233F" />
+          <SolidColorBrush x:Key="MM.InfoBg" Color="#3A2520" />
           <SolidColorBrush x:Key="TextControlBackground" Color="#1A1A1E" />
           <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#1E1E23" />
           <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#141417" />
@@ -80,7 +80,7 @@
           <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#2EFFFFFF" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
-      <SolidColorBrush x:Key="MM.Accent" Color="#5B5BD6" />
+      <SolidColorBrush x:Key="MM.Accent" Color="#FF572D" />
       <SolidColorBrush x:Key="MM.Muted" Color="#E5484D" />
       <SolidColorBrush x:Key="MM.MutedSoft" Color="#2EE5484D" />
       <SolidColorBrush x:Key="MM.MutedSofter" Color="#1AE5484D" />

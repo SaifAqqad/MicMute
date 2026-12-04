@@ -5,10 +5,10 @@
              Name="MicMute">
   <Application.Styles>
     <FluentTheme>
-      <!-- MicMute's indigo instead of the platform accent, so every OS gets the same look. -->
+      <!-- MicMute's orange (MicMute 1.x's) instead of the platform accent, so every OS gets the same look. -->
       <FluentTheme.Palettes>
-        <ColorPaletteResources x:Key="Light" Accent="#5B5BD6" />
-        <ColorPaletteResources x:Key="Dark" Accent="#6E6AF0" />
+        <ColorPaletteResources x:Key="Light" Accent="#FF572D" />
+        <ColorPaletteResources x:Key="Dark" Accent="#FF6038" />
       </FluentTheme.Palettes>
     </FluentTheme>
     <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
