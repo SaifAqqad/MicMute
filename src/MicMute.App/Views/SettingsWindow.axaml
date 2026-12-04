@@ -19,7 +19,7 @@
       <Border Background="{DynamicResource MM.Sidebar}" BorderBrush="{DynamicResource MM.CardStroke}" BorderThickness="0,0,1,0">
         <DockPanel x:Name="SidebarPanel" Margin="14,18,14,14">
           <!-- Brand -->
-          <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="4,2,0,22">
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="0,0,0,18">
             <Border Classes="brandIcon">
               <Image Source="avares://MicMute/Assets/micmute.png" Width="48" Height="48" />
             </Border>

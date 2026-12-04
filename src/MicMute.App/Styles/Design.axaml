@@ -148,18 +148,27 @@
     <Setter Property="Background" Value="{DynamicResource MM.Code}" />
   </Style>
   <!-- The profile name: reads as a heading, shows it's editable on hover and focus. -->
+  <!--
+    An editable page title: reads as plain text in line with the cards, with a faint underline on
+    hover. Only while editing does it become a field, starting at the page edge, so its box never
+    sticks out past the cards.
+  -->
   <Style Selector="TextBox.heading">
     <Setter Property="FontSize" Value="26" />
     <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="Padding" Value="10,2" />
-    <Setter Property="Margin" Value="-11,0,0,0" />
+    <Setter Property="Padding" Value="0,2,10,2" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
     <Setter Property="MinHeight" Value="0" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="Transparent" />
   </Style>
   <Style Selector="TextBox.heading:pointerover /template/ Border#PART_BorderElement">
-    <Setter Property="Background" Value="{DynamicResource MM.Subtle}" />
-    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.InputStroke}" />
+  </Style>
+  <Style Selector="TextBox.heading:focus">
+    <Setter Property="Padding" Value="10,2" />
+    <Setter Property="BorderThickness" Value="1" />
   </Style>
   <Style Selector="TextBox.heading:focus /template/ Border#PART_BorderElement">
     <Setter Property="Background" Value="{DynamicResource MM.Input}" />
