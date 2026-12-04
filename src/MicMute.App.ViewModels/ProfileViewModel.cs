@@ -294,31 +294,51 @@ public sealed partial class ProfileViewModel : ObservableObject
 
     public bool OsdExcludeFullscreen { get => Config.Osd.ExcludeFullscreen; set => Set(Config.Osd.ExcludeFullscreen, value, v => Config.Osd.ExcludeFullscreen = v); }
 
-    public bool OsdUseSystem
+    /// <summary>The desktop has a pop-up of its own (KDE Plasma, or GNOME with the MicMute extension).</summary>
+    public bool HasSystemOsd => _host.HasSystemOsd;
+
+    public static IReadOnlyList<Choice<bool>> OsdStyles { get; } =
+    [
+        new(true, "System"),
+        new(false, "MicMute"),
+    ];
+
+    public Choice<bool> OsdStyle
     {
-        get => Config.Osd.UseSystemOsd;
+        get => OsdStyles.First(s => s.Value == OsdUsesSystem);
         set
         {
-            Set(Config.Osd.UseSystemOsd, value, v => Config.Osd.UseSystemOsd = v);
-            OnPropertyChanged(nameof(OsdPositionText));
+            Set(Config.Osd.UseSystemOsd, value?.Value ?? true, v => Config.Osd.UseSystemOsd = v);
+            OnPropertyChanged(nameof(OsdCanMove));
+            OnPropertyChanged(nameof(OsdStyleText));
         }
     }
 
-    public string OsdPositionText => Config.Osd.UseSystemOsd ? "Your desktop places its own pop-up"
-        : Config.Osd.Position is { } p ? $"Custom position ({p.X:P0} across, {p.Y:P0} down)" : "Bottom center of the screen";
+    // UseSystemOsd is ignored where the desktop has no pop-up; MicMute's own is used instead.
+    private bool OsdUsesSystem => HasSystemOsd && Config.Osd.UseSystemOsd;
+
+    /// <summary>Only MicMute's own pop-up can be placed; the desktop always shows its own in one spot.</summary>
+    public bool OsdCanMove => !OsdUsesSystem;
+
+    public string OsdStyleText => OsdUsesSystem
+        ? "Your desktop's own pop-up. Always shown in the same spot."
+        : "MicMute's own pop-up, which you can place anywhere.";
+
+    public string OsdPositionText => Config.Osd.Position is { } p
+        ? $"Custom position ({p.X:P0} across, {p.Y:P0} down)"
+        : "Bottom center of the screen";
 
     [RelayCommand]
     private async Task PickOsdPosition()
     {
         var position = await _host.PickOsdPositionAsync(Config.Osd, true);
-        Config.Osd.Position = position;
-        if (position is not null)
+        if (position is null)
         {
-            Config.Osd.UseSystemOsd = false;
+            return; // cancelled: keep the current position
         }
 
+        Config.Osd.Position = position;
         OnPropertyChanged(nameof(OsdPositionText));
-        OnPropertyChanged(nameof(OsdUseSystem));
         _changed();
     }
 

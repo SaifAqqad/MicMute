@@ -176,7 +176,7 @@
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource MM.Radius}" />
     <Setter Property="Padding" Value="18,14" />
-    <Setter Property="Margin" Value="0,0,0,4" />
+    <Setter Property="Margin" Value="0,0,0,8" />
     <Setter Property="Transitions">
       <Transitions>
         <BrushTransition Property="Background" Duration="0:0:0.12" />
@@ -278,6 +278,7 @@
   <!-- Rows inside a grouped card -->
   <Style Selector="Grid.optionRow">
     <Setter Property="MinHeight" Value="56" />
+    <Setter Property="Margin" Value="0,4" />
   </Style>
   <Style Selector="Grid.optionRow > :is(Control)">
     <Setter Property="VerticalAlignment" Value="Center" />

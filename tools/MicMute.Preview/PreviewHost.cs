@@ -22,6 +22,7 @@ internal sealed class PreviewHost : ISettingsHost
     public bool AutostartEnabled => true;
     public bool AutostartElevated => false;
     public bool SupportsElevatedAutostart => false;
+    public bool HasSystemOsd => true;
     public event Action? StatusChanged { add { } remove { } }
     public IReadOnlyList<DeviceOption> GetMicrophoneOptions() =>
     [

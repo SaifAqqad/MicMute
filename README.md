@@ -1,4 +1,4 @@
-<h1 align="center">
+﻿<h1 align="center">
   <img src="src/MicMute.App/Assets/micmute.png" width="32" height="32" />
   MicMute
 </h1>
@@ -12,7 +12,7 @@
 * Control one, several or all microphones (and Voicemeeter strips/buses on Windows)
 * Toggle, separate mute/unmute, push-to-talk, push-to-mute and hybrid hotkeys — including single modifiers like **Right Shift**, left/right-specific modifiers and mouse buttons
 * Sound feedback on any output device, an on-screen display (or your desktop's own OSD), and an always-on-top overlay with a voice-activity indicator
-* Away-from-keyboard auto-mute, volume lock and forced microphone state
+* Away-from-keyboard auto-mute, a fixed microphone volume and a locked mute state
 * Actions on mute/unmute: programs, shell or PowerShell scripts, RGB lighting through OpenRGB, ASUS Aura Sync
 * Full command-line and D-Bus control for desktop keybindings, Stream Deck, scripts and status bars
 

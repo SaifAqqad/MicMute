@@ -51,6 +51,9 @@ public interface ISettingsHost
 
     bool SupportsElevatedAutostart { get; }
 
+    /// <summary>The desktop has its own on-screen pop-up that MicMute can use.</summary>
+    bool HasSystemOsd { get; }
+
     /// <returns>Error message or null.</returns>
     string? SetAutostart(bool enabled, bool elevated);
 

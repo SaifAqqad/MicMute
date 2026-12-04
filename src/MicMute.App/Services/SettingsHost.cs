@@ -142,6 +142,8 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
 
     public bool SupportsElevatedAutostart => host.Services.Autostart?.SupportsElevated ?? false;
 
+    public bool HasSystemOsd => host.Services.Osd?.HasSystemOsd ?? false;
+
     public string? SetAutostart(bool enabled, bool elevated) =>
         host.Services.Autostart?.SetEnabled(enabled, elevated, "--background") ?? "Not supported on this system.";
 

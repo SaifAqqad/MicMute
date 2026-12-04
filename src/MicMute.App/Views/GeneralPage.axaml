@@ -24,7 +24,7 @@
     </c:SettingCard>
 
     <TextBlock Classes="section" Text="Behavior" />
-    <c:SettingCard Icon="{StaticResource Icon.Bell}" Header="Announce profile changes" Description="Shows the new profile's name on screen when it switches.">
+    <c:SettingCard Icon="{StaticResource Icon.Bell}" Header="Show profile switches on screen" Description="Briefly shows the new profile's name when the profile changes.">
       <ToggleSwitch IsChecked="{Binding SwitchProfileOsd}" />
     </c:SettingCard>
     <c:SettingCard Icon="{StaticResource Icon.Shield}" Header="Lock the mute state"

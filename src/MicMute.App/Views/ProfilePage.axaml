@@ -124,40 +124,36 @@
                          Description="Briefly shows “Microphone muted” or “Microphone live” when it changes.">
             <ToggleSwitch IsChecked="{Binding OsdEnabled}" />
           </c:SettingCard>
-          <StackPanel IsVisible="{Binding OsdEnabled}">
-            <c:SettingCard Header="Use your desktop's style"
-                           Description="Uses the desktop's own pop-up where available (KDE Plasma, or GNOME with the MicMute extension).">
-              <ToggleSwitch IsChecked="{Binding OsdUseSystem}" />
-            </c:SettingCard>
-            <c:SettingCard Header="Position" Description="{Binding OsdPositionText}">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <Button Content="Move…" Command="{Binding PickOsdPositionCommand}" IsVisible="{Binding !OsdUseSystem}" />
-                <!-- The desktop's own pop-up can't be moved: say so before switching it off. -->
-                <Button x:Name="MoveSystemOsd" Content="Move…" IsVisible="{Binding OsdUseSystem}">
-                  <Button.Flyout>
-                    <Flyout Placement="BottomEdgeAlignedRight">
-                      <StackPanel Width="320" Spacing="10">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                          <PathIcon Data="{StaticResource Icon.Warning}" Width="16" Height="16" Foreground="{StaticResource MM.Warning}" />
-                          <TextBlock Text="This turns off your desktop's style" FontWeight="SemiBold" />
-                        </StackPanel>
-                        <TextBlock Classes="caption" FontSize="13"
-                                   Text="Your desktop always shows its pop-up in the same place. To choose a position, MicMute switches to its own pop-up." />
-                        <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
-                          <Button Classes="subtle" Content="Cancel" Click="OnCloseMoveWarning" />
-                          <Button Classes="accent" Content="Switch and move" Command="{Binding PickOsdPositionCommand}" Click="OnCloseMoveWarning" />
-                        </StackPanel>
-                      </StackPanel>
-                    </Flyout>
-                  </Button.Flyout>
-                </Button>
-                <Button Classes="subtle" Content="Reset" Command="{Binding ResetOsdPositionCommand}" />
-              </StackPanel>
-            </c:SettingCard>
-            <c:SettingCard Header="Hide over fullscreen apps" Description="Some games lose focus or minimize when a window appears on top.">
-              <ToggleSwitch IsChecked="{Binding OsdExcludeFullscreen}" />
-            </c:SettingCard>
-          </StackPanel>
+          <Border Classes="card" Padding="0" IsVisible="{Binding OsdEnabled}">
+            <StackPanel Margin="18,6,18,8">
+              <!-- Only where the desktop has a pop-up of its own (KDE Plasma, GNOME with the extension). -->
+              <Grid Classes="optionRow" ColumnDefinitions="*,Auto" IsVisible="{Binding HasSystemOsd}">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="Pop-up" />
+                  <TextBlock Classes="caption" Text="{Binding OsdStyleText}" TextWrapping="Wrap" />
+                </StackPanel>
+                <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:ProfileViewModel.OsdStyles}" SelectedItem="{Binding OsdStyle}"
+                          MinWidth="200" Margin="16,0,0,0" />
+              </Grid>
+              <Grid Classes="optionRow" ColumnDefinitions="*,Auto" IsVisible="{Binding OsdCanMove}">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="Position" />
+                  <TextBlock Classes="caption" Text="{Binding OsdPositionText}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                  <Button Content="Move…" Command="{Binding PickOsdPositionCommand}" />
+                  <Button Classes="subtle" Content="Reset" Command="{Binding ResetOsdPositionCommand}" />
+                </StackPanel>
+              </Grid>
+              <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="Hide over fullscreen apps" />
+                  <TextBlock Classes="caption" Text="Some games lose focus or minimize when a window appears on top." />
+                </StackPanel>
+                <ToggleSwitch Grid.Column="1" IsChecked="{Binding OsdExcludeFullscreen}" />
+              </Grid>
+            </StackPanel>
+          </Border>
 
           <TextBlock Classes="section" Text="Floating indicator" />
           <c:SettingCard Icon="{StaticResource Icon.Monitor}" Header="Floating mic indicator"
@@ -248,8 +244,8 @@
                 </Grid>
                 <Grid Classes="optionRow last" ColumnDefinitions="*,Auto" IsVisible="{Binding ActivityIndicator}">
                   <StackPanel VerticalAlignment="Center" Spacing="2">
-                    <TextBlock Text="Voice level needed" />
-                    <TextBlock Classes="caption" Text="Lower values light the dot for quieter sounds." />
+                    <TextBlock Text="Minimum sound level" />
+                    <TextBlock Classes="caption" Text="Quieter sounds don't light the dot." />
                   </StackPanel>
                   <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
                     <Slider Minimum="0" Maximum="100" Value="{Binding ActivityThreshold}" Width="200" />
@@ -277,8 +273,8 @@
             </StackPanel>
           </c:SettingCard>
 
-          <TextBlock Classes="section" Text="Input volume" />
-          <c:SettingCard Icon="{StaticResource Icon.Volume}" Header="Keep the input volume fixed"
+          <TextBlock Classes="section" Text="Microphone volume" />
+          <c:SettingCard Icon="{StaticResource Icon.Volume}" Header="Keep microphone volume fixed"
                          Description="Stops other apps (and their auto-gain) from changing your microphone volume.">
             <ToggleSwitch IsChecked="{Binding VolumeLockEnabled}" />
           </c:SettingCard>
