@@ -305,28 +305,41 @@
                          Description="{l:Localize {x:Static res:StringsKeys.behavior_idle_desc}}">
             <ToggleSwitch IsChecked="{Binding AfkEnabled}" />
           </c:SettingCard>
-          <c:SettingCard Header="{l:Localize {x:Static res:StringsKeys.behavior_idleTime}}" Description="{l:Localize {x:Static res:StringsKeys.behavior_idleTime_desc}}" IsVisible="{Binding AfkEnabled}">
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <NumericUpDown Value="{Binding AfkAmount}" Minimum="1" Maximum="3600" Increment="1" FormatString="0.#" Width="130" />
-              <ComboBox ItemsSource="{x:Static vm:ProfileViewModel.AfkUnits}" SelectedItem="{Binding AfkUnit}" MinWidth="120" />
+          <Border Classes="card" Padding="0" IsVisible="{Binding AfkEnabled}">
+            <StackPanel Margin="18,6,18,8">
+              <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.behavior_idleTime}}" />
+                  <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.behavior_idleTime_desc}}" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="16,0,0,0">
+                  <NumericUpDown Value="{Binding AfkAmount}" Minimum="1" Maximum="3600" Increment="1" FormatString="0.#" Width="130" />
+                  <ComboBox ItemsSource="{x:Static vm:ProfileViewModel.AfkUnits}" SelectedItem="{Binding AfkUnit}" MinWidth="120" />
+                </StackPanel>
+              </Grid>
             </StackPanel>
-          </c:SettingCard>
+          </Border>
 
           <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.behavior_volumeSection}}" />
           <c:SettingCard Icon="{StaticResource Icon.Volume}" Header="{l:Localize {x:Static res:StringsKeys.behavior_volumeLock}}"
                          Description="{l:Localize {x:Static res:StringsKeys.behavior_volumeLock_desc}}">
             <ToggleSwitch IsChecked="{Binding VolumeLockEnabled}" />
           </c:SettingCard>
-          <c:SettingCard Header="{l:Localize {x:Static res:StringsKeys.sound_volume}}" IsVisible="{Binding VolumeLockEnabled}">
-            <StackPanel Orientation="Horizontal" Spacing="12">
-              <Slider Minimum="1" Maximum="100" Value="{Binding VolumeLock}" Width="200" />
-              <TextBlock VerticalAlignment="Center" MinWidth="40">
-                <TextBlock.Text>
-                  <l:Localize Key="{x:Static res:StringsKeys.units_percent}"><l:Argument Value="{Binding VolumeLock}" /></l:Localize>
-                </TextBlock.Text>
-              </TextBlock>
+          <Border Classes="card" Padding="0" IsVisible="{Binding VolumeLockEnabled}">
+            <StackPanel Margin="18,6,18,8">
+              <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sound_volume}}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                  <Slider Minimum="1" Maximum="100" Value="{Binding VolumeLock}" Width="200" />
+                  <TextBlock VerticalAlignment="Center" MinWidth="40">
+                    <TextBlock.Text>
+                      <l:Localize Key="{x:Static res:StringsKeys.units_percent}"><l:Argument Value="{Binding VolumeLock}" /></l:Localize>
+                    </TextBlock.Text>
+                  </TextBlock>
+                </StackPanel>
+              </Grid>
             </StackPanel>
-          </c:SettingCard>
+          </Border>
         </StackPanel>
       </TabItem>
 

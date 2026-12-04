@@ -31,7 +31,10 @@
       </StackPanel>
     </c:SettingCard>
     <c:SettingCard Icon="{StaticResource Icon.Info}" Header="{l:Localize {x:Static res:StringsKeys.about_help}}">
-      <Button Content="{l:Localize {x:Static res:StringsKeys.common_open}}" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/SaifAqqad/MicMute#readme" />
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <Button Content="{l:Localize {x:Static res:StringsKeys.general_viewLogs}}" Command="{Binding OpenLogsCommand}" />
+        <Button Content="{l:Localize {x:Static res:StringsKeys.common_open}}" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/SaifAqqad/MicMute#readme" />
+      </StackPanel>
     </c:SettingCard>
     <c:SettingCard Icon="{StaticResource Icon.Code}" Header="{l:Localize {x:Static res:StringsKeys.about_source}}" Description="{l:Localize {x:Static res:StringsKeys.about_license}}">
       <Button Content="GitHub" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/SaifAqqad/MicMute" />

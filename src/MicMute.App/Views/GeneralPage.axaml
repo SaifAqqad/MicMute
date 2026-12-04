@@ -67,10 +67,7 @@
       <ToggleSwitch IsChecked="{Binding CheckForUpdates}" />
     </c:SettingCard>
     <c:SettingCard Icon="{StaticResource Icon.Code}" Header="{l:Localize {x:Static res:StringsKeys.general_settingsFile}}" Description="{Binding ConfigPath}">
-      <StackPanel Orientation="Horizontal" Spacing="6">
-        <Button Content="{l:Localize {x:Static res:StringsKeys.general_openFile}}" Command="{Binding OpenConfigFileCommand}" />
-        <Button Content="{l:Localize {x:Static res:StringsKeys.general_viewLogs}}" Command="{Binding OpenLogsCommand}" />
-      </StackPanel>
+      <Button Content="{l:Localize {x:Static res:StringsKeys.general_openFile}}" Command="{Binding OpenConfigFileCommand}" />
     </c:SettingCard>
   </StackPanel>
 </UserControl>
