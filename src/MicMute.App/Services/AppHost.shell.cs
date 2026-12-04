@@ -57,8 +57,16 @@ internal sealed partial class AppHost : IAppShell
     }
 
     /// <summary>Restores the microphones, saves state and removes the tray icon before the process ends.</summary>
+    private int _released;
+
+    /// <summary>Runs once: a second Quit (e.g. from the tray while already exiting) is a no-op.</summary>
     private void ReleaseResources()
     {
+        if (Interlocked.Exchange(ref _released, 1) != 0)
+        {
+            return;
+        }
+
         try
         {
             _dispatcher.Invoke(() =>
