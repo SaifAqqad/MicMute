@@ -35,6 +35,10 @@ public sealed partial class MicMuteService : IDisposable
     private bool _pausedByApp;
     private bool _started;
 
+    // Set while controllers are enabled during a profile switch: ApplyProfile runs the actions
+    // once afterwards, instead of once per controller's initial state report as well.
+    private bool _applyingProfile;
+
     public MicMuteService(PlatformServices platform, IDispatcher dispatcher, HotkeyEngine engine, AppConfig config)
     {
         _platform = platform;
@@ -99,11 +103,19 @@ public sealed partial class MicMuteService : IDisposable
     /// <summary>Applies a new config (settings saved or config.json edited externally), keeping the active profile.</summary>
     public void ApplyConfig(AppConfig config)
     {
-        var current = ActiveProfile?.Name;
+        var current = ActiveProfile;
         Config = config;
         RegisterGlobalHotkeys();
         _linkedProfile = null;
-        SwitchProfile(current is not null && config.FindProfile(current) is not null ? current : config.DefaultProfile, showOsd: false);
+        if (current is not null && config.FindProfile(current.Name) is not null)
+        {
+            // Same profile, new settings: saving a setting must not mute, unmute or rerun actions.
+            ApplyProfile(config.FindProfile(current.Name)!, showOsd: false, keepState: true, previousActions: ActionsKey(current));
+        }
+        else
+        {
+            SwitchProfile(config.DefaultProfile, showOsd: false);
+        }
     }
 
     public void SwitchProfile(string? name, bool showOsd = true)
@@ -114,16 +126,38 @@ public sealed partial class MicMuteService : IDisposable
             Log.Warn(Source, $"Profile '{name}' not found; using '{profile.Name}'");
         }
 
-        TearDownProfile(unmute: true);
-        ActiveProfile = profile;
         Log.Info(Source, $"Switching to profile '{profile.Name}'");
+        ApplyProfile(profile, showOsd, keepState: false, previousActions: null);
+    }
+
+    private static string ActionsKey(ProfileConfig profile) =>
+        ConfigStore.Serialize(new AppConfig { Profiles = [new ProfileConfig { Actions = profile.Actions }] });
+
+    /// <summary>
+    /// Builds the profile's controllers. <paramref name="keepState"/> (settings re-applied to the
+    /// active profile) keeps each microphone as it is instead of unmuting the old ones and applying
+    /// "start muted", and only reruns actions that changed.
+    /// </summary>
+    private void ApplyProfile(ProfileConfig profile, bool showOsd, bool keepState, string? previousActions)
+    {
+        // A microphone that's no longer in the profile is unmuted like on a profile switch (v1).
+        TearDownProfile(controller => !keepState || !profile.Microphones.Any(m => Equals(m.Device, controller.Config.Device)));
+        ActiveProfile = profile;
 
         CreateControllers(profile);
         RegisterHotkeys();
 
-        foreach (var controller in _controllers)
+        _applyingProfile = true;
+        try
         {
-            controller.Enable(Config.MuteOnStartup);
+            foreach (var controller in _controllers)
+            {
+                controller.Enable(!keepState && Config.MuteOnStartup);
+            }
+        }
+        finally
+        {
+            _applyingProfile = false;
         }
 
         if (profile.Sound.Enabled)
@@ -147,7 +181,7 @@ public sealed partial class MicMuteService : IDisposable
         }
 
         // Initial run so lighting/actions reflect the current state (v1: onUpdateState on switch).
-        if (_controllers.Count > 0)
+        if (_controllers.Count > 0 && (previousActions is null || previousActions != ActionsKey(profile)))
         {
             RunActions(_controllers[0], hotkeyTriggered: false);
         }
@@ -289,7 +323,7 @@ public sealed partial class MicMuteService : IDisposable
         }
     }
 
-    private void TearDownProfile(bool unmute)
+    private void TearDownProfile(Func<MicrophoneController, bool> unmute)
     {
         foreach (var resource in _profileResources)
         {
@@ -307,7 +341,7 @@ public sealed partial class MicMuteService : IDisposable
         {
             controller.StateChanged -= OnControllerStateChanged;
             controller.Disable();
-            if (unmute && controller.State == MicState.Muted)
+            if (controller.State == MicState.Muted && unmute(controller))
             {
                 controller.Target.SetMuted(false); // v1: switching profiles / exiting unmutes
             }
@@ -328,7 +362,7 @@ public sealed partial class MicMuteService : IDisposable
         _started = false;
         Log.Info(Source, "Exiting MicMute");
         _platform.Input.Stop();
-        TearDownProfile(unmute: true);
+        TearDownProfile(_ => true);
         foreach (var resource in _globalResources.Concat(_globalHotkeys))
         {
             resource.Dispose();

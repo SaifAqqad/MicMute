@@ -44,8 +44,11 @@ public sealed partial class MicMuteService
             }
         }
 
-        RunActions(controller, change.HotkeyTriggered);
-        StatusChanged?.Invoke();
+        if (!_applyingProfile)
+        {
+            RunActions(controller, change.HotkeyTriggered);
+            StatusChanged?.Invoke();
+        }
     }
 
     private void RunActions(MicrophoneController controller, bool hotkeyTriggered)

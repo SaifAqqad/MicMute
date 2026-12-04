@@ -22,6 +22,7 @@ public sealed class MicMuteServiceTests : IDisposable
     private readonly FakeIdle _idle = new();
     private readonly FakeShell _shell = new();
     private readonly FakeOverlay _overlay = new();
+    private readonly FakeLighting _lighting = new("OpenRGB");
     private MicMuteService? _service;
 
     public void Dispose() => _service?.Dispose();
@@ -47,6 +48,7 @@ public sealed class MicMuteServiceTests : IDisposable
             Name = "Fake", Audio = _audio, Input = _input, Tray = _tray, Osd = _osd, Sound = _sound, Windows = _windows, Idle = _idle,
             Overlay = _overlay,
         };
+        platform.Lighting.Add(_lighting);
         _service = new MicMuteService(platform, _dispatcher, new HotkeyEngine(), config) { Shell = _shell };
         _service.Start(profile);
         return _service;
@@ -336,6 +338,43 @@ public sealed class MicMuteServiceTests : IDisposable
         Assert.Equal(!locked, _audio.IsMuted("headset"));
         Assert.Equal(!locked, _audio.IsMuted("webcam"));
         Assert.Equal(locked ? MicState.Online : MicState.Muted, service.Controllers[0].State);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SavingSettingsKeepsTheMicrophoneState(bool muteOnStartup)
+    {
+        var config = new AppConfig { MuteOnStartup = muteOnStartup, Profiles = [Profile("Default", Mic("Headset", "^M"))] };
+        var service = Start(config);
+        service.Controllers[0].SetMuted(!muteOnStartup); // the opposite of what startup did
+        _sound.Played.Clear();
+
+        service.ApplyConfig(ConfigStore.Deserialize(ConfigStore.Serialize(config)));
+
+        Assert.Equal(!muteOnStartup, _audio.IsMuted("headset"));
+        Assert.Equal(!muteOnStartup ? MicState.Muted : MicState.Online, service.Controllers[0].State);
+        Assert.Empty(_sound.Played);
+    }
+
+    [Fact]
+    public void ActionsRunOncePerProfileSwitchAndNotOnUnrelatedSettingChanges()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.Actions = [new OpenRgbActionConfig { MuteColor = "#FF0000", UnmuteColor = "#00FF00" }];
+        var config = new AppConfig { Profiles = [profile, Profile("Other", Mic("Webcam", "^W"))] };
+        var service = Start(config);
+        Assert.Equal(["#00FF00"], _lighting.Colors);
+
+        var saved = ConfigStore.Deserialize(ConfigStore.Serialize(config));
+        saved.SwitchProfileOsd = false;
+        service.ApplyConfig(saved);
+        Assert.Single(_lighting.Colors);
+
+        var edited = ConfigStore.Deserialize(ConfigStore.Serialize(saved)); // settings always send a copy
+        ((OpenRgbActionConfig)edited.Profiles[0].Actions[0]).UnmuteColor = "#0000FF";
+        service.ApplyConfig(edited);
+        Assert.Equal(["#00FF00", "#0000FF"], _lighting.Colors);
     }
 
     [Fact]
