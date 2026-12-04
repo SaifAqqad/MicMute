@@ -348,6 +348,27 @@
   <data name="sound.summary.some" xml:space="preserve">
     <value>{1} 個中 {0} 個で独自のサウンドを使用中</value>
   </data>
+  <data name="sound.style" xml:space="preserve">
+    <value>サウンド</value>
+  </data>
+  <data name="sound.style.matchHotkey" xml:space="preserve">
+    <value>ホットキーに合わせる</value>
+  </data>
+  <data name="sound.style.matchHotkey.desc" xml:space="preserve">
+    <value>プッシュトゥトークとプッシュトゥミュートのホットキーはプッシュトゥトークのサウンド、それ以外はミュートとミュート解除のサウンドを鳴らします。</value>
+  </data>
+  <data name="sound.style.muteUnmute" xml:space="preserve">
+    <value>ミュート／ミュート解除のサウンド</value>
+  </data>
+  <data name="sound.style.muteUnmute.desc" xml:space="preserve">
+    <value>すべてのホットキーでミュートとミュート解除のサウンドを鳴らします（プッシュトゥトークも）。</value>
+  </data>
+  <data name="sound.style.pushToTalk" xml:space="preserve">
+    <value>プッシュトゥトークのサウンド</value>
+  </data>
+  <data name="sound.style.pushToTalk.desc" xml:space="preserve">
+    <value>すべてのホットキーでプッシュトゥトークのサウンドを鳴らします（切り替えも）。</value>
+  </data>
   <data name="osd.section" xml:space="preserve">
     <value>画面表示</value>
   </data>

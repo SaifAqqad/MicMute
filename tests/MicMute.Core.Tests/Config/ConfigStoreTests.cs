@@ -54,6 +54,7 @@ public sealed class ConfigStoreTests : IDisposable
         ];
         profile.Overlay.Positions = [new ScreenPosition { DisplayId = "edid:DEL-1234-ABC", X = 0.96, Y = 0.05 }];
         profile.LinkedApps = [new AppMatcher("firefox.exe")];
+        profile.Sound.Style = SoundStyle.PushToTalk;
         config.Hotkeys.LinuxBackend = LinuxHotkeyBackend.Portal;
 
         var json = ConfigStore.Serialize(config);
@@ -65,6 +66,16 @@ public sealed class ConfigStoreTests : IDisposable
         Assert.Contains("\"ShiftRight\"", json);
         Assert.IsType<ShellActionConfig>(back.Profiles[0].Actions[2]);
         Assert.Equal(LinuxHotkeyBackend.Portal, back.Hotkeys.LinuxBackend);
+        Assert.Contains("\"Style\": \"PushToTalk\"", json);
+        Assert.Equal(SoundStyle.PushToTalk, back.Profiles[0].Sound.Style);
+    }
+
+    [Fact]
+    public void ConfigWithoutSoundStyleMatchesTheHotkey()
+    {
+        var back = ConfigStore.Deserialize("""{ "Profiles": [ { "Name": "Default", "Sound": { "Enabled": true } } ] }""");
+
+        Assert.Equal(SoundStyle.MatchHotkey, back.Profiles[0].Sound.Style);
     }
 
     [Fact]

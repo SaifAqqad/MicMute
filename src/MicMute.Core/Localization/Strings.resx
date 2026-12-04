@@ -353,6 +353,27 @@
   <data name="sound.summary.some" xml:space="preserve">
     <value>Using your own sound for {0} of {1}</value>
   </data>
+  <data name="sound.style" xml:space="preserve">
+    <value>Sounds</value>
+  </data>
+  <data name="sound.style.matchHotkey" xml:space="preserve">
+    <value>Match the hotkey</value>
+  </data>
+  <data name="sound.style.matchHotkey.desc" xml:space="preserve">
+    <value>Push-to-talk and push-to-mute hotkeys play the push-to-talk sounds; the others play the mute and unmute sounds.</value>
+  </data>
+  <data name="sound.style.muteUnmute" xml:space="preserve">
+    <value>Mute and unmute sounds</value>
+  </data>
+  <data name="sound.style.muteUnmute.desc" xml:space="preserve">
+    <value>Every hotkey plays the mute and unmute sounds, push-to-talk too.</value>
+  </data>
+  <data name="sound.style.pushToTalk" xml:space="preserve">
+    <value>Push-to-talk sounds</value>
+  </data>
+  <data name="sound.style.pushToTalk.desc" xml:space="preserve">
+    <value>Every hotkey plays the push-to-talk sounds, toggles too.</value>
+  </data>
   <data name="osd.section" xml:space="preserve">
     <value>On-screen status</value>
   </data>

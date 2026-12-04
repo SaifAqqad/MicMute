@@ -111,6 +111,33 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void PushToTalkCanPlayMuteSounds()
+    {
+        var profile = Profile("Default", Mic("Headset", "*RShift", HotkeyMode.PushToTalk));
+        profile.Sound.Style = SoundStyle.MuteUnmute;
+        Start(new AppConfig { Profiles = [profile] });
+
+        _input.Down(Key.ShiftRight);
+        _input.Up(Key.ShiftRight);
+        _dispatcher.Advance(100);
+
+        Assert.Equal([SoundKind.Unmute, SoundKind.Mute], _sound.Played);
+    }
+
+    [Fact]
+    public void ToggleCanPlayPushToTalkSounds()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.Sound.Style = SoundStyle.PushToTalk;
+        Start(new AppConfig { Profiles = [profile] });
+
+        _input.Press(Key.ControlLeft, Key.KeyM);
+        _input.Press(Key.ControlLeft, Key.KeyM);
+
+        Assert.Equal([SoundKind.PttOff, SoundKind.PttOn], _sound.Played);
+    }
+
+    [Fact]
     public void SwitchingProfilesUnmutesTheOldMicrophonesAndShowsTheProfileOsd()
     {
         var service = Start(new AppConfig { Profiles = [Profile("A", Mic("Headset", "^M")), Profile("B", Mic("Webcam", "^W"))] });

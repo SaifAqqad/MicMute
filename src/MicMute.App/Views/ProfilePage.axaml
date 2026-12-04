@@ -126,6 +126,14 @@
               </Grid>
               <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
                 <StackPanel VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sound_style}}" />
+                  <TextBlock Classes="caption" Text="{Binding SoundStyleText}" TextWrapping="Wrap" />
+                </StackPanel>
+                <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:ProfileViewModel.SoundStyles}" SelectedItem="{Binding SoundStyle}"
+                          MinWidth="260" MaxWidth="340" Margin="16,0,0,0" />
+              </Grid>
+              <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
                   <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sound_custom}}" />
                   <TextBlock Classes="caption" Text="{Binding CustomSoundsSummary}" />
                 </StackPanel>

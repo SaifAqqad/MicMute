@@ -348,6 +348,27 @@
   <data name="sound.summary.some" xml:space="preserve">
     <value>Votre propre son pour {0} sur {1}</value>
   </data>
+  <data name="sound.style" xml:space="preserve">
+    <value>Sons</value>
+  </data>
+  <data name="sound.style.matchHotkey" xml:space="preserve">
+    <value>Selon le raccourci</value>
+  </data>
+  <data name="sound.style.matchHotkey.desc" xml:space="preserve">
+    <value>Les raccourcis « Appuyer pour parler » et « Appuyer pour couper » jouent les sons d’appui pour parler ; les autres, les sons de coupure et de réactivation.</value>
+  </data>
+  <data name="sound.style.muteUnmute" xml:space="preserve">
+    <value>Sons de coupure et de réactivation</value>
+  </data>
+  <data name="sound.style.muteUnmute.desc" xml:space="preserve">
+    <value>Tous les raccourcis jouent les sons de coupure et de réactivation, même « Appuyer pour parler ».</value>
+  </data>
+  <data name="sound.style.pushToTalk" xml:space="preserve">
+    <value>Sons d’appui pour parler</value>
+  </data>
+  <data name="sound.style.pushToTalk.desc" xml:space="preserve">
+    <value>Tous les raccourcis jouent les sons d’appui pour parler, même ceux qui basculent.</value>
+  </data>
   <data name="osd.section" xml:space="preserve">
     <value>État à l'écran</value>
   </data>

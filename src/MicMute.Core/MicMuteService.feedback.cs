@@ -29,7 +29,13 @@ public sealed partial class MicMuteService
         {
             if (profile.Sound.Enabled && change.State != MicState.Unavailable)
             {
-                var kind = controller.IsPushMode
+                var pttSounds = profile.Sound.Style switch
+                {
+                    SoundStyle.MuteUnmute => false,
+                    SoundStyle.PushToTalk => true,
+                    _ => controller.IsPushMode,
+                };
+                var kind = pttSounds
                     ? (change.State == MicState.Muted ? SoundKind.PttOff : SoundKind.PttOn)
                     : (change.State == MicState.Muted ? SoundKind.Mute : SoundKind.Unmute);
                 _platform.Sound?.Play(kind, profile.Sound.UseCustomSounds ? FindCustomSound(kind) : null, profile.Sound.Device, profile.Sound.Volume);

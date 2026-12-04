@@ -348,6 +348,27 @@
   <data name="sound.summary.some" xml:space="preserve">
     <value>{1} sesten {0} tanesinde kendi sesiniz kullanılıyor</value>
   </data>
+  <data name="sound.style" xml:space="preserve">
+    <value>Sesler</value>
+  </data>
+  <data name="sound.style.matchHotkey" xml:space="preserve">
+    <value>Kısayola göre</value>
+  </data>
+  <data name="sound.style.matchHotkey.desc" xml:space="preserve">
+    <value>Bas konuş ve bas sustur kısayolları bas konuş seslerini, diğerleri sessize alma ve sesi açma seslerini çalar.</value>
+  </data>
+  <data name="sound.style.muteUnmute" xml:space="preserve">
+    <value>Sessize alma ve sesi açma sesleri</value>
+  </data>
+  <data name="sound.style.muteUnmute.desc" xml:space="preserve">
+    <value>Her kısayol sessize alma ve sesi açma seslerini çalar, bas konuş da.</value>
+  </data>
+  <data name="sound.style.pushToTalk" xml:space="preserve">
+    <value>Bas konuş sesleri</value>
+  </data>
+  <data name="sound.style.pushToTalk.desc" xml:space="preserve">
+    <value>Her kısayol bas konuş seslerini çalar, geçiş kısayolları da.</value>
+  </data>
   <data name="osd.section" xml:space="preserve">
     <value>Ekranda durum</value>
   </data>

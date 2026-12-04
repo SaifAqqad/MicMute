@@ -121,6 +121,7 @@ public sealed class LegacyConfigImporterTests : IDisposable
         Assert.Equal(80, gaming.VolumeLock);
         Assert.True(gaming.Sound.Enabled);
         Assert.True(gaming.Sound.UseCustomSounds);     // inherited from the root "UseCustomSounds"
+        Assert.Equal(SoundStyle.MatchHotkey, gaming.Sound.Style); // 1.x picked the sounds by hotkey type
         Assert.Equal("Speakers (Realtek(R) Audio)", gaming.Sound.Device);
         Assert.True(gaming.Osd.Enabled);
         Assert.True(gaming.Osd.ExcludeFullscreen);

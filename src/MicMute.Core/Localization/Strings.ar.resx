@@ -348,6 +348,27 @@
   <data name="sound.summary.some" xml:space="preserve">
     <value>يُستخدم صوتك الخاص لـ {0} من {1}</value>
   </data>
+  <data name="sound.style" xml:space="preserve">
+    <value>الأصوات</value>
+  </data>
+  <data name="sound.style.matchHotkey" xml:space="preserve">
+    <value>حسب الاختصار</value>
+  </data>
+  <data name="sound.style.matchHotkey.desc" xml:space="preserve">
+    <value>اختصارات «اضغط للتحدث» و«اضغط للكتم» تُشغّل أصوات الضغط للتحدث، وبقية الاختصارات تُشغّل أصوات الكتم وإلغاء الكتم.</value>
+  </data>
+  <data name="sound.style.muteUnmute" xml:space="preserve">
+    <value>أصوات الكتم وإلغاء الكتم</value>
+  </data>
+  <data name="sound.style.muteUnmute.desc" xml:space="preserve">
+    <value>كل الاختصارات تُشغّل أصوات الكتم وإلغاء الكتم، حتى «اضغط للتحدث».</value>
+  </data>
+  <data name="sound.style.pushToTalk" xml:space="preserve">
+    <value>أصوات الضغط للتحدث</value>
+  </data>
+  <data name="sound.style.pushToTalk.desc" xml:space="preserve">
+    <value>كل الاختصارات تُشغّل أصوات الضغط للتحدث، حتى اختصارات التبديل.</value>
+  </data>
   <data name="osd.section" xml:space="preserve">
     <value>الحالة على الشاشة</value>
   </data>

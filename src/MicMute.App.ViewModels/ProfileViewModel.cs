@@ -207,6 +207,30 @@ public sealed partial class ProfileViewModel : ObservableObject
 
     internal string? SoundDevice => Config.Sound.Device;
 
+    public static IReadOnlyList<Choice<SoundStyle>> SoundStyles =>
+    [
+        new(Core.Config.SoundStyle.MatchHotkey, Localizer.Current.Get(StringsKeys.sound_style_matchHotkey)),
+        new(Core.Config.SoundStyle.MuteUnmute, Localizer.Current.Get(StringsKeys.sound_style_muteUnmute)),
+        new(Core.Config.SoundStyle.PushToTalk, Localizer.Current.Get(StringsKeys.sound_style_pushToTalk)),
+    ];
+
+    public Choice<SoundStyle> SoundStyle
+    {
+        get => SoundStyles.First(s => s.Value == Config.Sound.Style);
+        set
+        {
+            Set(Config.Sound.Style, value?.Value ?? Core.Config.SoundStyle.MatchHotkey, v => Config.Sound.Style = v);
+            OnPropertyChanged(nameof(SoundStyleText));
+        }
+    }
+
+    public string SoundStyleText => Localizer.Current.Get(Config.Sound.Style switch
+    {
+        Core.Config.SoundStyle.MuteUnmute => StringsKeys.sound_style_muteUnmute_desc,
+        Core.Config.SoundStyle.PushToTalk => StringsKeys.sound_style_pushToTalk_desc,
+        _ => StringsKeys.sound_style_matchHotkey_desc,
+    });
+
     // ---- Custom sounds dialog
 
     public IReadOnlyList<SoundSlotViewModel> SoundSlots { get; }

@@ -14,5 +14,8 @@ public sealed class SoundFeedbackConfig
 
     public bool UseCustomSounds { get; set; }
 
+    /// <summary>Whether to play the mute/unmute or the push-to-talk sounds.</summary>
+    public SoundStyle Style { get; set; }
+
     public int Volume { get; set; } = 100;
 }

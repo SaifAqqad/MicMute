@@ -348,6 +348,27 @@
   <data name="sound.summary.some" xml:space="preserve">
     <value>Ваши звуки: {0} из {1}</value>
   </data>
+  <data name="sound.style" xml:space="preserve">
+    <value>Звуки</value>
+  </data>
+  <data name="sound.style.matchHotkey" xml:space="preserve">
+    <value>По типу горячей клавиши</value>
+  </data>
+  <data name="sound.style.matchHotkey.desc" xml:space="preserve">
+    <value>Клавиши «Нажми и говори» и «Нажми и молчи» играют звуки «Нажми и говори», остальные — звуки выключения и включения.</value>
+  </data>
+  <data name="sound.style.muteUnmute" xml:space="preserve">
+    <value>Звуки выключения и включения</value>
+  </data>
+  <data name="sound.style.muteUnmute.desc" xml:space="preserve">
+    <value>Все горячие клавиши играют звуки выключения и включения, даже «Нажми и говори».</value>
+  </data>
+  <data name="sound.style.pushToTalk" xml:space="preserve">
+    <value>Звуки «Нажми и говори»</value>
+  </data>
+  <data name="sound.style.pushToTalk.desc" xml:space="preserve">
+    <value>Все горячие клавиши играют звуки «Нажми и говори», даже переключающие.</value>
+  </data>
   <data name="osd.section" xml:space="preserve">
     <value>Статус на экране</value>
   </data>

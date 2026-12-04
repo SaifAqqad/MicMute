@@ -348,6 +348,27 @@
   <data name="sound.summary.some" xml:space="preserve">
     <value>Eigener Ton für {0} von {1}</value>
   </data>
+  <data name="sound.style" xml:space="preserve">
+    <value>Töne</value>
+  </data>
+  <data name="sound.style.matchHotkey" xml:space="preserve">
+    <value>Passend zum Hotkey</value>
+  </data>
+  <data name="sound.style.matchHotkey.desc" xml:space="preserve">
+    <value>Push-to-Talk- und Push-to-Mute-Hotkeys spielen die Push-to-Talk-Töne, alle anderen die Töne für Stumm und Aktiv.</value>
+  </data>
+  <data name="sound.style.muteUnmute" xml:space="preserve">
+    <value>Töne für Stumm und Aktiv</value>
+  </data>
+  <data name="sound.style.muteUnmute.desc" xml:space="preserve">
+    <value>Jeder Hotkey spielt die Töne für Stumm und Aktiv, auch Push-to-Talk.</value>
+  </data>
+  <data name="sound.style.pushToTalk" xml:space="preserve">
+    <value>Push-to-Talk-Töne</value>
+  </data>
+  <data name="sound.style.pushToTalk.desc" xml:space="preserve">
+    <value>Jeder Hotkey spielt die Push-to-Talk-Töne, auch zum Umschalten.</value>
+  </data>
   <data name="osd.section" xml:space="preserve">
     <value>Bildschirmanzeige</value>
   </data>

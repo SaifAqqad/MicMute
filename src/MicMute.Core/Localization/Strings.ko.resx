@@ -348,6 +348,27 @@
   <data name="sound.summary.some" xml:space="preserve">
     <value>{1}개 중 {0}개에 내 소리 사용 중</value>
   </data>
+  <data name="sound.style" xml:space="preserve">
+    <value>소리</value>
+  </data>
+  <data name="sound.style.matchHotkey" xml:space="preserve">
+    <value>단축키에 맞춤</value>
+  </data>
+  <data name="sound.style.matchHotkey.desc" xml:space="preserve">
+    <value>눌러서 말하기와 눌러서 음소거 단축키는 눌러서 말하기 소리를, 나머지는 음소거와 음소거 해제 소리를 재생합니다.</value>
+  </data>
+  <data name="sound.style.muteUnmute" xml:space="preserve">
+    <value>음소거 및 해제 소리</value>
+  </data>
+  <data name="sound.style.muteUnmute.desc" xml:space="preserve">
+    <value>모든 단축키가 음소거와 음소거 해제 소리를 재생합니다. 눌러서 말하기도 마찬가지입니다.</value>
+  </data>
+  <data name="sound.style.pushToTalk" xml:space="preserve">
+    <value>눌러서 말하기 소리</value>
+  </data>
+  <data name="sound.style.pushToTalk.desc" xml:space="preserve">
+    <value>모든 단축키가 눌러서 말하기 소리를 재생합니다. 전환 단축키도 마찬가지입니다.</value>
+  </data>
   <data name="osd.section" xml:space="preserve">
     <value>화면 표시</value>
   </data>

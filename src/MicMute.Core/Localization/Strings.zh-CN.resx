@@ -350,6 +350,27 @@
   <data name="sound.summary.some" xml:space="preserve">
     <value>{1} 个中有 {0} 个使用你自己的声音</value>
   </data>
+  <data name="sound.style" xml:space="preserve">
+    <value>声音</value>
+  </data>
+  <data name="sound.style.matchHotkey" xml:space="preserve">
+    <value>跟随快捷键</value>
+  </data>
+  <data name="sound.style.matchHotkey.desc" xml:space="preserve">
+    <value>按键说话和按键静音快捷键播放按键说话的声音，其他快捷键播放静音和取消静音的声音。</value>
+  </data>
+  <data name="sound.style.muteUnmute" xml:space="preserve">
+    <value>静音和取消静音的声音</value>
+  </data>
+  <data name="sound.style.muteUnmute.desc" xml:space="preserve">
+    <value>所有快捷键都播放静音和取消静音的声音，按键说话也一样。</value>
+  </data>
+  <data name="sound.style.pushToTalk" xml:space="preserve">
+    <value>按键说话的声音</value>
+  </data>
+  <data name="sound.style.pushToTalk.desc" xml:space="preserve">
+    <value>所有快捷键都播放按键说话的声音，切换快捷键也一样。</value>
+  </data>
   <data name="osd.section" xml:space="preserve">
     <value>屏幕状态</value>
   </data>

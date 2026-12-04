@@ -348,6 +348,27 @@
   <data name="sound.summary.some" xml:space="preserve">
     <value>Il tuo suono per {0} su {1}</value>
   </data>
+  <data name="sound.style" xml:space="preserve">
+    <value>Suoni</value>
+  </data>
+  <data name="sound.style.matchHotkey" xml:space="preserve">
+    <value>In base alla scorciatoia</value>
+  </data>
+  <data name="sound.style.matchHotkey.desc" xml:space="preserve">
+    <value>Le scorciatoie Premi per parlare e Premi per silenziare usano i suoni di Premi per parlare; le altre quelli di disattivazione e riattivazione.</value>
+  </data>
+  <data name="sound.style.muteUnmute" xml:space="preserve">
+    <value>Suoni di disattivazione e riattivazione</value>
+  </data>
+  <data name="sound.style.muteUnmute.desc" xml:space="preserve">
+    <value>Ogni scorciatoia usa i suoni di disattivazione e riattivazione, anche Premi per parlare.</value>
+  </data>
+  <data name="sound.style.pushToTalk" xml:space="preserve">
+    <value>Suoni di Premi per parlare</value>
+  </data>
+  <data name="sound.style.pushToTalk.desc" xml:space="preserve">
+    <value>Ogni scorciatoia usa i suoni di Premi per parlare, anche quelle che alternano.</value>
+  </data>
   <data name="osd.section" xml:space="preserve">
     <value>Stato sullo schermo</value>
   </data>

@@ -348,6 +348,27 @@
   <data name="sound.summary.some" xml:space="preserve">
     <value>Usando seu próprio som em {0} de {1}</value>
   </data>
+  <data name="sound.style" xml:space="preserve">
+    <value>Sons</value>
+  </data>
+  <data name="sound.style.matchHotkey" xml:space="preserve">
+    <value>De acordo com o atalho</value>
+  </data>
+  <data name="sound.style.matchHotkey.desc" xml:space="preserve">
+    <value>Atalhos de pressionar para falar e pressionar para silenciar tocam os sons de pressionar para falar; os demais tocam os de silenciar e ativar.</value>
+  </data>
+  <data name="sound.style.muteUnmute" xml:space="preserve">
+    <value>Sons de silenciar e ativar</value>
+  </data>
+  <data name="sound.style.muteUnmute.desc" xml:space="preserve">
+    <value>Todos os atalhos tocam os sons de silenciar e ativar, inclusive pressionar para falar.</value>
+  </data>
+  <data name="sound.style.pushToTalk" xml:space="preserve">
+    <value>Sons de pressionar para falar</value>
+  </data>
+  <data name="sound.style.pushToTalk.desc" xml:space="preserve">
+    <value>Todos os atalhos tocam os sons de pressionar para falar, inclusive os de alternar.</value>
+  </data>
   <data name="osd.section" xml:space="preserve">
     <value>Status na tela</value>
   </data>
