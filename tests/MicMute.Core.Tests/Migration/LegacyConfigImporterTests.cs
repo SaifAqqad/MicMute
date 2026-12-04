@@ -36,7 +36,7 @@ public sealed class LegacyConfigImporterTests : IDisposable
         Assert.False(config.NotifyForAdminApps);
         Assert.Equal(ThemePreference.Dark, config.Theme);
         Assert.Null(config.Language);                 // 1.x was English-only: follow the system language
-        Assert.Equal(UpdateCheckMode.Ask, config.UpdateCheck);
+        Assert.Equal(UpdateCheckMode.On, config.UpdateCheck);      // -1: never chosen, so on by default
         Assert.True(config.Integrations.Voicemeeter.Enabled);
         Assert.Equal(@"C:\Program Files (x86)\VB\Voicemeeter", config.Integrations.Voicemeeter.Path);
         Assert.Equal(["Gaming", "Discord", "Broken"], config.Profiles.Select(p => p.Name));

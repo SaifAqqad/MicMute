@@ -6,7 +6,10 @@ namespace MicMute.Core.Config;
 
 public enum UpdateCheckMode
 {
-    /// <summary>Ask once on first start (v1: AllowUpdateChecker = -1).</summary>
+    /// <summary>
+    /// Not chosen yet (v1: AllowUpdateChecker = -1). Nothing asks, so it counts as <see cref="On"/>;
+    /// kept so configs that stored it still load.
+    /// </summary>
     Ask,
     Off,
     On,

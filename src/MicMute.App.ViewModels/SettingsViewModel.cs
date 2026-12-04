@@ -304,7 +304,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public bool NotifyForAdminApps { get => _config.NotifyForAdminApps; set => Set(_config.NotifyForAdminApps, value, v => _config.NotifyForAdminApps = v); }
 
-    public bool CheckForUpdates { get => _config.UpdateCheck == UpdateCheckMode.On; set => Set(_config.UpdateCheck, value ? UpdateCheckMode.On : UpdateCheckMode.Off, v => _config.UpdateCheck = v); }
+    public bool CheckForUpdates { get => _config.UpdateCheck != UpdateCheckMode.Off; set => Set(_config.UpdateCheck, value ? UpdateCheckMode.On : UpdateCheckMode.Off, v => _config.UpdateCheck = v); }
 
     public bool VoicemeeterEnabled { get => _config.Integrations.Voicemeeter.Enabled; set => Set(_config.Integrations.Voicemeeter.Enabled, value, v => _config.Integrations.Voicemeeter.Enabled = v); }
 

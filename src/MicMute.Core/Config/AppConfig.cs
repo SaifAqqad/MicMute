@@ -37,7 +37,7 @@ public sealed class AppConfig
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Language { get; set; }
 
-    public UpdateCheckMode UpdateCheck { get; set; } = UpdateCheckMode.Ask;
+    public UpdateCheckMode UpdateCheck { get; set; } = UpdateCheckMode.On;
 
     public HotkeySettings Hotkeys { get; set; } = new();
 

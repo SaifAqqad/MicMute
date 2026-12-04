@@ -73,7 +73,7 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
         {
             0 => UpdateCheckMode.Off,
             1 => UpdateCheckMode.On,
-            _ => UpdateCheckMode.Ask,
+            _ => UpdateCheckMode.On,
         };
         config.Integrations.Voicemeeter.Enabled = root.GetBool("VoicemeeterIntegration") ?? false;
         var vmPath = root.GetString("VoicemeeterPath");

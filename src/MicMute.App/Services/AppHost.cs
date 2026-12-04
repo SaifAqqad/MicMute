@@ -96,7 +96,7 @@ internal sealed partial class AppHost
         }
 
         WatchConfigFile();
-        if (config.UpdateCheck == UpdateCheckMode.On)
+        if (config.UpdateCheck != UpdateCheckMode.Off)
         {
             _ = Task.Delay(TimeSpan.FromSeconds(10)).ContinueWith(_ => CheckForUpdatesInBackgroundAsync());
         }
