@@ -378,6 +378,21 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void RenamingTheActiveProfileKeepsItActive()
+    {
+        var config = new AppConfig { DefaultProfile = "Default", Profiles = [Profile("Default", Mic("Headset", "^M")), Profile("Gaming", Mic("Headset", "^G"))] };
+        var service = Start(config, "Gaming");
+        service.Controllers[0].SetMuted(true);
+
+        var renamed = ConfigStore.Deserialize(ConfigStore.Serialize(config));
+        renamed.Profiles[1].Name = "Games";
+        service.ApplyConfig(renamed);
+
+        Assert.Equal("Games", service.ActiveProfile!.Name);
+        Assert.True(_audio.IsMuted("headset"));
+    }
+
+    [Fact]
     public void ShutdownUnmutes()
     {
         var service = Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"))] });

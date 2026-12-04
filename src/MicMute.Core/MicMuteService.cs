@@ -104,13 +104,14 @@ public sealed partial class MicMuteService : IDisposable
     public void ApplyConfig(AppConfig config)
     {
         var current = ActiveProfile;
+        var updated = current is null ? null : FindUpdatedProfile(Config, config, current);
         Config = config;
         RegisterGlobalHotkeys();
         _linkedProfile = null;
-        if (current is not null && config.FindProfile(current.Name) is not null)
+        if (current is not null && updated is not null)
         {
             // Same profile, new settings: saving a setting must not mute, unmute or rerun actions.
-            ApplyProfile(config.FindProfile(current.Name)!, showOsd: false, keepState: true, previousActions: ActionsKey(current));
+            ApplyProfile(updated, showOsd: false, keepState: true, previousActions: ActionsKey(current));
         }
         else
         {
@@ -128,6 +129,20 @@ public sealed partial class MicMuteService : IDisposable
 
         Log.Info(Source, $"Switching to profile '{profile.Name}'");
         ApplyProfile(profile, showOsd, keepState: false, previousActions: null);
+    }
+
+    /// <summary>The active profile in a new config: same name, or renamed in place (same position, new name).</summary>
+    private static ProfileConfig? FindUpdatedProfile(AppConfig old, AppConfig updated, ProfileConfig active)
+    {
+        if (updated.FindProfile(active.Name) is { } sameName)
+        {
+            return sameName;
+        }
+
+        var index = old.Profiles.FindIndex(p => p.Name == active.Name);
+        return index >= 0 && index < updated.Profiles.Count && old.FindProfile(updated.Profiles[index].Name) is null
+            ? updated.Profiles[index]
+            : null;
     }
 
     private static string ActionsKey(ProfileConfig profile) =>
