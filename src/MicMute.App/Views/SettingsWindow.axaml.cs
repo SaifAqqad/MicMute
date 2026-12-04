@@ -49,6 +49,13 @@ public partial class SettingsWindow : Window
     {
         if (e.PropertyName is nameof(SettingsViewModel.Page) or nameof(SettingsViewModel.SelectedProfile))
         {
+            // Hidden until the animation starts: otherwise the page is drawn once in its final
+            // place first, which shows as a jump (most on the long App settings page).
+            if (CurrentPage() is { } incoming)
+            {
+                incoming.Opacity = 0;
+            }
+
             // Clicking a profile changes both properties: animate once, after the bindings have
             // shown the new page. Restarting mid-way is what makes motion look jumpy.
             if (!_pageAnimationQueued)
@@ -63,14 +70,7 @@ public partial class SettingsWindow : Window
     private void AnimatePageIn()
     {
         _pageAnimationQueued = false;
-        Visual? page = _model?.Page switch
-        {
-            SettingsPage.General => GeneralPage,
-            SettingsPage.Permissions => PermissionsPage,
-            SettingsPage.About => AboutPage,
-            _ => ProfilePage,
-        };
-        if (page is null)
+        if (CurrentPage() is not { } page)
         {
             return;
         }
@@ -80,6 +80,14 @@ public partial class SettingsWindow : Window
         _pageAnimation = new CancellationTokenSource();
         _ = Motion.PageInAsync(page, _pageAnimation.Token);
     }
+
+    private Visual? CurrentPage() => _model?.Page switch
+    {
+        SettingsPage.General => GeneralPage,
+        SettingsPage.Permissions => PermissionsPage,
+        SettingsPage.About => AboutPage,
+        _ => ProfilePage,
+    };
 
     /// <summary>
     /// Set while a hotkey is being recorded. Keys typed into this window are forwarded too, so
