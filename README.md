@@ -1,95 +1,104 @@
-﻿<h1 align="center">
-  <img src="src/MicMute.App/Assets/micmute.png" width="32" height="32" />
-  MicMute
-</h1>
-<p align="center">Super simple mic control with all the tweaks you could ever want — on Windows, macOS and Linux.</p>
+﻿<p align="center">
+  <img src="src/MicMute.App/Assets/micmute.png" width="96" height="96" alt="" />
+</p>
 
-> **Status: 2.0 alpha.** MicMute 2 is a C#/.NET rewrite of [AHK_MicMute](https://github.com/SaifAqqad/AHK_MicMute)
-> that keeps every feature, runs on all three desktops, and imports your existing `config.json` once.
+<h1 align="center">MicMute</h1>
+
+<p align="center">
+  Mute your microphone from anywhere with a hotkey, push-to-talk or a command,<br />
+  and always know whether you're live. For Windows, macOS and Linux.
+</p>
+
+<p align="center">
+  <a href="https://github.com/SaifAqqad/MicMute/releases"><img src="https://img.shields.io/github/v/release/SaifAqqad/MicMute?include_prereleases&label=release" alt="Latest release" /></a>
+  <a href="https://github.com/SaifAqqad/MicMute/releases"><img src="https://img.shields.io/github/downloads/SaifAqqad/MicMute/total" alt="Downloads" /></a>
+  <a href="https://github.com/SaifAqqad/MicMute/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/SaifAqqad/MicMute/ci.yml?branch=main&label=build" alt="Build status" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/SaifAqqad/MicMute" alt="License" /></a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.png" />
+    <img src="docs/images/settings-light.png" width="760" alt="MicMute's settings window, showing a push-to-talk hotkey set to Right Shift" />
+  </picture>
+</p>
+
+> [!NOTE]
+> MicMute 2 is in alpha: expect rough edges. It replaces [MicMute 1.x](https://github.com/SaifAqqad/AHK_MicMute)
+> for Windows, and your 1.x settings carry over ([details](docs/migrating-from-1.x.md)).
 
 ## Features
-* Profiles that switch automatically with your apps and games, or exit/pause for anti-cheat games
-* Control one, several or all microphones (and Voicemeeter strips/buses on Windows)
-* Toggle, separate mute/unmute, push-to-talk, push-to-mute and hybrid hotkeys — including single modifiers like **Right Shift**, left/right-specific modifiers and mouse buttons
-* Sound feedback on any output device, an on-screen display (or your desktop's own OSD), and an always-on-top overlay with a voice-activity indicator
-* Away-from-keyboard auto-mute, a fixed microphone volume and a locked mute state
-* Actions on mute/unmute: programs, shell or PowerShell scripts, RGB lighting through OpenRGB, ASUS Aura Sync
-* Full command-line and D-Bus control for desktop keybindings, Stream Deck, scripts and status bars
 
-## Install
-| Platform | How |
-|---|---|
-| Windows | `SaifAqqad.MicMute-win-Setup.exe` from [Releases](https://github.com/SaifAqqad/MicMute/releases) (updates itself) · `scoop install micmute` (Extras) · `winget install SaifAqqad.MicMute` · or the portable zip |
-| macOS 13+ | `brew install saifaqqad/tap/micmute` · or the zip from Releases. MicMute isn't notarized: open it once via **System Settings ▸ Privacy & Security ▸ Open Anyway**. |
-| Linux | `SaifAqqad.MicMute.AppImage` from Releases (updates itself) · `.deb` / `.rpm` / `tar.gz` from Releases · `micmute-bin` on the AUR |
+**Hotkeys that work your way**
+- Toggle, separate mute and unmute keys, push-to-talk, push-to-mute, or tap to toggle and hold to talk
+- Any key combination, including a single modifier like **Right Shift**, left/right-specific modifiers and mouse buttons
 
-With *Check for updates* on, the Windows setup and AppImage installs download new versions in the background and install them the next time
-MicMute starts (or right away from Settings ▸ About). Package-manager installs are updated by the package manager;
-MicMute only tells you a new version is out.
+**Always know if you're live**
+- A sound on mute and unmute, played on the output device you choose
+- An on-screen pop-up, or your desktop's own
+- An always-on-top overlay that lights up when you speak
 
-### Coming from MicMute 1.x
-Start MicMute 2 and it finds your old `config.json` (next to the exe, in Scoop's persist folder, or wherever your
-1.x start-on-boot task pointed) and converts it once. The original is kept as `config.v1.backup.json`, and a
-summary of anything that changed is shown in the settings window. You can also import a 1.x config on macOS or
-Linux: put it at the new config location before the first start.
+**Profiles**
+- Different microphones, hotkeys and feedback for different situations
+- Switch profiles automatically when an app or game is in front
+- Turn hotkeys off in the apps you pick
 
-Config locations: `%APPDATA%\MicMute` (or next to `MicMute.exe` in portable/Scoop installs) ·
-`~/Library/Application Support/MicMute` · `~/.config/micmute`.
+**Stay in control**
+- Mute one microphone, several or all of them (plus Voicemeeter strips and buses on Windows)
+- Mute automatically when you step away from the keyboard
+- Keep the microphone volume fixed, and stop other apps from changing the mute state
 
-## Linux: choosing how hotkeys work
-Wayland doesn't let apps watch the keyboard globally, so MicMute offers a choice in **Settings ▸ General ▸ Hotkey method**:
+**Automate it**
+- Run programs and scripts when you mute or unmute
+- Change your RGB lighting with OpenRGB or ASUS Aura Sync
+- Control everything from the [command line](docs/cli.md) (and D-Bus on Linux): desktop shortcuts, Stream Deck, scripts, status bars
 
-| Method | What you get |
-|---|---|
-| **Direct input** | Every hotkey works, including single modifiers (Right Shift), left/right modifiers and mouse buttons. Needs one-time access to input devices (Settings ▸ Permissions ▸ *Grant access* installs a `uaccess` udev rule). |
-| **Desktop shortcuts** | No extra permissions. Your desktop (KDE, GNOME 48+, Hyprland…) confirms the keys. No single-modifier hotkeys. |
-| **X11** | X11 sessions only, no permissions; keys can't be blocked. |
-| **Commands only** | Bind `micmute` commands in your desktop's keyboard settings (below). |
+Available in English, العربية, Deutsch, Español, Français, Italiano, 日本語, 한국어, Português (Brasil),
+Русский, Türkçe and 简体中文.
 
-On GNOME, the optional [MicMute GNOME Shell extension](gnome-extension/) adds GNOME's own OSD, an overlay above
-fullscreen apps, and linked-app detection.
+## Download
 
-## Command line
-```bash
-micmute toggle | mute | unmute [--mic <selector>]... [--quiet]
-micmute ptt press | release [--mic <selector>] [--mode ptt|ptm] [--no-delay] [--timeout <ms>]
-micmute profile <name> | next | previous | default | list [--json]
-micmute status [--json] [--watch]        # exit code: 0 unmuted, 1 muted, 2 unavailable, 3 not running
-micmute devices [--json]
-micmute overlay show|hide|toggle|lock|unlock
-micmute osd "Hello" [--state muted|unmuted|info]
-micmute hotkeys pause|resume|toggle
-micmute settings [--page general|permissions|about] | config path|open | logs [--follow] | reload | quit
-```
-Selectors: `default`, `all`, `1`, `2`, … (the profile's microphones), an exact device name or ID,
-`vm:strip:0` / `vm:bus:1` (Voicemeeter), `name~<text>`. MicMute 1.x options (`/profile=`, `/debug`, `/logFile=`) still work.
-On Windows the `micmute` command is `micmute-cli.exe`.
+**[Get the latest release](https://github.com/SaifAqqad/MicMute/releases)**, then pick the file for your system:
 
-On Linux the same commands are on D-Bus (`io.github.SaifAqqad.MicMute`), with a `State` property and a `StateChanged` signal:
-```bash
-busctl --user call io.github.SaifAqqad.MicMute /io/github/SaifAqqad/MicMute io.github.SaifAqqad.MicMute Execute as 1 toggle
-```
+| System | File | Updates |
+|---|---|---|
+| **Windows** | `SaifAqqad.MicMute-win-Setup.exe` (installer) | Automatic |
+| | `micmute-<version>-win-x64.zip` (portable) | Tells you when there's a new version |
+| **macOS 13+** | `micmute-<version>-osx-universal.zip` (Intel and Apple silicon) | Tells you when there's a new version |
+| **Linux** (x64) | `SaifAqqad.MicMute.AppImage` | Automatic |
+| | `.deb`, `.rpm` or `.tar.gz` | Tells you when there's a new version |
 
-### Bind MicMute in your desktop's keyboard settings
-* **GNOME:** Settings ▸ Keyboard ▸ Keyboard Shortcuts ▸ Custom Shortcuts → command `micmute toggle`
-* **KDE Plasma:** System Settings ▸ Shortcuts ▸ Add New ▸ Command or Script → `micmute toggle`
-* **Cinnamon:** Keyboard ▸ Shortcuts ▸ Custom Shortcuts → `micmute toggle`
-* **Hyprland** (true hold-to-talk):
-  ```
-  bind  = , F13, exec, micmute ptt press
-  bindr = , F13, exec, micmute ptt release
-  ```
-* **Sway/i3:** `bindsym F13 exec micmute ptt press` and `bindsym --release F13 exec micmute ptt release`
-* **Waybar:** a `custom/mic` module with `"exec": "micmute status --watch"`.
+**macOS:** MicMute isn't notarized yet. The first time, open it from
+**System Settings ▸ Privacy & Security ▸ Open Anyway**.
 
-## Building
-Requires the .NET 10 SDK.
-```bash
-dotnet build MicMute.slnx
-dotnet test --solution MicMute.slnx
-dotnet run --project src/MicMute.App
-dotnet run --project tools/MicMute.Preview -- preview/   # render the UI to PNGs
-```
+Scoop, winget, Homebrew and AUR packages will follow with the first stable release.
+
+## Getting started
+
+1. Start MicMute. It lives in the system tray (the menu bar on macOS).
+2. Open **Settings…** from the tray icon, pick your microphone, press **Record** and press the keys you want.
+3. That's it. Press your hotkey and MicMute tells you with a sound, a pop-up and the overlay.
+
+Set up more in each profile's tabs: **Sound & display** for feedback, **Behavior** for away-from-keyboard
+muting, **Apps** for switching profiles automatically, and **Actions** for scripts and lighting.
+
+**macOS:** allow MicMute in **System Settings ▸ Privacy & Security ▸ Input Monitoring** so hotkeys work.<br />
+**Linux:** on Wayland, choose how MicMute reads hotkeys, and on GNOME add the optional extension.
+See [Linux setup](docs/linux.md).
+
+## Documentation
+
+- [Command line and D-Bus](docs/cli.md): every command, microphone selectors and exit codes
+- [Linux setup](docs/linux.md): hotkey methods, the GNOME extension, desktop keybindings, status bars
+- [Coming from MicMute 1.x](docs/migrating-from-1.x.md): what carries over and where settings are kept
+
+## Help and feedback
+
+Found a bug or have an idea? [Open an issue](https://github.com/SaifAqqad/MicMute/issues). Logs help a lot:
+**Settings ▸ App settings ▸ View logs**.
+
+Want to fix a translation, add a language or work on the code? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
-[Unlicense](LICENSE) — public domain. Icons: [Material Design Icons](https://github.com/Templarian/MaterialDesign) (Apache 2.0).
+
+[Unlicense](LICENSE): public domain. Icons from [Material Design Icons](https://github.com/Templarian/MaterialDesign) (Apache 2.0).
