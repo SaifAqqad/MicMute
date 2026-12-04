@@ -146,8 +146,11 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
 
     public bool HasSystemOsd => host.Services.Osd?.HasSystemOsd ?? false;
 
+    // SetEnabled returns null on success, so "?." + "??" would report every success as unsupported.
     public string? SetAutostart(bool enabled, bool elevated) =>
-        host.Services.Autostart?.SetEnabled(enabled, elevated, "--background") ?? Localizer.Current.Get(StringsKeys.general_autostartUnsupported);
+        host.Services.Autostart is { } autostart
+            ? autostart.SetEnabled(enabled, elevated, "--background")
+            : Localizer.Current.Get(StringsKeys.general_autostartUnsupported);
 
     public void OpenConfigFile() => host.OpenConfigFile();
 
