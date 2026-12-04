@@ -1,7 +1,7 @@
 {
   "uuid": "micmute@saifaqqad.github.io",
   "name": "MicMute",
-  "description": "Companion for the MicMute app: native microphone OSD, an always-on-top mute overlay, a panel indicator, and app-focus reporting for linked profiles on GNOME Wayland.",
+  "description": "Companion for the MicMute app (github.com/SaifAqqad/MicMute), which mutes the microphone with hotkeys or push-to-talk. GNOME on Wayland doesn't let apps draw on top of other windows or see which window is focused, so this extension does those parts for it:\n\n* Mute and unmute feedback in GNOME's own on-screen display\n* An always-on-top microphone overlay, also over fullscreen games\n* A panel indicator when no tray (AppIndicator) is available\n* Reports the focused and open windows (app ID, window class, title, process ID) to the MicMute app for per-app profiles\n\nThe extension does nothing on its own; it needs the MicMute app running. Window information is only sent to the MicMute app on the local session bus, never over the network.",
   "url": "https://github.com/SaifAqqad/MicMute",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "version-name": "2.0.0"

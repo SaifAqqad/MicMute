@@ -31,3 +31,4 @@ desktop.ini
 
 # Local test configs
 /local/
+*.shell-extension.zip

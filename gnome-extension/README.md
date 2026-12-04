@@ -17,7 +17,7 @@ The extension talks to the app over the session bus (`io.github.SaifAqqad.MicMut
 
 ```bash
 cd gnome-extension
-gnome-extensions pack --force micmute@saifaqqad.github.io
+gnome-extensions pack --force --extra-source=icons micmute@saifaqqad.github.io
 gnome-extensions install --force micmute@saifaqqad.github.io.shell-extension.zip
 ```
 
@@ -26,3 +26,19 @@ Log out and back in (Wayland), then enable it:
 ```bash
 gnome-extensions enable micmute@saifaqqad.github.io
 ```
+
+## Publishing to extensions.gnome.org
+
+1. Bump `version-name` in `metadata.json` and add the new GNOME release to `shell-version` once
+   it's stable (never a future one).
+2. Pack as above, then check the zip with [Shexli](https://pypi.org/project/shexli/), the
+   analyzer extensions.gnome.org recommends:
+
+   ```bash
+   pip install -U shexli
+   shexli "$PWD/micmute@saifaqqad.github.io.shell-extension.zip"
+   ```
+
+3. Upload the zip at <https://extensions.gnome.org/upload/>. Updates go through the same form.
+
+The release workflow attaches the same zip to every GitHub release.

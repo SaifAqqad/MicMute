@@ -71,30 +71,41 @@ class Overlay {
         this._actor.add_child(this._icon);
         this._actor.add_child(this._dot);
         Main.layoutManager.addTopChrome(this._actor, {trackFullscreen: false});
-        this._dragging = false;
-        this._actor.connect('button-press-event', (_a, event) => {
-            if (this._locked)
-                return Clutter.EVENT_PROPAGATE;
-            this._dragging = true;
-            const [x, y] = event.get_coords();
-            this._grabOffset = [x - this._actor.x, y - this._actor.y];
-            return Clutter.EVENT_STOP;
-        });
-        this._actor.connect('motion-event', (_a, event) => {
-            if (!this._dragging)
-                return Clutter.EVENT_PROPAGATE;
-            const [x, y] = event.get_coords();
-            this._actor.set_position(x - this._grabOffset[0], y - this._grabOffset[1]);
-            return Clutter.EVENT_STOP;
-        });
-        this._actor.connect('button-release-event', () => {
-            if (!this._dragging)
-                return Clutter.EVENT_PROPAGATE;
-            this._dragging = false;
-            const monitor = Main.layoutManager.primaryMonitor;
-            this._onMoved((this._actor.x - monitor.x) / monitor.width, (this._actor.y - monitor.y) / monitor.height);
-            return Clutter.EVENT_STOP;
-        });
+        this._locked = true;
+        this._grab = null;
+        this._actor.connectObject(
+            'button-press-event', (_a, event) => this._startDrag(event),
+            'motion-event', (_a, event) => this._drag(event),
+            'button-release-event', () => this._endDrag(),
+            this);
+    }
+
+    // The stage grab keeps motion and release events coming while the pointer outruns the overlay.
+    _startDrag(event) {
+        if (this._locked)
+            return Clutter.EVENT_PROPAGATE;
+        const [x, y] = event.get_coords();
+        this._grabOffset = [x - this._actor.x, y - this._actor.y];
+        this._grab = global.stage.grab(this._actor);
+        return Clutter.EVENT_STOP;
+    }
+
+    _drag(event) {
+        if (!this._grab)
+            return Clutter.EVENT_PROPAGATE;
+        const [x, y] = event.get_coords();
+        this._actor.set_position(x - this._grabOffset[0], y - this._grabOffset[1]);
+        return Clutter.EVENT_STOP;
+    }
+
+    _endDrag() {
+        if (!this._grab)
+            return Clutter.EVENT_PROPAGATE;
+        this._grab.dismiss();
+        this._grab = null;
+        const monitor = Main.layoutManager.primaryMonitor;
+        this._onMoved((this._actor.x - monitor.x) / monitor.width, (this._actor.y - monitor.y) / monitor.height);
+        return Clutter.EVENT_STOP;
     }
 
     update(state, active, size, light, x, y, locked, muteIcon, unmuteIcon) {
@@ -134,14 +145,23 @@ class Overlay {
         this._dot.ease({opacity: showDot ? 255 : 0, duration: showDot ? 80 : 250, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
         this._actor.reactive = !locked;
         const monitor = Main.layoutManager.primaryMonitor;
-        if (!this._dragging)
+        if (!this._grab)
             this._actor.set_position(Math.round(monitor.x + x * monitor.width), Math.round(monitor.y + y * monitor.height));
         this._actor.visible = true;
     }
 
     destroy() {
+        this._grab?.dismiss();
+        this._grab = null;
+        this._actor.disconnectObject(this);
         Main.layoutManager.removeChrome(this._actor);
+        this._dot.destroy();
+        this._dot = null;
+        this._icon.destroy();
+        this._icon = null;
         this._actor.destroy();
+        this._actor = null;
+        this._onMoved = null;
     }
 }
 
@@ -164,7 +184,10 @@ class Indicator {
     }
 
     destroy() {
+        this._icon.destroy();
+        this._icon = null;
         this._button.destroy();
+        this._button = null;
     }
 }
 
@@ -176,12 +199,13 @@ export default class MicMuteExtension extends Extension {
         this._dbus.export(Gio.DBus.session, SHELL_PATH);
         this._nameId = Gio.bus_own_name_on_connection(Gio.DBus.session, SHELL_NAME, Gio.BusNameOwnerFlags.REPLACE, null, null);
 
-        this._windowSignals = [];
-        this._displaySignals = [
-            global.display.connect('notify::focus-window', () => this._queueReport()),
-            global.display.connect('window-created', (_d, window) => this._watchWindow(window)),
-        ];
-        this._wmSignals = ['minimize', 'unminimize', 'map', 'destroy'].map(s => global.window_manager.connect(s, () => this._queueReport()));
+        this._windows = new Set();
+        global.display.connectObject(
+            'notify::focus-window', () => this._queueReport(),
+            'window-created', (_d, window) => this._watchWindow(window),
+            this);
+        for (const signal of ['minimize', 'unminimize', 'map', 'destroy'])
+            global.window_manager.connectObject(signal, () => this._queueReport(), this);
         for (const actor of global.get_window_actors())
             this._watchWindow(actor.meta_window);
 
@@ -200,18 +224,12 @@ export default class MicMuteExtension extends Extension {
         if (this._reportId)
             GLib.source_remove(this._reportId);
         this._reportId = 0;
-        for (const id of this._displaySignals)
-            global.display.disconnect(id);
-        for (const id of this._wmSignals)
-            global.window_manager.disconnect(id);
-        for (const [window, id] of this._windowSignals) {
-            try {
-                window.disconnect(id);
-            } catch (_e) {
-                // window already gone
-            }
-        }
-        this._windowSignals = [];
+        global.display.disconnectObject(this);
+        global.window_manager.disconnectObject(this);
+        for (const window of this._windows)
+            window.disconnectObject(this);
+        this._windows.clear();
+        this._windows = null;
         Gio.bus_unwatch_name(this._appWatch);
         Gio.bus_unwatch_name(this._trayWatch);
         Gio.DBus.session.signal_unsubscribe(this._stateSignal);
@@ -249,10 +267,17 @@ export default class MicMuteExtension extends Extension {
     }
 
     _watchWindow(window) {
-        if (!window)
+        if (!window || this._windows.has(window))
             return;
-        for (const signal of ['notify::fullscreen', 'notify::minimized'])
-            this._windowSignals.push([window, window.connect(signal, () => this._queueReport())]);
+        this._windows.add(window);
+        window.connectObject(
+            'notify::fullscreen', () => this._queueReport(),
+            'notify::minimized', () => this._queueReport(),
+            'unmanaged', () => {
+                window.disconnectObject(this);
+                this._windows.delete(window);
+            },
+            this);
         this._queueReport();
     }
 
