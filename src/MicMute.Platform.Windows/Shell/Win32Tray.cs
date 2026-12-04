@@ -32,6 +32,8 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
     private uint _taskbarCreated;
     private bool _added;
     private nint _icon;
+    private bool _menuOpen;
+    private long _lastKeySelect;
 
     /// <param name="isTaskbarDark">Taskbar theme (white icons on a dark taskbar, as in v1).</param>
     public Win32Tray(Func<bool> isTaskbarDark)
@@ -121,9 +123,29 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
             switch (msg)
             {
                 case CallbackMessage:
+                    // NOTIFYICON_VERSION_4 sends both the raw mouse message and the semantic one for a
+                    // single click (WM_LBUTTONUP + NIN_SELECT, WM_RBUTTONUP + WM_CONTEXTMENU). React to
+                    // the semantic one only, or a click toggles twice and the menu opens inside itself.
                     var evt = (uint)(lParam & 0xFFFF);
-                    if (evt is NIN_SELECT or NIN_KEYSELECT or WM_LBUTTONUP)
+                    if (_menuOpen)
                     {
+                        return 0;
+                    }
+
+                    if (evt is NIN_SELECT or NIN_KEYSELECT)
+                    {
+                        // Enter sends NIN_KEYSELECT twice.
+                        var now = Environment.TickCount64;
+                        if (evt == NIN_KEYSELECT && now - _lastKeySelect < 300)
+                        {
+                            return 0;
+                        }
+
+                        if (evt == NIN_KEYSELECT)
+                        {
+                            _lastKeySelect = now;
+                        }
+
                         bool toggles;
                         lock (_lock)
                         {
@@ -139,7 +161,7 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
                             ShowMenu();
                         }
                     }
-                    else if (evt is WM_CONTEXTMENU or WM_RBUTTONUP)
+                    else if (evt == WM_CONTEXTMENU)
                     {
                         ShowMenu();
                     }
@@ -292,7 +314,17 @@ public sealed unsafe class Win32Tray : ITrayService, INotificationService
         var menu = Build(items);
         GetCursorPos(out var point);
         SetForegroundWindow(_hwnd); // required for the menu to close when clicking elsewhere (v1 #108)
-        var command = TrackPopupMenuEx(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_NONOTIFY, point.X, point.Y, _hwnd, 0);
+        int command;
+        _menuOpen = true; // the menu's modal loop still dispatches tray callbacks to this window
+        try
+        {
+            command = TrackPopupMenuEx(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_NONOTIFY, point.X, point.Y, _hwnd, 0);
+        }
+        finally
+        {
+            _menuOpen = false;
+        }
+
         PostMessageW(_hwnd, WM_NULL, 0, 0);
         DestroyMenu(menu);
 
