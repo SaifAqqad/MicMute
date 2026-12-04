@@ -312,6 +312,21 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void SavingSettingsKeepsAHiddenOverlayHidden()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.Overlay.Enabled = true;
+        var config = new AppConfig { Profiles = [profile] };
+        var service = Start(config);
+        _tray.Invoke("overlay:hide");
+
+        service.ApplyConfig(ConfigStore.Deserialize(ConfigStore.Serialize(config)));
+
+        Assert.True(_tray.Find("overlay:hide")!.Checked);
+        Assert.Equal("toggle-visible", _overlay.Calls[^1]);
+    }
+
+    [Fact]
     public void TrayOffersAnAvailableUpdate()
     {
         var service = Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"))] });

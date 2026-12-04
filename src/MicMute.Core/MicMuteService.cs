@@ -155,6 +155,8 @@ public sealed partial class MicMuteService : IDisposable
     /// </summary>
     private void ApplyProfile(ProfileConfig profile, bool showOsd, bool keepState, string? previousActions)
     {
+        var overlayWasHidden = keepState && _overlayActive && _overlayHidden;
+
         // A microphone that's no longer in the profile is unmuted like on a profile switch (v1).
         TearDownProfile(controller => !keepState || !profile.Microphones.Any(m => Equals(m.Device, controller.Config.Device)));
         ActiveProfile = profile;
@@ -181,6 +183,10 @@ public sealed partial class MicMuteService : IDisposable
         }
 
         SetupOverlay(profile);
+        if (overlayWasHidden)
+        {
+            SetOverlayHidden(true); // hidden from the tray or a hotkey: a settings save doesn't show it again
+        }
 
         if (profile.AfkTimeoutMs > 0 && _controllers.Any(c => !c.IsPushMode))
         {
