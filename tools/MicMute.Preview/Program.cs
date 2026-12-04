@@ -1,6 +1,8 @@
 ﻿// Renders MicMute's windows headlessly to PNG files for design review:
 //   dotnet run --project tools/MicMute.Preview -- <output-dir> [--lang <code>]
 // --lang renders in another interface language (e.g. "ar" to check the right-to-left layout).
+// --readme renders only the README screenshots (docs/images/settings-*.png): the Hotkeys page at 2x,
+// as a rounded window with a soft shadow on a transparent background.
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -20,7 +22,8 @@ using MicMute.Core.Platform;
 using MicMute.Preview;
 
 var language = args.SkipWhile(a => a != "--lang").Skip(1).FirstOrDefault();
-var output = args.Where((a, i) => a != "--lang" && (i == 0 || args[i - 1] != "--lang")).FirstOrDefault() ?? "preview";
+var readme = args.Contains("--readme");
+var output = args.Where((a, i) => a is not ("--lang" or "--readme") && (i == 0 || args[i - 1] != "--lang")).FirstOrDefault() ?? "preview";
 Directory.CreateDirectory(output);
 InterfaceLanguage.Set(language);
 
@@ -42,7 +45,7 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
         ("apps", SettingsPage.Profile, 3), ("actions", SettingsPage.Profile, 4), ("actions-full", SettingsPage.Profile, 4), ("sounds-dialog", SettingsPage.Profile, 1), ("sound-full", SettingsPage.Profile, 1), ("icons-dialog", SettingsPage.Profile, 1),
         ("general", SettingsPage.General, 0), ("permissions", SettingsPage.Permissions, 0), ("about", SettingsPage.About, 0),
     };
-    foreach (var (name, page, tab) in pages)
+    foreach (var (name, page, tab) in readme ? pages[..1] : pages)
     {
         var vm = new SettingsViewModel(new PreviewHost(), config) { Page = page };
         if (name == "sounds-dialog")
@@ -67,7 +70,9 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
 
         // "-full" pages are tall enough to show the whole tab.
         SettingsWindow.DrawsOwnTitleBar = false;
-        var window = new SettingsWindow { DataContext = vm, Width = 1080, Height = name.EndsWith("-full", StringComparison.Ordinal) ? 1400 : 760 };
+        // The README shot is tall enough to show the whole Hotkeys tab without a scroll bar.
+        var height = readme ? 880 : name.EndsWith("-full", StringComparison.Ordinal) ? 1400 : 760;
+        var window = new SettingsWindow { DataContext = vm, Width = 1080, Height = height };
         window.Show();
         Dispatcher.UIThread.RunJobs();
         if (window.GetVisualDescendants().OfType<TabControl>().FirstOrDefault() is { } tabs)
@@ -84,12 +89,72 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
             Dispatcher.UIThread.RunJobs();
         }
 
-        var frame = window.CaptureRenderedFrame();
-        var file = Path.Combine(output, $"{theme}-{name}.png".ToLowerInvariant());
-        frame?.Save(file, PngBitmapEncoderOptions.Default);
+        var file = Path.Combine(output, readme ? $"settings-{theme}.png".ToLowerInvariant() : $"{theme}-{name}.png".ToLowerInvariant());
+        if (readme)
+        {
+            RenderReadmeImage(window, theme == ThemeVariant.Dark, file);
+        }
+        else
+        {
+            window.CaptureRenderedFrame()?.Save(file, PngBitmapEncoderOptions.Default);
+        }
+
         Console.WriteLine(file);
         window.Close();
     }
+}
+
+// The window at twice the size (sharp on high-DPI screens), with rounded corners, a faint outline
+// and a soft shadow, on a transparent background so it suits GitHub's light and dark themes.
+static void RenderReadmeImage(Window window, bool dark, string file)
+{
+    const double Scale = 2, Pad = 48, Radius = 12;
+    var size = window.ClientSize;
+    var content = new RenderTargetBitmap(new PixelSize((int)(size.Width * Scale), (int)(size.Height * Scale)), new Vector(96 * Scale, 96 * Scale));
+    content.Render(window);
+
+    // Composed at 96 DPI under a 2x transform: drawing a 2x render target, or a box shadow, inside
+    // another 2x render target mixes up pixels and layout units.
+    using var stream = new MemoryStream();
+    content.Save(stream, PngBitmapEncoderOptions.Default);
+    stream.Position = 0;
+    var shot = new Bitmap(stream);
+
+    var frame = new Panel
+    {
+        Width = size.Width,
+        Height = size.Height,
+        Children =
+        {
+            new Border
+            {
+                CornerRadius = new CornerRadius(Radius),
+                Background = Brushes.Black,
+                BoxShadow = BoxShadows.Parse(dark ? "0 16 40 0 #8C000000, 0 2 8 0 #59000000" : "0 16 40 0 #33000000, 0 2 8 0 #1F000000"),
+            },
+            new Border
+            {
+                CornerRadius = new CornerRadius(Radius),
+                ClipToBounds = true,
+                Child = new Image { Source = shot, Width = size.Width, Height = size.Height },
+            },
+            new Border
+            {
+                CornerRadius = new CornerRadius(Radius),
+                BorderThickness = new Thickness(1),
+                BorderBrush = new SolidColorBrush(dark ? Color.Parse("#1FFFFFFF") : Color.Parse("#1F000000")),
+            },
+        },
+    };
+    // Room for the shadow, which falls mostly downwards.
+    var padded = new Border { Padding = new Thickness(Pad, Pad * 0.75, Pad, Pad * 1.25), Child = frame };
+    var root = new LayoutTransformControl { LayoutTransform = new ScaleTransform(Scale, Scale), Child = padded };
+    var total = new Size((size.Width + (Pad * 2)) * Scale, (size.Height + (Pad * 2)) * Scale);
+    root.Measure(total);
+    root.Arrange(new Rect(total));
+    using var image = new RenderTargetBitmap(new PixelSize((int)total.Width, (int)total.Height));
+    image.Render(root);
+    image.Save(file, PngBitmapEncoderOptions.Default);
 }
 
 static AppConfig SampleConfig()

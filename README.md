@@ -18,7 +18,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.png" />
-    <img src="docs/images/settings-light.png" width="760" alt="MicMute's settings window, showing a push-to-talk hotkey set to Right Shift" />
+    <img src="docs/images/settings-light.png" width="828" alt="MicMute's settings window, showing a push-to-talk hotkey set to Right Shift" />
   </picture>
 </p>
 

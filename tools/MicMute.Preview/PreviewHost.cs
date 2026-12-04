@@ -12,7 +12,7 @@ namespace MicMute.Preview;
 /// <summary>Sample data for rendering the settings window without a running app.</summary>
 internal sealed class PreviewHost : ISettingsHost
 {
-    public string Version => "2.0.0-alpha.1";
+    public string Version => "2.0.0";
     public string ConfigPath => "/home/you/.config/micmute/config.json";
     public string PlatformName => "Linux · GNOME";
     public KeyDisplayStyle KeyStyle => KeyDisplayStyle.Default;
