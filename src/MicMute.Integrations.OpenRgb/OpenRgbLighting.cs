@@ -74,8 +74,12 @@ public sealed class OpenRgbLighting : ILightingService
     {
         try
         {
+            // Cancel rather than abandon the connect: a timed-out connect that's left running faults
+            // with "I/O aborted" once the socket is disposed, and nothing would observe it.
+            using var timeout = new CancellationTokenSource(TimeSpan.FromMilliseconds(300));
             using var client = new TcpClient();
-            return client.ConnectAsync(_host, _port).Wait(300) && client.Connected;
+            client.ConnectAsync(_host, _port, timeout.Token).AsTask().GetAwaiter().GetResult();
+            return client.Connected;
         }
         catch
         {
@@ -142,7 +146,11 @@ public sealed class OpenRgbLighting : ILightingService
         }
 
         _client = new TcpClient { NoDelay = true };
-        await _client.ConnectAsync(_host, _port).WaitAsync(TimeSpan.FromSeconds(2)).ConfigureAwait(false);
+        using (var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
+        {
+            await _client.ConnectAsync(_host, _port, timeout.Token).ConfigureAwait(false);
+        }
+
         _stream = _client.GetStream();
         await SendAsync(0, SetClientName, Encoding.ASCII.GetBytes("MicMute\0")).ConfigureAwait(false);
 
@@ -204,11 +212,19 @@ public sealed class OpenRgbLighting : ILightingService
         while (true)
         {
             var header = new byte[16];
-            await _stream!.ReadExactlyAsync(header).AsTask().WaitAsync(TimeSpan.FromSeconds(3)).ConfigureAwait(false);
+            using (var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(3)))
+            {
+                await _stream!.ReadExactlyAsync(header, timeout.Token).ConfigureAwait(false);
+            }
+
             var packet = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(8));
             var size = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(12));
             var payload = new byte[size];
-            await _stream.ReadExactlyAsync(payload).AsTask().WaitAsync(TimeSpan.FromSeconds(3)).ConfigureAwait(false);
+            using (var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(3)))
+            {
+                await _stream.ReadExactlyAsync(payload, timeout.Token).ConfigureAwait(false);
+            }
+
             if (packet == expectedPacket)
             {
                 return payload;
