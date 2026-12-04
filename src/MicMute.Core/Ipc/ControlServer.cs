@@ -137,7 +137,16 @@ public sealed class ControlServer : IDisposable
                 catch
                 {
                 }
-                await connection.CancelAsync().ConfigureAwait(false);
+
+                // This can run after ServeAsync returned and disposed the token source (an
+                // unobserved exception otherwise); then there's nothing left to cancel.
+                try
+                {
+                    await connection.CancelAsync().ConfigureAwait(false);
+                }
+                catch (ObjectDisposedException)
+                {
+                }
             });
 
             await foreach (var response in _handler(request, connection.Token).WithCancellation(connection.Token).ConfigureAwait(false))
