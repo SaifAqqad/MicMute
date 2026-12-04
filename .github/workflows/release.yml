@@ -79,7 +79,8 @@ jobs:
           ~/go/bin/nfpm pkg --packager deb --config packaging/linux/nfpm.yaml --target .
           ~/go/bin/nfpm pkg --packager rpm --config packaging/linux/nfpm.yaml --target .
       - name: GNOME extension zip
-        run: cd gnome-extension && zip -r ../micmute@saifaqqad.github.io.shell-extension.zip micmute@saifaqqad.github.io
+        # metadata.json must sit at the zip root for extensions.gnome.org and `gnome-extensions install`.
+        run: cd gnome-extension/micmute@saifaqqad.github.io && zip -r ../../micmute@saifaqqad.github.io.shell-extension.zip .
       - name: Velopack AppImage and update feed
         run: |
           v="${GITHUB_REF_NAME#v}"
