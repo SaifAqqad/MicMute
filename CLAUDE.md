@@ -86,10 +86,64 @@ Releases are made by pushing a tag, not with `gh release create`:
    universal macOS `.app`, and the Velopack setup/AppImage/update feeds, then creates the GitHub
    release with every file attached (about 10–15 minutes; `gh run watch`). Tags containing `-`
    publish as pre-releases; `vX.Y.Z` becomes the latest release.
-5. Optionally add notes afterwards: `gh release edit <tag> --notes-file notes.md`.
+5. Once the release exists, add notes in the format below:
+   `gh release edit <tag> --notes-file notes.md` (write `notes.md` to a scratch location, not the repo).
 
 If any OS job fails, no release is created. Fix it and tag a new version rather than moving a
 pushed tag (that needs a force-push).
+
+### Release notes
+
+Written for people using MicMute, not for developers. Build them from
+`git log <previous tag>..<tag> --oneline`, then rewrite each change in the user's terms:
+
+- Say what changed for the user and where to find it (*Settings ▸ Profile ▸ Sound & display*,
+  the tray menu, `micmute ptt …`), not how it was done. No commit hashes, class names or file paths.
+- One bullet per change, past tense for fixes ("Saving a setting no longer unmutes the
+  microphone"). Merge related commits and leave out internal-only ones (tests, refactors, CI,
+  version bumps).
+- Prefix platform-specific bullets: **Windows**, **macOS**, **Linux**, **GNOME**, **KDE**.
+- Leave out empty sections. Keep *Heads-up* for things a user has to act on or might trip over:
+  config or CLI behavior that changed, a GNOME extension update (log out and back in on Wayland),
+  new permissions.
+- Download links point at the tag: `https://github.com/SaifAqqad/MicMute/releases/download/<tag>/<file>`.
+  deb/rpm file names use the version with `-` replaced by `.` (`2.0.0-alpha.6` → `2.0.0.alpha.6`).
+  Leave out the Velopack `.nupkg`, `RELEASES*` and `releases.*.json` files: they're the update feed.
+
+```markdown
+> [!NOTE]
+> Pre-release: expect rough edges. Installs from the setup or AppImage update to new pre-releases on their own.
+
+<One or two sentences on what this release is about.>
+
+## Download
+
+| | |
+|---|---|
+| **Windows** | [Installer](…/SaifAqqad.MicMute-win-Setup.exe) (updates itself) · [Portable zip](…/micmute-<v>-win-x64.zip) |
+| **macOS 13+** | [Universal app](…/micmute-<v>-osx-universal.zip). Not notarized: open it once via System Settings ▸ Privacy & Security ▸ Open Anyway. |
+| **Linux** | [AppImage](…/SaifAqqad.MicMute.AppImage) (updates itself) · [.deb](…/micmute_<deb v>_amd64.deb) · [.rpm](…/micmute-<rpm v>-1.x86_64.rpm) · [tar.gz](…/micmute-<v>-linux-x64.tar.gz) |
+| **GNOME extension** | [micmute@saifaqqad.github.io](…/micmute@saifaqqad.github.io.shell-extension.zip) (optional; also installable from Settings ▸ Permissions) |
+
+Already installed from the Windows installer or the AppImage? MicMute updates itself; or use Settings ▸ About ▸ Check for updates.
+
+## New
+- …
+
+## Changed
+- …
+
+## Fixed
+- …
+
+## Heads-up
+- …
+
+**Full changelog:** https://github.com/SaifAqqad/MicMute/compare/<previous tag>...<tag>
+```
+
+Drop the pre-release note for stable `vX.Y.Z` releases and mention the package managers there
+(Scoop, winget, Homebrew, AUR) once they're updated.
 
 - Velopack pack ID is `SaifAqqad.MicMute`; the app updates itself from the `releases.<channel>.json`
   assets on GitHub. Pre-release builds also pick up pre-releases; stable builds only stable ones.
