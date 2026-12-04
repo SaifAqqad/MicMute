@@ -22,6 +22,12 @@ public sealed class StatusNotifierTray : ITrayService
     private readonly Lock _lock = new();
     private readonly string _serviceName = $"org.kde.StatusNotifierItem-{Environment.ProcessId}-1";
     private readonly Dictionary<int, TrayMenuItem> _itemsById = [];
+
+    // dbusmenu ids must stay with their item across layout updates: hosts (GNOME's AppIndicator
+    // extension) match items by id and only apply the properties an update carries, so an id that
+    // moved from the "Floating indicator" submenu to a plain item kept its submenu and showed twice.
+    private readonly Dictionary<string, int> _stableIds = [];
+    private int _nextId = 1;
     private TrayState _state = new(null, "MicMute", [], false);
     private List<(int Id, TrayMenuItem Item, List<int> Children)> _layout = [];
     private uint _revision = 1;
@@ -132,29 +138,29 @@ public sealed class StatusNotifierTray : ITrayService
     {
         _itemsById.Clear();
         _layout = [];
-        var nextId = 1;
         var root = new List<int>();
-        foreach (var item in _state.Menu)
-        {
-            Add(item, root);
-        }
-
+        AddAll(_state.Menu, root, string.Empty);
         _layout.Insert(0, (0, new TrayMenuItem { Id = "root", Text = string.Empty }, root));
 
-        int Add(TrayMenuItem item, List<int> parent)
+        void AddAll(IEnumerable<TrayMenuItem> items, List<int> parent, string parentKey)
         {
-            var id = nextId++;
-            var children = new List<int>();
-            _itemsById[id] = item;
-            parent.Add(id);
-            _layout.Add((id, item, children));
-            // Alternates (Shift/Option-click) have no dbusmenu equivalent and are left out.
-            foreach (var child in item.Children ?? [])
+            var separators = 0;
+            foreach (var item in items)
             {
-                Add(child, children);
-            }
+                var key = item.IsSeparator ? $"{parentKey}/-{separators++}" : $"{parentKey}/{item.Id}";
+                if (!_stableIds.TryGetValue(key, out var id))
+                {
+                    id = _nextId++;
+                    _stableIds[key] = id;
+                }
 
-            return id;
+                // Alternates (Shift/Option-click) have no dbusmenu equivalent and are left out.
+                var children = new List<int>();
+                _itemsById[id] = item;
+                parent.Add(id);
+                _layout.Add((id, item, children));
+                AddAll(item.Children ?? [], children, key);
+            }
         }
     }
 
