@@ -105,29 +105,39 @@
                          Description="{l:Localize {x:Static res:StringsKeys.sound_effects_desc}}">
             <ToggleSwitch IsChecked="{Binding SoundEnabled}" />
           </c:SettingCard>
-          <StackPanel IsVisible="{Binding SoundEnabled}">
-            <c:SettingCard Header="{l:Localize {x:Static res:StringsKeys.sound_playThrough}}">
-              <ComboBox ItemsSource="{Binding OutputDevices}" SelectedItem="{Binding OutputDevice}" MinWidth="260" MaxWidth="340" />
-            </c:SettingCard>
-            <c:SettingCard Header="{l:Localize {x:Static res:StringsKeys.sound_volume}}">
-              <StackPanel Orientation="Horizontal" Spacing="12">
-                <Slider Minimum="0" Maximum="100" Value="{Binding SoundVolume}" Width="200" />
-                <TextBlock VerticalAlignment="Center" MinWidth="40">
-                  <TextBlock.Text>
-                    <l:Localize Key="{x:Static res:StringsKeys.units_percent}"><l:Argument Value="{Binding SoundVolume}" /></l:Localize>
-                  </TextBlock.Text>
-                </TextBlock>
-              </StackPanel>
-            </c:SettingCard>
-            <c:SettingCard Header="{l:Localize {x:Static res:StringsKeys.sound_custom}}" Description="{Binding CustomSoundsSummary}">
-              <Button Command="{Binding OpenSoundsCommand}">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <PathIcon Data="{StaticResource Icon.Music}" Width="14" Height="14" />
-                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sound_choose}}" />
+          <!-- Grouped like the on-screen status options below -->
+          <Border Classes="card" Padding="0" IsVisible="{Binding SoundEnabled}">
+            <StackPanel Margin="18,6,18,8">
+              <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sound_playThrough}}" />
+                <ComboBox Grid.Column="1" ItemsSource="{Binding OutputDevices}" SelectedItem="{Binding OutputDevice}"
+                          MinWidth="260" MaxWidth="340" Margin="16,0,0,0" />
+              </Grid>
+              <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sound_volume}}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                  <Slider Minimum="0" Maximum="100" Value="{Binding SoundVolume}" Width="200" />
+                  <TextBlock VerticalAlignment="Center" MinWidth="40">
+                    <TextBlock.Text>
+                      <l:Localize Key="{x:Static res:StringsKeys.units_percent}"><l:Argument Value="{Binding SoundVolume}" /></l:Localize>
+                    </TextBlock.Text>
+                  </TextBlock>
                 </StackPanel>
-              </Button>
-            </c:SettingCard>
-          </StackPanel>
+              </Grid>
+              <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sound_custom}}" />
+                  <TextBlock Classes="caption" Text="{Binding CustomSoundsSummary}" />
+                </StackPanel>
+                <Button Grid.Column="1" Command="{Binding OpenSoundsCommand}">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <PathIcon Data="{StaticResource Icon.Music}" Width="14" Height="14" />
+                    <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sound_choose}}" />
+                  </StackPanel>
+                </Button>
+              </Grid>
+            </StackPanel>
+          </Border>
 
           <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.osd_section}}" />
           <c:SettingCard Icon="{StaticResource Icon.Bell}" Header="{l:Localize {x:Static res:StringsKeys.osd_show}}"
