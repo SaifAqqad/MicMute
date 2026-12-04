@@ -23,7 +23,7 @@
 </p>
 
 > [!NOTE]
-> MicMute 2 is in alpha: expect rough edges. It replaces [MicMute 1.x](https://github.com/SaifAqqad/AHK_MicMute)
+> MicMute 2 is in beta: expect rough edges. It replaces [MicMute 1.x](https://github.com/SaifAqqad/AHK_MicMute)
 > for Windows, and your 1.x settings carry over ([details](docs/migrating-from-1.x.md)).
 
 ## Features
