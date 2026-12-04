@@ -8,6 +8,7 @@
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import Meta from 'gi://Meta';
 import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -55,6 +56,16 @@ const micIcon = muted => iconDir
     ? Gio.FileIcon.new(iconDir.get_child(muted ? 'micmute-mic-off-symbolic.svg' : 'micmute-mic-symbolic.svg'))
     : Gio.ThemedIcon.new(muted ? MUTED_ICON : ONLINE_ICON);
 
+// A fullscreen game is soon handed to the display directly (unredirected, or direct scanout on
+// Wayland), and from then on the shell's own drawing, the overlay included, isn't shown over it.
+// GNOME 46 moved these calls onto the compositor.
+const setUnredirect = enabled => {
+    if (global.compositor?.disable_unredirect)
+        enabled ? global.compositor.enable_unredirect() : global.compositor.disable_unredirect();
+    else
+        enabled ? Meta.enable_unredirect_for_display(global.display) : Meta.disable_unredirect_for_display(global.display);
+};
+
 class Overlay {
     constructor(onMoved) {
         this._onMoved = onMoved;
@@ -73,6 +84,7 @@ class Overlay {
         Main.layoutManager.addTopChrome(this._actor, {trackFullscreen: false});
         this._locked = true;
         this._grab = null;
+        this._inhibiting = false;
         this._actor.connectObject(
             'button-press-event', (_a, event) => this._startDrag(event),
             'motion-event', (_a, event) => this._drag(event),
@@ -112,6 +124,7 @@ class Overlay {
         if (state === 'hidden') {
             this._actor.visible = false;
             this._key = null;
+            this._inhibitUnredirect(false);
             return;
         }
         this._locked = locked;
@@ -155,9 +168,20 @@ class Overlay {
         if (!this._grab)
             this._actor.set_position(Math.round(monitor.x + x * monitor.width), Math.round(monitor.y + y * monitor.height));
         this._actor.visible = true;
+        this._inhibitUnredirect(true);
+    }
+
+    // Keeps fullscreen windows composited while the overlay is up, so it stays on top of them.
+    // The calls are counted by the compositor, so they must stay paired.
+    _inhibitUnredirect(inhibit) {
+        if (inhibit === this._inhibiting)
+            return;
+        this._inhibiting = inhibit;
+        setUnredirect(!inhibit);
     }
 
     destroy() {
+        this._inhibitUnredirect(false);
         this._grab?.dismiss();
         this._grab = null;
         this._actor.disconnectObject(this);
