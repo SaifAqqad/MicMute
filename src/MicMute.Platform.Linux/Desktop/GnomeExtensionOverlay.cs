@@ -1,7 +1,9 @@
 ﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.DBus;
+using RentADeveloper.ResXLocalization;
 using Tmds.DBus.Protocol;
 
 namespace MicMute.Platform.Linux.Desktop;
@@ -25,7 +27,7 @@ public sealed class GnomeExtensionOverlay : IOverlayService
 
     public bool IsSupported => GnomeShellExtension.IsAvailable;
 
-    public string? UnsupportedReason => IsSupported ? null : "On GNOME, the overlay needs the MicMute GNOME Shell extension (Settings ▸ Permissions).";
+    public string? UnsupportedReason => IsSupported ? null : Localizer.Current.Get(StringsKeys.overlay_gnomeNeedsExtension);
 
     public event Action? PositionsChanged;
 

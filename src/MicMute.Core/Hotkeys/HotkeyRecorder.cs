@@ -1,4 +1,7 @@
-﻿namespace MicMute.Core.Hotkeys;
+﻿using MicMute.Core.Localization;
+using RentADeveloper.ResXLocalization;
+
+namespace MicMute.Core.Hotkeys;
 
 /// <summary>
 /// Builds a hotkey from the keys pressed while recording, with MicMute 1.x's rules: up to 5 keys;
@@ -20,7 +23,7 @@ public static class HotkeyRecorder
         var unique = pressedInOrder.Where(IsRecordable).Distinct().Take(5).ToList();
         if (unique.Count == 0)
         {
-            error = "No keys were pressed.";
+            error = Localizer.Current.Get(StringsKeys.hotkey_error_noKeys);
             return null;
         }
 
@@ -41,7 +44,7 @@ public static class HotkeyRecorder
             case 2 when keys.Count > 1:
             case 3 or 4 when keys.Count != 1:
             case > 4:
-                error = modifiers.Count >= 3 ? "Use 3–4 modifiers with exactly one key." : "Use two modifiers with at most one key.";
+                error = Localizer.Current.Get(modifiers.Count >= 3 ? StringsKeys.hotkey_error_manyModifiers : StringsKeys.hotkey_error_twoModifiers);
                 return null;
         }
 

@@ -18,6 +18,7 @@
     <PackageReference Include="Devolutions.AvaloniaTheme.MacOS" />
     <PackageReference Include="Devolutions.AvaloniaTheme.Linux" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="ResXLocalization.Avalonia" />
     <PackageReference Include="Velopack" />
   </ItemGroup>
   <ItemGroup>

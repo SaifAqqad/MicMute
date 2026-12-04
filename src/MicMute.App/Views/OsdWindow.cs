@@ -8,7 +8,9 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using MicMute.App.Services;
 using MicMute.Core.Config;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.Views;
 
@@ -89,6 +91,7 @@ internal sealed class OsdWindow : Window
 
     private void Apply(string text, OsdAccent accent, bool dark)
     {
+        FlowDirection = InterfaceLanguage.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         _text.Text = text;
         _text.Foreground = dark ? Brushes.White : new SolidColorBrush(Color.Parse("#1B1B1F"));
         _card.Background = new SolidColorBrush(dark ? Color.Parse("#F01F1F23") : Color.Parse("#F7FBFBFD"));
@@ -131,7 +134,7 @@ internal sealed class OsdWindow : Window
         _pick?.TrySetResult(null);
         _pick = new TaskCompletionSource<ScreenPosition?>();
         _hideTimer.Stop();
-        Apply("Drag me · Enter to save · Esc to cancel", OsdAccent.Info, dark);
+        Apply(Localizer.Current.Get(StringsKeys.osd_drag), OsdAccent.Info, dark);
         PositionFor(current.Position);
         _card.Opacity = 1;
         ShowActivated = true;

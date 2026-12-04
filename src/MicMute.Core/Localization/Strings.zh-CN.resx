@@ -1,0 +1,1190 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Chinese (Simplified). See Strings.resx for the rules: keep {0}-style placeholders and product names.
+  Named zh-CN, not zh-Hans: with invariant globalization .NET spells that culture "zh-HANS",
+  which no longer matches a zh-Hans satellite.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="common.close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="common.dismiss" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="common.done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="common.open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="common.remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="common.reset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="common.refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="common.browse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="common.import" xml:space="preserve">
+    <value>导入…</value>
+  </data>
+  <data name="common.replace" xml:space="preserve">
+    <value>替换…</value>
+  </data>
+  <data name="common.install" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="common.allow" xml:space="preserve">
+    <value>允许</value>
+  </data>
+  <data name="common.matchSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="common.light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="common.dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="common.off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="common.automatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="units.ms" xml:space="preserve">
+    <value>{0:0} 毫秒</value>
+  </data>
+  <data name="units.px" xml:space="preserve">
+    <value>{0:0} 像素</value>
+  </data>
+  <data name="units.percent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="units.seconds" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="units.minutes" xml:space="preserve">
+    <value>分钟</value>
+  </data>
+  <data name="app.version" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="state.muted" xml:space="preserve">
+    <value>已静音</value>
+  </data>
+  <data name="state.live" xml:space="preserve">
+    <value>已开启</value>
+  </data>
+  <data name="state.online" xml:space="preserve">
+    <value>已开启</value>
+  </data>
+  <data name="state.unavailable" xml:space="preserve">
+    <value>不可用</value>
+  </data>
+  <data name="state.noMicrophone" xml:space="preserve">
+    <value>没有麦克风</value>
+  </data>
+  <data name="state.clickToUnmute" xml:space="preserve">
+    <value>点击取消静音</value>
+  </data>
+  <data name="state.clickToMute" xml:space="preserve">
+    <value>点击静音</value>
+  </data>
+  <data name="state.checkMicrophone" xml:space="preserve">
+    <value>请检查麦克风设置</value>
+  </data>
+  <data name="nav.appSettings" xml:space="preserve">
+    <value>应用设置</value>
+  </data>
+  <data name="nav.permissions" xml:space="preserve">
+    <value>权限</value>
+  </data>
+  <data name="nav.about" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="nav.profiles" xml:space="preserve">
+    <value>配置文件</value>
+  </data>
+  <data name="nav.newProfile" xml:space="preserve">
+    <value>新建配置文件</value>
+  </data>
+  <data name="nav.inUseNow" xml:space="preserve">
+    <value>当前使用中</value>
+  </data>
+  <data name="migration.welcome" xml:space="preserve">
+    <value>欢迎使用 MicMute 2。已导入你在 MicMute 1.x 中的设置。</value>
+  </data>
+  <data name="profile.defaultBadge" xml:space="preserve">
+    <value>默认配置文件</value>
+  </data>
+  <data name="profile.inUse" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="profile.rename" xml:space="preserve">
+    <value>重命名配置文件</value>
+  </data>
+  <data name="profile.makeDefault" xml:space="preserve">
+    <value>设为默认</value>
+  </data>
+  <data name="profile.makeDefault.tip" xml:space="preserve">
+    <value>没有打开任何关联应用时使用此配置文件</value>
+  </data>
+  <data name="profile.duplicate" xml:space="preserve">
+    <value>复制配置文件</value>
+  </data>
+  <data name="profile.delete" xml:space="preserve">
+    <value>删除配置文件</value>
+  </data>
+  <data name="profile.newName" xml:space="preserve">
+    <value>配置文件 {0}</value>
+  </data>
+  <data name="profile.copyName" xml:space="preserve">
+    <value>{0} 副本</value>
+  </data>
+  <data name="profile.copyNameNumbered" xml:space="preserve">
+    <value>{0} 副本 {1}</value>
+  </data>
+  <data name="profile.tab.hotkeys" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
+  <data name="profile.tab.soundDisplay" xml:space="preserve">
+    <value>声音与显示</value>
+  </data>
+  <data name="profile.tab.behavior" xml:space="preserve">
+    <value>行为</value>
+  </data>
+  <data name="profile.tab.apps" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="profile.tab.actions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="mic.default" xml:space="preserve">
+    <value>默认麦克风</value>
+  </data>
+  <data name="mic.all" xml:space="preserve">
+    <value>所有麦克风</value>
+  </data>
+  <data name="mic.allShort" xml:space="preserve">
+    <value>麦克风</value>
+  </data>
+  <data name="mic.defaultDevice" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="mic.notConnected" xml:space="preserve">
+    <value>{0}（未连接）</value>
+  </data>
+  <data name="mic.remove" xml:space="preserve">
+    <value>不再控制此麦克风</value>
+  </data>
+  <data name="mic.device" xml:space="preserve">
+    <value>麦克风</value>
+  </data>
+  <data name="mic.device.desc" xml:space="preserve">
+    <value>“默认麦克风”跟随系统的输入设置。</value>
+  </data>
+  <data name="mic.mode" xml:space="preserve">
+    <value>快捷键模式</value>
+  </data>
+  <data name="mic.mode.toggle" xml:space="preserve">
+    <value>切换</value>
+  </data>
+  <data name="mic.mode.toggle.desc" xml:space="preserve">
+    <value>按一次静音，再按一次取消静音。</value>
+  </data>
+  <data name="mic.mode.pushToTalk" xml:space="preserve">
+    <value>按键说话</value>
+  </data>
+  <data name="mic.mode.pushToTalk.desc" xml:space="preserve">
+    <value>按住快捷键前保持静音。</value>
+  </data>
+  <data name="mic.mode.pushToMute" xml:space="preserve">
+    <value>按键静音</value>
+  </data>
+  <data name="mic.mode.pushToMute.desc" xml:space="preserve">
+    <value>按住快捷键前保持开启。</value>
+  </data>
+  <data name="mic.mode.separate" xml:space="preserve">
+    <value>分别静音和取消静音</value>
+  </data>
+  <data name="mic.mode.separate.desc" xml:space="preserve">
+    <value>一个快捷键静音，另一个取消静音。</value>
+  </data>
+  <data name="mic.tapToToggle" xml:space="preserve">
+    <value>轻按切换</value>
+  </data>
+  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
+    <value>轻按一下在静音和开启之间切换；按住则作为按键说话。</value>
+  </data>
+  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
+    <value>轻按一下在开启和静音之间切换；按住则作为按键静音。</value>
+  </data>
+  <data name="mic.stayLive" xml:space="preserve">
+    <value>松开后保持开启</value>
+  </data>
+  <data name="mic.stayLive.desc" xml:space="preserve">
+    <value>松开按键说话键后让麦克风再开启片刻，避免最后一个字被截断。</value>
+  </data>
+  <data name="mic.add" xml:space="preserve">
+    <value>添加另一个麦克风</value>
+  </data>
+  <data name="hotkey.label.toggle" xml:space="preserve">
+    <value>静音 / 取消静音快捷键</value>
+  </data>
+  <data name="hotkey.label.mute" xml:space="preserve">
+    <value>静音快捷键</value>
+  </data>
+  <data name="hotkey.label.unmute" xml:space="preserve">
+    <value>取消静音快捷键</value>
+  </data>
+  <data name="hotkey.label.pushToTalk" xml:space="preserve">
+    <value>按键说话快捷键</value>
+  </data>
+  <data name="hotkey.label.pushToMute" xml:space="preserve">
+    <value>按键静音快捷键</value>
+  </data>
+  <data name="hotkey.help" xml:space="preserve">
+    <value>点击“录制”，然后按下想要的按键。Enter 保存，Esc 取消。</value>
+  </data>
+  <data name="hotkey.record" xml:space="preserve">
+    <value>录制</value>
+  </data>
+  <data name="hotkey.stop" xml:space="preserve">
+    <value>停止 · {0}</value>
+  </data>
+  <data name="hotkey.clear" xml:space="preserve">
+    <value>移除快捷键</value>
+  </data>
+  <data name="hotkey.pressKeys" xml:space="preserve">
+    <value>请按下按键…</value>
+  </data>
+  <data name="hotkey.notSet" xml:space="preserve">
+    <value>未设置</value>
+  </data>
+  <data name="hotkey.passthrough" xml:space="preserve">
+    <value>让其他应用也收到按键</value>
+  </data>
+  <data name="hotkey.passthrough.tip" xml:space="preserve">
+    <value>关闭时，MicMute 会拦截按键，其他应用不会响应。</value>
+  </data>
+  <data name="hotkey.wildcard" xml:space="preserve">
+    <value>按住其他修饰键时也生效</value>
+  </data>
+  <data name="hotkey.wildcard.tip" xml:space="preserve">
+    <value>按住其他修饰键（Ctrl、Alt、Shift…）时也能使用。</value>
+  </data>
+  <data name="hotkey.neutral" xml:space="preserve">
+    <value>左右修饰键视为相同</value>
+  </data>
+  <data name="hotkey.neutral.tip" xml:space="preserve">
+    <value>左 Ctrl 和右 Ctrl 视为同一个键。请在录制前设置。</value>
+  </data>
+  <data name="hotkey.legacy" xml:space="preserve">
+    <value>无法导入 MicMute 1.x 的此快捷键：{0}。请重新录制。</value>
+  </data>
+  <data name="hotkey.error.noKeys" xml:space="preserve">
+    <value>没有按下任何按键。</value>
+  </data>
+  <data name="hotkey.error.twoModifiers" xml:space="preserve">
+    <value>请使用两个修饰键和最多一个按键。</value>
+  </data>
+  <data name="hotkey.error.manyModifiers" xml:space="preserve">
+    <value>请使用 3–4 个修饰键和恰好一个按键。</value>
+  </data>
+  <data name="hotkey.unsupported.modifierOnly" xml:space="preserve">
+    <value>此方式不支持只有一个修饰键的快捷键。</value>
+  </data>
+  <data name="hotkey.unsupported.mouse" xml:space="preserve">
+    <value>此方式不支持鼠标按键快捷键。</value>
+  </data>
+  <data name="hotkey.unsupported.blocking" xml:space="preserve">
+    <value>此方式需要额外权限才能拦截按键；按键仍会传给其他应用。</value>
+  </data>
+  <data name="sound.section" xml:space="preserve">
+    <value>声音</value>
+  </data>
+  <data name="sound.effects" xml:space="preserve">
+    <value>提示音</value>
+  </data>
+  <data name="sound.effects.desc" xml:space="preserve">
+    <value>麦克风静音或开启时播放一段短提示音。</value>
+  </data>
+  <data name="sound.playThrough" xml:space="preserve">
+    <value>播放设备</value>
+  </data>
+  <data name="sound.systemDefault" xml:space="preserve">
+    <value>系统默认</value>
+  </data>
+  <data name="sound.volume" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="sound.custom" xml:space="preserve">
+    <value>自定义声音</value>
+  </data>
+  <data name="sound.choose" xml:space="preserve">
+    <value>选择声音…</value>
+  </data>
+  <data name="sound.summary.builtIn" xml:space="preserve">
+    <value>正在使用内置声音</value>
+  </data>
+  <data name="sound.summary.all" xml:space="preserve">
+    <value>正在使用你自己的声音</value>
+  </data>
+  <data name="sound.summary.some" xml:space="preserve">
+    <value>{1} 个中有 {0} 个使用你自己的声音</value>
+  </data>
+  <data name="osd.section" xml:space="preserve">
+    <value>屏幕状态</value>
+  </data>
+  <data name="osd.show" xml:space="preserve">
+    <value>在屏幕上显示状态</value>
+  </data>
+  <data name="osd.show.desc" xml:space="preserve">
+    <value>状态变化时短暂显示“麦克风已静音”或“麦克风已开启”。</value>
+  </data>
+  <data name="osd.popup" xml:space="preserve">
+    <value>弹出提示</value>
+  </data>
+  <data name="osd.style.system" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="osd.style.system.desc" xml:space="preserve">
+    <value>桌面自带的弹出提示，总是显示在同一位置。</value>
+  </data>
+  <data name="osd.style.micmute.desc" xml:space="preserve">
+    <value>MicMute 的弹出提示，可放在任意位置。</value>
+  </data>
+  <data name="osd.position" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="osd.position.custom" xml:space="preserve">
+    <value>自定义位置（横向 {0:P0}，纵向 {1:P0}）</value>
+  </data>
+  <data name="osd.position.default" xml:space="preserve">
+    <value>屏幕底部居中</value>
+  </data>
+  <data name="osd.move" xml:space="preserve">
+    <value>移动…</value>
+  </data>
+  <data name="osd.hideFullscreen" xml:space="preserve">
+    <value>在全屏应用上方时隐藏</value>
+  </data>
+  <data name="osd.hideFullscreen.desc" xml:space="preserve">
+    <value>某些游戏在有窗口出现在上方时会失去焦点或最小化。</value>
+  </data>
+  <data name="osd.drag" xml:space="preserve">
+    <value>拖动我 · Enter 保存 · Esc 取消</value>
+  </data>
+  <data name="status.microphone.muted" xml:space="preserve">
+    <value>麦克风已静音</value>
+  </data>
+  <data name="status.microphone.online" xml:space="preserve">
+    <value>麦克风已开启</value>
+  </data>
+  <data name="status.microphone.unavailable" xml:space="preserve">
+    <value>麦克风不可用</value>
+  </data>
+  <data name="status.named.muted" xml:space="preserve">
+    <value>{0} 已静音</value>
+  </data>
+  <data name="status.named.online" xml:space="preserve">
+    <value>{0} 已开启</value>
+  </data>
+  <data name="status.named.unavailable" xml:space="preserve">
+    <value>{0} 不可用</value>
+  </data>
+  <data name="status.profile" xml:space="preserve">
+    <value>配置文件：{0}</value>
+  </data>
+  <data name="overlay.section" xml:space="preserve">
+    <value>悬浮指示器</value>
+  </data>
+  <data name="overlay.enable" xml:space="preserve">
+    <value>悬浮麦克风指示器</value>
+  </data>
+  <data name="overlay.enable.desc" xml:space="preserve">
+    <value>一个始终置顶的小图标，一眼就能看出是否已静音。</value>
+  </data>
+  <data name="overlay.showOrHide" xml:space="preserve">
+    <value>显示或隐藏</value>
+  </data>
+  <data name="overlay.unlockToDrag" xml:space="preserve">
+    <value>解锁以拖动</value>
+  </data>
+  <data name="overlay.show" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="overlay.show.always" xml:space="preserve">
+    <value>始终</value>
+  </data>
+  <data name="overlay.show.muted" xml:space="preserve">
+    <value>仅静音时</value>
+  </data>
+  <data name="overlay.show.live" xml:space="preserve">
+    <value>仅开启时</value>
+  </data>
+  <data name="overlay.style" xml:space="preserve">
+    <value>样式</value>
+  </data>
+  <data name="overlay.size" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="overlay.icons" xml:space="preserve">
+    <value>图标</value>
+  </data>
+  <data name="overlay.chooseIcons" xml:space="preserve">
+    <value>选择图标…</value>
+  </data>
+  <data name="overlay.activityDot" xml:space="preserve">
+    <value>语音活动圆点</value>
+  </data>
+  <data name="overlay.activityDot.desc" xml:space="preserve">
+    <value>麦克风拾取到声音时，开启图标上的绿色圆点会亮起。</value>
+  </data>
+  <data name="overlay.threshold" xml:space="preserve">
+    <value>最低音量</value>
+  </data>
+  <data name="overlay.threshold.desc" xml:space="preserve">
+    <value>更小的声音不会点亮圆点。</value>
+  </data>
+  <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
+    <value>在 GNOME 上，悬浮指示器需要 MicMute 的 GNOME Shell 扩展（设置 ▸ 权限）。</value>
+  </data>
+  <data name="icons.summary.builtIn" xml:space="preserve">
+    <value>正在使用 MicMute 的图标</value>
+  </data>
+  <data name="icons.summary.all" xml:space="preserve">
+    <value>正在使用你自己的图标</value>
+  </data>
+  <data name="icons.summary.muted" xml:space="preserve">
+    <value>静音时使用你自己的图标</value>
+  </data>
+  <data name="icons.summary.live" xml:space="preserve">
+    <value>开启时使用你自己的图标</value>
+  </data>
+  <data name="behavior.away" xml:space="preserve">
+    <value>离开时</value>
+  </data>
+  <data name="behavior.idle" xml:space="preserve">
+    <value>空闲时静音</value>
+  </data>
+  <data name="behavior.idle.desc" xml:space="preserve">
+    <value>一段时间未使用键盘或鼠标时将麦克风静音。</value>
+  </data>
+  <data name="behavior.idleTime" xml:space="preserve">
+    <value>空闲时间</value>
+  </data>
+  <data name="behavior.idleTime.desc" xml:space="preserve">
+    <value>多长时间没有键盘或鼠标输入算作离开。</value>
+  </data>
+  <data name="behavior.volumeSection" xml:space="preserve">
+    <value>麦克风音量</value>
+  </data>
+  <data name="behavior.volumeLock" xml:space="preserve">
+    <value>锁定麦克风音量</value>
+  </data>
+  <data name="behavior.volumeLock.desc" xml:space="preserve">
+    <value>防止其他应用（及其自动增益）更改你的麦克风音量。</value>
+  </data>
+  <data name="apps.switchSection" xml:space="preserve">
+    <value>自动切换配置文件</value>
+  </data>
+  <data name="apps.linked" xml:space="preserve">
+    <value>以下应用使用此配置文件</value>
+  </data>
+  <data name="apps.linked.desc" xml:space="preserve">
+    <value>其中任一应用打开时切换到此配置文件，关闭后恢复默认配置文件。</value>
+  </data>
+  <data name="apps.visibleOnly" xml:space="preserve">
+    <value>只计算有可见窗口的应用</value>
+  </data>
+  <data name="apps.visibleOnly.desc" xml:space="preserve">
+    <value>最小化和后台运行的应用不会切换配置文件。</value>
+  </data>
+  <data name="apps.gamesSection" xml:space="preserve">
+    <value>游戏与反作弊</value>
+  </data>
+  <data name="apps.pauseHotkeys" xml:space="preserve">
+    <value>在以下应用中停用快捷键</value>
+  </data>
+  <data name="apps.pauseHotkeys.desc" xml:space="preserve">
+    <value>其中任一应用处于前台时，快捷键不起作用。</value>
+  </data>
+  <data name="apps.autoExit" xml:space="preserve">
+    <value>遇到以下应用时关闭 MicMute</value>
+  </data>
+  <data name="apps.autoExit.desc" xml:space="preserve">
+    <value>适用于反作弊会拦截快捷键工具的游戏：其中任一应用处于前台时 MicMute 会退出。</value>
+  </data>
+  <data name="appList.add" xml:space="preserve">
+    <value>添加应用</value>
+  </data>
+  <data name="appList.search" xml:space="preserve">
+    <value>搜索正在运行的应用，或输入进程名</value>
+  </data>
+  <data name="appList.runningNow" xml:space="preserve">
+    <value>正在运行</value>
+  </data>
+  <data name="appList.hint" xml:space="preserve">
+    <value>没有在运行？输入它的进程名（如 discord 或 steam）然后按 Enter。</value>
+  </data>
+  <data name="appList.addTyped" xml:space="preserve">
+    <value>添加“{0}”</value>
+  </data>
+  <data name="actions.intro" xml:space="preserve">
+    <value>麦克风状态变化时运行某些操作</value>
+  </data>
+  <data name="actions.intro.desc" xml:space="preserve">
+    <value>每当此配置文件的麦克风静音或开启时都会运行操作：启动程序、运行脚本或更改 RGB 灯光。</value>
+  </data>
+  <data name="actions.variables" xml:space="preserve">
+    <value>可用变量</value>
+  </data>
+  <data name="actions.variables.desc" xml:space="preserve">
+    <value>在程序参数和脚本中，这些变量会被替换为当前值：</value>
+  </data>
+  <data name="actions.variables.env" xml:space="preserve">
+    <value>脚本还会以环境变量的形式获得它们：MICMUTE_MIC_NAME、MICMUTE_MIC_STATE、MICMUTE_MIC_ISMUTED 和 MICMUTE_HOTKEY_TRIGGERED。</value>
+  </data>
+  <data name="actions.variable.name" xml:space="preserve">
+    <value>麦克风的简称</value>
+  </data>
+  <data name="actions.variable.fullName" xml:space="preserve">
+    <value>麦克风的完整设备名称</value>
+  </data>
+  <data name="actions.variable.state" xml:space="preserve">
+    <value>“Muted”或“Online”</value>
+  </data>
+  <data name="actions.variable.isMuted" xml:space="preserve">
+    <value>true 或 false</value>
+  </data>
+  <data name="actions.variable.hotkeyTriggered" xml:space="preserve">
+    <value>由快捷键引起的变化时为 true</value>
+  </data>
+  <data name="actions.whenMuted" xml:space="preserve">
+    <value>静音时</value>
+  </data>
+  <data name="actions.whenLive" xml:space="preserve">
+    <value>开启时</value>
+  </data>
+  <data name="actions.program" xml:space="preserve">
+    <value>程序</value>
+  </data>
+  <data name="actions.program.placeholder" xml:space="preserve">
+    <value>程序路径，例如 /usr/bin/notify-send</value>
+  </data>
+  <data name="actions.arguments" xml:space="preserve">
+    <value>参数</value>
+  </data>
+  <data name="actions.arguments.placeholder" xml:space="preserve">
+    <value>可选，例如 "Microphone ${microphone.state}"</value>
+  </data>
+  <data name="actions.runWith" xml:space="preserve">
+    <value>运行方式</value>
+  </data>
+  <data name="actions.runWith.placeholder" xml:space="preserve">
+    <value>sh、bash、zsh、fish 或 cmd</value>
+  </data>
+  <data name="actions.script" xml:space="preserve">
+    <value>脚本</value>
+  </data>
+  <data name="actions.enabled" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="actions.add" xml:space="preserve">
+    <value>添加操作</value>
+  </data>
+  <data name="actions.program.title" xml:space="preserve">
+    <value>运行程序</value>
+  </data>
+  <data name="actions.program.tile" xml:space="preserve">
+    <value>带参数启动应用或命令。</value>
+  </data>
+  <data name="actions.shell.title" xml:space="preserve">
+    <value>Shell 脚本</value>
+  </data>
+  <data name="actions.shell.tile" xml:space="preserve">
+    <value>几行 sh、bash 或 cmd。</value>
+  </data>
+  <data name="actions.powershell.title" xml:space="preserve">
+    <value>PowerShell 脚本</value>
+  </data>
+  <data name="actions.powershell.tile" xml:space="preserve">
+    <value>使用 PowerShell（pwsh）运行。</value>
+  </data>
+  <data name="actions.openRgb.title" xml:space="preserve">
+    <value>OpenRGB 灯光</value>
+  </data>
+  <data name="actions.openRgb.tile" xml:space="preserve">
+    <value>按麦克风状态为 RGB 设备着色。</value>
+  </data>
+  <data name="actions.aura.title" xml:space="preserve">
+    <value>ASUS Aura Sync</value>
+  </data>
+  <data name="actions.aura.tile" xml:space="preserve">
+    <value>按麦克风状态为 ASUS Aura 设备着色。</value>
+  </data>
+  <data name="actions.aura.kind" xml:space="preserve">
+    <value>ASUS Aura Sync 灯光</value>
+  </data>
+  <data name="actions.noProgram" xml:space="preserve">
+    <value>尚未选择程序</value>
+  </data>
+  <data name="actions.lightingSummary" xml:space="preserve">
+    <value>根据麦克风状态更改 RGB 灯光</value>
+  </data>
+  <data name="actions.emptyScript" xml:space="preserve">
+    <value>（空）</value>
+  </data>
+  <data name="actions.chooseProgram" xml:space="preserve">
+    <value>选择程序</value>
+  </data>
+  <data name="actions.programFiles" xml:space="preserve">
+    <value>程序</value>
+  </data>
+  <data name="sounds.title" xml:space="preserve">
+    <value>自定义声音</value>
+  </data>
+  <data name="sounds.desc" xml:space="preserve">
+    <value>用你自己的 WAV、MP3、OGG 或 FLAC 文件替换 MicMute 的任意声音。导入的声音由所有配置文件共用。</value>
+  </data>
+  <data name="sounds.use" xml:space="preserve">
+    <value>在此配置文件中使用自定义声音</value>
+  </data>
+  <data name="sounds.use.desc" xml:space="preserve">
+    <value>关闭时，此配置文件播放内置声音。</value>
+  </data>
+  <data name="sounds.play" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="sounds.useBuiltIn" xml:space="preserve">
+    <value>使用内置声音</value>
+  </data>
+  <data name="sounds.openFolder" xml:space="preserve">
+    <value>打开声音文件夹</value>
+  </data>
+  <data name="sounds.builtIn" xml:space="preserve">
+    <value>内置声音</value>
+  </data>
+  <data name="sounds.pick" xml:space="preserve">
+    <value>为“{0}”选择声音</value>
+  </data>
+  <data name="sounds.fileType" xml:space="preserve">
+    <value>音频文件</value>
+  </data>
+  <data name="sounds.wrongType" xml:space="preserve">
+    <value>请选择 WAV、MP3、OGG 或 FLAC 文件。</value>
+  </data>
+  <data name="sounds.slot.mute" xml:space="preserve">
+    <value>静音</value>
+  </data>
+  <data name="sounds.slot.mute.desc" xml:space="preserve">
+    <value>麦克风静音时</value>
+  </data>
+  <data name="sounds.slot.unmute" xml:space="preserve">
+    <value>取消静音</value>
+  </data>
+  <data name="sounds.slot.unmute.desc" xml:space="preserve">
+    <value>麦克风开启时</value>
+  </data>
+  <data name="sounds.slot.pttOn" xml:space="preserve">
+    <value>按键说话：按下</value>
+  </data>
+  <data name="sounds.slot.pttOn.desc" xml:space="preserve">
+    <value>用按键说话开始讲话时</value>
+  </data>
+  <data name="sounds.slot.pttOff" xml:space="preserve">
+    <value>按键说话：松开</value>
+  </data>
+  <data name="sounds.slot.pttOff.desc" xml:space="preserve">
+    <value>松开按键说话键时</value>
+  </data>
+  <data name="icons.title" xml:space="preserve">
+    <value>自定义图标</value>
+  </data>
+  <data name="icons.desc" xml:space="preserve">
+    <value>用你自己的 PNG、ICO 或 JPEG 图片替换悬浮指示器的图标。约 128 像素的正方形图片效果最好。导入的图标由所有配置文件共用。</value>
+  </data>
+  <data name="icons.use" xml:space="preserve">
+    <value>在此配置文件中使用自定义图标</value>
+  </data>
+  <data name="icons.use.desc" xml:space="preserve">
+    <value>关闭时，此配置文件显示 MicMute 的图标。</value>
+  </data>
+  <data name="icons.useBuiltIn" xml:space="preserve">
+    <value>使用 MicMute 的图标</value>
+  </data>
+  <data name="icons.openFolder" xml:space="preserve">
+    <value>打开图标文件夹</value>
+  </data>
+  <data name="icons.builtIn" xml:space="preserve">
+    <value>内置图标</value>
+  </data>
+  <data name="icons.slot.muted.desc" xml:space="preserve">
+    <value>麦克风静音时显示</value>
+  </data>
+  <data name="icons.slot.live.desc" xml:space="preserve">
+    <value>麦克风开启时显示</value>
+  </data>
+  <data name="icons.pick" xml:space="preserve">
+    <value>选择“{0}”图标</value>
+  </data>
+  <data name="icons.fileType" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="icons.wrongType" xml:space="preserve">
+    <value>请选择 PNG、ICO 或 JPEG 图片。</value>
+  </data>
+  <data name="files.importFailed" xml:space="preserve">
+    <value>无法导入文件：{0}</value>
+  </data>
+  <data name="files.removeFailed" xml:space="preserve">
+    <value>无法移除文件：{0}</value>
+  </data>
+  <data name="general.subtitle" xml:space="preserve">
+    <value>无论使用哪个配置文件，这些设置都对整个 MicMute 生效。</value>
+  </data>
+  <data name="general.startup" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="general.launchAtLogin" xml:space="preserve">
+    <value>登录时启动</value>
+  </data>
+  <data name="general.launchAtLogin.desc" xml:space="preserve">
+    <value>登录时在后台启动 MicMute。</value>
+  </data>
+  <data name="general.runAsAdmin" xml:space="preserve">
+    <value>以管理员身份运行</value>
+  </data>
+  <data name="general.runAsAdmin.desc" xml:space="preserve">
+    <value>让以管理员身份运行的应用处于前台时快捷键也能使用。</value>
+  </data>
+  <data name="general.startMuted" xml:space="preserve">
+    <value>启动时静音</value>
+  </data>
+  <data name="general.startMuted.desc" xml:space="preserve">
+    <value>MicMute 启动时以及每次切换配置文件时将麦克风静音。</value>
+  </data>
+  <data name="general.behavior" xml:space="preserve">
+    <value>行为</value>
+  </data>
+  <data name="general.profileOsd" xml:space="preserve">
+    <value>在屏幕上显示配置文件切换</value>
+  </data>
+  <data name="general.profileOsd.desc" xml:space="preserve">
+    <value>切换配置文件时短暂显示新配置文件的名称。</value>
+  </data>
+  <data name="general.lockState" xml:space="preserve">
+    <value>锁定静音状态</value>
+  </data>
+  <data name="general.lockState.desc" xml:space="preserve">
+    <value>撤销其他应用做出的静音和取消静音更改。这些应用自带的静音按钮将不再起作用。</value>
+  </data>
+  <data name="general.warnAdmin" xml:space="preserve">
+    <value>提醒管理员应用</value>
+  </data>
+  <data name="general.warnAdmin.desc" xml:space="preserve">
+    <value>除非 MicMute 也以管理员身份运行，否则快捷键在以管理员身份运行的应用中无效。</value>
+  </data>
+  <data name="general.hotkeyMethod" xml:space="preserve">
+    <value>快捷键读取方式</value>
+  </data>
+  <data name="general.hotkeyMethod.auto.desc" xml:space="preserve">
+    <value>选择可用的最佳方式：X11 会话使用 X11，否则在允许时使用直接输入，再否则使用桌面快捷键。</value>
+  </data>
+  <data name="general.hotkeyMethod.evdev.desc" xml:space="preserve">
+    <value>所有快捷键都可用，包括单个修饰键和鼠标按键。需要一次性授予输入访问权限。</value>
+  </data>
+  <data name="general.hotkeyMethod.portal.desc" xml:space="preserve">
+    <value>无需额外权限；桌面会请你确认按键。单个修饰键不能作为快捷键。</value>
+  </data>
+  <data name="general.hotkeyMethod.x11.desc" xml:space="preserve">
+    <value>仅限 X11 会话。无需权限，但按键也会传给其他应用。</value>
+  </data>
+  <data name="general.hotkeyMethod.off.desc" xml:space="preserve">
+    <value>MicMute 不监听任何按键。请在桌面的键盘设置中绑定“micmute-cli toggle”。</value>
+  </data>
+  <data name="general.appearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="general.language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="general.language.desc" xml:space="preserve">
+    <value>用于 MicMute 的窗口、菜单和屏幕弹出提示。</value>
+  </data>
+  <data name="general.theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="general.theme.desc" xml:space="preserve">
+    <value>用于此窗口和 MicMute 的屏幕弹出提示。</value>
+  </data>
+  <data name="general.integrations" xml:space="preserve">
+    <value>集成</value>
+  </data>
+  <data name="general.voicemeeter.desc" xml:space="preserve">
+    <value>像麦克风一样控制 Voicemeeter 的通道和总线。</value>
+  </data>
+  <data name="general.voicemeeterInAll" xml:space="preserve">
+    <value>将 Voicemeeter 包含在“所有麦克风”中</value>
+  </data>
+  <data name="general.openRgbAddress" xml:space="preserve">
+    <value>OpenRGB 地址</value>
+  </data>
+  <data name="general.openRgbAddress.desc" xml:space="preserve">
+    <value>OpenRGB 灯光操作连接的地址（未安装 ASUS SDK 时也用于 Aura Sync）。</value>
+  </data>
+  <data name="general.updatesAndFiles" xml:space="preserve">
+    <value>更新与文件</value>
+  </data>
+  <data name="general.autoUpdates" xml:space="preserve">
+    <value>自动检查更新</value>
+  </data>
+  <data name="general.autoUpdates.desc" xml:space="preserve">
+    <value>每次启动 MicMute 时检查新版本。</value>
+  </data>
+  <data name="general.settingsFile" xml:space="preserve">
+    <value>设置文件</value>
+  </data>
+  <data name="general.openFile" xml:space="preserve">
+    <value>打开文件</value>
+  </data>
+  <data name="general.viewLogs" xml:space="preserve">
+    <value>查看日志</value>
+  </data>
+  <data name="general.autostartUnsupported" xml:space="preserve">
+    <value>此系统不支持。</value>
+  </data>
+  <data name="general.autostartNeedsMacOS13" xml:space="preserve">
+    <value>登录项需要 macOS 13 或更高版本。</value>
+  </data>
+  <data name="about.tagline" xml:space="preserve">
+    <value>超级简单的麦克风控制，还有你想要的各种细节调整。</value>
+  </data>
+  <data name="about.updates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="about.checkForUpdates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="about.installAndRestart" xml:space="preserve">
+    <value>安装并重启</value>
+  </data>
+  <data name="about.help" xml:space="preserve">
+    <value>帮助与文档</value>
+  </data>
+  <data name="about.source" xml:space="preserve">
+    <value>源代码与错误报告</value>
+  </data>
+  <data name="about.license" xml:space="preserve">
+    <value>以公共领域发布（Unlicense）。</value>
+  </data>
+  <data name="about.credits" xml:space="preserve">
+    <value>图标：Material Design Icons（Apache 2.0）。基于 Avalonia 构建。感谢所有使用并改进过 MicMute 1.x 的人。</value>
+  </data>
+  <data name="update.checking" xml:space="preserve">
+    <value>正在检查…</value>
+  </data>
+  <data name="update.downloading" xml:space="preserve">
+    <value>正在下载…</value>
+  </data>
+  <data name="update.downloadingPercent" xml:space="preserve">
+    <value>正在下载… {0}%</value>
+  </data>
+  <data name="update.upToDate" xml:space="preserve">
+    <value>你使用的是最新版本（{0}）。</value>
+  </data>
+  <data name="update.available" xml:space="preserve">
+    <value>MicMute {0} 已发布。</value>
+  </data>
+  <data name="update.availableManual" xml:space="preserve">
+    <value>MicMute {0} 已发布。请从 GitHub 下载，或使用包管理器更新。</value>
+  </data>
+  <data name="update.checkFailed" xml:space="preserve">
+    <value>无法检查更新：{0}</value>
+  </data>
+  <data name="update.installFailed" xml:space="preserve">
+    <value>无法安装更新：{0}</value>
+  </data>
+  <data name="update.nothingToDownload" xml:space="preserve">
+    <value>没有可下载的更新。</value>
+  </data>
+  <data name="update.notDownloaded" xml:space="preserve">
+    <value>尚未下载更新。</value>
+  </data>
+  <data name="update.notify.available" xml:space="preserve">
+    <value>MicMute {0} 已发布。打开“设置 ▸ 关于”进行更新。</value>
+  </data>
+  <data name="update.notify.ready" xml:space="preserve">
+    <value>MicMute {0} 已准备就绪，将在下次启动 MicMute 时安装，也可在“设置 ▸ 关于”中安装。</value>
+  </data>
+  <data name="permissions.subtitle" xml:space="preserve">
+    <value>MicMute 在这台电脑上可以做什么，以及如何允许其余功能。</value>
+  </data>
+  <data name="permissions.hotkeys" xml:space="preserve">
+    <value>快捷键：{0}</value>
+  </data>
+  <data name="permissions.hotkeys.running" xml:space="preserve">
+    <value>正在监听快捷键。</value>
+  </data>
+  <data name="permissions.hotkeys.needsPermission" xml:space="preserve">
+    <value>需要权限。</value>
+  </data>
+  <data name="permissions.hotkeys.notRunning" xml:space="preserve">
+    <value>未运行。</value>
+  </data>
+  <data name="permissions.grantAccess" xml:space="preserve">
+    <value>授予访问权限</value>
+  </data>
+  <data name="permissions.openSettings" xml:space="preserve">
+    <value>打开设置</value>
+  </data>
+  <data name="permissions.overlay" xml:space="preserve">
+    <value>悬浮指示器</value>
+  </data>
+  <data name="permissions.overlay.ok" xml:space="preserve">
+    <value>始终置顶的悬浮指示器可用。</value>
+  </data>
+  <data name="permissions.overlay.unavailable" xml:space="preserve">
+    <value>此桌面不可用。</value>
+  </data>
+  <data name="permissions.openRgb.ok" xml:space="preserve">
+    <value>已连接到 OpenRGB SDK 服务器。</value>
+  </data>
+  <data name="permissions.openRgb.missing" xml:space="preserve">
+    <value>启动 OpenRGB 并启用其 SDK 服务器，即可使用 RGB 灯光操作。</value>
+  </data>
+  <data name="permissions.openRgb.get" xml:space="preserve">
+    <value>获取 OpenRGB</value>
+  </data>
+  <data name="permissions.evdev" xml:space="preserve">
+    <value>直接输入访问</value>
+  </data>
+  <data name="permissions.evdev.ok" xml:space="preserve">
+    <value>MicMute 可以读取键盘和鼠标，因此所有快捷键都能在 Wayland 上使用（设置 ▸ 应用设置 ▸ 快捷键读取方式）。</value>
+  </data>
+  <data name="permissions.evdev.missing" xml:space="preserve">
+    <value>让所有快捷键都能在 Wayland 上使用，包括单个修饰键和鼠标按键。会安装一条 udev 规则（需要输入密码）；之后你运行的任何应用都可以像在 X11 上一样读取按键。</value>
+  </data>
+  <data name="permissions.evdev.granted" xml:space="preserve">
+    <value>已授予直接输入访问权限。快捷键将切换为直接输入。</value>
+  </data>
+  <data name="permissions.evdev.cancelled" xml:space="preserve">
+    <value>授权已取消。</value>
+  </data>
+  <data name="permissions.evdev.failed" xml:space="preserve">
+    <value>pkexec 失败：{0}</value>
+  </data>
+  <data name="permissions.evdev.relogin" xml:space="preserve">
+    <value>规则已安装，但访问权限尚未生效；请注销并重新登录。</value>
+  </data>
+  <data name="permissions.tray" xml:space="preserve">
+    <value>托盘图标</value>
+  </data>
+  <data name="permissions.tray.ok" xml:space="preserve">
+    <value>你的面板显示了 MicMute 的托盘图标。</value>
+  </data>
+  <data name="permissions.tray.missing" xml:space="preserve">
+    <value>未找到系统托盘。在 GNOME 上，请安装 AppIndicator 扩展或 MicMute 扩展。</value>
+  </data>
+  <data name="permissions.gnome" xml:space="preserve">
+    <value>MicMute GNOME 扩展</value>
+  </data>
+  <data name="permissions.gnome.ok" xml:space="preserve">
+    <value>原生屏幕提示、悬浮指示器和应用检测已启用。</value>
+  </data>
+  <data name="permissions.gnome.missing" xml:space="preserve">
+    <value>添加 GNOME 自带的屏幕提示、全屏应用上方的悬浮指示器，以及 Wayland 上的关联应用检测。</value>
+  </data>
+  <data name="permissions.macInput" xml:space="preserve">
+    <value>输入监控</value>
+  </data>
+  <data name="permissions.macInput.desc" xml:space="preserve">
+    <value>用于识别快捷键。</value>
+  </data>
+  <data name="permissions.macAccessibility" xml:space="preserve">
+    <value>辅助功能</value>
+  </data>
+  <data name="permissions.macAccessibility.desc" xml:space="preserve">
+    <value>用于阻止其他应用收到按键的快捷键。</value>
+  </data>
+  <data name="permissions.macMeter" xml:space="preserve">
+    <value>语音活动指示器</value>
+  </data>
+  <data name="permissions.macMeter.desc" xml:space="preserve">
+    <value>macOS 上暂不可用（需要麦克风访问权限，并会显示橙色指示器）。</value>
+  </data>
+  <data name="permissions.macUpdates" xml:space="preserve">
+    <value>更新 MicMute 之后</value>
+  </data>
+  <data name="permissions.macUpdates.desc" xml:space="preserve">
+    <value>MicMute 未经公证，因此每次更新后 macOS 都会再次请求这些权限。</value>
+  </data>
+  <data name="permissions.admin" xml:space="preserve">
+    <value>管理员应用</value>
+  </data>
+  <data name="permissions.admin.ok" xml:space="preserve">
+    <value>MicMute 正以管理员身份运行，所以快捷键在所有应用中都有效。</value>
+  </data>
+  <data name="permissions.admin.missing" xml:space="preserve">
+    <value>快捷键无法作用于以管理员身份运行的应用。如有需要，请在应用设置中开启“以管理员身份运行”。</value>
+  </data>
+  <data name="permissions.voicemeeter.missing" xml:space="preserve">
+    <value>未安装 Voicemeeter。</value>
+  </data>
+  <data name="permissions.voicemeeter.ok" xml:space="preserve">
+    <value>位于 {0}。</value>
+  </data>
+  <data name="permissions.aura.ok" xml:space="preserve">
+    <value>已安装 Aura SDK（Armoury Crate）。</value>
+  </data>
+  <data name="permissions.aura.missing" xml:space="preserve">
+    <value>请安装 Armoury Crate 以使用 Aura Sync 操作，或使用 OpenRGB。</value>
+  </data>
+  <data name="input.windows" xml:space="preserve">
+    <value>Windows 钩子</value>
+  </data>
+  <data name="input.windows.running" xml:space="preserve">
+    <value>正在监听全局快捷键</value>
+  </data>
+  <data name="input.windows.failed" xml:space="preserve">
+    <value>无法安装键盘钩子（错误 {0}）</value>
+  </data>
+  <data name="input.mac" xml:space="preserve">
+    <value>macOS 事件监听</value>
+  </data>
+  <data name="input.mac.needsPermission" xml:space="preserve">
+    <value>请在“系统设置 ▸ 隐私与安全性 ▸ 输入监控”中允许 MicMute（拦截按键的快捷键还需要辅助功能权限）。</value>
+  </data>
+  <data name="input.mac.refused" xml:space="preserve">
+    <value>macOS 拒绝了事件监听。请检查输入监控 / 辅助功能权限。</value>
+  </data>
+  <data name="input.mac.blocking" xml:space="preserve">
+    <value>正在监听快捷键（已启用拦截）</value>
+  </data>
+  <data name="input.mac.passthrough" xml:space="preserve">
+    <value>正在监听快捷键（不拦截：授予辅助功能权限以拦截按键）</value>
+  </data>
+  <data name="input.evdev" xml:space="preserve">
+    <value>直接输入</value>
+  </data>
+  <data name="input.evdev.needsPermission" xml:space="preserve">
+    <value>MicMute 还无法读取你的键盘。请在“设置 ▸ 权限”中授予直接输入访问权限。</value>
+  </data>
+  <data name="input.evdev.reading" xml:space="preserve">
+    <value>正在读取 {0} 个输入设备</value>
+  </data>
+  <data name="input.evdev.readingBlocking" xml:space="preserve">
+    <value>正在读取 {0} 个输入设备（已启用拦截）</value>
+  </data>
+  <data name="input.evdev.noDevices" xml:space="preserve">
+    <value>未找到可读取的键盘或鼠标。</value>
+  </data>
+  <data name="input.portal" xml:space="preserve">
+    <value>桌面快捷键</value>
+  </data>
+  <data name="input.portal.missing" xml:space="preserve">
+    <value>你的桌面不提供全局快捷键（Global Shortcuts）门户。请改用直接输入。</value>
+  </data>
+  <data name="input.portal.refused" xml:space="preserve">
+    <value>桌面拒绝创建快捷键会话。</value>
+  </data>
+  <data name="input.portal.running" xml:space="preserve">
+    <value>正在使用桌面的全局快捷键</value>
+  </data>
+  <data name="input.x11.noDisplay" xml:space="preserve">
+    <value>无法打开 X 显示。</value>
+  </data>
+  <data name="input.x11.noXInput" xml:space="preserve">
+    <value>X 服务器没有 XInput 扩展。</value>
+  </data>
+  <data name="input.x11.running" xml:space="preserve">
+    <value>正在监听 X11 输入</value>
+  </data>
+  <data name="input.none" xml:space="preserve">
+    <value>仅命令</value>
+  </data>
+  <data name="input.none.status" xml:space="preserve">
+    <value>MicMute 没有监听按键；请在桌面的键盘设置中绑定 `micmute` 命令。</value>
+  </data>
+  <data name="tray.named" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="tray.hotkeysPaused" xml:space="preserve">
+    <value>快捷键已暂停</value>
+  </data>
+  <data name="tray.muteMicrophone" xml:space="preserve">
+    <value>静音麦克风</value>
+  </data>
+  <data name="tray.unmuteMicrophone" xml:space="preserve">
+    <value>取消麦克风静音</value>
+  </data>
+  <data name="tray.mute" xml:space="preserve">
+    <value>静音 {0}</value>
+  </data>
+  <data name="tray.unmute" xml:space="preserve">
+    <value>取消静音 {0}</value>
+  </data>
+  <data name="tray.pushToTalk.muted" xml:space="preserve">
+    <value>麦克风已静音（按键说话）</value>
+  </data>
+  <data name="tray.pushToTalk.online" xml:space="preserve">
+    <value>麦克风已开启（按键说话）</value>
+  </data>
+  <data name="tray.pushToTalk.unavailable" xml:space="preserve">
+    <value>麦克风不可用（按键说话）</value>
+  </data>
+  <data name="tray.pauseHotkeys" xml:space="preserve">
+    <value>暂停快捷键</value>
+  </data>
+  <data name="tray.profileMenu" xml:space="preserve">
+    <value>配置文件</value>
+  </data>
+  <data name="tray.overlay.hide" xml:space="preserve">
+    <value>隐藏</value>
+  </data>
+  <data name="tray.overlay.unlock" xml:space="preserve">
+    <value>解锁以移动</value>
+  </data>
+  <data name="tray.lighting" xml:space="preserve">
+    <value>RGB 灯光</value>
+  </data>
+  <data name="tray.lighting.pause" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="tray.update" xml:space="preserve">
+    <value>更新到 {0}…</value>
+  </data>
+  <data name="tray.settings" xml:space="preserve">
+    <value>设置…</value>
+  </data>
+  <data name="tray.openConfig" xml:space="preserve">
+    <value>打开配置文件</value>
+  </data>
+  <data name="tray.viewLog" xml:space="preserve">
+    <value>查看日志</value>
+  </data>
+  <data name="tray.quit" xml:space="preserve">
+    <value>退出 MicMute</value>
+  </data>
+  <data name="notify.adminApp" xml:space="preserve">
+    <value>有一个以管理员身份运行的应用处于前台。请以管理员身份启动 MicMute，快捷键才能在其中使用（设置 ▸ 应用设置 ▸ 以管理员身份运行）。</value>
+  </data>
+</root>

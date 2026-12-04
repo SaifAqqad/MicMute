@@ -1,5 +1,7 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:RentADeveloper.ResXLocalization.Avalonia;assembly=ResXLocalization.Avalonia"
+             xmlns:res="using:MicMute.Core.Localization"
              xmlns:vm="using:MicMute.App.ViewModels"
              xmlns:c="using:MicMute.App.Controls"
              x:Class="MicMute.App.Views.SoundsDialog"
@@ -18,16 +20,16 @@
             <PathIcon Data="{StaticResource Icon.Music}" />
           </Border>
           <StackPanel Grid.Column="1" Spacing="3">
-            <TextBlock Text="Custom sounds" FontSize="19" FontWeight="SemiBold" />
+            <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sounds_title}}" FontSize="19" FontWeight="SemiBold" />
             <TextBlock Classes="caption" FontSize="13"
-                       Text="Replace any of MicMute's sounds with your own WAV, MP3, OGG or FLAC file. Imported sounds are shared by all profiles." />
+                       Text="{l:Localize {x:Static res:StringsKeys.sounds_desc}}" />
           </StackPanel>
-          <Button Grid.Column="2" Classes="subtle icon" Command="{Binding CloseSoundsCommand}" ToolTip.Tip="Close" VerticalAlignment="Top">
+          <Button Grid.Column="2" Classes="subtle icon" Command="{Binding CloseSoundsCommand}" ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.common_close}}" VerticalAlignment="Top">
             <PathIcon Data="{StaticResource Icon.Close}" Width="14" Height="14" />
           </Button>
         </Grid>
 
-        <c:SettingCard Icon="{StaticResource Icon.Volume}" Header="Use custom sounds in this profile" Description="When off, this profile plays the built-in sounds." Margin="0,4,0,0">
+        <c:SettingCard Icon="{StaticResource Icon.Volume}" Header="{l:Localize {x:Static res:StringsKeys.sounds_use}}" Description="{l:Localize {x:Static res:StringsKeys.sounds_use_desc}}" Margin="0,4,0,0">
           <ToggleSwitch IsChecked="{Binding UseCustomSounds}" />
         </c:SettingCard>
 
@@ -37,7 +39,7 @@
               <Border Classes="card" Padding="14,12">
                 <StackPanel Spacing="8">
                   <Grid ColumnDefinitions="Auto,*,Auto">
-                    <Button Classes="icon" CornerRadius="99" Command="{Binding PlayCommand}" ToolTip.Tip="Play" Margin="0,0,14,0">
+                    <Button Classes="icon" CornerRadius="99" Command="{Binding PlayCommand}" ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.sounds_play}}" Margin="0,0,14,0">
                       <PathIcon Data="{StaticResource Icon.Play}" Width="14" Height="14" />
                     </Button>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2" ToolTip.Tip="{Binding Description}">
@@ -50,7 +52,7 @@
                       </StackPanel>
                     </StackPanel>
                     <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                      <Button Classes="subtle icon danger" Command="{Binding ResetCommand}" IsVisible="{Binding IsCustom}" ToolTip.Tip="Use the built-in sound">
+                      <Button Classes="subtle icon danger" Command="{Binding ResetCommand}" IsVisible="{Binding IsCustom}" ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.sounds_useBuiltIn}}">
                         <PathIcon Data="{StaticResource Icon.Undo}" Width="15" Height="15" />
                       </Button>
                       <Button Command="{Binding ImportCommand}" MinWidth="104">
@@ -73,10 +75,10 @@
           <Button Classes="subtle" Command="{Binding OpenSoundsFolderCommand}" HorizontalAlignment="Left">
             <StackPanel Orientation="Horizontal" Spacing="8">
               <PathIcon Data="{StaticResource Icon.Folder}" Width="15" Height="15" />
-              <TextBlock Text="Open sounds folder" />
+              <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sounds_openFolder}}" />
             </StackPanel>
           </Button>
-          <Button Grid.Column="1" Classes="accent" Content="Done" MinWidth="96" Command="{Binding CloseSoundsCommand}" />
+          <Button Grid.Column="1" Classes="accent" Content="{l:Localize {x:Static res:StringsKeys.common_done}}" MinWidth="96" Command="{Binding CloseSoundsCommand}" />
         </Grid>
       </StackPanel>
     </Border>

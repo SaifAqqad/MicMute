@@ -1,7 +1,9 @@
 ﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.Input.Native;
+using RentADeveloper.ResXLocalization;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -33,7 +35,7 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
     private long _lastInputMs;
     private volatile bool _running;
 
-    public string Name => "Direct input";
+    public string Name => Localizer.Current.Get(StringsKeys.input_evdev);
 
     /// <summary>Grab devices and re-inject unsuppressed events (needs /dev/uinput access).</summary>
     public bool EnableBlocking { get; set; } = true;
@@ -44,7 +46,10 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
 
     public InputBackendStatus Status { get; private set; } = InputBackendStatus.Stopped;
 
-    public string? StatusMessage { get; private set; }
+    /// <summary>Kept as a function so it reads in the current language when the language changes.</summary>
+    private Func<string>? _statusMessage;
+
+    public string? StatusMessage => _statusMessage?.Invoke();
 
     public event Action? StatusChanged;
 
@@ -61,7 +66,7 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
 
         if (!HasAccess())
         {
-            SetStatus(InputBackendStatus.NeedsPermission, "MicMute can't read your keyboard yet. Grant Direct input access in Settings ▸ Permissions.");
+            SetStatus(InputBackendStatus.NeedsPermission, () => Localizer.Current.Get(StringsKeys.input_evdev_needsPermission));
             return;
         }
 
@@ -93,8 +98,9 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         lock (_lock)
         {
             var count = _devices.Count;
+            var blocking = _uinput is not null;
             SetStatus(count > 0 ? InputBackendStatus.Running : InputBackendStatus.NeedsPermission,
-                count > 0 ? $"Reading {count} input device(s){(_uinput is not null ? " (blocking enabled)" : string.Empty)}" : "No readable keyboards or mice were found.");
+                count > 0 ? () => Localizer.Current.Get(blocking ? StringsKeys.input_evdev_readingBlocking : StringsKeys.input_evdev_reading, MessageArguments.FromValues(count)) : () => Localizer.Current.Get(StringsKeys.input_evdev_noDevices));
         }
     }
 
@@ -134,13 +140,13 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         ? TimeSpan.FromMilliseconds(_clock.ElapsedMilliseconds - Interlocked.Read(ref _lastInputMs))
         : null;
 
-    private void SetStatus(InputBackendStatus status, string? message)
+    private void SetStatus(InputBackendStatus status, Func<string>? message)
     {
         Status = status;
-        StatusMessage = message;
+        _statusMessage = message;
         if (message is not null)
         {
-            Log.Info(Source, message);
+            Log.Info(Source, message());
         }
 
         StatusChanged?.Invoke();

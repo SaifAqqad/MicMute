@@ -1,5 +1,6 @@
 ﻿// Renders MicMute's windows headlessly to PNG files for design review:
-//   dotnet run --project tools/MicMute.Preview -- <output-dir>
+//   dotnet run --project tools/MicMute.Preview -- <output-dir> [--lang <code>]
+// --lang renders in another interface language (e.g. "ar" to check the right-to-left layout).
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -13,12 +14,15 @@ using MicMute.App.ViewModels;
 using MicMute.App.Views;
 using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform;
 using MicMute.Preview;
 
-var output = args.FirstOrDefault() ?? "preview";
+var language = args.SkipWhile(a => a != "--lang").Skip(1).FirstOrDefault();
+var output = args.Where((a, i) => a != "--lang" && (i == 0 || args[i - 1] != "--lang")).FirstOrDefault() ?? "preview";
 Directory.CreateDirectory(output);
+InterfaceLanguage.Set(language);
 
 AppBuilder.Configure<App>()
     .UseSkia()

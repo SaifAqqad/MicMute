@@ -3,9 +3,11 @@ using MicMute.Core.Commands;
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Microphones;
 using MicMute.Core.Platform;
 using MicMute.Core.Runtime;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.Core;
 
@@ -23,8 +25,7 @@ public sealed partial class MicMuteService
         {
             _lastElevatedApp = app.ProcessName;
             Log.Info(Source, $"Detected elevated app: {app.ProcessName} ({app.ProcessId})");
-            _platform.Notifications?.Notify("MicMute",
-                "An app running as administrator is in the foreground. Start MicMute as administrator for hotkeys to work in it (Settings ▸ App settings ▸ Run as administrator).");
+            _platform.Notifications?.Notify("MicMute", Localizer.Current.Get(StringsKeys.notify_adminApp));
         }
 
         if (profile.AutoExitApps.FirstOrDefault(app.Matches) is { } exitApp)

@@ -1,7 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MicMute.Core.Config;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
+using RentADeveloper.ResXLocalization;
 using System.Collections.ObjectModel;
 
 namespace MicMute.App.ViewModels;
@@ -26,10 +28,10 @@ public sealed partial class ProfileViewModel : ObservableObject
         Actions.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasActions));
         SoundSlots =
         [
-            new(host, this, SoundKind.Mute, "Mute", "When the microphone is muted"),
-            new(host, this, SoundKind.Unmute, "Unmute", "When the microphone goes live"),
-            new(host, this, SoundKind.PttOn, "Push-to-talk pressed", "When you start talking with push-to-talk"),
-            new(host, this, SoundKind.PttOff, "Push-to-talk released", "When you let go of the push-to-talk key"),
+            new(host, this, SoundKind.Mute, Localizer.Current.Get(StringsKeys.sounds_slot_mute), Localizer.Current.Get(StringsKeys.sounds_slot_mute_desc)),
+            new(host, this, SoundKind.Unmute, Localizer.Current.Get(StringsKeys.sounds_slot_unmute), Localizer.Current.Get(StringsKeys.sounds_slot_unmute_desc)),
+            new(host, this, SoundKind.PttOn, Localizer.Current.Get(StringsKeys.sounds_slot_pttOn), Localizer.Current.Get(StringsKeys.sounds_slot_pttOn_desc)),
+            new(host, this, SoundKind.PttOff, Localizer.Current.Get(StringsKeys.sounds_slot_pttOff), Localizer.Current.Get(StringsKeys.sounds_slot_pttOff_desc)),
         ];
         IconSlots = [new(host, this, muted: true), new(host, this, muted: false)];
         _afkUnitMs = config.AfkTimeoutMs > 0 && config.AfkTimeoutMs % 60_000 != 0 ? 1000 : 60_000;
@@ -192,7 +194,7 @@ public sealed partial class ProfileViewModel : ObservableObject
 
     public IReadOnlyList<string> OutputDevices => [SystemDefaultOutput, .. _host.GetOutputDevices()];
 
-    private const string SystemDefaultOutput = "System default";
+    private static string SystemDefaultOutput => Localizer.Current.Get(StringsKeys.sound_systemDefault);
 
     public string OutputDevice
     {
@@ -214,9 +216,9 @@ public sealed partial class ProfileViewModel : ObservableObject
         get
         {
             var count = SoundSlots.Count(s => s.IsCustom);
-            return !UseCustomSounds || count == 0 ? "Using the built-in sounds"
-                : count == SoundSlots.Count ? "Using your own sounds"
-                : $"Using your own sound for {count} of {SoundSlots.Count}";
+            return !UseCustomSounds || count == 0 ? Localizer.Current.Get(StringsKeys.sound_summary_builtIn)
+                : count == SoundSlots.Count ? Localizer.Current.Get(StringsKeys.sound_summary_all)
+                : Localizer.Current.Get(StringsKeys.sound_summary_some, MessageArguments.FromValues(count, SoundSlots.Count));
         }
     }
 
@@ -255,9 +257,9 @@ public sealed partial class ProfileViewModel : ObservableObject
         get
         {
             var count = IconSlots.Count(s => s.IsCustom);
-            return !OverlayCustomIcons || count == 0 ? "Using MicMute's icons"
-                : count == IconSlots.Count ? "Using your own icons"
-                : $"Using your own {(IconSlots.First(s => s.IsCustom).Muted ? "muted" : "live")} icon";
+            return !OverlayCustomIcons || count == 0 ? Localizer.Current.Get(StringsKeys.icons_summary_builtIn)
+                : count == IconSlots.Count ? Localizer.Current.Get(StringsKeys.icons_summary_all)
+                : IconSlots.First(s => s.IsCustom).Muted ? Localizer.Current.Get(StringsKeys.icons_summary_muted) : Localizer.Current.Get(StringsKeys.icons_summary_live);
         }
     }
 
@@ -297,9 +299,9 @@ public sealed partial class ProfileViewModel : ObservableObject
     /// <summary>The desktop has a pop-up of its own (KDE Plasma, or GNOME with the MicMute extension).</summary>
     public bool HasSystemOsd => _host.HasSystemOsd;
 
-    public static IReadOnlyList<Choice<bool>> OsdStyles { get; } =
+    public static IReadOnlyList<Choice<bool>> OsdStyles =>
     [
-        new(true, "System"),
+        new(true, Localizer.Current.Get(StringsKeys.osd_style_system)),
         new(false, "MicMute"),
     ];
 
@@ -320,13 +322,11 @@ public sealed partial class ProfileViewModel : ObservableObject
     /// <summary>Only MicMute's own pop-up can be placed; the desktop always shows its own in one spot.</summary>
     public bool OsdCanMove => !OsdUsesSystem;
 
-    public string OsdStyleText => OsdUsesSystem
-        ? "Your desktop's own pop-up. Always shown in the same spot."
-        : "MicMute's own pop-up, which you can place anywhere.";
+    public string OsdStyleText => Localizer.Current.Get(OsdUsesSystem ? StringsKeys.osd_style_system_desc : StringsKeys.osd_style_micmute_desc);
 
     public string OsdPositionText => Config.Osd.Position is { } p
-        ? $"Custom position ({p.X:P0} across, {p.Y:P0} down)"
-        : "Bottom center of the screen";
+        ? Localizer.Current.Get(StringsKeys.osd_position_custom, MessageArguments.FromValues(p.X, p.Y))
+        : Localizer.Current.Get(StringsKeys.osd_position_default);
 
     [RelayCommand]
     private async Task PickOsdPosition()
@@ -352,11 +352,11 @@ public sealed partial class ProfileViewModel : ObservableObject
 
     public bool OverlayEnabled { get => Config.Overlay.Enabled; set => Set(Config.Overlay.Enabled, value, v => Config.Overlay.Enabled = v); }
 
-    public static IReadOnlyList<Choice<OverlayShowWhen>> OverlayShowOptions { get; } =
+    public static IReadOnlyList<Choice<OverlayShowWhen>> OverlayShowOptions =>
     [
-        new(Core.Config.OverlayShowWhen.Always, "Always"),
-        new(Core.Config.OverlayShowWhen.Muted, "Only when muted"),
-        new(Core.Config.OverlayShowWhen.Unmuted, "Only when live"),
+        new(Core.Config.OverlayShowWhen.Always, Localizer.Current.Get(StringsKeys.overlay_show_always)),
+        new(Core.Config.OverlayShowWhen.Muted, Localizer.Current.Get(StringsKeys.overlay_show_muted)),
+        new(Core.Config.OverlayShowWhen.Unmuted, Localizer.Current.Get(StringsKeys.overlay_show_live)),
     ];
 
     public Choice<OverlayShowWhen> OverlayShowWhen
@@ -365,10 +365,10 @@ public sealed partial class ProfileViewModel : ObservableObject
         set => Set(Config.Overlay.ShowWhen, value?.Value ?? Core.Config.OverlayShowWhen.Always, v => Config.Overlay.ShowWhen = v);
     }
 
-    public static IReadOnlyList<Choice<OverlayTheme>> OverlayStyles { get; } =
+    public static IReadOnlyList<Choice<OverlayTheme>> OverlayStyles =>
     [
-        new(OverlayTheme.Dark, "Dark"),
-        new(OverlayTheme.Light, "Light"),
+        new(OverlayTheme.Dark, Localizer.Current.Get(StringsKeys.common_dark)),
+        new(OverlayTheme.Light, Localizer.Current.Get(StringsKeys.common_light)),
     ];
 
     public Choice<OverlayTheme> OverlayStyle
@@ -427,10 +427,10 @@ public sealed partial class ProfileViewModel : ObservableObject
         }
     }
 
-    public static IReadOnlyList<Choice<int>> AfkUnits { get; } =
+    public static IReadOnlyList<Choice<int>> AfkUnits =>
     [
-        new(1000, "seconds"),
-        new(60_000, "minutes"),
+        new(1000, Localizer.Current.Get(StringsKeys.units_seconds)),
+        new(60_000, Localizer.Current.Get(StringsKeys.units_minutes)),
     ];
 
     /// <summary>Milliseconds per unit of <see cref="AfkAmount"/>; a display choice, not stored in the config.</summary>

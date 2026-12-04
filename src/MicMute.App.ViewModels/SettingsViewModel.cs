@@ -1,8 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MicMute.Core.Config;
+using MicMute.Core.Localization;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform;
+using RentADeveloper.ResXLocalization;
 using System.Collections.ObjectModel;
 
 namespace MicMute.App.ViewModels;
@@ -101,16 +103,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public string MicStateText => _host.CurrentState switch
     {
-        MicState.Muted => "Muted",
-        MicState.Online => "Live",
-        _ => "No microphone",
+        MicState.Muted => Localizer.Current.Get(StringsKeys.state_muted),
+        MicState.Online => Localizer.Current.Get(StringsKeys.state_live),
+        _ => Localizer.Current.Get(StringsKeys.state_noMicrophone),
     };
 
     public string ToggleHint => _host.CurrentState switch
     {
-        MicState.Muted => "Click to unmute",
-        MicState.Online => "Click to mute",
-        _ => "Check the microphone setting",
+        MicState.Muted => Localizer.Current.Get(StringsKeys.state_clickToUnmute),
+        MicState.Online => Localizer.Current.Get(StringsKeys.state_clickToMute),
+        _ => Localizer.Current.Get(StringsKeys.state_checkMicrophone),
     };
 
     public string ActiveProfileName => _host.ActiveProfile;
@@ -196,7 +198,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         string name;
         do
         {
-            name = $"Profile {index++}";
+            name = Localizer.Current.Get(StringsKeys.profile_newName, MessageArguments.FromValues(index++));
         }
         while (_config.Profiles.Any(p => p.Name == name));
 
@@ -213,11 +215,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         profile ??= SelectedProfile;
         var copy = ConfigStore.Deserialize(ConfigStore.Serialize(new AppConfig { Profiles = [profile.Config] })).Profiles[0];
-        var name = profile.Name + " copy";
+        var name = Localizer.Current.Get(StringsKeys.profile_copyName, MessageArguments.FromValues(profile.Name));
         var n = 2;
         while (_config.Profiles.Any(p => p.Name == name))
         {
-            name = $"{profile.Name} copy {n++}";
+            name = Localizer.Current.Get(StringsKeys.profile_copyNameNumbered, MessageArguments.FromValues(profile.Name, n++));
         }
 
         copy.Name = name;
@@ -257,12 +259,36 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     // ---- General settings
 
-    public static IReadOnlyList<Choice<ThemePreference>> Themes { get; } =
+    public static IReadOnlyList<Choice<ThemePreference>> Themes =>
     [
-        new(ThemePreference.System, "Match system"),
-        new(ThemePreference.Light, "Light"),
-        new(ThemePreference.Dark, "Dark"),
+        new(ThemePreference.System, Localizer.Current.Get(StringsKeys.common_matchSystem)),
+        new(ThemePreference.Light, Localizer.Current.Get(StringsKeys.common_light)),
+        new(ThemePreference.Dark, Localizer.Current.Get(StringsKeys.common_dark)),
     ];
+
+    /// <summary>"Match system" (null), then every language under its own name.</summary>
+    public IReadOnlyList<Choice<string?>> Languages { get; } =
+    [
+        new(null, Localizer.Current.Get(StringsKeys.common_matchSystem)),
+        .. InterfaceLanguage.All.Select(l => new Choice<string?>(l.Code, l.NativeName)),
+    ];
+
+    /// <summary>Saved right away: the host rebuilds this window in the new language.</summary>
+    public Choice<string?> Language
+    {
+        get => Languages.FirstOrDefault(l => string.Equals(l.Value, _config.Language, StringComparison.OrdinalIgnoreCase)) ?? Languages[0];
+        set
+        {
+            if (value is null || string.Equals(value.Value, _config.Language, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            _config.Language = value.Value;
+            OnPropertyChanged();
+            Flush();
+        }
+    }
 
     public Choice<ThemePreference> Theme
     {
@@ -286,13 +312,13 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public string OpenRgbHost { get => _config.Integrations.OpenRgb.Host; set => Set(_config.Integrations.OpenRgb.Host, value, v => _config.Integrations.OpenRgb.Host = v); }
 
-    public static IReadOnlyList<Choice<LinuxHotkeyBackend>> LinuxBackends { get; } =
+    public static IReadOnlyList<Choice<LinuxHotkeyBackend>> LinuxBackends =>
     [
-        new(LinuxHotkeyBackend.Auto, "Automatic", "Picks the best method available: X11 on X11 sessions, otherwise Direct input if allowed, else Desktop shortcuts."),
-        new(LinuxHotkeyBackend.Evdev, "Direct input", "Every hotkey works, including single modifiers and mouse buttons. Needs one-time input access."),
-        new(LinuxHotkeyBackend.Portal, "Desktop shortcuts", "No extra permissions; your desktop asks you to confirm the keys. Single modifiers can't be hotkeys."),
-        new(LinuxHotkeyBackend.X11, "X11", "X11 sessions only. No permissions needed, but the keys also reach other apps."),
-        new(LinuxHotkeyBackend.None, "Off", "MicMute listens for no keys. Bind “micmute-cli toggle” in your desktop's keyboard settings instead."),
+        new(LinuxHotkeyBackend.Auto, Localizer.Current.Get(StringsKeys.common_automatic), Localizer.Current.Get(StringsKeys.general_hotkeyMethod_auto_desc)),
+        new(LinuxHotkeyBackend.Evdev, Localizer.Current.Get(StringsKeys.input_evdev), Localizer.Current.Get(StringsKeys.general_hotkeyMethod_evdev_desc)),
+        new(LinuxHotkeyBackend.Portal, Localizer.Current.Get(StringsKeys.input_portal), Localizer.Current.Get(StringsKeys.general_hotkeyMethod_portal_desc)),
+        new(LinuxHotkeyBackend.X11, "X11", Localizer.Current.Get(StringsKeys.general_hotkeyMethod_x11_desc)),
+        new(LinuxHotkeyBackend.None, Localizer.Current.Get(StringsKeys.common_off), Localizer.Current.Get(StringsKeys.general_hotkeyMethod_off_desc)),
     ];
 
     public Choice<LinuxHotkeyBackend> LinuxBackend
@@ -340,7 +366,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task CheckUpdates()
     {
-        UpdateStatus = "Checking…";
+        UpdateStatus = Localizer.Current.Get(StringsKeys.update_checking);
         var result = await _host.CheckForUpdatesAsync();
         UpdateStatus = result.Message;
         CanInstallUpdate = result.CanInstall;
@@ -350,9 +376,9 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private async Task InstallUpdate()
     {
         CanInstallUpdate = false;
-        UpdateStatus = "Downloading…";
+        UpdateStatus = Localizer.Current.Get(StringsKeys.update_downloading);
         // Progress<T> reports on the UI thread it was created on.
-        var progress = new Progress<int>(percent => UpdateStatus = $"Downloading… {percent}%");
+        var progress = new Progress<int>(percent => UpdateStatus = Localizer.Current.Get(StringsKeys.update_downloadingPercent, MessageArguments.FromValues(percent)));
         var error = await _host.InstallUpdateAsync(((IProgress<int>)progress).Report);
         UpdateStatus = error;
         CanInstallUpdate = error is not null;

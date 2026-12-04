@@ -1,4 +1,6 @@
 ﻿using MicMute.App.ViewModels;
+using MicMute.Core.Localization;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.Services;
 
@@ -11,17 +13,17 @@ internal sealed partial class SettingsHost
         {
             if (await host.Updater.CheckAsync() is not { } latest)
             {
-                return new UpdateCheckResult($"You're on the latest version ({Version}).");
+                return new UpdateCheckResult(Localizer.Current.Get(StringsKeys.update_upToDate, MessageArguments.FromValues(Version)));
             }
 
             host.CoreDispatcher.Post(() => host.Service.SetAvailableUpdate(latest));
             return host.Updater.CanSelfUpdate
-                ? new UpdateCheckResult($"MicMute {latest} is available.", CanInstall: true)
-                : new UpdateCheckResult($"MicMute {latest} is available. Download it from GitHub or update with your package manager.");
+                ? new UpdateCheckResult(Localizer.Current.Get(StringsKeys.update_available, MessageArguments.FromValues(latest)), CanInstall: true)
+                : new UpdateCheckResult(Localizer.Current.Get(StringsKeys.update_availableManual, MessageArguments.FromValues(latest)));
         }
         catch (Exception ex)
         {
-            return new UpdateCheckResult($"Couldn't check for updates: {ex.Message}");
+            return new UpdateCheckResult(Localizer.Current.Get(StringsKeys.update_checkFailed, MessageArguments.FromValues(ex.Message)));
         }
     }
 
@@ -39,7 +41,7 @@ internal sealed partial class SettingsHost
         }
         catch (Exception ex)
         {
-            return $"Couldn't install the update: {ex.Message}";
+            return Localizer.Current.Get(StringsKeys.update_installFailed, MessageArguments.FromValues(ex.Message));
         }
     }
 }

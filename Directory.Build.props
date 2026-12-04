@@ -10,6 +10,9 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <InvariantGlobalization>true</InvariantGlobalization>
+        <!-- Lets the interface languages exist as named cultures (with invariant data) so .resx
+             satellite resources resolve without shipping ICU. -->
+        <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
         <!-- Native interop and ref-struct writers need unsafe code -->
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

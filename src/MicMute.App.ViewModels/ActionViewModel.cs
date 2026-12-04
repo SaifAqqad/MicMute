@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MicMute.Core.Config;
+using MicMute.Core.Localization;
+using RentADeveloper.ResXLocalization;
 using System.Collections.ObjectModel;
 
 namespace MicMute.App.ViewModels;
@@ -10,13 +12,13 @@ public sealed partial class ActionViewModel(ActionConfig config, ISettingsHost h
 {
     public ActionConfig Config { get; } = config;
 
-    public static IReadOnlyList<ActionVariable> Variables { get; } =
+    public static IReadOnlyList<ActionVariable> Variables =>
     [
-        new("${microphone.name}", "The microphone's short name"),
-        new("${microphone.fullName}", "The microphone's full device name"),
-        new("${microphone.state}", "“Muted” or “Online”"),
-        new("${microphone.isMuted}", "true or false"),
-        new("${microphone.hotkeyTriggered}", "true when a hotkey caused the change"),
+        new("${microphone.name}", Localizer.Current.Get(StringsKeys.actions_variable_name)),
+        new("${microphone.fullName}", Localizer.Current.Get(StringsKeys.actions_variable_fullName)),
+        new("${microphone.state}", Localizer.Current.Get(StringsKeys.actions_variable_state)),
+        new("${microphone.isMuted}", Localizer.Current.Get(StringsKeys.actions_variable_isMuted)),
+        new("${microphone.hotkeyTriggered}", Localizer.Current.Get(StringsKeys.actions_variable_hotkeyTriggered)),
     ];
 
     /// <summary>Collapsed cards show only the summary line.</summary>
@@ -29,7 +31,7 @@ public sealed partial class ActionViewModel(ActionConfig config, ISettingsHost h
     [RelayCommand]
     private async Task BrowseProgram()
     {
-        var file = await host.PickFileAsync("Choose a program", "Programs", host.IsWindows ? ["*.exe", "*.bat", "*.cmd", "*.ps1"] : ["*"]);
+        var file = await host.PickFileAsync(Localizer.Current.Get(StringsKeys.actions_chooseProgram), Localizer.Current.Get(StringsKeys.actions_programFiles), host.IsWindows ? ["*.exe", "*.bat", "*.cmd", "*.ps1"] : ["*"]);
         if (file is not null)
         {
             Program = file;
@@ -42,20 +44,20 @@ public sealed partial class ActionViewModel(ActionConfig config, ISettingsHost h
 
     public string Kind => Config switch
     {
-        ProgramActionConfig => "Run a program",
-        PowershellActionConfig => "PowerShell script",
-        ShellActionConfig => "Shell script",
-        AuraSyncActionConfig => "ASUS Aura Sync lighting",
-        OpenRgbActionConfig => "OpenRGB lighting",
+        ProgramActionConfig => Localizer.Current.Get(StringsKeys.actions_program_title),
+        PowershellActionConfig => Localizer.Current.Get(StringsKeys.actions_powershell_title),
+        ShellActionConfig => Localizer.Current.Get(StringsKeys.actions_shell_title),
+        AuraSyncActionConfig => Localizer.Current.Get(StringsKeys.actions_aura_kind),
+        OpenRgbActionConfig => Localizer.Current.Get(StringsKeys.actions_openRgb_title),
         _ => Config.Type,
     };
 
     public string Summary => Config switch
     {
-        ProgramActionConfig p => string.IsNullOrWhiteSpace(p.Program) ? "No program chosen yet" : Path.GetFileName(p.Program) + (p.Args.Length > 0 ? " " + p.Args : string.Empty),
+        ProgramActionConfig p => string.IsNullOrWhiteSpace(p.Program) ? Localizer.Current.Get(StringsKeys.actions_noProgram) : Path.GetFileName(p.Program) + (p.Args.Length > 0 ? " " + p.Args : string.Empty),
         PowershellActionConfig ps => FirstLine(ps.Script),
         ShellActionConfig sh => $"{(string.IsNullOrEmpty(sh.Shell) ? "sh" : sh.Shell)} · {FirstLine(sh.Script)}",
-        AuraSyncActionConfig or OpenRgbActionConfig => "Changes your RGB lighting to match the microphone",
+        AuraSyncActionConfig or OpenRgbActionConfig => Localizer.Current.Get(StringsKeys.actions_lightingSummary),
         _ => string.Empty,
     };
 
@@ -169,7 +171,7 @@ public sealed partial class ActionViewModel(ActionConfig config, ISettingsHost h
 
     private static string FirstLine(string text)
     {
-        var line = text.Split('\n').Select(l => l.Trim()).FirstOrDefault(l => l.Length > 0 && !l.StartsWith('#')) ?? "(empty)";
+        var line = text.Split('\n').Select(l => l.Trim()).FirstOrDefault(l => l.Length > 0 && !l.StartsWith('#')) ?? Localizer.Current.Get(StringsKeys.actions_emptyScript);
         return line.Length > 60 ? line[..57] + "…" : line;
     }
 }

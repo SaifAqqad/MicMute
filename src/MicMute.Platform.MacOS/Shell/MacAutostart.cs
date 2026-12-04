@@ -1,7 +1,9 @@
 ﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
 using MicMute.Core.Resources;
 using MicMute.Platform.MacOS.Native;
+using RentADeveloper.ResXLocalization;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
@@ -25,7 +27,7 @@ public sealed class MacAutostart : IAutostartService
     {
         if (Service == 0)
         {
-            return "Login items need macOS 13 or later.";
+            return Localizer.Current.Get(StringsKeys.general_autostartNeedsMacOS13);
         }
 
         nint error = 0;

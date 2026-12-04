@@ -1,6 +1,8 @@
 ﻿using MicMute.App.ViewModels;
 using MicMute.Core.Config;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.Services;
 
@@ -50,38 +52,38 @@ internal sealed partial class SettingsHost
     private PermissionItem InputPermission()
     {
         var input = host.Services.Input;
-        var title = $"Hotkeys: {input.Name}";
+        var title = Localizer.Current.Get(StringsKeys.permissions_hotkeys, MessageArguments.FromValues(input.Name));
         return input.Status switch
         {
-            InputBackendStatus.Running => new PermissionItem("input", title, input.StatusMessage ?? "Listening for hotkeys.", PermissionStatus.Ok),
-            InputBackendStatus.NeedsPermission => new PermissionItem("input", title, input.StatusMessage ?? "Needs permission.", PermissionStatus.Required, InputActionText()),
-            _ => new PermissionItem("input", title, input.StatusMessage ?? "Not running.", PermissionStatus.Required),
+            InputBackendStatus.Running => new PermissionItem("input", title, input.StatusMessage ?? Localizer.Current.Get(StringsKeys.permissions_hotkeys_running), PermissionStatus.Ok),
+            InputBackendStatus.NeedsPermission => new PermissionItem("input", title, input.StatusMessage ?? Localizer.Current.Get(StringsKeys.permissions_hotkeys_needsPermission), PermissionStatus.Required, InputActionText()),
+            _ => new PermissionItem("input", title, input.StatusMessage ?? Localizer.Current.Get(StringsKeys.permissions_hotkeys_notRunning), PermissionStatus.Required),
         };
     }
 
     private string? InputActionText()
     {
-        if (IsLinux && host.Services.Input.Name == "Direct input")
+        if (OperatingSystem.IsLinux() && IsDirectInput())
         {
-            return "Grant access";
+            return Localizer.Current.Get(StringsKeys.permissions_grantAccess);
         }
 
-        return IsMacOS ? "Open settings" : null;
+        return IsMacOS ? Localizer.Current.Get(StringsKeys.permissions_openSettings) : null;
     }
 
     private PermissionItem OverlayPermission()
     {
         var overlay = host.Services.Overlay;
         return overlay is { IsSupported: true }
-            ? new PermissionItem("overlay", "Overlay", "The always-on-top overlay is available.", PermissionStatus.Ok)
-            : new PermissionItem("overlay", "Overlay", overlay?.UnsupportedReason ?? "Not available on this desktop.", PermissionStatus.Info);
+            ? new PermissionItem("overlay", Localizer.Current.Get(StringsKeys.permissions_overlay), Localizer.Current.Get(StringsKeys.permissions_overlay_ok), PermissionStatus.Ok)
+            : new PermissionItem("overlay", Localizer.Current.Get(StringsKeys.permissions_overlay), overlay?.UnsupportedReason ?? Localizer.Current.Get(StringsKeys.permissions_overlay_unavailable), PermissionStatus.Info);
     }
 
     private PermissionItem OpenRgbPermission()
     {
         var openRgb = host.Services.Lighting.FirstOrDefault(l => l.Kind == "OpenRGB");
         return openRgb is { IsAvailable: true }
-            ? new PermissionItem("openrgb", "OpenRGB", "Connected to the OpenRGB SDK server.", PermissionStatus.Ok)
-            : new PermissionItem("openrgb", "OpenRGB", "Start OpenRGB with its SDK server enabled to use RGB lighting actions.", PermissionStatus.Info, "Get OpenRGB");
+            ? new PermissionItem("openrgb", "OpenRGB", Localizer.Current.Get(StringsKeys.permissions_openRgb_ok), PermissionStatus.Ok)
+            : new PermissionItem("openrgb", "OpenRGB", Localizer.Current.Get(StringsKeys.permissions_openRgb_missing), PermissionStatus.Info, Localizer.Current.Get(StringsKeys.permissions_openRgb_get));
     }
 }

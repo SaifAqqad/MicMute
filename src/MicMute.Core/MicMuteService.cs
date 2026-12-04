@@ -3,9 +3,11 @@ using MicMute.Core.Commands;
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Microphones;
 using MicMute.Core.Platform;
 using MicMute.Core.Runtime;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.Core;
 
@@ -198,7 +200,7 @@ public sealed partial class MicMuteService : IDisposable
 
         if (showOsd && Config.SwitchProfileOsd)
         {
-            ShowOsd($"Profile: {profile.Name}", OsdAccent.Info, null);
+            ShowOsd(Localizer.Current.Get(StringsKeys.status_profile, MessageArguments.FromValues(profile.Name)), OsdAccent.Info, null);
         }
 
         // Initial run so lighting/actions reflect the current state (v1: onUpdateState on switch).

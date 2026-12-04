@@ -27,7 +27,7 @@ internal sealed partial class AppHost : IAppShell
         _settings.Activate();
     });
 
-    private SettingsWindow CreateSettingsWindow()
+    private SettingsWindow CreateSettingsWindow(Action<SettingsWindow, SettingsViewModel>? beforeShow = null)
     {
         var model = new SettingsViewModel(new SettingsHost(this), _service.Config);
         var window = new SettingsWindow { DataContext = model };
@@ -35,10 +35,41 @@ internal sealed partial class AppHost : IAppShell
         {
             model.Flush();
             model.Dispose();
-            _settings = null;
+            if (_settings == window)
+            {
+                _settings = null;
+            }
         };
+        beforeShow?.Invoke(window, model);
         window.Show();
         return window;
+    }
+
+    /// <summary>
+    /// Reopens the settings window after a language change, in the same place and on the same
+    /// page. XAML text follows the localizer by itself, but view-model text, choice lists and the
+    /// layout direction are read when the window is built.
+    /// </summary>
+    private void RebuildSettingsWindow()
+    {
+        if (_settings is not { DataContext: SettingsViewModel oldModel } old)
+        {
+            return;
+        }
+
+        var page = oldModel.Page;
+        var profile = oldModel.SelectedProfile.Name;
+        _settings = CreateSettingsWindow((window, model) =>
+        {
+            window.WindowStartupLocation = Avalonia.Controls.WindowStartupLocation.Manual;
+            window.Position = old.Position;
+            window.Width = old.ClientSize.Width;
+            window.Height = old.ClientSize.Height;
+            window.WindowState = old.WindowState;
+            model.SelectedProfile = model.Profiles.FirstOrDefault(p => p.Name == profile) ?? model.SelectedProfile;
+            model.Page = page;
+        });
+        old.Close();
     }
 
     public void ShowAbout(bool checkForUpdates = false) => ShowSettings("about");

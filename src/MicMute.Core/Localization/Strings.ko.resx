@@ -1,0 +1,1188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Korean. See Strings.resx for the rules: keep {0}-style placeholders and product names.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="common.close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="common.dismiss" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="common.done" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="common.open" xml:space="preserve">
+    <value>열기</value>
+  </data>
+  <data name="common.remove" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="common.reset" xml:space="preserve">
+    <value>초기화</value>
+  </data>
+  <data name="common.refresh" xml:space="preserve">
+    <value>새로 고침</value>
+  </data>
+  <data name="common.browse" xml:space="preserve">
+    <value>찾아보기…</value>
+  </data>
+  <data name="common.import" xml:space="preserve">
+    <value>가져오기…</value>
+  </data>
+  <data name="common.replace" xml:space="preserve">
+    <value>바꾸기…</value>
+  </data>
+  <data name="common.install" xml:space="preserve">
+    <value>설치</value>
+  </data>
+  <data name="common.allow" xml:space="preserve">
+    <value>허용</value>
+  </data>
+  <data name="common.matchSystem" xml:space="preserve">
+    <value>시스템 설정 따르기</value>
+  </data>
+  <data name="common.light" xml:space="preserve">
+    <value>밝게</value>
+  </data>
+  <data name="common.dark" xml:space="preserve">
+    <value>어둡게</value>
+  </data>
+  <data name="common.off" xml:space="preserve">
+    <value>끔</value>
+  </data>
+  <data name="common.automatic" xml:space="preserve">
+    <value>자동</value>
+  </data>
+  <data name="units.ms" xml:space="preserve">
+    <value>{0:0}ms</value>
+  </data>
+  <data name="units.px" xml:space="preserve">
+    <value>{0:0}px</value>
+  </data>
+  <data name="units.percent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="units.seconds" xml:space="preserve">
+    <value>초</value>
+  </data>
+  <data name="units.minutes" xml:space="preserve">
+    <value>분</value>
+  </data>
+  <data name="app.version" xml:space="preserve">
+    <value>버전 {0}</value>
+  </data>
+  <data name="state.muted" xml:space="preserve">
+    <value>음소거됨</value>
+  </data>
+  <data name="state.live" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="state.online" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="state.unavailable" xml:space="preserve">
+    <value>사용할 수 없음</value>
+  </data>
+  <data name="state.noMicrophone" xml:space="preserve">
+    <value>마이크 없음</value>
+  </data>
+  <data name="state.clickToUnmute" xml:space="preserve">
+    <value>클릭하여 음소거 해제</value>
+  </data>
+  <data name="state.clickToMute" xml:space="preserve">
+    <value>클릭하여 음소거</value>
+  </data>
+  <data name="state.checkMicrophone" xml:space="preserve">
+    <value>마이크 설정을 확인하세요</value>
+  </data>
+  <data name="nav.appSettings" xml:space="preserve">
+    <value>앱 설정</value>
+  </data>
+  <data name="nav.permissions" xml:space="preserve">
+    <value>권한</value>
+  </data>
+  <data name="nav.about" xml:space="preserve">
+    <value>정보</value>
+  </data>
+  <data name="nav.profiles" xml:space="preserve">
+    <value>프로필</value>
+  </data>
+  <data name="nav.newProfile" xml:space="preserve">
+    <value>새 프로필</value>
+  </data>
+  <data name="nav.inUseNow" xml:space="preserve">
+    <value>현재 사용 중</value>
+  </data>
+  <data name="migration.welcome" xml:space="preserve">
+    <value>MicMute 2에 오신 것을 환영합니다. MicMute 1.x의 설정을 가져왔습니다.</value>
+  </data>
+  <data name="profile.defaultBadge" xml:space="preserve">
+    <value>기본 프로필</value>
+  </data>
+  <data name="profile.inUse" xml:space="preserve">
+    <value>사용 중</value>
+  </data>
+  <data name="profile.rename" xml:space="preserve">
+    <value>프로필 이름 바꾸기</value>
+  </data>
+  <data name="profile.makeDefault" xml:space="preserve">
+    <value>기본으로 설정</value>
+  </data>
+  <data name="profile.makeDefault.tip" xml:space="preserve">
+    <value>연결된 앱이 열려 있지 않을 때 이 프로필 사용</value>
+  </data>
+  <data name="profile.duplicate" xml:space="preserve">
+    <value>프로필 복제</value>
+  </data>
+  <data name="profile.delete" xml:space="preserve">
+    <value>프로필 삭제</value>
+  </data>
+  <data name="profile.newName" xml:space="preserve">
+    <value>프로필 {0}</value>
+  </data>
+  <data name="profile.copyName" xml:space="preserve">
+    <value>{0} 사본</value>
+  </data>
+  <data name="profile.copyNameNumbered" xml:space="preserve">
+    <value>{0} 사본 {1}</value>
+  </data>
+  <data name="profile.tab.hotkeys" xml:space="preserve">
+    <value>단축키</value>
+  </data>
+  <data name="profile.tab.soundDisplay" xml:space="preserve">
+    <value>소리 및 표시</value>
+  </data>
+  <data name="profile.tab.behavior" xml:space="preserve">
+    <value>동작</value>
+  </data>
+  <data name="profile.tab.apps" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="profile.tab.actions" xml:space="preserve">
+    <value>작업</value>
+  </data>
+  <data name="mic.default" xml:space="preserve">
+    <value>기본 마이크</value>
+  </data>
+  <data name="mic.all" xml:space="preserve">
+    <value>모든 마이크</value>
+  </data>
+  <data name="mic.allShort" xml:space="preserve">
+    <value>마이크</value>
+  </data>
+  <data name="mic.defaultDevice" xml:space="preserve">
+    <value>기본</value>
+  </data>
+  <data name="mic.notConnected" xml:space="preserve">
+    <value>{0} (연결 안 됨)</value>
+  </data>
+  <data name="mic.remove" xml:space="preserve">
+    <value>이 마이크 제어 중지</value>
+  </data>
+  <data name="mic.device" xml:space="preserve">
+    <value>마이크</value>
+  </data>
+  <data name="mic.device.desc" xml:space="preserve">
+    <value>‘기본 마이크’는 시스템의 입력 설정을 따릅니다.</value>
+  </data>
+  <data name="mic.mode" xml:space="preserve">
+    <value>단축키 모드</value>
+  </data>
+  <data name="mic.mode.toggle" xml:space="preserve">
+    <value>전환</value>
+  </data>
+  <data name="mic.mode.toggle.desc" xml:space="preserve">
+    <value>한 번 누르면 음소거, 다시 누르면 해제됩니다.</value>
+  </data>
+  <data name="mic.mode.pushToTalk" xml:space="preserve">
+    <value>눌러서 말하기</value>
+  </data>
+  <data name="mic.mode.pushToTalk.desc" xml:space="preserve">
+    <value>단축키를 누르고 있는 동안에만 켜집니다.</value>
+  </data>
+  <data name="mic.mode.pushToMute" xml:space="preserve">
+    <value>눌러서 음소거</value>
+  </data>
+  <data name="mic.mode.pushToMute.desc" xml:space="preserve">
+    <value>단축키를 누르고 있는 동안에만 음소거됩니다.</value>
+  </data>
+  <data name="mic.mode.separate" xml:space="preserve">
+    <value>음소거와 해제 따로</value>
+  </data>
+  <data name="mic.mode.separate.desc" xml:space="preserve">
+    <value>한 단축키로 음소거하고, 다른 단축키로 해제합니다.</value>
+  </data>
+  <data name="mic.tapToToggle" xml:space="preserve">
+    <value>탭하여 전환</value>
+  </data>
+  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
+    <value>짧게 누르면 음소거와 켜짐이 전환되고, 길게 누르면 눌러서 말하기로 동작합니다.</value>
+  </data>
+  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
+    <value>짧게 누르면 켜짐과 음소거가 전환되고, 길게 누르면 눌러서 음소거로 동작합니다.</value>
+  </data>
+  <data name="mic.stayLive" xml:space="preserve">
+    <value>뗀 후에도 잠시 켜두기</value>
+  </data>
+  <data name="mic.stayLive.desc" xml:space="preserve">
+    <value>눌러서 말하기 키를 뗀 뒤에도 잠시 마이크를 켜 두어 마지막 말이 잘리지 않게 합니다.</value>
+  </data>
+  <data name="mic.add" xml:space="preserve">
+    <value>마이크 추가</value>
+  </data>
+  <data name="hotkey.label.toggle" xml:space="preserve">
+    <value>음소거 / 해제 단축키</value>
+  </data>
+  <data name="hotkey.label.mute" xml:space="preserve">
+    <value>음소거 단축키</value>
+  </data>
+  <data name="hotkey.label.unmute" xml:space="preserve">
+    <value>음소거 해제 단축키</value>
+  </data>
+  <data name="hotkey.label.pushToTalk" xml:space="preserve">
+    <value>눌러서 말하기 단축키</value>
+  </data>
+  <data name="hotkey.label.pushToMute" xml:space="preserve">
+    <value>눌러서 음소거 단축키</value>
+  </data>
+  <data name="hotkey.help" xml:space="preserve">
+    <value>녹화를 누른 다음 원하는 키를 누르세요. Enter로 저장, Esc로 취소합니다.</value>
+  </data>
+  <data name="hotkey.record" xml:space="preserve">
+    <value>녹화</value>
+  </data>
+  <data name="hotkey.stop" xml:space="preserve">
+    <value>중지 · {0}</value>
+  </data>
+  <data name="hotkey.clear" xml:space="preserve">
+    <value>단축키 제거</value>
+  </data>
+  <data name="hotkey.pressKeys" xml:space="preserve">
+    <value>키를 누르세요…</value>
+  </data>
+  <data name="hotkey.notSet" xml:space="preserve">
+    <value>설정 안 됨</value>
+  </data>
+  <data name="hotkey.passthrough" xml:space="preserve">
+    <value>다른 앱에도 키 전달</value>
+  </data>
+  <data name="hotkey.passthrough.tip" xml:space="preserve">
+    <value>끄면 MicMute가 키를 막아 다른 앱이 반응하지 않습니다.</value>
+  </data>
+  <data name="hotkey.wildcard" xml:space="preserve">
+    <value>다른 보조키를 눌러도 동작</value>
+  </data>
+  <data name="hotkey.wildcard.tip" xml:space="preserve">
+    <value>다른 보조키(Ctrl, Alt, Shift 등)를 누르고 있어도 동작합니다.</value>
+  </data>
+  <data name="hotkey.neutral" xml:space="preserve">
+    <value>왼쪽/오른쪽 보조키 구분 안 함</value>
+  </data>
+  <data name="hotkey.neutral.tip" xml:space="preserve">
+    <value>왼쪽 Ctrl과 오른쪽 Ctrl을 같은 키로 봅니다. 녹화 전에 설정하세요.</value>
+  </data>
+  <data name="hotkey.legacy" xml:space="preserve">
+    <value>MicMute 1.x의 이 단축키를 가져오지 못했습니다: {0}. 다시 녹화하세요.</value>
+  </data>
+  <data name="hotkey.error.noKeys" xml:space="preserve">
+    <value>누른 키가 없습니다.</value>
+  </data>
+  <data name="hotkey.error.twoModifiers" xml:space="preserve">
+    <value>보조키 2개와 키 최대 1개를 사용하세요.</value>
+  </data>
+  <data name="hotkey.error.manyModifiers" xml:space="preserve">
+    <value>보조키 3~4개와 키 정확히 1개를 사용하세요.</value>
+  </data>
+  <data name="hotkey.unsupported.modifierOnly" xml:space="preserve">
+    <value>이 방식은 보조키 하나만으로 된 단축키를 지원하지 않습니다.</value>
+  </data>
+  <data name="hotkey.unsupported.mouse" xml:space="preserve">
+    <value>이 방식은 마우스 버튼 단축키를 지원하지 않습니다.</value>
+  </data>
+  <data name="hotkey.unsupported.blocking" xml:space="preserve">
+    <value>이 방식에서 키를 막으려면 추가 권한이 필요합니다. 키는 다른 앱에도 전달됩니다.</value>
+  </data>
+  <data name="sound.section" xml:space="preserve">
+    <value>소리</value>
+  </data>
+  <data name="sound.effects" xml:space="preserve">
+    <value>효과음</value>
+  </data>
+  <data name="sound.effects.desc" xml:space="preserve">
+    <value>마이크가 음소거되거나 켜질 때 짧은 소리를 재생합니다.</value>
+  </data>
+  <data name="sound.playThrough" xml:space="preserve">
+    <value>재생 장치</value>
+  </data>
+  <data name="sound.systemDefault" xml:space="preserve">
+    <value>시스템 기본값</value>
+  </data>
+  <data name="sound.volume" xml:space="preserve">
+    <value>볼륨</value>
+  </data>
+  <data name="sound.custom" xml:space="preserve">
+    <value>사용자 지정 소리</value>
+  </data>
+  <data name="sound.choose" xml:space="preserve">
+    <value>소리 선택…</value>
+  </data>
+  <data name="sound.summary.builtIn" xml:space="preserve">
+    <value>기본 제공 소리 사용 중</value>
+  </data>
+  <data name="sound.summary.all" xml:space="preserve">
+    <value>내 소리 사용 중</value>
+  </data>
+  <data name="sound.summary.some" xml:space="preserve">
+    <value>{1}개 중 {0}개에 내 소리 사용 중</value>
+  </data>
+  <data name="osd.section" xml:space="preserve">
+    <value>화면 표시</value>
+  </data>
+  <data name="osd.show" xml:space="preserve">
+    <value>화면에 상태 표시</value>
+  </data>
+  <data name="osd.show.desc" xml:space="preserve">
+    <value>상태가 바뀌면 ‘마이크 음소거됨’ 또는 ‘마이크 켜짐’을 잠시 표시합니다.</value>
+  </data>
+  <data name="osd.popup" xml:space="preserve">
+    <value>팝업</value>
+  </data>
+  <data name="osd.style.system" xml:space="preserve">
+    <value>시스템</value>
+  </data>
+  <data name="osd.style.system.desc" xml:space="preserve">
+    <value>데스크톱 자체 팝업입니다. 항상 같은 위치에 표시됩니다.</value>
+  </data>
+  <data name="osd.style.micmute.desc" xml:space="preserve">
+    <value>MicMute 팝업으로, 원하는 곳에 둘 수 있습니다.</value>
+  </data>
+  <data name="osd.position" xml:space="preserve">
+    <value>위치</value>
+  </data>
+  <data name="osd.position.custom" xml:space="preserve">
+    <value>사용자 지정 위치 (가로 {0:P0}, 세로 {1:P0})</value>
+  </data>
+  <data name="osd.position.default" xml:space="preserve">
+    <value>화면 하단 가운데</value>
+  </data>
+  <data name="osd.move" xml:space="preserve">
+    <value>이동…</value>
+  </data>
+  <data name="osd.hideFullscreen" xml:space="preserve">
+    <value>전체 화면 앱 위에서는 숨기기</value>
+  </data>
+  <data name="osd.hideFullscreen.desc" xml:space="preserve">
+    <value>일부 게임은 위에 창이 나타나면 포커스를 잃거나 최소화됩니다.</value>
+  </data>
+  <data name="osd.drag" xml:space="preserve">
+    <value>드래그하여 이동 · Enter로 저장 · Esc로 취소</value>
+  </data>
+  <data name="status.microphone.muted" xml:space="preserve">
+    <value>마이크 음소거됨</value>
+  </data>
+  <data name="status.microphone.online" xml:space="preserve">
+    <value>마이크 켜짐</value>
+  </data>
+  <data name="status.microphone.unavailable" xml:space="preserve">
+    <value>마이크 사용할 수 없음</value>
+  </data>
+  <data name="status.named.muted" xml:space="preserve">
+    <value>{0} 음소거됨</value>
+  </data>
+  <data name="status.named.online" xml:space="preserve">
+    <value>{0} 켜짐</value>
+  </data>
+  <data name="status.named.unavailable" xml:space="preserve">
+    <value>{0} 사용할 수 없음</value>
+  </data>
+  <data name="status.profile" xml:space="preserve">
+    <value>프로필: {0}</value>
+  </data>
+  <data name="overlay.section" xml:space="preserve">
+    <value>플로팅 표시기</value>
+  </data>
+  <data name="overlay.enable" xml:space="preserve">
+    <value>플로팅 마이크 표시기</value>
+  </data>
+  <data name="overlay.enable.desc" xml:space="preserve">
+    <value>항상 위에 떠 있는 작은 아이콘으로 음소거 여부를 한눈에 보여 줍니다.</value>
+  </data>
+  <data name="overlay.showOrHide" xml:space="preserve">
+    <value>표시 또는 숨기기</value>
+  </data>
+  <data name="overlay.unlockToDrag" xml:space="preserve">
+    <value>잠금 해제 후 드래그</value>
+  </data>
+  <data name="overlay.show" xml:space="preserve">
+    <value>표시</value>
+  </data>
+  <data name="overlay.show.always" xml:space="preserve">
+    <value>항상</value>
+  </data>
+  <data name="overlay.show.muted" xml:space="preserve">
+    <value>음소거일 때만</value>
+  </data>
+  <data name="overlay.show.live" xml:space="preserve">
+    <value>켜져 있을 때만</value>
+  </data>
+  <data name="overlay.style" xml:space="preserve">
+    <value>스타일</value>
+  </data>
+  <data name="overlay.size" xml:space="preserve">
+    <value>크기</value>
+  </data>
+  <data name="overlay.icons" xml:space="preserve">
+    <value>아이콘</value>
+  </data>
+  <data name="overlay.chooseIcons" xml:space="preserve">
+    <value>아이콘 선택…</value>
+  </data>
+  <data name="overlay.activityDot" xml:space="preserve">
+    <value>음성 활동 점</value>
+  </data>
+  <data name="overlay.activityDot.desc" xml:space="preserve">
+    <value>마이크가 소리를 감지하는 동안 켜짐 아이콘의 초록색 점이 켜집니다.</value>
+  </data>
+  <data name="overlay.threshold" xml:space="preserve">
+    <value>최소 소리 크기</value>
+  </data>
+  <data name="overlay.threshold.desc" xml:space="preserve">
+    <value>이보다 작은 소리에는 점이 켜지지 않습니다.</value>
+  </data>
+  <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
+    <value>GNOME에서는 플로팅 표시기에 GNOME Shell용 MicMute 확장이 필요합니다(설정 ▸ 권한).</value>
+  </data>
+  <data name="icons.summary.builtIn" xml:space="preserve">
+    <value>MicMute 아이콘 사용 중</value>
+  </data>
+  <data name="icons.summary.all" xml:space="preserve">
+    <value>내 아이콘 사용 중</value>
+  </data>
+  <data name="icons.summary.muted" xml:space="preserve">
+    <value>음소거용 내 아이콘 사용 중</value>
+  </data>
+  <data name="icons.summary.live" xml:space="preserve">
+    <value>켜짐용 내 아이콘 사용 중</value>
+  </data>
+  <data name="behavior.away" xml:space="preserve">
+    <value>자리를 비웠을 때</value>
+  </data>
+  <data name="behavior.idle" xml:space="preserve">
+    <value>유휴 시 음소거</value>
+  </data>
+  <data name="behavior.idle.desc" xml:space="preserve">
+    <value>한동안 키보드나 마우스를 사용하지 않으면 마이크를 음소거합니다.</value>
+  </data>
+  <data name="behavior.idleTime" xml:space="preserve">
+    <value>유휴 시간</value>
+  </data>
+  <data name="behavior.idleTime.desc" xml:space="preserve">
+    <value>키보드나 마우스 입력이 없을 때 자리를 비운 것으로 보는 시간입니다.</value>
+  </data>
+  <data name="behavior.volumeSection" xml:space="preserve">
+    <value>마이크 볼륨</value>
+  </data>
+  <data name="behavior.volumeLock" xml:space="preserve">
+    <value>마이크 볼륨 고정</value>
+  </data>
+  <data name="behavior.volumeLock.desc" xml:space="preserve">
+    <value>다른 앱(및 자동 게인)이 마이크 볼륨을 바꾸지 못하게 합니다.</value>
+  </data>
+  <data name="apps.switchSection" xml:space="preserve">
+    <value>프로필 자동 전환</value>
+  </data>
+  <data name="apps.linked" xml:space="preserve">
+    <value>이 앱들에 이 프로필 사용</value>
+  </data>
+  <data name="apps.linked.desc" xml:space="preserve">
+    <value>이 앱 중 하나가 열려 있는 동안 이 프로필로 전환하고, 닫히면 기본 프로필로 돌아갑니다.</value>
+  </data>
+  <data name="apps.visibleOnly" xml:space="preserve">
+    <value>창이 보이는 앱만 포함</value>
+  </data>
+  <data name="apps.visibleOnly.desc" xml:space="preserve">
+    <value>최소화되었거나 백그라운드에서 실행 중인 앱은 프로필을 전환하지 않습니다.</value>
+  </data>
+  <data name="apps.gamesSection" xml:space="preserve">
+    <value>게임 및 안티 치트</value>
+  </data>
+  <data name="apps.pauseHotkeys" xml:space="preserve">
+    <value>이 앱에서는 단축키 끄기</value>
+  </data>
+  <data name="apps.pauseHotkeys.desc" xml:space="preserve">
+    <value>이 앱 중 하나가 포커스를 가진 동안 단축키가 동작하지 않습니다.</value>
+  </data>
+  <data name="apps.autoExit" xml:space="preserve">
+    <value>이 앱에서는 MicMute 종료</value>
+  </data>
+  <data name="apps.autoExit.desc" xml:space="preserve">
+    <value>안티 치트가 단축키 도구를 차단하는 게임용: 이 앱 중 하나에 포커스가 가면 MicMute가 종료됩니다.</value>
+  </data>
+  <data name="appList.add" xml:space="preserve">
+    <value>앱 추가</value>
+  </data>
+  <data name="appList.search" xml:space="preserve">
+    <value>실행 중인 앱을 검색하거나 프로세스 이름을 입력하세요</value>
+  </data>
+  <data name="appList.runningNow" xml:space="preserve">
+    <value>실행 중</value>
+  </data>
+  <data name="appList.hint" xml:space="preserve">
+    <value>지금 실행 중이 아닌가요? 프로세스 이름(예: discord, steam)을 입력하고 Enter를 누르세요.</value>
+  </data>
+  <data name="appList.addTyped" xml:space="preserve">
+    <value>‘{0}’ 추가</value>
+  </data>
+  <data name="actions.intro" xml:space="preserve">
+    <value>마이크 상태가 바뀔 때 무언가 실행</value>
+  </data>
+  <data name="actions.intro.desc" xml:space="preserve">
+    <value>이 프로필의 마이크가 음소거되거나 켜질 때마다 작업이 실행됩니다. 프로그램 시작, 스크립트 실행, RGB 조명 변경을 할 수 있습니다.</value>
+  </data>
+  <data name="actions.variables" xml:space="preserve">
+    <value>사용할 수 있는 변수</value>
+  </data>
+  <data name="actions.variables.desc" xml:space="preserve">
+    <value>프로그램 인수와 스크립트에서 다음 값으로 바뀝니다:</value>
+  </data>
+  <data name="actions.variables.env" xml:space="preserve">
+    <value>스크립트에는 환경 변수로도 전달됩니다: MICMUTE_MIC_NAME, MICMUTE_MIC_STATE, MICMUTE_MIC_ISMUTED, MICMUTE_HOTKEY_TRIGGERED.</value>
+  </data>
+  <data name="actions.variable.name" xml:space="preserve">
+    <value>마이크의 짧은 이름</value>
+  </data>
+  <data name="actions.variable.fullName" xml:space="preserve">
+    <value>마이크의 전체 장치 이름</value>
+  </data>
+  <data name="actions.variable.state" xml:space="preserve">
+    <value>‘Muted’ 또는 ‘Online’</value>
+  </data>
+  <data name="actions.variable.isMuted" xml:space="preserve">
+    <value>true 또는 false</value>
+  </data>
+  <data name="actions.variable.hotkeyTriggered" xml:space="preserve">
+    <value>단축키로 바뀐 경우 true</value>
+  </data>
+  <data name="actions.whenMuted" xml:space="preserve">
+    <value>음소거될 때</value>
+  </data>
+  <data name="actions.whenLive" xml:space="preserve">
+    <value>켜질 때</value>
+  </data>
+  <data name="actions.program" xml:space="preserve">
+    <value>프로그램</value>
+  </data>
+  <data name="actions.program.placeholder" xml:space="preserve">
+    <value>프로그램 경로, 예: /usr/bin/notify-send</value>
+  </data>
+  <data name="actions.arguments" xml:space="preserve">
+    <value>인수</value>
+  </data>
+  <data name="actions.arguments.placeholder" xml:space="preserve">
+    <value>선택 사항, 예: "Microphone ${microphone.state}"</value>
+  </data>
+  <data name="actions.runWith" xml:space="preserve">
+    <value>실행 방식</value>
+  </data>
+  <data name="actions.runWith.placeholder" xml:space="preserve">
+    <value>sh, bash, zsh, fish 또는 cmd</value>
+  </data>
+  <data name="actions.script" xml:space="preserve">
+    <value>스크립트</value>
+  </data>
+  <data name="actions.enabled" xml:space="preserve">
+    <value>사용</value>
+  </data>
+  <data name="actions.add" xml:space="preserve">
+    <value>작업 추가</value>
+  </data>
+  <data name="actions.program.title" xml:space="preserve">
+    <value>프로그램 실행</value>
+  </data>
+  <data name="actions.program.tile" xml:space="preserve">
+    <value>앱이나 명령을 인수와 함께 시작합니다.</value>
+  </data>
+  <data name="actions.shell.title" xml:space="preserve">
+    <value>셸 스크립트</value>
+  </data>
+  <data name="actions.shell.tile" xml:space="preserve">
+    <value>sh, bash 또는 cmd 몇 줄.</value>
+  </data>
+  <data name="actions.powershell.title" xml:space="preserve">
+    <value>PowerShell 스크립트</value>
+  </data>
+  <data name="actions.powershell.tile" xml:space="preserve">
+    <value>PowerShell(pwsh)로 실행합니다.</value>
+  </data>
+  <data name="actions.openRgb.title" xml:space="preserve">
+    <value>OpenRGB 조명</value>
+  </data>
+  <data name="actions.openRgb.tile" xml:space="preserve">
+    <value>마이크 상태에 따라 RGB 장치 색을 바꿉니다.</value>
+  </data>
+  <data name="actions.aura.title" xml:space="preserve">
+    <value>ASUS Aura Sync</value>
+  </data>
+  <data name="actions.aura.tile" xml:space="preserve">
+    <value>마이크 상태에 따라 ASUS Aura 장치 색을 바꿉니다.</value>
+  </data>
+  <data name="actions.aura.kind" xml:space="preserve">
+    <value>ASUS Aura Sync 조명</value>
+  </data>
+  <data name="actions.noProgram" xml:space="preserve">
+    <value>아직 선택한 프로그램 없음</value>
+  </data>
+  <data name="actions.lightingSummary" xml:space="preserve">
+    <value>마이크 상태에 맞춰 RGB 조명을 바꿉니다</value>
+  </data>
+  <data name="actions.emptyScript" xml:space="preserve">
+    <value>(비어 있음)</value>
+  </data>
+  <data name="actions.chooseProgram" xml:space="preserve">
+    <value>프로그램 선택</value>
+  </data>
+  <data name="actions.programFiles" xml:space="preserve">
+    <value>프로그램</value>
+  </data>
+  <data name="sounds.title" xml:space="preserve">
+    <value>사용자 지정 소리</value>
+  </data>
+  <data name="sounds.desc" xml:space="preserve">
+    <value>MicMute의 소리를 원하는 WAV, MP3, OGG 또는 FLAC 파일로 바꿀 수 있습니다. 가져온 소리는 모든 프로필에서 공유됩니다.</value>
+  </data>
+  <data name="sounds.use" xml:space="preserve">
+    <value>이 프로필에서 사용자 지정 소리 사용</value>
+  </data>
+  <data name="sounds.use.desc" xml:space="preserve">
+    <value>끄면 이 프로필은 기본 제공 소리를 재생합니다.</value>
+  </data>
+  <data name="sounds.play" xml:space="preserve">
+    <value>재생</value>
+  </data>
+  <data name="sounds.useBuiltIn" xml:space="preserve">
+    <value>기본 제공 소리 사용</value>
+  </data>
+  <data name="sounds.openFolder" xml:space="preserve">
+    <value>소리 폴더 열기</value>
+  </data>
+  <data name="sounds.builtIn" xml:space="preserve">
+    <value>기본 제공 소리</value>
+  </data>
+  <data name="sounds.pick" xml:space="preserve">
+    <value>‘{0}’에 사용할 소리 선택</value>
+  </data>
+  <data name="sounds.fileType" xml:space="preserve">
+    <value>오디오 파일</value>
+  </data>
+  <data name="sounds.wrongType" xml:space="preserve">
+    <value>WAV, MP3, OGG 또는 FLAC 파일을 선택하세요.</value>
+  </data>
+  <data name="sounds.slot.mute" xml:space="preserve">
+    <value>음소거</value>
+  </data>
+  <data name="sounds.slot.mute.desc" xml:space="preserve">
+    <value>마이크가 음소거될 때</value>
+  </data>
+  <data name="sounds.slot.unmute" xml:space="preserve">
+    <value>음소거 해제</value>
+  </data>
+  <data name="sounds.slot.unmute.desc" xml:space="preserve">
+    <value>마이크가 켜질 때</value>
+  </data>
+  <data name="sounds.slot.pttOn" xml:space="preserve">
+    <value>눌러서 말하기 누름</value>
+  </data>
+  <data name="sounds.slot.pttOn.desc" xml:space="preserve">
+    <value>눌러서 말하기로 말하기 시작할 때</value>
+  </data>
+  <data name="sounds.slot.pttOff" xml:space="preserve">
+    <value>눌러서 말하기 뗌</value>
+  </data>
+  <data name="sounds.slot.pttOff.desc" xml:space="preserve">
+    <value>눌러서 말하기 키를 뗄 때</value>
+  </data>
+  <data name="icons.title" xml:space="preserve">
+    <value>사용자 지정 아이콘</value>
+  </data>
+  <data name="icons.desc" xml:space="preserve">
+    <value>플로팅 표시기의 아이콘을 원하는 PNG, ICO 또는 JPEG 이미지로 바꿀 수 있습니다. 128px 정도의 정사각형 이미지가 가장 보기 좋습니다. 가져온 아이콘은 모든 프로필에서 공유됩니다.</value>
+  </data>
+  <data name="icons.use" xml:space="preserve">
+    <value>이 프로필에서 사용자 지정 아이콘 사용</value>
+  </data>
+  <data name="icons.use.desc" xml:space="preserve">
+    <value>끄면 이 프로필은 MicMute 아이콘을 표시합니다.</value>
+  </data>
+  <data name="icons.useBuiltIn" xml:space="preserve">
+    <value>MicMute 아이콘 사용</value>
+  </data>
+  <data name="icons.openFolder" xml:space="preserve">
+    <value>아이콘 폴더 열기</value>
+  </data>
+  <data name="icons.builtIn" xml:space="preserve">
+    <value>기본 제공 아이콘</value>
+  </data>
+  <data name="icons.slot.muted.desc" xml:space="preserve">
+    <value>마이크가 음소거된 동안 표시</value>
+  </data>
+  <data name="icons.slot.live.desc" xml:space="preserve">
+    <value>마이크가 켜진 동안 표시</value>
+  </data>
+  <data name="icons.pick" xml:space="preserve">
+    <value>‘{0}’ 아이콘 선택</value>
+  </data>
+  <data name="icons.fileType" xml:space="preserve">
+    <value>이미지</value>
+  </data>
+  <data name="icons.wrongType" xml:space="preserve">
+    <value>PNG, ICO 또는 JPEG 이미지를 선택하세요.</value>
+  </data>
+  <data name="files.importFailed" xml:space="preserve">
+    <value>파일을 가져오지 못했습니다: {0}</value>
+  </data>
+  <data name="files.removeFailed" xml:space="preserve">
+    <value>파일을 제거하지 못했습니다: {0}</value>
+  </data>
+  <data name="general.subtitle" xml:space="preserve">
+    <value>어떤 프로필을 사용하든 MicMute 전체에 적용됩니다.</value>
+  </data>
+  <data name="general.startup" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="general.launchAtLogin" xml:space="preserve">
+    <value>로그인 시 실행</value>
+  </data>
+  <data name="general.launchAtLogin.desc" xml:space="preserve">
+    <value>로그인하면 MicMute를 백그라운드에서 시작합니다.</value>
+  </data>
+  <data name="general.runAsAdmin" xml:space="preserve">
+    <value>관리자 권한으로 실행</value>
+  </data>
+  <data name="general.runAsAdmin.desc" xml:space="preserve">
+    <value>관리자 권한으로 실행 중인 앱에 포커스가 있을 때도 단축키가 동작합니다.</value>
+  </data>
+  <data name="general.startMuted" xml:space="preserve">
+    <value>음소거 상태로 시작</value>
+  </data>
+  <data name="general.startMuted.desc" xml:space="preserve">
+    <value>MicMute가 시작될 때와 프로필이 바뀔 때마다 마이크를 음소거합니다.</value>
+  </data>
+  <data name="general.behavior" xml:space="preserve">
+    <value>동작</value>
+  </data>
+  <data name="general.profileOsd" xml:space="preserve">
+    <value>프로필 전환을 화면에 표시</value>
+  </data>
+  <data name="general.profileOsd.desc" xml:space="preserve">
+    <value>프로필이 바뀌면 새 프로필 이름을 잠시 표시합니다.</value>
+  </data>
+  <data name="general.lockState" xml:space="preserve">
+    <value>음소거 상태 잠금</value>
+  </data>
+  <data name="general.lockState.desc" xml:space="preserve">
+    <value>다른 앱이 바꾼 음소거 상태를 되돌립니다. 다른 앱의 음소거 버튼은 동작하지 않게 됩니다.</value>
+  </data>
+  <data name="general.warnAdmin" xml:space="preserve">
+    <value>관리자 앱 경고</value>
+  </data>
+  <data name="general.warnAdmin.desc" xml:space="preserve">
+    <value>MicMute도 관리자 권한으로 실행되지 않으면 관리자 권한으로 실행 중인 앱에서 단축키가 동작하지 않습니다.</value>
+  </data>
+  <data name="general.hotkeyMethod" xml:space="preserve">
+    <value>단축키 읽기 방식</value>
+  </data>
+  <data name="general.hotkeyMethod.auto.desc" xml:space="preserve">
+    <value>사용할 수 있는 가장 좋은 방식을 고릅니다: X11 세션에서는 X11, 그 외에는 허용된 경우 직접 입력, 아니면 데스크톱 단축키.</value>
+  </data>
+  <data name="general.hotkeyMethod.evdev.desc" xml:space="preserve">
+    <value>단일 보조키와 마우스 버튼을 포함해 모든 단축키가 동작합니다. 한 번의 입력 접근 권한이 필요합니다.</value>
+  </data>
+  <data name="general.hotkeyMethod.portal.desc" xml:space="preserve">
+    <value>추가 권한이 필요 없으며, 데스크톱이 키를 확인하도록 요청합니다. 단일 보조키는 단축키로 쓸 수 없습니다.</value>
+  </data>
+  <data name="general.hotkeyMethod.x11.desc" xml:space="preserve">
+    <value>X11 세션 전용. 권한이 필요 없지만 키가 다른 앱에도 전달됩니다.</value>
+  </data>
+  <data name="general.hotkeyMethod.off.desc" xml:space="preserve">
+    <value>MicMute는 어떤 키도 감지하지 않습니다. 대신 데스크톱 키보드 설정에서 ‘micmute-cli toggle’을 지정하세요.</value>
+  </data>
+  <data name="general.appearance" xml:space="preserve">
+    <value>모양</value>
+  </data>
+  <data name="general.language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="general.language.desc" xml:space="preserve">
+    <value>MicMute의 창, 메뉴, 화면 팝업에 사용됩니다.</value>
+  </data>
+  <data name="general.theme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="general.theme.desc" xml:space="preserve">
+    <value>이 창과 MicMute의 화면 팝업에 사용됩니다.</value>
+  </data>
+  <data name="general.integrations" xml:space="preserve">
+    <value>연동</value>
+  </data>
+  <data name="general.voicemeeter.desc" xml:space="preserve">
+    <value>Voicemeeter 스트립과 버스를 마이크처럼 제어합니다.</value>
+  </data>
+  <data name="general.voicemeeterInAll" xml:space="preserve">
+    <value>‘모든 마이크’에 Voicemeeter 포함</value>
+  </data>
+  <data name="general.openRgbAddress" xml:space="preserve">
+    <value>OpenRGB 주소</value>
+  </data>
+  <data name="general.openRgbAddress.desc" xml:space="preserve">
+    <value>OpenRGB 조명 작업이 연결할 주소입니다(ASUS SDK가 설치되지 않은 경우 Aura Sync에도 사용).</value>
+  </data>
+  <data name="general.updatesAndFiles" xml:space="preserve">
+    <value>업데이트 및 파일</value>
+  </data>
+  <data name="general.autoUpdates" xml:space="preserve">
+    <value>자동으로 업데이트 확인</value>
+  </data>
+  <data name="general.autoUpdates.desc" xml:space="preserve">
+    <value>MicMute가 시작될 때마다 새 버전을 확인합니다.</value>
+  </data>
+  <data name="general.settingsFile" xml:space="preserve">
+    <value>설정 파일</value>
+  </data>
+  <data name="general.openFile" xml:space="preserve">
+    <value>파일 열기</value>
+  </data>
+  <data name="general.viewLogs" xml:space="preserve">
+    <value>로그 보기</value>
+  </data>
+  <data name="general.autostartUnsupported" xml:space="preserve">
+    <value>이 시스템에서는 지원되지 않습니다.</value>
+  </data>
+  <data name="general.autostartNeedsMacOS13" xml:space="preserve">
+    <value>로그인 항목에는 macOS 13 이상이 필요합니다.</value>
+  </data>
+  <data name="about.tagline" xml:space="preserve">
+    <value>원하는 모든 세부 조정을 갖춘, 아주 간단한 마이크 제어.</value>
+  </data>
+  <data name="about.updates" xml:space="preserve">
+    <value>업데이트</value>
+  </data>
+  <data name="about.checkForUpdates" xml:space="preserve">
+    <value>업데이트 확인</value>
+  </data>
+  <data name="about.installAndRestart" xml:space="preserve">
+    <value>설치 후 다시 시작</value>
+  </data>
+  <data name="about.help" xml:space="preserve">
+    <value>도움말 및 문서</value>
+  </data>
+  <data name="about.source" xml:space="preserve">
+    <value>소스 코드 및 버그 신고</value>
+  </data>
+  <data name="about.license" xml:space="preserve">
+    <value>퍼블릭 도메인으로 공개(Unlicense).</value>
+  </data>
+  <data name="about.credits" xml:space="preserve">
+    <value>아이콘: Material Design Icons(Apache 2.0). Avalonia로 제작. MicMute 1.x를 사용하고 개선해 주신 모든 분께 감사드립니다.</value>
+  </data>
+  <data name="update.checking" xml:space="preserve">
+    <value>확인 중…</value>
+  </data>
+  <data name="update.downloading" xml:space="preserve">
+    <value>다운로드 중…</value>
+  </data>
+  <data name="update.downloadingPercent" xml:space="preserve">
+    <value>다운로드 중… {0}%</value>
+  </data>
+  <data name="update.upToDate" xml:space="preserve">
+    <value>최신 버전({0})을 사용 중입니다.</value>
+  </data>
+  <data name="update.available" xml:space="preserve">
+    <value>MicMute {0}을(를) 사용할 수 있습니다.</value>
+  </data>
+  <data name="update.availableManual" xml:space="preserve">
+    <value>MicMute {0}을(를) 사용할 수 있습니다. GitHub에서 다운로드하거나 패키지 관리자로 업데이트하세요.</value>
+  </data>
+  <data name="update.checkFailed" xml:space="preserve">
+    <value>업데이트를 확인하지 못했습니다: {0}</value>
+  </data>
+  <data name="update.installFailed" xml:space="preserve">
+    <value>업데이트를 설치하지 못했습니다: {0}</value>
+  </data>
+  <data name="update.nothingToDownload" xml:space="preserve">
+    <value>다운로드할 업데이트가 없습니다.</value>
+  </data>
+  <data name="update.notDownloaded" xml:space="preserve">
+    <value>다운로드된 업데이트가 없습니다.</value>
+  </data>
+  <data name="update.notify.available" xml:space="preserve">
+    <value>MicMute {0}을(를) 사용할 수 있습니다. 설정 ▸ 정보에서 업데이트하세요.</value>
+  </data>
+  <data name="update.notify.ready" xml:space="preserve">
+    <value>MicMute {0} 준비가 끝났습니다. 다음에 MicMute를 시작할 때 또는 설정 ▸ 정보에서 설치됩니다.</value>
+  </data>
+  <data name="permissions.subtitle" xml:space="preserve">
+    <value>이 컴퓨터에서 MicMute가 할 수 있는 일과 나머지를 허용하는 방법.</value>
+  </data>
+  <data name="permissions.hotkeys" xml:space="preserve">
+    <value>단축키: {0}</value>
+  </data>
+  <data name="permissions.hotkeys.running" xml:space="preserve">
+    <value>단축키를 감지하는 중입니다.</value>
+  </data>
+  <data name="permissions.hotkeys.needsPermission" xml:space="preserve">
+    <value>권한이 필요합니다.</value>
+  </data>
+  <data name="permissions.hotkeys.notRunning" xml:space="preserve">
+    <value>실행되지 않음.</value>
+  </data>
+  <data name="permissions.grantAccess" xml:space="preserve">
+    <value>접근 허용</value>
+  </data>
+  <data name="permissions.openSettings" xml:space="preserve">
+    <value>설정 열기</value>
+  </data>
+  <data name="permissions.overlay" xml:space="preserve">
+    <value>플로팅 표시기</value>
+  </data>
+  <data name="permissions.overlay.ok" xml:space="preserve">
+    <value>항상 위에 표시되는 플로팅 표시기를 사용할 수 있습니다.</value>
+  </data>
+  <data name="permissions.overlay.unavailable" xml:space="preserve">
+    <value>이 데스크톱에서는 사용할 수 없습니다.</value>
+  </data>
+  <data name="permissions.openRgb.ok" xml:space="preserve">
+    <value>OpenRGB SDK 서버에 연결되었습니다.</value>
+  </data>
+  <data name="permissions.openRgb.missing" xml:space="preserve">
+    <value>RGB 조명 작업을 사용하려면 SDK 서버를 켜고 OpenRGB를 실행하세요.</value>
+  </data>
+  <data name="permissions.openRgb.get" xml:space="preserve">
+    <value>OpenRGB 받기</value>
+  </data>
+  <data name="permissions.evdev" xml:space="preserve">
+    <value>직접 입력 접근</value>
+  </data>
+  <data name="permissions.evdev.ok" xml:space="preserve">
+    <value>MicMute가 키보드와 마우스를 읽을 수 있어 Wayland에서 모든 단축키가 동작합니다(설정 ▸ 앱 설정 ▸ 단축키 읽기 방식).</value>
+  </data>
+  <data name="permissions.evdev.missing" xml:space="preserve">
+    <value>Wayland에서 단일 보조키와 마우스 버튼을 포함한 모든 단축키가 동작하게 합니다. udev 규칙을 설치하며(비밀번호를 물어봅니다), 이후 실행하는 모든 앱이 X11에서처럼 키 입력을 읽을 수 있게 됩니다.</value>
+  </data>
+  <data name="permissions.evdev.granted" xml:space="preserve">
+    <value>직접 입력 접근이 허용되었습니다. 단축키를 직접 입력으로 전환합니다.</value>
+  </data>
+  <data name="permissions.evdev.cancelled" xml:space="preserve">
+    <value>인증이 취소되었습니다.</value>
+  </data>
+  <data name="permissions.evdev.failed" xml:space="preserve">
+    <value>pkexec 실패: {0}</value>
+  </data>
+  <data name="permissions.evdev.relogin" xml:space="preserve">
+    <value>규칙은 설치되었지만 아직 접근이 활성화되지 않았습니다. 로그아웃 후 다시 로그인하세요.</value>
+  </data>
+  <data name="permissions.tray" xml:space="preserve">
+    <value>트레이 아이콘</value>
+  </data>
+  <data name="permissions.tray.ok" xml:space="preserve">
+    <value>패널에 MicMute 트레이 아이콘이 표시됩니다.</value>
+  </data>
+  <data name="permissions.tray.missing" xml:space="preserve">
+    <value>트레이 호스트를 찾을 수 없습니다. GNOME에서는 AppIndicator 확장 또는 MicMute 확장을 설치하세요.</value>
+  </data>
+  <data name="permissions.gnome" xml:space="preserve">
+    <value>MicMute GNOME 확장</value>
+  </data>
+  <data name="permissions.gnome.ok" xml:space="preserve">
+    <value>기본 화면 표시, 플로팅 표시기, 앱 감지가 활성화되어 있습니다.</value>
+  </data>
+  <data name="permissions.gnome.missing" xml:space="preserve">
+    <value>GNOME 자체 화면 표시, 전체 화면 앱 위의 플로팅 표시기, Wayland에서 연결된 앱 감지를 추가합니다.</value>
+  </data>
+  <data name="permissions.macInput" xml:space="preserve">
+    <value>입력 모니터링</value>
+  </data>
+  <data name="permissions.macInput.desc" xml:space="preserve">
+    <value>단축키를 감지하는 데 필요합니다.</value>
+  </data>
+  <data name="permissions.macAccessibility" xml:space="preserve">
+    <value>손쉬운 사용</value>
+  </data>
+  <data name="permissions.macAccessibility.desc" xml:space="preserve">
+    <value>다른 앱에 키가 전달되지 않게 막는 단축키에 필요합니다.</value>
+  </data>
+  <data name="permissions.macMeter" xml:space="preserve">
+    <value>음성 활동 표시기</value>
+  </data>
+  <data name="permissions.macMeter.desc" xml:space="preserve">
+    <value>아직 macOS에서는 사용할 수 없습니다(마이크 접근이 필요하며 주황색 표시기가 나타납니다).</value>
+  </data>
+  <data name="permissions.macUpdates" xml:space="preserve">
+    <value>MicMute 업데이트 후</value>
+  </data>
+  <data name="permissions.macUpdates.desc" xml:space="preserve">
+    <value>MicMute는 공증되지 않았기 때문에 업데이트할 때마다 macOS가 이 권한을 다시 요청합니다.</value>
+  </data>
+  <data name="permissions.admin" xml:space="preserve">
+    <value>관리자 앱</value>
+  </data>
+  <data name="permissions.admin.ok" xml:space="preserve">
+    <value>MicMute가 관리자 권한으로 실행 중이므로 모든 앱에서 단축키가 동작합니다.</value>
+  </data>
+  <data name="permissions.admin.missing" xml:space="preserve">
+    <value>관리자 권한으로 실행 중인 앱에는 단축키가 전달되지 않습니다. 필요하면 앱 설정에서 ‘관리자 권한으로 실행’을 켜세요.</value>
+  </data>
+  <data name="permissions.voicemeeter.missing" xml:space="preserve">
+    <value>Voicemeeter가 설치되어 있지 않습니다.</value>
+  </data>
+  <data name="permissions.voicemeeter.ok" xml:space="preserve">
+    <value>{0}에서 찾았습니다.</value>
+  </data>
+  <data name="permissions.aura.ok" xml:space="preserve">
+    <value>Aura SDK(Armoury Crate)가 설치되어 있습니다.</value>
+  </data>
+  <data name="permissions.aura.missing" xml:space="preserve">
+    <value>Aura Sync 작업을 사용하려면 Armoury Crate를 설치하거나 OpenRGB를 사용하세요.</value>
+  </data>
+  <data name="input.windows" xml:space="preserve">
+    <value>Windows 훅</value>
+  </data>
+  <data name="input.windows.running" xml:space="preserve">
+    <value>전역 단축키를 감지하는 중</value>
+  </data>
+  <data name="input.windows.failed" xml:space="preserve">
+    <value>키보드 훅을 설치하지 못했습니다(오류 {0})</value>
+  </data>
+  <data name="input.mac" xml:space="preserve">
+    <value>macOS 이벤트 탭</value>
+  </data>
+  <data name="input.mac.needsPermission" xml:space="preserve">
+    <value>시스템 설정 ▸ 개인정보 보호 및 보안 ▸ 입력 모니터링에서 MicMute를 허용하세요(키를 막는 단축키에는 손쉬운 사용도 필요합니다).</value>
+  </data>
+  <data name="input.mac.refused" xml:space="preserve">
+    <value>macOS가 이벤트 탭을 거부했습니다. 입력 모니터링 / 손쉬운 사용 권한을 확인하세요.</value>
+  </data>
+  <data name="input.mac.blocking" xml:space="preserve">
+    <value>단축키를 감지하는 중(차단 사용)</value>
+  </data>
+  <data name="input.mac.passthrough" xml:space="preserve">
+    <value>단축키를 감지하는 중(차단 없음: 키를 막으려면 손쉬운 사용을 허용하세요)</value>
+  </data>
+  <data name="input.evdev" xml:space="preserve">
+    <value>직접 입력</value>
+  </data>
+  <data name="input.evdev.needsPermission" xml:space="preserve">
+    <value>MicMute가 아직 키보드를 읽을 수 없습니다. 설정 ▸ 권한에서 직접 입력 접근을 허용하세요.</value>
+  </data>
+  <data name="input.evdev.reading" xml:space="preserve">
+    <value>입력 장치 {0}개를 읽는 중</value>
+  </data>
+  <data name="input.evdev.readingBlocking" xml:space="preserve">
+    <value>입력 장치 {0}개를 읽는 중(차단 사용)</value>
+  </data>
+  <data name="input.evdev.noDevices" xml:space="preserve">
+    <value>읽을 수 있는 키보드나 마우스를 찾지 못했습니다.</value>
+  </data>
+  <data name="input.portal" xml:space="preserve">
+    <value>데스크톱 단축키</value>
+  </data>
+  <data name="input.portal.missing" xml:space="preserve">
+    <value>데스크톱이 전역 단축키(Global Shortcuts) 포털을 제공하지 않습니다. 대신 직접 입력을 사용하세요.</value>
+  </data>
+  <data name="input.portal.refused" xml:space="preserve">
+    <value>데스크톱이 단축키 세션 생성을 거부했습니다.</value>
+  </data>
+  <data name="input.portal.running" xml:space="preserve">
+    <value>데스크톱의 전역 단축키 사용 중</value>
+  </data>
+  <data name="input.x11.noDisplay" xml:space="preserve">
+    <value>X 디스플레이를 열 수 없습니다.</value>
+  </data>
+  <data name="input.x11.noXInput" xml:space="preserve">
+    <value>X 서버에 XInput 확장이 없습니다.</value>
+  </data>
+  <data name="input.x11.running" xml:space="preserve">
+    <value>X11 입력을 감지하는 중</value>
+  </data>
+  <data name="input.none" xml:space="preserve">
+    <value>명령만</value>
+  </data>
+  <data name="input.none.status" xml:space="preserve">
+    <value>MicMute는 키를 감지하지 않습니다. 데스크톱 키보드 설정에서 `micmute` 명령을 지정하세요.</value>
+  </data>
+  <data name="tray.named" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="tray.hotkeysPaused" xml:space="preserve">
+    <value>단축키 일시 중지됨</value>
+  </data>
+  <data name="tray.muteMicrophone" xml:space="preserve">
+    <value>마이크 음소거</value>
+  </data>
+  <data name="tray.unmuteMicrophone" xml:space="preserve">
+    <value>마이크 음소거 해제</value>
+  </data>
+  <data name="tray.mute" xml:space="preserve">
+    <value>{0} 음소거</value>
+  </data>
+  <data name="tray.unmute" xml:space="preserve">
+    <value>{0} 음소거 해제</value>
+  </data>
+  <data name="tray.pushToTalk.muted" xml:space="preserve">
+    <value>마이크 음소거됨(눌러서 말하기)</value>
+  </data>
+  <data name="tray.pushToTalk.online" xml:space="preserve">
+    <value>마이크 켜짐(눌러서 말하기)</value>
+  </data>
+  <data name="tray.pushToTalk.unavailable" xml:space="preserve">
+    <value>마이크 사용할 수 없음(눌러서 말하기)</value>
+  </data>
+  <data name="tray.pauseHotkeys" xml:space="preserve">
+    <value>단축키 일시 중지</value>
+  </data>
+  <data name="tray.profileMenu" xml:space="preserve">
+    <value>프로필</value>
+  </data>
+  <data name="tray.overlay.hide" xml:space="preserve">
+    <value>숨기기</value>
+  </data>
+  <data name="tray.overlay.unlock" xml:space="preserve">
+    <value>잠금 해제 후 이동</value>
+  </data>
+  <data name="tray.lighting" xml:space="preserve">
+    <value>RGB 조명</value>
+  </data>
+  <data name="tray.lighting.pause" xml:space="preserve">
+    <value>일시 중지</value>
+  </data>
+  <data name="tray.update" xml:space="preserve">
+    <value>{0}(으)로 업데이트…</value>
+  </data>
+  <data name="tray.settings" xml:space="preserve">
+    <value>설정…</value>
+  </data>
+  <data name="tray.openConfig" xml:space="preserve">
+    <value>설정 파일 열기</value>
+  </data>
+  <data name="tray.viewLog" xml:space="preserve">
+    <value>로그 보기</value>
+  </data>
+  <data name="tray.quit" xml:space="preserve">
+    <value>MicMute 종료</value>
+  </data>
+  <data name="notify.adminApp" xml:space="preserve">
+    <value>관리자 권한으로 실행 중인 앱이 앞에 있습니다. 그 앱에서 단축키를 쓰려면 MicMute를 관리자 권한으로 시작하세요(설정 ▸ 앱 설정 ▸ 관리자 권한으로 실행).</value>
+  </data>
+</root>

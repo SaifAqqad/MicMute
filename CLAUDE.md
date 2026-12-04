@@ -12,7 +12,7 @@ dotnet test --solution MicMute.slnx             # Microsoft.Testing.Platform run
 dotnet format style MicMute.slnx --severity warn --verify-no-changes   # must report nothing
 dotnet format whitespace MicMute.slnx           # BOM + CRLF per .editorconfig
 dotnet run --project src/MicMute.App            # the app; `-- --help` lists CLI options
-dotnet run --project tools/MicMute.Preview -- <dir>   # renders every settings page (light/dark) to PNGs
+dotnet run --project tools/MicMute.Preview -- <dir>   # renders every settings page (light/dark) to PNGs; add --lang ar etc.
 dotnet publish src/MicMute.App -c Release -r linux-x64 -o <dir>   # NativeAOT; must stay warning-free
 python3 packaging/icon/make_icon.py             # regenerates every app icon file from code
 ```
@@ -64,6 +64,24 @@ Enforced by `.editorconfig` and `TreatWarningsAsErrors`:
 - NativeAOT: no reflection-based serialization. JSON goes through the source-generated
   `ConfigJsonContext` / `CommandJsonContext`.
 - Files are UTF-8 with BOM and CRLF in the working tree; git stores LF (`.gitattributes`).
+
+## Localization
+
+- Interface text is in `src/MicMute.Core/Localization/Strings.resx` (English, also the fallback) and
+  `Strings.<culture>.resx`, read through ResXLocalization. Use the generated typed keys (dots in names
+  become underscores): `Localizer.Current.Get(StringsKeys.tray_quit)`, with
+  `MessageArguments.FromValues(...)` for `{0}` placeholders; in XAML
+  `{l:Localize {x:Static res:StringsKeys.tray_quit}}`, or `<l:Localize>` with `<l:Argument>`.
+- A new string goes into `Strings.resx` and every translation. `StringTableTests` fails on missing
+  or unused strings, changed placeholders, and translations that don't resolve at run time.
+- Core references only ResXLocalization.Core and borrows the typed-key generator from the Avalonia
+  package (see `MicMute.Core.csproj`), so it stays free of Avalonia.
+- `InterfaceLanguage` lists the languages with their own names and direction (Arabic is right to
+  left). `AppConfig.Language` picks one; null follows the system language. Switch it on the UI thread:
+  the host then rebuilds the settings window, whose view-model text and layout direction are read once.
+- Invariant globalization: `PredefinedCulturesOnly=false` lets cultures exist by name. .NET recases
+  `zh-Hans` to `zh-HANS`, which matches no satellite, so Simplified Chinese ships as `zh-CN`.
+- Logs, CLI output and config/migration notes stay in English.
 
 ## Config and migration
 

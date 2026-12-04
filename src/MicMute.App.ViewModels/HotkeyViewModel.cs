@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
+using RentADeveloper.ResXLocalization;
 using System.Collections.ObjectModel;
 
 namespace MicMute.App.ViewModels;
@@ -58,7 +60,7 @@ public sealed partial class HotkeyViewModel : ObservableObject
     /// <summary>A v1 hotkey that couldn't be converted and must be recorded again.</summary>
     public string? LegacyToReRecord => Hotkey is { IsEmpty: true, Legacy: { } legacy } ? legacy : null;
 
-    public string Placeholder => IsRecording ? "Press the keys…" : "Not set";
+    public string Placeholder => Localizer.Current.Get(IsRecording ? StringsKeys.hotkey_pressKeys : StringsKeys.hotkey_notSet);
 
     private bool _suppressApply;
 

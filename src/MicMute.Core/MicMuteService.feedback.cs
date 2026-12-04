@@ -39,7 +39,7 @@ public sealed partial class MicMuteService
             {
                 // Several microphones with their own hotkeys: name the microphone (v1 getStateString).
                 var specific = _controllers.Count > 1 && !_sharedHotkey.GetValueOrDefault(controller);
-                var text = specific ? controller.StateText : $"Microphone {MicrophoneController.StateWord(change.State)}";
+                var text = specific ? controller.StateText : MicrophoneController.MicrophoneStateText(change.State);
                 ShowOsd(text, change.State == MicState.Muted ? OsdAccent.Muted : OsdAccent.Unmuted, change.State);
             }
         }

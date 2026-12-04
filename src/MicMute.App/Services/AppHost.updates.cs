@@ -1,4 +1,6 @@
 ﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Localization;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.Services;
 
@@ -27,12 +29,12 @@ internal sealed partial class AppHost
             _dispatcher.Post(() => _service.SetAvailableUpdate(latest));
             if (!Updater.CanSelfUpdate)
             {
-                _platform.Notifications?.Notify("MicMute", $"MicMute {latest} is available. Open Settings ▸ About to update.");
+                _platform.Notifications?.Notify("MicMute", Localizer.Current.Get(StringsKeys.update_notify_available, MessageArguments.FromValues(latest)));
                 return;
             }
 
             await Updater.DownloadAsync();
-            _platform.Notifications?.Notify("MicMute", $"MicMute {latest} is ready. It installs the next time MicMute starts, or from Settings ▸ About.");
+            _platform.Notifications?.Notify("MicMute", Localizer.Current.Get(StringsKeys.update_notify_ready, MessageArguments.FromValues(latest)));
         }
         catch (Exception ex)
         {

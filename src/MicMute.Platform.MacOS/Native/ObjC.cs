@@ -57,6 +57,7 @@ internal static unsafe partial class ObjC
     [LibraryImport(CF)] public static partial nint CFStringCreateWithCString(nint allocator, byte* text, uint encoding);
     [LibraryImport(CF)][return: MarshalAs(UnmanagedType.U1)] public static partial bool CFStringGetCString(nint text, byte* buffer, nint size, uint encoding);
     [LibraryImport(CF)] public static partial nint CFArrayGetCount(nint array);
+    [LibraryImport(CF)] public static partial nint CFLocaleCopyPreferredLanguages();
     [LibraryImport(CF)] public static partial nint CFArrayGetValueAtIndex(nint array, nint index);
     [LibraryImport(CF)] public static partial nint CFDictionaryGetValue(nint dict, nint key);
     [LibraryImport(CF)][return: MarshalAs(UnmanagedType.U1)] public static partial bool CFNumberGetValue(nint number, int type, void* value);

@@ -625,6 +625,12 @@
         "Dark"
       ]
     },
+    "Language": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "UpdateCheck": {
       "enum": [
         "Ask",

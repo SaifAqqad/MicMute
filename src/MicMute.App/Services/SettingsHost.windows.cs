@@ -1,6 +1,8 @@
 ﻿using MicMute.App.ViewModels;
+using MicMute.Core.Localization;
 using MicMute.Integrations.Voicemeeter;
 using MicMute.Platform.Windows.Shell;
+using RentADeveloper.ResXLocalization;
 using System.Runtime.Versioning;
 
 namespace MicMute.App.Services;
@@ -12,18 +14,18 @@ internal sealed partial class SettingsHost
     private void AddWindowsPermissions(List<PermissionItem> items)
     {
         var elevated = WindowsAutostart.IsProcessElevated();
-        items.Add(new PermissionItem("admin", "Administrator apps",
-            elevated ? "MicMute runs as administrator, so hotkeys work in every app." : "Hotkeys don't reach apps running as administrator. Turn on 'Start as administrator' in General if you need that.",
+        items.Add(new PermissionItem("admin", Localizer.Current.Get(StringsKeys.permissions_admin),
+            Localizer.Current.Get(elevated ? StringsKeys.permissions_admin_ok : StringsKeys.permissions_admin_missing),
             elevated ? PermissionStatus.Ok : PermissionStatus.Info));
 
         var voicemeeter = VoicemeeterRemote.FindDll(host.Service.Config.Integrations.Voicemeeter.Path);
         items.Add(voicemeeter is null
-            ? new PermissionItem("voicemeeter", "Voicemeeter", "Voicemeeter isn't installed.", PermissionStatus.Info)
-            : new PermissionItem("voicemeeter", "Voicemeeter", $"Found at {Path.GetDirectoryName(voicemeeter)}.", PermissionStatus.Ok));
+            ? new PermissionItem("voicemeeter", "Voicemeeter", Localizer.Current.Get(StringsKeys.permissions_voicemeeter_missing), PermissionStatus.Info)
+            : new PermissionItem("voicemeeter", "Voicemeeter", Localizer.Current.Get(StringsKeys.permissions_voicemeeter_ok, MessageArguments.FromValues(Path.GetDirectoryName(voicemeeter))), PermissionStatus.Ok));
 
         var aura = host.Services.Lighting.FirstOrDefault(l => l.Kind == "AuraSync");
         items.Add(aura is { IsAvailable: true }
-            ? new PermissionItem("aura", "ASUS Aura Sync", "The Aura SDK (Armoury Crate) is installed.", PermissionStatus.Ok)
-            : new PermissionItem("aura", "ASUS Aura Sync", "Install Armoury Crate for Aura Sync actions, or use OpenRGB.", PermissionStatus.Info));
+            ? new PermissionItem("aura", "ASUS Aura Sync", Localizer.Current.Get(StringsKeys.permissions_aura_ok), PermissionStatus.Ok)
+            : new PermissionItem("aura", "ASUS Aura Sync", Localizer.Current.Get(StringsKeys.permissions_aura_missing), PermissionStatus.Info));
     }
 }

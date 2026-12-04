@@ -3,9 +3,11 @@ using MicMute.Core.Commands;
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Microphones;
 using MicMute.Core.Platform;
 using MicMute.Core.Runtime;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.Core;
 
@@ -20,6 +22,9 @@ public sealed partial class MicMuteService
         _availableUpdate = version;
         UpdateTray();
     }
+
+    /// <summary>Rebuilds the tray menu and tooltip, e.g. after the interface language changed.</summary>
+    public void RefreshTray() => UpdateTray();
 
     private void UpdateTray()
     {
@@ -40,11 +45,11 @@ public sealed partial class MicMuteService
         var lines = new List<string>();
         if (single is not null)
         {
-            lines.Add($"Microphone {MicrophoneController.StateWord(single.State)}");
+            lines.Add(MicrophoneController.MicrophoneStateText(single.State));
         }
         else if (_controllers.Count > 1)
         {
-            lines.AddRange(_controllers.Select(c => $"{c.ShortName}: {MicrophoneController.StateWord(c.State)}"));
+            lines.AddRange(_controllers.Select(c => Localizer.Current.Get(StringsKeys.tray_named, MessageArguments.FromValues(c.ShortName, MicrophoneController.StateWord(c.State)))));
         }
         else
         {
@@ -53,12 +58,12 @@ public sealed partial class MicMuteService
 
         if (Config.Profiles.Count > 1 && ActiveProfile is { } profile)
         {
-            lines.Add($"Profile: {profile.Name}");
+            lines.Add(Localizer.Current.Get(StringsKeys.status_profile, MessageArguments.FromValues(profile.Name)));
         }
 
         if (HotkeysPaused)
         {
-            lines.Add("Hotkeys paused");
+            lines.Add(Localizer.Current.Get(StringsKeys.tray_hotkeysPaused));
         }
 
         return string.Join(Environment.NewLine, lines);
@@ -71,8 +76,8 @@ public sealed partial class MicMuteService
         {
             var controller = _controllers[0];
             items.Add(CanToggle(controller)
-                ? new() { Id = "toggle", Text = MuteLabel(controller, "microphone"), IsDefault = true }
-                : new() { Id = "toggle", Text = $"Microphone {MicrophoneController.StateWord(controller.State).ToLowerInvariant()} (push-to-talk)", Enabled = false });
+                ? new() { Id = "toggle", Text = Localizer.Current.Get(controller.State == MicState.Muted ? StringsKeys.tray_unmuteMicrophone : StringsKeys.tray_muteMicrophone), IsDefault = true }
+                : new() { Id = "toggle", Text = PushToTalkLabel(controller.State), Enabled = false });
         }
         else
         {
@@ -81,20 +86,20 @@ public sealed partial class MicMuteService
                 var controller = _controllers[i];
                 items.Add(new()
                 {
-                    Id = $"toggle:{i}", Text = MuteLabel(controller, controller.ShortName),
+                    Id = $"toggle:{i}", Text = MuteLabel(controller),
                     Enabled = CanToggle(controller) && controller.State != MicState.Unavailable,
                 });
             }
         }
 
-        items.Add(new TrayMenuItem { Id = "pause-hotkeys", Text = "Pause hotkeys", Checked = _pausedByUser });
+        items.Add(new TrayMenuItem { Id = "pause-hotkeys", Text = Localizer.Current.Get(StringsKeys.tray_pauseHotkeys), Checked = _pausedByUser });
         items.Add(TrayMenuItem.Separator());
 
         if (Config.Profiles.Count > 1)
         {
             items.Add(new TrayMenuItem
             {
-                Id = "profiles", Text = "Profile",
+                Id = "profiles", Text = Localizer.Current.Get(StringsKeys.tray_profileMenu),
                 Children = Config.Profiles.Select(p => new TrayMenuItem
                 {
                     Id = "profile:" + p.Name, Text = p.Name, Radio = true, Checked = p == ActiveProfile,
@@ -106,11 +111,11 @@ public sealed partial class MicMuteService
         {
             items.Add(new TrayMenuItem
             {
-                Id = "overlay", Text = "Floating indicator",
+                Id = "overlay", Text = Localizer.Current.Get(StringsKeys.overlay_section),
                 Children =
                 [
-                    new() { Id = "overlay:hide", Text = "Hide", Checked = _overlayHidden },
-                    new() { Id = "overlay:move", Text = "Unlock to move", Checked = _overlayUnlocked },
+                    new() { Id = "overlay:hide", Text = Localizer.Current.Get(StringsKeys.tray_overlay_hide), Checked = _overlayHidden },
+                    new() { Id = "overlay:move", Text = Localizer.Current.Get(StringsKeys.tray_overlay_unlock), Checked = _overlayUnlocked },
                 ],
             });
         }
@@ -120,11 +125,11 @@ public sealed partial class MicMuteService
         {
             items.Add(new TrayMenuItem
             {
-                Id = "lighting", Text = lighting.Kind == "AuraSync" ? "Aura Sync" : "RGB lighting",
+                Id = "lighting", Text = lighting.Kind == "AuraSync" ? "Aura Sync" : Localizer.Current.Get(StringsKeys.tray_lighting),
                 Children =
                 [
-                    new() { Id = "lighting:pause", Text = "Pause", Checked = lighting.IsPaused },
-                    new() { Id = "lighting:reset", Text = "Reset" },
+                    new() { Id = "lighting:pause", Text = Localizer.Current.Get(StringsKeys.tray_lighting_pause), Checked = lighting.IsPaused },
+                    new() { Id = "lighting:reset", Text = Localizer.Current.Get(StringsKeys.common_reset) },
                 ],
             });
         }
@@ -136,25 +141,32 @@ public sealed partial class MicMuteService
 
         if (_availableUpdate is { } update)
         {
-            items.Add(new TrayMenuItem { Id = "update", Text = $"Update to {update}…" });
+            items.Add(new TrayMenuItem { Id = "update", Text = Localizer.Current.Get(StringsKeys.tray_update, MessageArguments.FromValues(update)) });
         }
 
         items.Add(new TrayMenuItem
         {
-            Id = "settings", Text = "Settings…",
-            Alternate = new TrayMenuItem { Id = "config-file", Text = "Open config file" },
+            Id = "settings", Text = Localizer.Current.Get(StringsKeys.tray_settings),
+            Alternate = new TrayMenuItem { Id = "config-file", Text = Localizer.Current.Get(StringsKeys.tray_openConfig) },
         });
         if (DebugMode)
         {
-            items.Add(new TrayMenuItem { Id = "logs", Text = "View log" });
+            items.Add(new TrayMenuItem { Id = "logs", Text = Localizer.Current.Get(StringsKeys.tray_viewLog) });
         }
 
-        items.Add(new TrayMenuItem { Id = "exit", Text = "Quit MicMute" });
+        items.Add(new TrayMenuItem { Id = "exit", Text = Localizer.Current.Get(StringsKeys.tray_quit) });
         return items;
     }
 
-    private static string MuteLabel(MicrophoneController controller, string name) =>
-        controller.State == MicState.Muted ? $"Unmute {name}" : $"Mute {name}";
+    private static string MuteLabel(MicrophoneController controller) =>
+        Localizer.Current.Get(controller.State == MicState.Muted ? StringsKeys.tray_unmute : StringsKeys.tray_mute, MessageArguments.FromValues(controller.ShortName));
+
+    private static string PushToTalkLabel(MicState state) => state switch
+    {
+        MicState.Muted => Localizer.Current.Get(StringsKeys.tray_pushToTalk_muted),
+        MicState.Online => Localizer.Current.Get(StringsKeys.tray_pushToTalk_online),
+        _ => Localizer.Current.Get(StringsKeys.tray_pushToTalk_unavailable),
+    };
 
     private void OnTrayActivated()
     {

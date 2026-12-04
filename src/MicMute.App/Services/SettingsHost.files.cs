@@ -1,7 +1,9 @@
 ﻿using Avalonia.Platform.Storage;
 using MicMute.Core.Diagnostics;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
 using MicMute.Core.Resources;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.Services;
 
@@ -49,7 +51,7 @@ internal sealed partial class SettingsHost
         BuiltInResources.FindCustomFile(host.Paths.AssetSearchDirectories, BuiltInResources.SoundName(kind), SoundExtensions);
 
     public string? ImportSound(SoundKind kind, string file) =>
-        Import(file, SoundsDirectory, BuiltInResources.SoundName(kind), SoundExtensions, "Choose a WAV, MP3, OGG or FLAC file.");
+        Import(file, SoundsDirectory, BuiltInResources.SoundName(kind), SoundExtensions, Localizer.Current.Get(StringsKeys.sounds_wrongType));
 
     public string? RemoveCustomSound(SoundKind kind) => Remove(SoundsDirectory, BuiltInResources.SoundName(kind), SoundExtensions);
 
@@ -57,7 +59,7 @@ internal sealed partial class SettingsHost
         BuiltInResources.FindCustomFile(host.Paths.AssetSearchDirectories, IconName(muted), IconExtensions);
 
     public string? ImportIcon(bool muted, string file) =>
-        Import(file, IconsDirectory, IconName(muted), IconExtensions, "Choose a PNG, ICO or JPEG image.");
+        Import(file, IconsDirectory, IconName(muted), IconExtensions, Localizer.Current.Get(StringsKeys.icons_wrongType));
 
     public string? RemoveCustomIcon(bool muted) => Remove(IconsDirectory, IconName(muted), IconExtensions);
 
@@ -89,7 +91,7 @@ internal sealed partial class SettingsHost
         catch (Exception ex)
         {
             Log.Warn("Settings", $"Can't import {file}: {ex.Message}");
-            return $"Couldn't import the file: {ex.Message}";
+            return Localizer.Current.Get(StringsKeys.files_importFailed, MessageArguments.FromValues(ex.Message));
         }
     }
 
@@ -103,7 +105,7 @@ internal sealed partial class SettingsHost
         catch (Exception ex)
         {
             Log.Warn("Settings", $"Can't remove {name}: {ex.Message}");
-            return $"Couldn't remove the file: {ex.Message}";
+            return Localizer.Current.Get(StringsKeys.files_removeFailed, MessageArguments.FromValues(ex.Message));
         }
     }
 

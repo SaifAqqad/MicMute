@@ -1,5 +1,7 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:RentADeveloper.ResXLocalization.Avalonia;assembly=ResXLocalization.Avalonia"
+             xmlns:res="using:MicMute.Core.Localization"
              xmlns:vm="using:MicMute.App.ViewModels"
              xmlns:conv="using:MicMute.App.Converters"
              x:Class="MicMute.App.Views.PermissionsPage"
@@ -7,10 +9,10 @@
   <StackPanel>
     <Grid ColumnDefinitions="*,Auto">
       <StackPanel>
-        <TextBlock Classes="title" Text="Permissions" />
-        <TextBlock Classes="caption" FontSize="13" Margin="0,4,0,0" Text="What MicMute is allowed to do on this computer, and how to allow the rest." />
+        <TextBlock Classes="title" Text="{l:Localize {x:Static res:StringsKeys.nav_permissions}}" />
+        <TextBlock Classes="caption" FontSize="13" Margin="0,4,0,0" Text="{l:Localize {x:Static res:StringsKeys.permissions_subtitle}}" />
       </StackPanel>
-      <Button Grid.Column="1" Content="Refresh" Command="{Binding RefreshPermissionsCommand}" VerticalAlignment="Top" />
+      <Button Grid.Column="1" Content="{l:Localize {x:Static res:StringsKeys.common_refresh}}" Command="{Binding RefreshPermissionsCommand}" VerticalAlignment="Top" />
     </Grid>
     <ItemsControl ItemsSource="{Binding Permissions}" Margin="0,18,0,0">
       <ItemsControl.ItemTemplate>

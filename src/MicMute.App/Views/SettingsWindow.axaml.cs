@@ -6,6 +6,7 @@ using Avalonia.Threading;
 using MicMute.App.Animations;
 using MicMute.App.ViewModels;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using System.ComponentModel;
 using Key = MicMute.Core.Hotkeys.Key;
 
@@ -20,6 +21,8 @@ public partial class SettingsWindow : Window
     public SettingsWindow()
     {
         InitializeComponent();
+        // The host rebuilds the window when the language changes, so this is read once.
+        FlowDirection = InterfaceLanguage.IsRightToLeft ? Avalonia.Media.FlowDirection.RightToLeft : Avalonia.Media.FlowDirection.LeftToRight;
         DataContextChanged += OnDataContextChanged;
         // Tunnel so recording sees keys before focused controls do.
         AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);

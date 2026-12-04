@@ -1,0 +1,1188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Russian. See Strings.resx for the rules: keep {0}-style placeholders and product names.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="common.close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="common.dismiss" xml:space="preserve">
+    <value>Скрыть</value>
+  </data>
+  <data name="common.done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="common.open" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="common.remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="common.reset" xml:space="preserve">
+    <value>Сбросить</value>
+  </data>
+  <data name="common.refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="common.browse" xml:space="preserve">
+    <value>Обзор…</value>
+  </data>
+  <data name="common.import" xml:space="preserve">
+    <value>Импорт…</value>
+  </data>
+  <data name="common.replace" xml:space="preserve">
+    <value>Заменить…</value>
+  </data>
+  <data name="common.install" xml:space="preserve">
+    <value>Установить</value>
+  </data>
+  <data name="common.allow" xml:space="preserve">
+    <value>Разрешить</value>
+  </data>
+  <data name="common.matchSystem" xml:space="preserve">
+    <value>Как в системе</value>
+  </data>
+  <data name="common.light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="common.dark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="common.off" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="common.automatic" xml:space="preserve">
+    <value>Автоматически</value>
+  </data>
+  <data name="units.ms" xml:space="preserve">
+    <value>{0:0} мс</value>
+  </data>
+  <data name="units.px" xml:space="preserve">
+    <value>{0:0} пикс.</value>
+  </data>
+  <data name="units.percent" xml:space="preserve">
+    <value>{0:0} %</value>
+  </data>
+  <data name="units.seconds" xml:space="preserve">
+    <value>секунд</value>
+  </data>
+  <data name="units.minutes" xml:space="preserve">
+    <value>минут</value>
+  </data>
+  <data name="app.version" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="state.muted" xml:space="preserve">
+    <value>Выключен</value>
+  </data>
+  <data name="state.live" xml:space="preserve">
+    <value>Включён</value>
+  </data>
+  <data name="state.online" xml:space="preserve">
+    <value>Включён</value>
+  </data>
+  <data name="state.unavailable" xml:space="preserve">
+    <value>Недоступен</value>
+  </data>
+  <data name="state.noMicrophone" xml:space="preserve">
+    <value>Нет микрофона</value>
+  </data>
+  <data name="state.clickToUnmute" xml:space="preserve">
+    <value>Нажмите, чтобы включить</value>
+  </data>
+  <data name="state.clickToMute" xml:space="preserve">
+    <value>Нажмите, чтобы выключить</value>
+  </data>
+  <data name="state.checkMicrophone" xml:space="preserve">
+    <value>Проверьте выбор микрофона</value>
+  </data>
+  <data name="nav.appSettings" xml:space="preserve">
+    <value>Настройки приложения</value>
+  </data>
+  <data name="nav.permissions" xml:space="preserve">
+    <value>Разрешения</value>
+  </data>
+  <data name="nav.about" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="nav.profiles" xml:space="preserve">
+    <value>ПРОФИЛИ</value>
+  </data>
+  <data name="nav.newProfile" xml:space="preserve">
+    <value>Новый профиль</value>
+  </data>
+  <data name="nav.inUseNow" xml:space="preserve">
+    <value>Используется сейчас</value>
+  </data>
+  <data name="migration.welcome" xml:space="preserve">
+    <value>Добро пожаловать в MicMute 2. Ваши настройки из MicMute 1.x перенесены.</value>
+  </data>
+  <data name="profile.defaultBadge" xml:space="preserve">
+    <value>Профиль по умолчанию</value>
+  </data>
+  <data name="profile.inUse" xml:space="preserve">
+    <value>Используется</value>
+  </data>
+  <data name="profile.rename" xml:space="preserve">
+    <value>Переименовать профиль</value>
+  </data>
+  <data name="profile.makeDefault" xml:space="preserve">
+    <value>Сделать основным</value>
+  </data>
+  <data name="profile.makeDefault.tip" xml:space="preserve">
+    <value>Использовать этот профиль, когда не открыто ни одно связанное приложение</value>
+  </data>
+  <data name="profile.duplicate" xml:space="preserve">
+    <value>Дублировать профиль</value>
+  </data>
+  <data name="profile.delete" xml:space="preserve">
+    <value>Удалить профиль</value>
+  </data>
+  <data name="profile.newName" xml:space="preserve">
+    <value>Профиль {0}</value>
+  </data>
+  <data name="profile.copyName" xml:space="preserve">
+    <value>{0} (копия)</value>
+  </data>
+  <data name="profile.copyNameNumbered" xml:space="preserve">
+    <value>{0} (копия {1})</value>
+  </data>
+  <data name="profile.tab.hotkeys" xml:space="preserve">
+    <value>Горячие клавиши</value>
+  </data>
+  <data name="profile.tab.soundDisplay" xml:space="preserve">
+    <value>Звук и экран</value>
+  </data>
+  <data name="profile.tab.behavior" xml:space="preserve">
+    <value>Поведение</value>
+  </data>
+  <data name="profile.tab.apps" xml:space="preserve">
+    <value>Приложения</value>
+  </data>
+  <data name="profile.tab.actions" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="mic.default" xml:space="preserve">
+    <value>Микрофон по умолчанию</value>
+  </data>
+  <data name="mic.all" xml:space="preserve">
+    <value>Все микрофоны</value>
+  </data>
+  <data name="mic.allShort" xml:space="preserve">
+    <value>Микрофоны</value>
+  </data>
+  <data name="mic.defaultDevice" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+  <data name="mic.notConnected" xml:space="preserve">
+    <value>{0} (не подключён)</value>
+  </data>
+  <data name="mic.remove" xml:space="preserve">
+    <value>Перестать управлять этим микрофоном</value>
+  </data>
+  <data name="mic.device" xml:space="preserve">
+    <value>Микрофон</value>
+  </data>
+  <data name="mic.device.desc" xml:space="preserve">
+    <value>«Микрофон по умолчанию» следует системной настройке ввода.</value>
+  </data>
+  <data name="mic.mode" xml:space="preserve">
+    <value>Режим горячей клавиши</value>
+  </data>
+  <data name="mic.mode.toggle" xml:space="preserve">
+    <value>Переключение</value>
+  </data>
+  <data name="mic.mode.toggle.desc" xml:space="preserve">
+    <value>Нажмите один раз, чтобы выключить, и ещё раз, чтобы включить.</value>
+  </data>
+  <data name="mic.mode.pushToTalk" xml:space="preserve">
+    <value>Нажми и говори</value>
+  </data>
+  <data name="mic.mode.pushToTalk.desc" xml:space="preserve">
+    <value>Выключен, пока вы не удерживаете клавишу.</value>
+  </data>
+  <data name="mic.mode.pushToMute" xml:space="preserve">
+    <value>Нажми и молчи</value>
+  </data>
+  <data name="mic.mode.pushToMute.desc" xml:space="preserve">
+    <value>Включён, пока вы не удерживаете клавишу.</value>
+  </data>
+  <data name="mic.mode.separate" xml:space="preserve">
+    <value>Отдельно выключение и включение</value>
+  </data>
+  <data name="mic.mode.separate.desc" xml:space="preserve">
+    <value>Одна клавиша выключает, другая включает.</value>
+  </data>
+  <data name="mic.tapToToggle" xml:space="preserve">
+    <value>Переключение касанием</value>
+  </data>
+  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
+    <value>Короткое нажатие переключает между выключенным и включённым; удержание работает как «нажми и говори».</value>
+  </data>
+  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
+    <value>Короткое нажатие переключает между включённым и выключенным; удержание работает как «нажми и молчи».</value>
+  </data>
+  <data name="mic.stayLive" xml:space="preserve">
+    <value>Оставаться включённым после отпускания</value>
+  </data>
+  <data name="mic.stayLive.desc" xml:space="preserve">
+    <value>Ненадолго оставляет микрофон включённым после того, как вы отпустили клавишу «нажми и говори», чтобы последнее слово не обрезалось.</value>
+  </data>
+  <data name="mic.add" xml:space="preserve">
+    <value>Добавить ещё микрофон</value>
+  </data>
+  <data name="hotkey.label.toggle" xml:space="preserve">
+    <value>Клавиша выключения / включения</value>
+  </data>
+  <data name="hotkey.label.mute" xml:space="preserve">
+    <value>Клавиша выключения</value>
+  </data>
+  <data name="hotkey.label.unmute" xml:space="preserve">
+    <value>Клавиша включения</value>
+  </data>
+  <data name="hotkey.label.pushToTalk" xml:space="preserve">
+    <value>Клавиша «нажми и говори»</value>
+  </data>
+  <data name="hotkey.label.pushToMute" xml:space="preserve">
+    <value>Клавиша «нажми и молчи»</value>
+  </data>
+  <data name="hotkey.help" xml:space="preserve">
+    <value>Нажмите «Записать», затем нужные клавиши. Enter — сохранить, Esc — отменить.</value>
+  </data>
+  <data name="hotkey.record" xml:space="preserve">
+    <value>Записать</value>
+  </data>
+  <data name="hotkey.stop" xml:space="preserve">
+    <value>Стоп · {0}</value>
+  </data>
+  <data name="hotkey.clear" xml:space="preserve">
+    <value>Удалить горячую клавишу</value>
+  </data>
+  <data name="hotkey.pressKeys" xml:space="preserve">
+    <value>Нажмите клавиши…</value>
+  </data>
+  <data name="hotkey.notSet" xml:space="preserve">
+    <value>Не задана</value>
+  </data>
+  <data name="hotkey.passthrough" xml:space="preserve">
+    <value>Другие приложения видят клавиши</value>
+  </data>
+  <data name="hotkey.passthrough.tip" xml:space="preserve">
+    <value>Если выключено, MicMute блокирует клавиши, и другие приложения на них не реагируют.</value>
+  </data>
+  <data name="hotkey.wildcard" xml:space="preserve">
+    <value>Работать с зажатыми модификаторами</value>
+  </data>
+  <data name="hotkey.wildcard.tip" xml:space="preserve">
+    <value>Работает и при зажатых других модификаторах (Ctrl, Alt, Shift…).</value>
+  </data>
+  <data name="hotkey.neutral" xml:space="preserve">
+    <value>Левые и правые модификаторы одинаковы</value>
+  </data>
+  <data name="hotkey.neutral.tip" xml:space="preserve">
+    <value>Левый и правый Ctrl считаются одной клавишей. Настройте до записи.</value>
+  </data>
+  <data name="hotkey.legacy" xml:space="preserve">
+    <value>Эту горячую клавишу из MicMute 1.x не удалось перенести: {0}. Запишите её заново.</value>
+  </data>
+  <data name="hotkey.error.noKeys" xml:space="preserve">
+    <value>Клавиши не были нажаты.</value>
+  </data>
+  <data name="hotkey.error.twoModifiers" xml:space="preserve">
+    <value>Используйте два модификатора и не больше одной клавиши.</value>
+  </data>
+  <data name="hotkey.error.manyModifiers" xml:space="preserve">
+    <value>Используйте 3–4 модификатора и ровно одну клавишу.</value>
+  </data>
+  <data name="hotkey.unsupported.modifierOnly" xml:space="preserve">
+    <value>Этот способ не поддерживает горячие клавиши из одного модификатора.</value>
+  </data>
+  <data name="hotkey.unsupported.mouse" xml:space="preserve">
+    <value>Этот способ не поддерживает горячие клавиши на кнопках мыши.</value>
+  </data>
+  <data name="hotkey.unsupported.blocking" xml:space="preserve">
+    <value>Для блокировки клавиш этому способу нужен дополнительный доступ; клавиши будут доходить и до других приложений.</value>
+  </data>
+  <data name="sound.section" xml:space="preserve">
+    <value>Звук</value>
+  </data>
+  <data name="sound.effects" xml:space="preserve">
+    <value>Звуковые эффекты</value>
+  </data>
+  <data name="sound.effects.desc" xml:space="preserve">
+    <value>Короткий звук, когда микрофон выключается или включается.</value>
+  </data>
+  <data name="sound.playThrough" xml:space="preserve">
+    <value>Воспроизводить через</value>
+  </data>
+  <data name="sound.systemDefault" xml:space="preserve">
+    <value>Системное устройство</value>
+  </data>
+  <data name="sound.volume" xml:space="preserve">
+    <value>Громкость</value>
+  </data>
+  <data name="sound.custom" xml:space="preserve">
+    <value>Свои звуки</value>
+  </data>
+  <data name="sound.choose" xml:space="preserve">
+    <value>Выбрать звуки…</value>
+  </data>
+  <data name="sound.summary.builtIn" xml:space="preserve">
+    <value>Встроенные звуки</value>
+  </data>
+  <data name="sound.summary.all" xml:space="preserve">
+    <value>Ваши звуки</value>
+  </data>
+  <data name="sound.summary.some" xml:space="preserve">
+    <value>Ваши звуки: {0} из {1}</value>
+  </data>
+  <data name="osd.section" xml:space="preserve">
+    <value>Статус на экране</value>
+  </data>
+  <data name="osd.show" xml:space="preserve">
+    <value>Показывать статус на экране</value>
+  </data>
+  <data name="osd.show.desc" xml:space="preserve">
+    <value>Ненадолго показывает «Микрофон выключен» или «Микрофон включён» при изменении.</value>
+  </data>
+  <data name="osd.popup" xml:space="preserve">
+    <value>Всплывающее окно</value>
+  </data>
+  <data name="osd.style.system" xml:space="preserve">
+    <value>Системное</value>
+  </data>
+  <data name="osd.style.system.desc" xml:space="preserve">
+    <value>Всплывающее окно рабочего стола. Всегда в одном и том же месте.</value>
+  </data>
+  <data name="osd.style.micmute.desc" xml:space="preserve">
+    <value>Всплывающее окно MicMute, которое можно разместить где угодно.</value>
+  </data>
+  <data name="osd.position" xml:space="preserve">
+    <value>Положение</value>
+  </data>
+  <data name="osd.position.custom" xml:space="preserve">
+    <value>Своё положение ({0:P0} по горизонтали, {1:P0} по вертикали)</value>
+  </data>
+  <data name="osd.position.default" xml:space="preserve">
+    <value>Внизу по центру экрана</value>
+  </data>
+  <data name="osd.move" xml:space="preserve">
+    <value>Переместить…</value>
+  </data>
+  <data name="osd.hideFullscreen" xml:space="preserve">
+    <value>Не показывать поверх полноэкранных приложений</value>
+  </data>
+  <data name="osd.hideFullscreen.desc" xml:space="preserve">
+    <value>Некоторые игры теряют фокус или сворачиваются, когда поверх появляется окно.</value>
+  </data>
+  <data name="osd.drag" xml:space="preserve">
+    <value>Перетащите меня · Enter — сохранить · Esc — отменить</value>
+  </data>
+  <data name="status.microphone.muted" xml:space="preserve">
+    <value>Микрофон выключен</value>
+  </data>
+  <data name="status.microphone.online" xml:space="preserve">
+    <value>Микрофон включён</value>
+  </data>
+  <data name="status.microphone.unavailable" xml:space="preserve">
+    <value>Микрофон недоступен</value>
+  </data>
+  <data name="status.named.muted" xml:space="preserve">
+    <value>{0}: выключен</value>
+  </data>
+  <data name="status.named.online" xml:space="preserve">
+    <value>{0}: включён</value>
+  </data>
+  <data name="status.named.unavailable" xml:space="preserve">
+    <value>{0}: недоступен</value>
+  </data>
+  <data name="status.profile" xml:space="preserve">
+    <value>Профиль: {0}</value>
+  </data>
+  <data name="overlay.section" xml:space="preserve">
+    <value>Плавающий индикатор</value>
+  </data>
+  <data name="overlay.enable" xml:space="preserve">
+    <value>Плавающий индикатор микрофона</value>
+  </data>
+  <data name="overlay.enable.desc" xml:space="preserve">
+    <value>Маленький значок поверх всех окон, по которому сразу видно, выключен ли микрофон.</value>
+  </data>
+  <data name="overlay.showOrHide" xml:space="preserve">
+    <value>показать или скрыть</value>
+  </data>
+  <data name="overlay.unlockToDrag" xml:space="preserve">
+    <value>разблокировать для перемещения</value>
+  </data>
+  <data name="overlay.show" xml:space="preserve">
+    <value>Показывать</value>
+  </data>
+  <data name="overlay.show.always" xml:space="preserve">
+    <value>Всегда</value>
+  </data>
+  <data name="overlay.show.muted" xml:space="preserve">
+    <value>Только когда выключен</value>
+  </data>
+  <data name="overlay.show.live" xml:space="preserve">
+    <value>Только когда включён</value>
+  </data>
+  <data name="overlay.style" xml:space="preserve">
+    <value>Стиль</value>
+  </data>
+  <data name="overlay.size" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="overlay.icons" xml:space="preserve">
+    <value>Значки</value>
+  </data>
+  <data name="overlay.chooseIcons" xml:space="preserve">
+    <value>Выбрать значки…</value>
+  </data>
+  <data name="overlay.activityDot" xml:space="preserve">
+    <value>Индикатор голоса</value>
+  </data>
+  <data name="overlay.activityDot.desc" xml:space="preserve">
+    <value>Зелёная точка на значке включённого микрофона загорается, пока микрофон слышит звук.</value>
+  </data>
+  <data name="overlay.threshold" xml:space="preserve">
+    <value>Минимальный уровень звука</value>
+  </data>
+  <data name="overlay.threshold.desc" xml:space="preserve">
+    <value>Более тихие звуки не зажигают точку.</value>
+  </data>
+  <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
+    <value>В GNOME для плавающего индикатора нужно расширение MicMute для GNOME Shell (Настройки ▸ Разрешения).</value>
+  </data>
+  <data name="icons.summary.builtIn" xml:space="preserve">
+    <value>Значки MicMute</value>
+  </data>
+  <data name="icons.summary.all" xml:space="preserve">
+    <value>Ваши значки</value>
+  </data>
+  <data name="icons.summary.muted" xml:space="preserve">
+    <value>Ваш значок для выключенного</value>
+  </data>
+  <data name="icons.summary.live" xml:space="preserve">
+    <value>Ваш значок для включённого</value>
+  </data>
+  <data name="behavior.away" xml:space="preserve">
+    <value>Когда вас нет</value>
+  </data>
+  <data name="behavior.idle" xml:space="preserve">
+    <value>Выключать при бездействии</value>
+  </data>
+  <data name="behavior.idle.desc" xml:space="preserve">
+    <value>Выключает микрофон, если вы какое-то время не пользуетесь клавиатурой и мышью.</value>
+  </data>
+  <data name="behavior.idleTime" xml:space="preserve">
+    <value>Время бездействия</value>
+  </data>
+  <data name="behavior.idleTime.desc" xml:space="preserve">
+    <value>Сколько времени без ввода с клавиатуры или мыши считается отсутствием.</value>
+  </data>
+  <data name="behavior.volumeSection" xml:space="preserve">
+    <value>Громкость микрофона</value>
+  </data>
+  <data name="behavior.volumeLock" xml:space="preserve">
+    <value>Фиксировать громкость микрофона</value>
+  </data>
+  <data name="behavior.volumeLock.desc" xml:space="preserve">
+    <value>Не даёт другим приложениям (и их автоусилению) менять громкость микрофона.</value>
+  </data>
+  <data name="apps.switchSection" xml:space="preserve">
+    <value>Автоматическая смена профилей</value>
+  </data>
+  <data name="apps.linked" xml:space="preserve">
+    <value>Использовать этот профиль для этих приложений</value>
+  </data>
+  <data name="apps.linked.desc" xml:space="preserve">
+    <value>Переключается на этот профиль, пока открыто одно из этих приложений, и возвращается к профилю по умолчанию, когда оно закрывается.</value>
+  </data>
+  <data name="apps.visibleOnly" xml:space="preserve">
+    <value>Учитывать только приложения с видимым окном</value>
+  </data>
+  <data name="apps.visibleOnly.desc" xml:space="preserve">
+    <value>Свёрнутые и фоновые приложения не переключают профиль.</value>
+  </data>
+  <data name="apps.gamesSection" xml:space="preserve">
+    <value>Игры и античит</value>
+  </data>
+  <data name="apps.pauseHotkeys" xml:space="preserve">
+    <value>Отключать горячие клавиши в этих приложениях</value>
+  </data>
+  <data name="apps.pauseHotkeys.desc" xml:space="preserve">
+    <value>Горячие клавиши не действуют, пока одно из этих приложений активно.</value>
+  </data>
+  <data name="apps.autoExit" xml:space="preserve">
+    <value>Закрывать MicMute для этих приложений</value>
+  </data>
+  <data name="apps.autoExit.desc" xml:space="preserve">
+    <value>Для игр, античит которых блокирует программы горячих клавиш: MicMute закрывается, когда одно из этих приложений становится активным.</value>
+  </data>
+  <data name="appList.add" xml:space="preserve">
+    <value>Добавить приложение</value>
+  </data>
+  <data name="appList.search" xml:space="preserve">
+    <value>Найдите запущенное приложение или введите имя процесса</value>
+  </data>
+  <data name="appList.runningNow" xml:space="preserve">
+    <value>ЗАПУЩЕНО СЕЙЧАС</value>
+  </data>
+  <data name="appList.hint" xml:space="preserve">
+    <value>Не запущено? Введите имя процесса (например, discord или steam) и нажмите Enter.</value>
+  </data>
+  <data name="appList.addTyped" xml:space="preserve">
+    <value>Добавить «{0}»</value>
+  </data>
+  <data name="actions.intro" xml:space="preserve">
+    <value>Запуск чего-либо при смене состояния микрофона</value>
+  </data>
+  <data name="actions.intro.desc" xml:space="preserve">
+    <value>Действия выполняются каждый раз, когда микрофон этого профиля выключается или включается: запуск программы, выполнение скрипта или смена RGB-подсветки.</value>
+  </data>
+  <data name="actions.variables" xml:space="preserve">
+    <value>Доступные переменные</value>
+  </data>
+  <data name="actions.variables.desc" xml:space="preserve">
+    <value>В аргументах программ и скриптах они заменяются текущими значениями:</value>
+  </data>
+  <data name="actions.variables.env" xml:space="preserve">
+    <value>Скрипты также получают их как переменные окружения: MICMUTE_MIC_NAME, MICMUTE_MIC_STATE, MICMUTE_MIC_ISMUTED и MICMUTE_HOTKEY_TRIGGERED.</value>
+  </data>
+  <data name="actions.variable.name" xml:space="preserve">
+    <value>Короткое имя микрофона</value>
+  </data>
+  <data name="actions.variable.fullName" xml:space="preserve">
+    <value>Полное имя устройства</value>
+  </data>
+  <data name="actions.variable.state" xml:space="preserve">
+    <value>«Muted» или «Online»</value>
+  </data>
+  <data name="actions.variable.isMuted" xml:space="preserve">
+    <value>true или false</value>
+  </data>
+  <data name="actions.variable.hotkeyTriggered" xml:space="preserve">
+    <value>true, если изменение вызвала горячая клавиша</value>
+  </data>
+  <data name="actions.whenMuted" xml:space="preserve">
+    <value>При выключении</value>
+  </data>
+  <data name="actions.whenLive" xml:space="preserve">
+    <value>При включении</value>
+  </data>
+  <data name="actions.program" xml:space="preserve">
+    <value>Программа</value>
+  </data>
+  <data name="actions.program.placeholder" xml:space="preserve">
+    <value>Путь к программе, например /usr/bin/notify-send</value>
+  </data>
+  <data name="actions.arguments" xml:space="preserve">
+    <value>Аргументы</value>
+  </data>
+  <data name="actions.arguments.placeholder" xml:space="preserve">
+    <value>Необязательно, например "Microphone ${microphone.state}"</value>
+  </data>
+  <data name="actions.runWith" xml:space="preserve">
+    <value>Запускать через</value>
+  </data>
+  <data name="actions.runWith.placeholder" xml:space="preserve">
+    <value>sh, bash, zsh, fish или cmd</value>
+  </data>
+  <data name="actions.script" xml:space="preserve">
+    <value>Скрипт</value>
+  </data>
+  <data name="actions.enabled" xml:space="preserve">
+    <value>Включено</value>
+  </data>
+  <data name="actions.add" xml:space="preserve">
+    <value>Добавить действие</value>
+  </data>
+  <data name="actions.program.title" xml:space="preserve">
+    <value>Запустить программу</value>
+  </data>
+  <data name="actions.program.tile" xml:space="preserve">
+    <value>Запуск приложения или команды с аргументами.</value>
+  </data>
+  <data name="actions.shell.title" xml:space="preserve">
+    <value>Скрипт оболочки</value>
+  </data>
+  <data name="actions.shell.tile" xml:space="preserve">
+    <value>Несколько строк на sh, bash или cmd.</value>
+  </data>
+  <data name="actions.powershell.title" xml:space="preserve">
+    <value>Скрипт PowerShell</value>
+  </data>
+  <data name="actions.powershell.tile" xml:space="preserve">
+    <value>Выполняется в PowerShell (pwsh).</value>
+  </data>
+  <data name="actions.openRgb.title" xml:space="preserve">
+    <value>Подсветка OpenRGB</value>
+  </data>
+  <data name="actions.openRgb.tile" xml:space="preserve">
+    <value>Цвет RGB-устройств по состоянию микрофона.</value>
+  </data>
+  <data name="actions.aura.title" xml:space="preserve">
+    <value>ASUS Aura Sync</value>
+  </data>
+  <data name="actions.aura.tile" xml:space="preserve">
+    <value>Цвет устройств ASUS Aura по состоянию микрофона.</value>
+  </data>
+  <data name="actions.aura.kind" xml:space="preserve">
+    <value>Подсветка ASUS Aura Sync</value>
+  </data>
+  <data name="actions.noProgram" xml:space="preserve">
+    <value>Программа ещё не выбрана</value>
+  </data>
+  <data name="actions.lightingSummary" xml:space="preserve">
+    <value>Меняет RGB-подсветку в соответствии с микрофоном</value>
+  </data>
+  <data name="actions.emptyScript" xml:space="preserve">
+    <value>(пусто)</value>
+  </data>
+  <data name="actions.chooseProgram" xml:space="preserve">
+    <value>Выберите программу</value>
+  </data>
+  <data name="actions.programFiles" xml:space="preserve">
+    <value>Программы</value>
+  </data>
+  <data name="sounds.title" xml:space="preserve">
+    <value>Свои звуки</value>
+  </data>
+  <data name="sounds.desc" xml:space="preserve">
+    <value>Замените любой звук MicMute своим файлом WAV, MP3, OGG или FLAC. Импортированные звуки общие для всех профилей.</value>
+  </data>
+  <data name="sounds.use" xml:space="preserve">
+    <value>Использовать свои звуки в этом профиле</value>
+  </data>
+  <data name="sounds.use.desc" xml:space="preserve">
+    <value>Если выключено, профиль воспроизводит встроенные звуки.</value>
+  </data>
+  <data name="sounds.play" xml:space="preserve">
+    <value>Воспроизвести</value>
+  </data>
+  <data name="sounds.useBuiltIn" xml:space="preserve">
+    <value>Использовать встроенный звук</value>
+  </data>
+  <data name="sounds.openFolder" xml:space="preserve">
+    <value>Открыть папку звуков</value>
+  </data>
+  <data name="sounds.builtIn" xml:space="preserve">
+    <value>Встроенный звук</value>
+  </data>
+  <data name="sounds.pick" xml:space="preserve">
+    <value>Выберите звук для «{0}»</value>
+  </data>
+  <data name="sounds.fileType" xml:space="preserve">
+    <value>Аудиофайлы</value>
+  </data>
+  <data name="sounds.wrongType" xml:space="preserve">
+    <value>Выберите файл WAV, MP3, OGG или FLAC.</value>
+  </data>
+  <data name="sounds.slot.mute" xml:space="preserve">
+    <value>Выключение</value>
+  </data>
+  <data name="sounds.slot.mute.desc" xml:space="preserve">
+    <value>Когда микрофон выключается</value>
+  </data>
+  <data name="sounds.slot.unmute" xml:space="preserve">
+    <value>Включение</value>
+  </data>
+  <data name="sounds.slot.unmute.desc" xml:space="preserve">
+    <value>Когда микрофон включается</value>
+  </data>
+  <data name="sounds.slot.pttOn" xml:space="preserve">
+    <value>«Нажми и говори»: нажато</value>
+  </data>
+  <data name="sounds.slot.pttOn.desc" xml:space="preserve">
+    <value>Когда вы начинаете говорить с «нажми и говори»</value>
+  </data>
+  <data name="sounds.slot.pttOff" xml:space="preserve">
+    <value>«Нажми и говори»: отпущено</value>
+  </data>
+  <data name="sounds.slot.pttOff.desc" xml:space="preserve">
+    <value>Когда вы отпускаете клавишу «нажми и говори»</value>
+  </data>
+  <data name="icons.title" xml:space="preserve">
+    <value>Свои значки</value>
+  </data>
+  <data name="icons.desc" xml:space="preserve">
+    <value>Замените значки плавающего индикатора своими изображениями PNG, ICO или JPEG. Лучше всего выглядят квадратные изображения около 128 пикселей. Импортированные значки общие для всех профилей.</value>
+  </data>
+  <data name="icons.use" xml:space="preserve">
+    <value>Использовать свои значки в этом профиле</value>
+  </data>
+  <data name="icons.use.desc" xml:space="preserve">
+    <value>Если выключено, профиль показывает значки MicMute.</value>
+  </data>
+  <data name="icons.useBuiltIn" xml:space="preserve">
+    <value>Использовать значок MicMute</value>
+  </data>
+  <data name="icons.openFolder" xml:space="preserve">
+    <value>Открыть папку значков</value>
+  </data>
+  <data name="icons.builtIn" xml:space="preserve">
+    <value>Встроенный значок</value>
+  </data>
+  <data name="icons.slot.muted.desc" xml:space="preserve">
+    <value>Показывается, пока микрофон выключен</value>
+  </data>
+  <data name="icons.slot.live.desc" xml:space="preserve">
+    <value>Показывается, пока микрофон включён</value>
+  </data>
+  <data name="icons.pick" xml:space="preserve">
+    <value>Выберите значок «{0}»</value>
+  </data>
+  <data name="icons.fileType" xml:space="preserve">
+    <value>Изображения</value>
+  </data>
+  <data name="icons.wrongType" xml:space="preserve">
+    <value>Выберите изображение PNG, ICO или JPEG.</value>
+  </data>
+  <data name="files.importFailed" xml:space="preserve">
+    <value>Не удалось импортировать файл: {0}</value>
+  </data>
+  <data name="files.removeFailed" xml:space="preserve">
+    <value>Не удалось удалить файл: {0}</value>
+  </data>
+  <data name="general.subtitle" xml:space="preserve">
+    <value>Действуют для всего MicMute, какой бы профиль ни использовался.</value>
+  </data>
+  <data name="general.startup" xml:space="preserve">
+    <value>Запуск</value>
+  </data>
+  <data name="general.launchAtLogin" xml:space="preserve">
+    <value>Запускать при входе в систему</value>
+  </data>
+  <data name="general.launchAtLogin.desc" xml:space="preserve">
+    <value>Запускает MicMute в фоне, когда вы входите в систему.</value>
+  </data>
+  <data name="general.runAsAdmin" xml:space="preserve">
+    <value>Запускать от имени администратора</value>
+  </data>
+  <data name="general.runAsAdmin.desc" xml:space="preserve">
+    <value>Горячие клавиши будут работать, когда активно приложение, запущенное от имени администратора.</value>
+  </data>
+  <data name="general.startMuted" xml:space="preserve">
+    <value>Запускаться с выключенным микрофоном</value>
+  </data>
+  <data name="general.startMuted.desc" xml:space="preserve">
+    <value>Выключает микрофон при запуске MicMute и при каждой смене профиля.</value>
+  </data>
+  <data name="general.behavior" xml:space="preserve">
+    <value>Поведение</value>
+  </data>
+  <data name="general.profileOsd" xml:space="preserve">
+    <value>Показывать смену профиля на экране</value>
+  </data>
+  <data name="general.profileOsd.desc" xml:space="preserve">
+    <value>Ненадолго показывает имя нового профиля при его смене.</value>
+  </data>
+  <data name="general.lockState" xml:space="preserve">
+    <value>Блокировать состояние микрофона</value>
+  </data>
+  <data name="general.lockState.desc" xml:space="preserve">
+    <value>Отменяет выключение и включение микрофона другими приложениями. Их собственные кнопки выключения перестанут работать.</value>
+  </data>
+  <data name="general.warnAdmin" xml:space="preserve">
+    <value>Предупреждать о приложениях администратора</value>
+  </data>
+  <data name="general.warnAdmin.desc" xml:space="preserve">
+    <value>Горячие клавиши не работают в приложениях, запущенных от имени администратора, если MicMute запущен не так же.</value>
+  </data>
+  <data name="general.hotkeyMethod" xml:space="preserve">
+    <value>Способ чтения горячих клавиш</value>
+  </data>
+  <data name="general.hotkeyMethod.auto.desc" xml:space="preserve">
+    <value>Выбирает лучший доступный способ: X11 в сеансах X11, иначе прямой ввод, если он разрешён, иначе сочетания рабочего стола.</value>
+  </data>
+  <data name="general.hotkeyMethod.evdev.desc" xml:space="preserve">
+    <value>Работают все горячие клавиши, включая одиночные модификаторы и кнопки мыши. Нужен однократный доступ к устройствам ввода.</value>
+  </data>
+  <data name="general.hotkeyMethod.portal.desc" xml:space="preserve">
+    <value>Без дополнительных разрешений; рабочий стол попросит подтвердить клавиши. Одиночные модификаторы использовать нельзя.</value>
+  </data>
+  <data name="general.hotkeyMethod.x11.desc" xml:space="preserve">
+    <value>Только сеансы X11. Разрешения не нужны, но клавиши доходят и до других приложений.</value>
+  </data>
+  <data name="general.hotkeyMethod.off.desc" xml:space="preserve">
+    <value>MicMute не отслеживает клавиши. Вместо этого назначьте «micmute-cli toggle» в настройках клавиатуры рабочего стола.</value>
+  </data>
+  <data name="general.appearance" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="general.language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="general.language.desc" xml:space="preserve">
+    <value>Для окон, меню и всплывающих окон MicMute.</value>
+  </data>
+  <data name="general.theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="general.theme.desc" xml:space="preserve">
+    <value>Для этого окна и всплывающих окон MicMute.</value>
+  </data>
+  <data name="general.integrations" xml:space="preserve">
+    <value>Интеграции</value>
+  </data>
+  <data name="general.voicemeeter.desc" xml:space="preserve">
+    <value>Управление каналами и шинами Voicemeeter как микрофонами.</value>
+  </data>
+  <data name="general.voicemeeterInAll" xml:space="preserve">
+    <value>Включать Voicemeeter во «Все микрофоны»</value>
+  </data>
+  <data name="general.openRgbAddress" xml:space="preserve">
+    <value>Адрес OpenRGB</value>
+  </data>
+  <data name="general.openRgbAddress.desc" xml:space="preserve">
+    <value>Куда подключаются действия подсветки OpenRGB (используется и для Aura Sync, если ASUS SDK не установлен).</value>
+  </data>
+  <data name="general.updatesAndFiles" xml:space="preserve">
+    <value>Обновления и файлы</value>
+  </data>
+  <data name="general.autoUpdates" xml:space="preserve">
+    <value>Проверять обновления автоматически</value>
+  </data>
+  <data name="general.autoUpdates.desc" xml:space="preserve">
+    <value>Ищет новую версию при каждом запуске MicMute.</value>
+  </data>
+  <data name="general.settingsFile" xml:space="preserve">
+    <value>Файл настроек</value>
+  </data>
+  <data name="general.openFile" xml:space="preserve">
+    <value>Открыть файл</value>
+  </data>
+  <data name="general.viewLogs" xml:space="preserve">
+    <value>Открыть журналы</value>
+  </data>
+  <data name="general.autostartUnsupported" xml:space="preserve">
+    <value>Не поддерживается в этой системе.</value>
+  </data>
+  <data name="general.autostartNeedsMacOS13" xml:space="preserve">
+    <value>Объекты входа требуют macOS 13 или новее.</value>
+  </data>
+  <data name="about.tagline" xml:space="preserve">
+    <value>Предельно простое управление микрофоном со всеми настройками, какие только могут понадобиться.</value>
+  </data>
+  <data name="about.updates" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="about.checkForUpdates" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="about.installAndRestart" xml:space="preserve">
+    <value>Установить и перезапустить</value>
+  </data>
+  <data name="about.help" xml:space="preserve">
+    <value>Справка и документация</value>
+  </data>
+  <data name="about.source" xml:space="preserve">
+    <value>Исходный код и сообщения об ошибках</value>
+  </data>
+  <data name="about.license" xml:space="preserve">
+    <value>Передано в общественное достояние (Unlicense).</value>
+  </data>
+  <data name="about.credits" xml:space="preserve">
+    <value>Значки: Material Design Icons (Apache 2.0). Сделано на Avalonia. Спасибо всем, кто пользовался MicMute 1.x и улучшал его.</value>
+  </data>
+  <data name="update.checking" xml:space="preserve">
+    <value>Проверка…</value>
+  </data>
+  <data name="update.downloading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="update.downloadingPercent" xml:space="preserve">
+    <value>Загрузка… {0} %</value>
+  </data>
+  <data name="update.upToDate" xml:space="preserve">
+    <value>У вас последняя версия ({0}).</value>
+  </data>
+  <data name="update.available" xml:space="preserve">
+    <value>Доступен MicMute {0}.</value>
+  </data>
+  <data name="update.availableManual" xml:space="preserve">
+    <value>Доступен MicMute {0}. Скачайте его с GitHub или обновите через менеджер пакетов.</value>
+  </data>
+  <data name="update.checkFailed" xml:space="preserve">
+    <value>Не удалось проверить обновления: {0}</value>
+  </data>
+  <data name="update.installFailed" xml:space="preserve">
+    <value>Не удалось установить обновление: {0}</value>
+  </data>
+  <data name="update.nothingToDownload" xml:space="preserve">
+    <value>Нет обновления для загрузки.</value>
+  </data>
+  <data name="update.notDownloaded" xml:space="preserve">
+    <value>Обновление не загружено.</value>
+  </data>
+  <data name="update.notify.available" xml:space="preserve">
+    <value>Доступен MicMute {0}. Откройте Настройки ▸ О программе, чтобы обновиться.</value>
+  </data>
+  <data name="update.notify.ready" xml:space="preserve">
+    <value>MicMute {0} готов. Он установится при следующем запуске MicMute или из раздела Настройки ▸ О программе.</value>
+  </data>
+  <data name="permissions.subtitle" xml:space="preserve">
+    <value>Что MicMute разрешено делать на этом компьютере и как разрешить остальное.</value>
+  </data>
+  <data name="permissions.hotkeys" xml:space="preserve">
+    <value>Горячие клавиши: {0}</value>
+  </data>
+  <data name="permissions.hotkeys.running" xml:space="preserve">
+    <value>Отслеживает горячие клавиши.</value>
+  </data>
+  <data name="permissions.hotkeys.needsPermission" xml:space="preserve">
+    <value>Нужно разрешение.</value>
+  </data>
+  <data name="permissions.hotkeys.notRunning" xml:space="preserve">
+    <value>Не работает.</value>
+  </data>
+  <data name="permissions.grantAccess" xml:space="preserve">
+    <value>Предоставить доступ</value>
+  </data>
+  <data name="permissions.openSettings" xml:space="preserve">
+    <value>Открыть настройки</value>
+  </data>
+  <data name="permissions.overlay" xml:space="preserve">
+    <value>Плавающий индикатор</value>
+  </data>
+  <data name="permissions.overlay.ok" xml:space="preserve">
+    <value>Плавающий индикатор поверх окон доступен.</value>
+  </data>
+  <data name="permissions.overlay.unavailable" xml:space="preserve">
+    <value>Недоступно на этом рабочем столе.</value>
+  </data>
+  <data name="permissions.openRgb.ok" xml:space="preserve">
+    <value>Подключено к SDK-серверу OpenRGB.</value>
+  </data>
+  <data name="permissions.openRgb.missing" xml:space="preserve">
+    <value>Запустите OpenRGB с включённым SDK-сервером, чтобы использовать действия RGB-подсветки.</value>
+  </data>
+  <data name="permissions.openRgb.get" xml:space="preserve">
+    <value>Скачать OpenRGB</value>
+  </data>
+  <data name="permissions.evdev" xml:space="preserve">
+    <value>Прямой доступ к вводу</value>
+  </data>
+  <data name="permissions.evdev.ok" xml:space="preserve">
+    <value>MicMute может читать клавиатуры и мыши, поэтому в Wayland работают все горячие клавиши (Настройки ▸ Настройки приложения ▸ Способ чтения горячих клавиш).</value>
+  </data>
+  <data name="permissions.evdev.missing" xml:space="preserve">
+    <value>Позволяет всем горячим клавишам работать в Wayland, включая одиночные модификаторы и кнопки мыши. Устанавливает правило udev (запросит пароль); после этого любое запущенное вами приложение сможет читать нажатия клавиш, как в X11.</value>
+  </data>
+  <data name="permissions.evdev.granted" xml:space="preserve">
+    <value>Прямой доступ к вводу предоставлен. Горячие клавиши переключаются на прямой ввод.</value>
+  </data>
+  <data name="permissions.evdev.cancelled" xml:space="preserve">
+    <value>Авторизация отменена.</value>
+  </data>
+  <data name="permissions.evdev.failed" xml:space="preserve">
+    <value>Ошибка pkexec: {0}</value>
+  </data>
+  <data name="permissions.evdev.relogin" xml:space="preserve">
+    <value>Правило установлено, но доступ ещё не активен; выйдите из системы и войдите снова.</value>
+  </data>
+  <data name="permissions.tray" xml:space="preserve">
+    <value>Значок в трее</value>
+  </data>
+  <data name="permissions.tray.ok" xml:space="preserve">
+    <value>Ваша панель показывает значок MicMute в трее.</value>
+  </data>
+  <data name="permissions.tray.missing" xml:space="preserve">
+    <value>Системный трей не найден. В GNOME установите расширение AppIndicator или расширение MicMute.</value>
+  </data>
+  <data name="permissions.gnome" xml:space="preserve">
+    <value>Расширение MicMute для GNOME</value>
+  </data>
+  <data name="permissions.gnome.ok" xml:space="preserve">
+    <value>Системное всплывающее окно, плавающий индикатор и определение приложений работают.</value>
+  </data>
+  <data name="permissions.gnome.missing" xml:space="preserve">
+    <value>Добавляет всплывающее окно GNOME, плавающий индикатор поверх полноэкранных приложений и определение связанных приложений в Wayland.</value>
+  </data>
+  <data name="permissions.macInput" xml:space="preserve">
+    <value>Мониторинг ввода</value>
+  </data>
+  <data name="permissions.macInput.desc" xml:space="preserve">
+    <value>Нужен, чтобы видеть горячие клавиши.</value>
+  </data>
+  <data name="permissions.macAccessibility" xml:space="preserve">
+    <value>Универсальный доступ</value>
+  </data>
+  <data name="permissions.macAccessibility.desc" xml:space="preserve">
+    <value>Нужен для горячих клавиш, которые блокируют клавишу для других приложений.</value>
+  </data>
+  <data name="permissions.macMeter" xml:space="preserve">
+    <value>Индикатор голоса</value>
+  </data>
+  <data name="permissions.macMeter.desc" xml:space="preserve">
+    <value>Пока недоступен в macOS (нужен доступ к микрофону, и появляется оранжевый индикатор).</value>
+  </data>
+  <data name="permissions.macUpdates" xml:space="preserve">
+    <value>После обновления MicMute</value>
+  </data>
+  <data name="permissions.macUpdates.desc" xml:space="preserve">
+    <value>MicMute не нотаризован, поэтому macOS снова запрашивает эти разрешения после каждого обновления.</value>
+  </data>
+  <data name="permissions.admin" xml:space="preserve">
+    <value>Приложения администратора</value>
+  </data>
+  <data name="permissions.admin.ok" xml:space="preserve">
+    <value>MicMute запущен от имени администратора, поэтому горячие клавиши работают во всех приложениях.</value>
+  </data>
+  <data name="permissions.admin.missing" xml:space="preserve">
+    <value>Горячие клавиши не доходят до приложений, запущенных от имени администратора. При необходимости включите «Запускать от имени администратора» в настройках приложения.</value>
+  </data>
+  <data name="permissions.voicemeeter.missing" xml:space="preserve">
+    <value>Voicemeeter не установлен.</value>
+  </data>
+  <data name="permissions.voicemeeter.ok" xml:space="preserve">
+    <value>Найден в {0}.</value>
+  </data>
+  <data name="permissions.aura.ok" xml:space="preserve">
+    <value>Aura SDK (Armoury Crate) установлен.</value>
+  </data>
+  <data name="permissions.aura.missing" xml:space="preserve">
+    <value>Установите Armoury Crate для действий Aura Sync или используйте OpenRGB.</value>
+  </data>
+  <data name="input.windows" xml:space="preserve">
+    <value>Перехват Windows</value>
+  </data>
+  <data name="input.windows.running" xml:space="preserve">
+    <value>Отслеживает глобальные горячие клавиши</value>
+  </data>
+  <data name="input.windows.failed" xml:space="preserve">
+    <value>Не удалось установить перехват клавиатуры (ошибка {0})</value>
+  </data>
+  <data name="input.mac" xml:space="preserve">
+    <value>Перехват событий macOS</value>
+  </data>
+  <data name="input.mac.needsPermission" xml:space="preserve">
+    <value>Разрешите MicMute в Системных настройках ▸ Конфиденциальность и безопасность ▸ Мониторинг ввода (и Универсальный доступ для блокирующих клавиш).</value>
+  </data>
+  <data name="input.mac.refused" xml:space="preserve">
+    <value>macOS отказала в перехвате событий. Проверьте разрешения «Мониторинг ввода» / «Универсальный доступ».</value>
+  </data>
+  <data name="input.mac.blocking" xml:space="preserve">
+    <value>Отслеживает горячие клавиши (блокировка включена)</value>
+  </data>
+  <data name="input.mac.passthrough" xml:space="preserve">
+    <value>Отслеживает горячие клавиши (без блокировки: разрешите Универсальный доступ, чтобы блокировать клавиши)</value>
+  </data>
+  <data name="input.evdev" xml:space="preserve">
+    <value>Прямой ввод</value>
+  </data>
+  <data name="input.evdev.needsPermission" xml:space="preserve">
+    <value>MicMute пока не может читать клавиатуру. Предоставьте прямой доступ к вводу в Настройки ▸ Разрешения.</value>
+  </data>
+  <data name="input.evdev.reading" xml:space="preserve">
+    <value>Чтение устройств ввода: {0}</value>
+  </data>
+  <data name="input.evdev.readingBlocking" xml:space="preserve">
+    <value>Чтение устройств ввода: {0} (блокировка включена)</value>
+  </data>
+  <data name="input.evdev.noDevices" xml:space="preserve">
+    <value>Не найдено доступных клавиатур и мышей.</value>
+  </data>
+  <data name="input.portal" xml:space="preserve">
+    <value>Сочетания рабочего стола</value>
+  </data>
+  <data name="input.portal.missing" xml:space="preserve">
+    <value>Ваш рабочий стол не предоставляет портал глобальных сочетаний (Global Shortcuts). Используйте прямой ввод.</value>
+  </data>
+  <data name="input.portal.refused" xml:space="preserve">
+    <value>Рабочий стол отказался создать сеанс сочетаний клавиш.</value>
+  </data>
+  <data name="input.portal.running" xml:space="preserve">
+    <value>Используются глобальные сочетания рабочего стола</value>
+  </data>
+  <data name="input.x11.noDisplay" xml:space="preserve">
+    <value>Не удаётся открыть дисплей X.</value>
+  </data>
+  <data name="input.x11.noXInput" xml:space="preserve">
+    <value>У X-сервера нет расширения XInput.</value>
+  </data>
+  <data name="input.x11.running" xml:space="preserve">
+    <value>Отслеживает ввод X11</value>
+  </data>
+  <data name="input.none" xml:space="preserve">
+    <value>Только команды</value>
+  </data>
+  <data name="input.none.status" xml:space="preserve">
+    <value>MicMute не отслеживает клавиши; назначьте команды `micmute` в настройках клавиатуры рабочего стола.</value>
+  </data>
+  <data name="tray.named" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="tray.hotkeysPaused" xml:space="preserve">
+    <value>Горячие клавиши приостановлены</value>
+  </data>
+  <data name="tray.muteMicrophone" xml:space="preserve">
+    <value>Выключить микрофон</value>
+  </data>
+  <data name="tray.unmuteMicrophone" xml:space="preserve">
+    <value>Включить микрофон</value>
+  </data>
+  <data name="tray.mute" xml:space="preserve">
+    <value>Выключить: {0}</value>
+  </data>
+  <data name="tray.unmute" xml:space="preserve">
+    <value>Включить: {0}</value>
+  </data>
+  <data name="tray.pushToTalk.muted" xml:space="preserve">
+    <value>Микрофон выключен (нажми и говори)</value>
+  </data>
+  <data name="tray.pushToTalk.online" xml:space="preserve">
+    <value>Микрофон включён (нажми и говори)</value>
+  </data>
+  <data name="tray.pushToTalk.unavailable" xml:space="preserve">
+    <value>Микрофон недоступен (нажми и говори)</value>
+  </data>
+  <data name="tray.pauseHotkeys" xml:space="preserve">
+    <value>Приостановить горячие клавиши</value>
+  </data>
+  <data name="tray.profileMenu" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="tray.overlay.hide" xml:space="preserve">
+    <value>Скрыть</value>
+  </data>
+  <data name="tray.overlay.unlock" xml:space="preserve">
+    <value>Разблокировать для перемещения</value>
+  </data>
+  <data name="tray.lighting" xml:space="preserve">
+    <value>RGB-подсветка</value>
+  </data>
+  <data name="tray.lighting.pause" xml:space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="tray.update" xml:space="preserve">
+    <value>Обновить до {0}…</value>
+  </data>
+  <data name="tray.settings" xml:space="preserve">
+    <value>Настройки…</value>
+  </data>
+  <data name="tray.openConfig" xml:space="preserve">
+    <value>Открыть файл конфигурации</value>
+  </data>
+  <data name="tray.viewLog" xml:space="preserve">
+    <value>Открыть журнал</value>
+  </data>
+  <data name="tray.quit" xml:space="preserve">
+    <value>Выйти из MicMute</value>
+  </data>
+  <data name="notify.adminApp" xml:space="preserve">
+    <value>Активно приложение, запущенное от имени администратора. Запустите MicMute от имени администратора, чтобы горячие клавиши работали в нём (Настройки ▸ Настройки приложения ▸ Запускать от имени администратора).</value>
+  </data>
+</root>

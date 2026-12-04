@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MicMute.Core.Config;
+using MicMute.Core.Localization;
+using RentADeveloper.ResXLocalization;
 using System.Collections.ObjectModel;
 
 namespace MicMute.App.ViewModels;
@@ -20,13 +22,13 @@ public sealed partial class MicrophoneViewModel : ObservableObject
         Devices = new ObservableCollection<DeviceOption>(devices);
         if (!Devices.Any(d => d.Selector.Equals(config.Device)))
         {
-            Devices.Add(new DeviceOption(config.Device, config.Device.DisplayName + " (not connected)"));
+            Devices.Add(new DeviceOption(config.Device, Localizer.Current.Get(StringsKeys.mic_notConnected, MessageArguments.FromValues(config.Device.DisplayName))));
         }
 
         SelectedDevice = Devices.First(d => d.Selector.Equals(config.Device));
         Mode = Modes.First(m => m.Value == config.Mode);
         MuteHotkey = new HotkeyViewModel(host, MuteLabel, config.MuteHotkey, hk => { Config.MuteHotkey = hk; _changed(); });
-        UnmuteHotkey = new HotkeyViewModel(host, "Unmute hotkey", config.UnmuteHotkey, hk => { Config.UnmuteHotkey = hk; _changed(); });
+        UnmuteHotkey = new HotkeyViewModel(host, Localizer.Current.Get(StringsKeys.hotkey_label_unmute), config.UnmuteHotkey, hk => { Config.UnmuteHotkey = hk; _changed(); });
     }
 
     public MicrophoneConfig Config { get; }
@@ -35,12 +37,12 @@ public sealed partial class MicrophoneViewModel : ObservableObject
 
     public ObservableCollection<DeviceOption> Devices { get; }
 
-    public static IReadOnlyList<Choice<HotkeyMode>> Modes { get; } =
+    public static IReadOnlyList<Choice<HotkeyMode>> Modes =>
     [
-        new(HotkeyMode.Toggle, "Toggle", "Press once to mute, press again to unmute."),
-        new(HotkeyMode.PushToTalk, "Push to talk", "Muted until you hold the hotkey."),
-        new(HotkeyMode.PushToMute, "Push to mute", "Live until you hold the hotkey."),
-        new(HotkeyMode.Separate, "Separate mute and unmute", "One hotkey mutes, another unmutes."),
+        new(HotkeyMode.Toggle, Localizer.Current.Get(StringsKeys.mic_mode_toggle), Localizer.Current.Get(StringsKeys.mic_mode_toggle_desc)),
+        new(HotkeyMode.PushToTalk, Localizer.Current.Get(StringsKeys.mic_mode_pushToTalk), Localizer.Current.Get(StringsKeys.mic_mode_pushToTalk_desc)),
+        new(HotkeyMode.PushToMute, Localizer.Current.Get(StringsKeys.mic_mode_pushToMute), Localizer.Current.Get(StringsKeys.mic_mode_pushToMute_desc)),
+        new(HotkeyMode.Separate, Localizer.Current.Get(StringsKeys.mic_mode_separate), Localizer.Current.Get(StringsKeys.mic_mode_separate_desc)),
     ];
 
     [ObservableProperty]
@@ -59,10 +61,10 @@ public sealed partial class MicrophoneViewModel : ObservableObject
 
     public string MuteLabel => Mode.Value switch
     {
-        HotkeyMode.Separate => "Mute hotkey",
-        HotkeyMode.PushToTalk => "Push-to-talk hotkey",
-        HotkeyMode.PushToMute => "Push-to-mute hotkey",
-        _ => "Mute / unmute hotkey",
+        HotkeyMode.Separate => Localizer.Current.Get(StringsKeys.hotkey_label_mute),
+        HotkeyMode.PushToTalk => Localizer.Current.Get(StringsKeys.hotkey_label_pushToTalk),
+        HotkeyMode.PushToMute => Localizer.Current.Get(StringsKeys.hotkey_label_pushToMute),
+        _ => Localizer.Current.Get(StringsKeys.hotkey_label_toggle),
     };
 
     public bool Hybrid
@@ -79,9 +81,7 @@ public sealed partial class MicrophoneViewModel : ObservableObject
 
     public string Title => SelectedDevice.DisplayName;
 
-    public string HybridDescription => Mode.Value == HotkeyMode.PushToMute
-        ? "A quick tap switches between live and muted; holding works as push-to-mute."
-        : "A quick tap switches between muted and live; holding works as push-to-talk.";
+    public string HybridDescription => Localizer.Current.Get(Mode.Value == HotkeyMode.PushToMute ? StringsKeys.mic_tapToToggle_pushToMute : StringsKeys.mic_tapToToggle_pushToTalk);
 
     partial void OnSelectedDeviceChanged(DeviceOption value)
     {

@@ -33,6 +33,10 @@ public sealed class AppConfig
 
     public ThemePreference Theme { get; set; } = ThemePreference.System;
 
+    /// <summary>Interface language, such as "ar" or "pt-BR". Null follows the system's language.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Language { get; set; }
+
     public UpdateCheckMode UpdateCheck { get; set; } = UpdateCheckMode.Ask;
 
     public HotkeySettings Hotkeys { get; set; } = new();

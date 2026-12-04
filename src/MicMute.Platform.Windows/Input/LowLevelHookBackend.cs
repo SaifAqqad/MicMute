@@ -1,7 +1,9 @@
 ﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
 using MicMute.Platform.Windows.Native;
+using RentADeveloper.ResXLocalization;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using static MicMute.Platform.Windows.Native.Win32;
@@ -28,13 +30,16 @@ public sealed class LowLevelHookBackend : IInputBackend, IIdleService
     private nint _mouseHook;
     private long _lastPhysicalInput = (long)GetTickCount64();
 
-    public string Name => "Windows hooks";
+    public string Name => Localizer.Current.Get(StringsKeys.input_windows);
 
     public InputCapabilities Capabilities => InputCapabilities.All;
 
     public InputBackendStatus Status { get; private set; } = InputBackendStatus.Stopped;
 
-    public string? StatusMessage { get; private set; }
+    /// <summary>Kept as a function so it reads in the current language when the language changes.</summary>
+    private Func<string>? _statusMessage;
+
+    public string? StatusMessage => _statusMessage?.Invoke();
 
     public event Action? StatusChanged;
 
@@ -61,14 +66,17 @@ public sealed class LowLevelHookBackend : IInputBackend, IIdleService
         if (_keyboardHook == 0 || _mouseHook == 0)
         {
             Status = InputBackendStatus.Failed;
-            StatusMessage = $"SetWindowsHookEx failed ({Marshal.GetLastPInvokeError()})";
+            var error = Marshal.GetLastPInvokeError();
+            _statusMessage = () => Localizer.Current.Get(StringsKeys.input_windows_failed, MessageArguments.FromValues(error));
+            Log.Info(Source, $"SetWindowsHookEx failed ({error})");
         }
         else
         {
             Status = InputBackendStatus.Running;
-            StatusMessage = "Listening for global hotkeys";
+            _statusMessage = () => Localizer.Current.Get(StringsKeys.input_windows_running);
+            Log.Info(Source, "Listening for global hotkeys");
         }
-        Log.Info(Source, StatusMessage);
+
         StatusChanged?.Invoke();
         ready.Set();
 

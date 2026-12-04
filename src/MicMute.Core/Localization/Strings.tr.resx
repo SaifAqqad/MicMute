@@ -1,0 +1,1188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Turkish. See Strings.resx for the rules: keep {0}-style placeholders and product names.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="common.close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="common.dismiss" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="common.done" xml:space="preserve">
+    <value>Bitti</value>
+  </data>
+  <data name="common.open" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="common.remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="common.reset" xml:space="preserve">
+    <value>Sıfırla</value>
+  </data>
+  <data name="common.refresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="common.browse" xml:space="preserve">
+    <value>Gözat…</value>
+  </data>
+  <data name="common.import" xml:space="preserve">
+    <value>İçe aktar…</value>
+  </data>
+  <data name="common.replace" xml:space="preserve">
+    <value>Değiştir…</value>
+  </data>
+  <data name="common.install" xml:space="preserve">
+    <value>Yükle</value>
+  </data>
+  <data name="common.allow" xml:space="preserve">
+    <value>İzin ver</value>
+  </data>
+  <data name="common.matchSystem" xml:space="preserve">
+    <value>Sistemle aynı</value>
+  </data>
+  <data name="common.light" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="common.dark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="common.off" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="common.automatic" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="units.ms" xml:space="preserve">
+    <value>{0:0} ms</value>
+  </data>
+  <data name="units.px" xml:space="preserve">
+    <value>{0:0} px</value>
+  </data>
+  <data name="units.percent" xml:space="preserve">
+    <value>%{0:0}</value>
+  </data>
+  <data name="units.seconds" xml:space="preserve">
+    <value>saniye</value>
+  </data>
+  <data name="units.minutes" xml:space="preserve">
+    <value>dakika</value>
+  </data>
+  <data name="app.version" xml:space="preserve">
+    <value>Sürüm {0}</value>
+  </data>
+  <data name="state.muted" xml:space="preserve">
+    <value>Sessiz</value>
+  </data>
+  <data name="state.live" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="state.online" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="state.unavailable" xml:space="preserve">
+    <value>Kullanılamıyor</value>
+  </data>
+  <data name="state.noMicrophone" xml:space="preserve">
+    <value>Mikrofon yok</value>
+  </data>
+  <data name="state.clickToUnmute" xml:space="preserve">
+    <value>Sesi açmak için tıklayın</value>
+  </data>
+  <data name="state.clickToMute" xml:space="preserve">
+    <value>Sessize almak için tıklayın</value>
+  </data>
+  <data name="state.checkMicrophone" xml:space="preserve">
+    <value>Mikrofon ayarını kontrol edin</value>
+  </data>
+  <data name="nav.appSettings" xml:space="preserve">
+    <value>Uygulama ayarları</value>
+  </data>
+  <data name="nav.permissions" xml:space="preserve">
+    <value>İzinler</value>
+  </data>
+  <data name="nav.about" xml:space="preserve">
+    <value>Hakkında</value>
+  </data>
+  <data name="nav.profiles" xml:space="preserve">
+    <value>PROFİLLER</value>
+  </data>
+  <data name="nav.newProfile" xml:space="preserve">
+    <value>Yeni profil</value>
+  </data>
+  <data name="nav.inUseNow" xml:space="preserve">
+    <value>Şu an kullanımda</value>
+  </data>
+  <data name="migration.welcome" xml:space="preserve">
+    <value>MicMute 2'ye hoş geldiniz. MicMute 1.x ayarlarınız içe aktarıldı.</value>
+  </data>
+  <data name="profile.defaultBadge" xml:space="preserve">
+    <value>Varsayılan profil</value>
+  </data>
+  <data name="profile.inUse" xml:space="preserve">
+    <value>Kullanımda</value>
+  </data>
+  <data name="profile.rename" xml:space="preserve">
+    <value>Profili yeniden adlandır</value>
+  </data>
+  <data name="profile.makeDefault" xml:space="preserve">
+    <value>Varsayılan yap</value>
+  </data>
+  <data name="profile.makeDefault.tip" xml:space="preserve">
+    <value>Bağlı hiçbir uygulama açık değilken bu profili kullan</value>
+  </data>
+  <data name="profile.duplicate" xml:space="preserve">
+    <value>Profili çoğalt</value>
+  </data>
+  <data name="profile.delete" xml:space="preserve">
+    <value>Profili sil</value>
+  </data>
+  <data name="profile.newName" xml:space="preserve">
+    <value>Profil {0}</value>
+  </data>
+  <data name="profile.copyName" xml:space="preserve">
+    <value>{0} kopyası</value>
+  </data>
+  <data name="profile.copyNameNumbered" xml:space="preserve">
+    <value>{0} kopyası {1}</value>
+  </data>
+  <data name="profile.tab.hotkeys" xml:space="preserve">
+    <value>Kısayollar</value>
+  </data>
+  <data name="profile.tab.soundDisplay" xml:space="preserve">
+    <value>Ses ve ekran</value>
+  </data>
+  <data name="profile.tab.behavior" xml:space="preserve">
+    <value>Davranış</value>
+  </data>
+  <data name="profile.tab.apps" xml:space="preserve">
+    <value>Uygulamalar</value>
+  </data>
+  <data name="profile.tab.actions" xml:space="preserve">
+    <value>Eylemler</value>
+  </data>
+  <data name="mic.default" xml:space="preserve">
+    <value>Varsayılan mikrofon</value>
+  </data>
+  <data name="mic.all" xml:space="preserve">
+    <value>Tüm mikrofonlar</value>
+  </data>
+  <data name="mic.allShort" xml:space="preserve">
+    <value>Mikrofonlar</value>
+  </data>
+  <data name="mic.defaultDevice" xml:space="preserve">
+    <value>Varsayılan</value>
+  </data>
+  <data name="mic.notConnected" xml:space="preserve">
+    <value>{0} (bağlı değil)</value>
+  </data>
+  <data name="mic.remove" xml:space="preserve">
+    <value>Bu mikrofonu kontrol etmeyi bırak</value>
+  </data>
+  <data name="mic.device" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="mic.device.desc" xml:space="preserve">
+    <value>“Varsayılan mikrofon” sisteminizin giriş ayarını izler.</value>
+  </data>
+  <data name="mic.mode" xml:space="preserve">
+    <value>Kısayol modu</value>
+  </data>
+  <data name="mic.mode.toggle" xml:space="preserve">
+    <value>Aç/kapat</value>
+  </data>
+  <data name="mic.mode.toggle.desc" xml:space="preserve">
+    <value>Sessize almak için bir kez, açmak için tekrar basın.</value>
+  </data>
+  <data name="mic.mode.pushToTalk" xml:space="preserve">
+    <value>Bas konuş</value>
+  </data>
+  <data name="mic.mode.pushToTalk.desc" xml:space="preserve">
+    <value>Kısayolu basılı tutana kadar sessiz.</value>
+  </data>
+  <data name="mic.mode.pushToMute" xml:space="preserve">
+    <value>Bas sustur</value>
+  </data>
+  <data name="mic.mode.pushToMute.desc" xml:space="preserve">
+    <value>Kısayolu basılı tutana kadar açık.</value>
+  </data>
+  <data name="mic.mode.separate" xml:space="preserve">
+    <value>Ayrı sessize alma ve açma</value>
+  </data>
+  <data name="mic.mode.separate.desc" xml:space="preserve">
+    <value>Bir kısayol sessize alır, diğeri açar.</value>
+  </data>
+  <data name="mic.tapToToggle" xml:space="preserve">
+    <value>Dokunarak değiştir</value>
+  </data>
+  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
+    <value>Kısa bir dokunuş sessiz ile açık arasında geçiş yapar; basılı tutmak bas konuş gibi çalışır.</value>
+  </data>
+  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
+    <value>Kısa bir dokunuş açık ile sessiz arasında geçiş yapar; basılı tutmak bas sustur gibi çalışır.</value>
+  </data>
+  <data name="mic.stayLive" xml:space="preserve">
+    <value>Bıraktıktan sonra açık kal</value>
+  </data>
+  <data name="mic.stayLive.desc" xml:space="preserve">
+    <value>Bas konuş tuşunu bıraktıktan sonra mikrofonu kısa bir süre açık tutar, böylece son kelimeniz kesilmez.</value>
+  </data>
+  <data name="mic.add" xml:space="preserve">
+    <value>Başka bir mikrofon ekle</value>
+  </data>
+  <data name="hotkey.label.toggle" xml:space="preserve">
+    <value>Sessize alma / açma kısayolu</value>
+  </data>
+  <data name="hotkey.label.mute" xml:space="preserve">
+    <value>Sessize alma kısayolu</value>
+  </data>
+  <data name="hotkey.label.unmute" xml:space="preserve">
+    <value>Sesi açma kısayolu</value>
+  </data>
+  <data name="hotkey.label.pushToTalk" xml:space="preserve">
+    <value>Bas konuş kısayolu</value>
+  </data>
+  <data name="hotkey.label.pushToMute" xml:space="preserve">
+    <value>Bas sustur kısayolu</value>
+  </data>
+  <data name="hotkey.help" xml:space="preserve">
+    <value>Kaydet'e, ardından istediğiniz tuşlara basın. Enter kaydeder, Esc iptal eder.</value>
+  </data>
+  <data name="hotkey.record" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="hotkey.stop" xml:space="preserve">
+    <value>Durdur · {0}</value>
+  </data>
+  <data name="hotkey.clear" xml:space="preserve">
+    <value>Kısayolu kaldır</value>
+  </data>
+  <data name="hotkey.pressKeys" xml:space="preserve">
+    <value>Tuşlara basın…</value>
+  </data>
+  <data name="hotkey.notSet" xml:space="preserve">
+    <value>Ayarlanmadı</value>
+  </data>
+  <data name="hotkey.passthrough" xml:space="preserve">
+    <value>Diğer uygulamalar tuşları görsün</value>
+  </data>
+  <data name="hotkey.passthrough.tip" xml:space="preserve">
+    <value>Kapalıyken MicMute tuşları engeller, böylece diğer uygulamalar tepki vermez.</value>
+  </data>
+  <data name="hotkey.wildcard" xml:space="preserve">
+    <value>Ek değiştirici tuşlarla da çalışsın</value>
+  </data>
+  <data name="hotkey.wildcard.tip" xml:space="preserve">
+    <value>Başka değiştirici tuşlar (Ctrl, Alt, Shift…) basılıyken de çalışır.</value>
+  </data>
+  <data name="hotkey.neutral" xml:space="preserve">
+    <value>Sol ve sağ değiştiriciler aynı</value>
+  </data>
+  <data name="hotkey.neutral.tip" xml:space="preserve">
+    <value>Sol Ctrl ve sağ Ctrl aynı tuş sayılır. Kaydetmeden önce ayarlayın.</value>
+  </data>
+  <data name="hotkey.legacy" xml:space="preserve">
+    <value>MicMute 1.x'ten bu kısayol içe aktarılamadı: {0}. Lütfen yeniden kaydedin.</value>
+  </data>
+  <data name="hotkey.error.noKeys" xml:space="preserve">
+    <value>Hiçbir tuşa basılmadı.</value>
+  </data>
+  <data name="hotkey.error.twoModifiers" xml:space="preserve">
+    <value>İki değiştirici ve en fazla bir tuş kullanın.</value>
+  </data>
+  <data name="hotkey.error.manyModifiers" xml:space="preserve">
+    <value>3–4 değiştirici ve tam olarak bir tuş kullanın.</value>
+  </data>
+  <data name="hotkey.unsupported.modifierOnly" xml:space="preserve">
+    <value>Bu yöntem tek değiştiricili kısayolları desteklemiyor.</value>
+  </data>
+  <data name="hotkey.unsupported.mouse" xml:space="preserve">
+    <value>Bu yöntem fare düğmesi kısayollarını desteklemiyor.</value>
+  </data>
+  <data name="hotkey.unsupported.blocking" xml:space="preserve">
+    <value>Bu yöntemle tuşları engellemek ek erişim gerektirir; tuşlar diğer uygulamalara da ulaşacak.</value>
+  </data>
+  <data name="sound.section" xml:space="preserve">
+    <value>Ses</value>
+  </data>
+  <data name="sound.effects" xml:space="preserve">
+    <value>Ses efektleri</value>
+  </data>
+  <data name="sound.effects.desc" xml:space="preserve">
+    <value>Mikrofon sessize alındığında veya açıldığında kısa bir ses çalar.</value>
+  </data>
+  <data name="sound.playThrough" xml:space="preserve">
+    <value>Çalınacak cihaz</value>
+  </data>
+  <data name="sound.systemDefault" xml:space="preserve">
+    <value>Sistem varsayılanı</value>
+  </data>
+  <data name="sound.volume" xml:space="preserve">
+    <value>Ses düzeyi</value>
+  </data>
+  <data name="sound.custom" xml:space="preserve">
+    <value>Özel sesler</value>
+  </data>
+  <data name="sound.choose" xml:space="preserve">
+    <value>Ses seç…</value>
+  </data>
+  <data name="sound.summary.builtIn" xml:space="preserve">
+    <value>Yerleşik sesler kullanılıyor</value>
+  </data>
+  <data name="sound.summary.all" xml:space="preserve">
+    <value>Kendi sesleriniz kullanılıyor</value>
+  </data>
+  <data name="sound.summary.some" xml:space="preserve">
+    <value>{1} sesten {0} tanesinde kendi sesiniz kullanılıyor</value>
+  </data>
+  <data name="osd.section" xml:space="preserve">
+    <value>Ekranda durum</value>
+  </data>
+  <data name="osd.show" xml:space="preserve">
+    <value>Durumu ekranda göster</value>
+  </data>
+  <data name="osd.show.desc" xml:space="preserve">
+    <value>Değiştiğinde kısa süreliğine “Mikrofon sessiz” veya “Mikrofon açık” gösterir.</value>
+  </data>
+  <data name="osd.popup" xml:space="preserve">
+    <value>Açılır pencere</value>
+  </data>
+  <data name="osd.style.system" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="osd.style.system.desc" xml:space="preserve">
+    <value>Masaüstünüzün kendi açılır penceresi. Her zaman aynı yerde görünür.</value>
+  </data>
+  <data name="osd.style.micmute.desc" xml:space="preserve">
+    <value>MicMute'un açılır penceresi; istediğiniz yere yerleştirebilirsiniz.</value>
+  </data>
+  <data name="osd.position" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="osd.position.custom" xml:space="preserve">
+    <value>Özel konum (yatayda {0:P0}, dikeyde {1:P0})</value>
+  </data>
+  <data name="osd.position.default" xml:space="preserve">
+    <value>Ekranın alt ortası</value>
+  </data>
+  <data name="osd.move" xml:space="preserve">
+    <value>Taşı…</value>
+  </data>
+  <data name="osd.hideFullscreen" xml:space="preserve">
+    <value>Tam ekran uygulamaların üstünde gizle</value>
+  </data>
+  <data name="osd.hideFullscreen.desc" xml:space="preserve">
+    <value>Bazı oyunlar, üstlerinde bir pencere belirdiğinde odağı kaybeder veya simge durumuna küçülür.</value>
+  </data>
+  <data name="osd.drag" xml:space="preserve">
+    <value>Beni sürükle · Kaydetmek için Enter · İptal için Esc</value>
+  </data>
+  <data name="status.microphone.muted" xml:space="preserve">
+    <value>Mikrofon sessiz</value>
+  </data>
+  <data name="status.microphone.online" xml:space="preserve">
+    <value>Mikrofon açık</value>
+  </data>
+  <data name="status.microphone.unavailable" xml:space="preserve">
+    <value>Mikrofon kullanılamıyor</value>
+  </data>
+  <data name="status.named.muted" xml:space="preserve">
+    <value>{0} sessiz</value>
+  </data>
+  <data name="status.named.online" xml:space="preserve">
+    <value>{0} açık</value>
+  </data>
+  <data name="status.named.unavailable" xml:space="preserve">
+    <value>{0} kullanılamıyor</value>
+  </data>
+  <data name="status.profile" xml:space="preserve">
+    <value>Profil: {0}</value>
+  </data>
+  <data name="overlay.section" xml:space="preserve">
+    <value>Yüzen gösterge</value>
+  </data>
+  <data name="overlay.enable" xml:space="preserve">
+    <value>Yüzen mikrofon göstergesi</value>
+  </data>
+  <data name="overlay.enable.desc" xml:space="preserve">
+    <value>Her zaman üstte duran ve sessizde olup olmadığınızı bir bakışta gösteren küçük bir simge.</value>
+  </data>
+  <data name="overlay.showOrHide" xml:space="preserve">
+    <value>göster veya gizle</value>
+  </data>
+  <data name="overlay.unlockToDrag" xml:space="preserve">
+    <value>sürüklemek için kilidi aç</value>
+  </data>
+  <data name="overlay.show" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="overlay.show.always" xml:space="preserve">
+    <value>Her zaman</value>
+  </data>
+  <data name="overlay.show.muted" xml:space="preserve">
+    <value>Yalnızca sessizdeyken</value>
+  </data>
+  <data name="overlay.show.live" xml:space="preserve">
+    <value>Yalnızca açıkken</value>
+  </data>
+  <data name="overlay.style" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="overlay.size" xml:space="preserve">
+    <value>Boyut</value>
+  </data>
+  <data name="overlay.icons" xml:space="preserve">
+    <value>Simgeler</value>
+  </data>
+  <data name="overlay.chooseIcons" xml:space="preserve">
+    <value>Simge seç…</value>
+  </data>
+  <data name="overlay.activityDot" xml:space="preserve">
+    <value>Ses etkinliği noktası</value>
+  </data>
+  <data name="overlay.activityDot.desc" xml:space="preserve">
+    <value>Mikrofonunuz ses algıladığında açık simgesindeki yeşil nokta yanar.</value>
+  </data>
+  <data name="overlay.threshold" xml:space="preserve">
+    <value>En düşük ses seviyesi</value>
+  </data>
+  <data name="overlay.threshold.desc" xml:space="preserve">
+    <value>Daha sessiz sesler noktayı yakmaz.</value>
+  </data>
+  <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
+    <value>GNOME'da yüzen gösterge için GNOME Shell MicMute uzantısı gerekir (Ayarlar ▸ İzinler).</value>
+  </data>
+  <data name="icons.summary.builtIn" xml:space="preserve">
+    <value>MicMute simgeleri kullanılıyor</value>
+  </data>
+  <data name="icons.summary.all" xml:space="preserve">
+    <value>Kendi simgeleriniz kullanılıyor</value>
+  </data>
+  <data name="icons.summary.muted" xml:space="preserve">
+    <value>Kendi sessiz simgeniz kullanılıyor</value>
+  </data>
+  <data name="icons.summary.live" xml:space="preserve">
+    <value>Kendi açık simgeniz kullanılıyor</value>
+  </data>
+  <data name="behavior.away" xml:space="preserve">
+    <value>Uzaktayken</value>
+  </data>
+  <data name="behavior.idle" xml:space="preserve">
+    <value>Boştayken sessize al</value>
+  </data>
+  <data name="behavior.idle.desc" xml:space="preserve">
+    <value>Bir süre klavye veya fare kullanmadığınızda mikrofonu sessize alır.</value>
+  </data>
+  <data name="behavior.idleTime" xml:space="preserve">
+    <value>Boşta kalma süresi</value>
+  </data>
+  <data name="behavior.idleTime.desc" xml:space="preserve">
+    <value>Klavye veya fare girişi olmadan ne kadar süre geçince uzakta sayılacağınız.</value>
+  </data>
+  <data name="behavior.volumeSection" xml:space="preserve">
+    <value>Mikrofon ses düzeyi</value>
+  </data>
+  <data name="behavior.volumeLock" xml:space="preserve">
+    <value>Mikrofon ses düzeyini sabitle</value>
+  </data>
+  <data name="behavior.volumeLock.desc" xml:space="preserve">
+    <value>Diğer uygulamaların (ve otomatik kazançlarının) mikrofon ses düzeyinizi değiştirmesini engeller.</value>
+  </data>
+  <data name="apps.switchSection" xml:space="preserve">
+    <value>Profilleri otomatik değiştir</value>
+  </data>
+  <data name="apps.linked" xml:space="preserve">
+    <value>Bu uygulamalar için bu profili kullan</value>
+  </data>
+  <data name="apps.linked.desc" xml:space="preserve">
+    <value>Bu uygulamalardan biri açıkken bu profile geçer, kapandığında varsayılan profile döner.</value>
+  </data>
+  <data name="apps.visibleOnly" xml:space="preserve">
+    <value>Yalnızca görünür penceresi olan uygulamaları say</value>
+  </data>
+  <data name="apps.visibleOnly.desc" xml:space="preserve">
+    <value>Simge durumundaki ve arka plandaki uygulamalar profili değiştirmez.</value>
+  </data>
+  <data name="apps.gamesSection" xml:space="preserve">
+    <value>Oyunlar ve hile önleme</value>
+  </data>
+  <data name="apps.pauseHotkeys" xml:space="preserve">
+    <value>Bu uygulamalarda kısayolları kapat</value>
+  </data>
+  <data name="apps.pauseHotkeys.desc" xml:space="preserve">
+    <value>Bu uygulamalardan biri odaktayken kısayollar hiçbir şey yapmaz.</value>
+  </data>
+  <data name="apps.autoExit" xml:space="preserve">
+    <value>Bu uygulamalar için MicMute'u kapat</value>
+  </data>
+  <data name="apps.autoExit.desc" xml:space="preserve">
+    <value>Hile önleme sistemi kısayol araçlarını engelleyen oyunlar için: bu uygulamalardan biri odağa geldiğinde MicMute kapanır.</value>
+  </data>
+  <data name="appList.add" xml:space="preserve">
+    <value>Uygulama ekle</value>
+  </data>
+  <data name="appList.search" xml:space="preserve">
+    <value>Çalışan uygulamalarda arayın veya bir işlem adı yazın</value>
+  </data>
+  <data name="appList.runningNow" xml:space="preserve">
+    <value>ŞU AN ÇALIŞIYOR</value>
+  </data>
+  <data name="appList.hint" xml:space="preserve">
+    <value>Şu an çalışmıyor mu? İşlem adını (discord veya steam gibi) yazıp Enter'a basın.</value>
+  </data>
+  <data name="appList.addTyped" xml:space="preserve">
+    <value>“{0}” ekle</value>
+  </data>
+  <data name="actions.intro" xml:space="preserve">
+    <value>Mikrofon değiştiğinde bir şey çalıştır</value>
+  </data>
+  <data name="actions.intro.desc" xml:space="preserve">
+    <value>Eylemler, bu profilin mikrofonu her sessize alındığında veya açıldığında çalışır: bir program başlatın, bir betik çalıştırın veya RGB aydınlatmanızı değiştirin.</value>
+  </data>
+  <data name="actions.variables" xml:space="preserve">
+    <value>Kullanılabilen değişkenler</value>
+  </data>
+  <data name="actions.variables.desc" xml:space="preserve">
+    <value>Program bağımsız değişkenlerinde ve betiklerde bunlar güncel değerlerle değiştirilir:</value>
+  </data>
+  <data name="actions.variables.env" xml:space="preserve">
+    <value>Betikler bunları ortam değişkenleri olarak da alır: MICMUTE_MIC_NAME, MICMUTE_MIC_STATE, MICMUTE_MIC_ISMUTED ve MICMUTE_HOTKEY_TRIGGERED.</value>
+  </data>
+  <data name="actions.variable.name" xml:space="preserve">
+    <value>Mikrofonun kısa adı</value>
+  </data>
+  <data name="actions.variable.fullName" xml:space="preserve">
+    <value>Mikrofonun tam cihaz adı</value>
+  </data>
+  <data name="actions.variable.state" xml:space="preserve">
+    <value>“Muted” veya “Online”</value>
+  </data>
+  <data name="actions.variable.isMuted" xml:space="preserve">
+    <value>true veya false</value>
+  </data>
+  <data name="actions.variable.hotkeyTriggered" xml:space="preserve">
+    <value>Değişikliği bir kısayol yaptıysa true</value>
+  </data>
+  <data name="actions.whenMuted" xml:space="preserve">
+    <value>Sessize alınınca</value>
+  </data>
+  <data name="actions.whenLive" xml:space="preserve">
+    <value>Açılınca</value>
+  </data>
+  <data name="actions.program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="actions.program.placeholder" xml:space="preserve">
+    <value>Programın yolu, ör. /usr/bin/notify-send</value>
+  </data>
+  <data name="actions.arguments" xml:space="preserve">
+    <value>Bağımsız değişkenler</value>
+  </data>
+  <data name="actions.arguments.placeholder" xml:space="preserve">
+    <value>İsteğe bağlı, ör. "Microphone ${microphone.state}"</value>
+  </data>
+  <data name="actions.runWith" xml:space="preserve">
+    <value>Çalıştıran</value>
+  </data>
+  <data name="actions.runWith.placeholder" xml:space="preserve">
+    <value>sh, bash, zsh, fish veya cmd</value>
+  </data>
+  <data name="actions.script" xml:space="preserve">
+    <value>Betik</value>
+  </data>
+  <data name="actions.enabled" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="actions.add" xml:space="preserve">
+    <value>Eylem ekle</value>
+  </data>
+  <data name="actions.program.title" xml:space="preserve">
+    <value>Program çalıştır</value>
+  </data>
+  <data name="actions.program.tile" xml:space="preserve">
+    <value>Bir uygulamayı veya komutu bağımsız değişkenlerle başlatır.</value>
+  </data>
+  <data name="actions.shell.title" xml:space="preserve">
+    <value>Kabuk betiği</value>
+  </data>
+  <data name="actions.shell.tile" xml:space="preserve">
+    <value>Birkaç satır sh, bash veya cmd.</value>
+  </data>
+  <data name="actions.powershell.title" xml:space="preserve">
+    <value>PowerShell betiği</value>
+  </data>
+  <data name="actions.powershell.tile" xml:space="preserve">
+    <value>PowerShell (pwsh) ile çalışır.</value>
+  </data>
+  <data name="actions.openRgb.title" xml:space="preserve">
+    <value>OpenRGB aydınlatması</value>
+  </data>
+  <data name="actions.openRgb.tile" xml:space="preserve">
+    <value>RGB cihazlarınızı mikrofon durumuna göre renklendirir.</value>
+  </data>
+  <data name="actions.aura.title" xml:space="preserve">
+    <value>ASUS Aura Sync</value>
+  </data>
+  <data name="actions.aura.tile" xml:space="preserve">
+    <value>ASUS Aura cihazlarını mikrofon durumuna göre renklendirir.</value>
+  </data>
+  <data name="actions.aura.kind" xml:space="preserve">
+    <value>ASUS Aura Sync aydınlatması</value>
+  </data>
+  <data name="actions.noProgram" xml:space="preserve">
+    <value>Henüz program seçilmedi</value>
+  </data>
+  <data name="actions.lightingSummary" xml:space="preserve">
+    <value>RGB aydınlatmanızı mikrofona göre değiştirir</value>
+  </data>
+  <data name="actions.emptyScript" xml:space="preserve">
+    <value>(boş)</value>
+  </data>
+  <data name="actions.chooseProgram" xml:space="preserve">
+    <value>Program seçin</value>
+  </data>
+  <data name="actions.programFiles" xml:space="preserve">
+    <value>Programlar</value>
+  </data>
+  <data name="sounds.title" xml:space="preserve">
+    <value>Özel sesler</value>
+  </data>
+  <data name="sounds.desc" xml:space="preserve">
+    <value>MicMute'un herhangi bir sesini kendi WAV, MP3, OGG veya FLAC dosyanızla değiştirin. İçe aktarılan sesler tüm profillerde ortaktır.</value>
+  </data>
+  <data name="sounds.use" xml:space="preserve">
+    <value>Bu profilde özel sesler kullan</value>
+  </data>
+  <data name="sounds.use.desc" xml:space="preserve">
+    <value>Kapalıyken bu profil yerleşik sesleri çalar.</value>
+  </data>
+  <data name="sounds.play" xml:space="preserve">
+    <value>Çal</value>
+  </data>
+  <data name="sounds.useBuiltIn" xml:space="preserve">
+    <value>Yerleşik sesi kullan</value>
+  </data>
+  <data name="sounds.openFolder" xml:space="preserve">
+    <value>Ses klasörünü aç</value>
+  </data>
+  <data name="sounds.builtIn" xml:space="preserve">
+    <value>Yerleşik ses</value>
+  </data>
+  <data name="sounds.pick" xml:space="preserve">
+    <value>“{0}” için bir ses seçin</value>
+  </data>
+  <data name="sounds.fileType" xml:space="preserve">
+    <value>Ses dosyaları</value>
+  </data>
+  <data name="sounds.wrongType" xml:space="preserve">
+    <value>Bir WAV, MP3, OGG veya FLAC dosyası seçin.</value>
+  </data>
+  <data name="sounds.slot.mute" xml:space="preserve">
+    <value>Sessize alma</value>
+  </data>
+  <data name="sounds.slot.mute.desc" xml:space="preserve">
+    <value>Mikrofon sessize alındığında</value>
+  </data>
+  <data name="sounds.slot.unmute" xml:space="preserve">
+    <value>Sesi açma</value>
+  </data>
+  <data name="sounds.slot.unmute.desc" xml:space="preserve">
+    <value>Mikrofon açıldığında</value>
+  </data>
+  <data name="sounds.slot.pttOn" xml:space="preserve">
+    <value>Bas konuş basıldı</value>
+  </data>
+  <data name="sounds.slot.pttOn.desc" xml:space="preserve">
+    <value>Bas konuş ile konuşmaya başladığınızda</value>
+  </data>
+  <data name="sounds.slot.pttOff" xml:space="preserve">
+    <value>Bas konuş bırakıldı</value>
+  </data>
+  <data name="sounds.slot.pttOff.desc" xml:space="preserve">
+    <value>Bas konuş tuşunu bıraktığınızda</value>
+  </data>
+  <data name="icons.title" xml:space="preserve">
+    <value>Özel simgeler</value>
+  </data>
+  <data name="icons.desc" xml:space="preserve">
+    <value>Yüzen göstergenin simgelerini kendi PNG, ICO veya JPEG görüntülerinizle değiştirin. Yaklaşık 128 px kare görüntüler en iyi görünür. İçe aktarılan simgeler tüm profillerde ortaktır.</value>
+  </data>
+  <data name="icons.use" xml:space="preserve">
+    <value>Bu profilde özel simgeler kullan</value>
+  </data>
+  <data name="icons.use.desc" xml:space="preserve">
+    <value>Kapalıyken bu profil MicMute simgelerini gösterir.</value>
+  </data>
+  <data name="icons.useBuiltIn" xml:space="preserve">
+    <value>MicMute simgesini kullan</value>
+  </data>
+  <data name="icons.openFolder" xml:space="preserve">
+    <value>Simge klasörünü aç</value>
+  </data>
+  <data name="icons.builtIn" xml:space="preserve">
+    <value>Yerleşik simge</value>
+  </data>
+  <data name="icons.slot.muted.desc" xml:space="preserve">
+    <value>Mikrofon sessizken gösterilir</value>
+  </data>
+  <data name="icons.slot.live.desc" xml:space="preserve">
+    <value>Mikrofon açıkken gösterilir</value>
+  </data>
+  <data name="icons.pick" xml:space="preserve">
+    <value>“{0}” simgesini seçin</value>
+  </data>
+  <data name="icons.fileType" xml:space="preserve">
+    <value>Görüntüler</value>
+  </data>
+  <data name="icons.wrongType" xml:space="preserve">
+    <value>Bir PNG, ICO veya JPEG görüntüsü seçin.</value>
+  </data>
+  <data name="files.importFailed" xml:space="preserve">
+    <value>Dosya içe aktarılamadı: {0}</value>
+  </data>
+  <data name="files.removeFailed" xml:space="preserve">
+    <value>Dosya kaldırılamadı: {0}</value>
+  </data>
+  <data name="general.subtitle" xml:space="preserve">
+    <value>Hangi profil kullanılırsa kullanılsın MicMute'un tamamı için geçerlidir.</value>
+  </data>
+  <data name="general.startup" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="general.launchAtLogin" xml:space="preserve">
+    <value>Oturum açınca başlat</value>
+  </data>
+  <data name="general.launchAtLogin.desc" xml:space="preserve">
+    <value>Oturum açtığınızda MicMute'u arka planda başlatır.</value>
+  </data>
+  <data name="general.runAsAdmin" xml:space="preserve">
+    <value>Yönetici olarak çalıştır</value>
+  </data>
+  <data name="general.runAsAdmin.desc" xml:space="preserve">
+    <value>Yönetici olarak çalışan bir uygulama odaktayken kısayolların çalışmasını sağlar.</value>
+  </data>
+  <data name="general.startMuted" xml:space="preserve">
+    <value>Sessiz başlat</value>
+  </data>
+  <data name="general.startMuted.desc" xml:space="preserve">
+    <value>MicMute başladığında ve profil her değiştiğinde mikrofonu sessize alır.</value>
+  </data>
+  <data name="general.behavior" xml:space="preserve">
+    <value>Davranış</value>
+  </data>
+  <data name="general.profileOsd" xml:space="preserve">
+    <value>Profil değişikliklerini ekranda göster</value>
+  </data>
+  <data name="general.profileOsd.desc" xml:space="preserve">
+    <value>Profil değiştiğinde yeni profilin adını kısa süreliğine gösterir.</value>
+  </data>
+  <data name="general.lockState" xml:space="preserve">
+    <value>Sessiz durumunu kilitle</value>
+  </data>
+  <data name="general.lockState.desc" xml:space="preserve">
+    <value>Diğer uygulamaların yaptığı sessize alma ve açma değişikliklerini geri alır. Onların sessiz düğmeleri çalışmaz hale gelir.</value>
+  </data>
+  <data name="general.warnAdmin" xml:space="preserve">
+    <value>Yönetici uygulamaları için uyar</value>
+  </data>
+  <data name="general.warnAdmin.desc" xml:space="preserve">
+    <value>MicMute da yönetici olarak çalışmıyorsa, yönetici olarak çalışan uygulamalarda kısayollar çalışmaz.</value>
+  </data>
+  <data name="general.hotkeyMethod" xml:space="preserve">
+    <value>Kısayolların okunma şekli</value>
+  </data>
+  <data name="general.hotkeyMethod.auto.desc" xml:space="preserve">
+    <value>Kullanılabilen en iyi yöntemi seçer: X11 oturumlarında X11, değilse izin verildiyse Doğrudan giriş, o da yoksa Masaüstü kısayolları.</value>
+  </data>
+  <data name="general.hotkeyMethod.evdev.desc" xml:space="preserve">
+    <value>Tek değiştiriciler ve fare düğmeleri dahil her kısayol çalışır. Bir kerelik giriş erişimi gerekir.</value>
+  </data>
+  <data name="general.hotkeyMethod.portal.desc" xml:space="preserve">
+    <value>Ek izin gerekmez; masaüstünüz tuşları onaylamanızı ister. Tek değiştiriciler kısayol olamaz.</value>
+  </data>
+  <data name="general.hotkeyMethod.x11.desc" xml:space="preserve">
+    <value>Yalnızca X11 oturumları. İzin gerekmez ama tuşlar diğer uygulamalara da ulaşır.</value>
+  </data>
+  <data name="general.hotkeyMethod.off.desc" xml:space="preserve">
+    <value>MicMute hiçbir tuşu dinlemez. Bunun yerine masaüstünüzün klavye ayarlarında “micmute-cli toggle” komutunu atayın.</value>
+  </data>
+  <data name="general.appearance" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="general.language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="general.language.desc" xml:space="preserve">
+    <value>MicMute'un pencereleri, menüleri ve ekran açılır pencereleri için.</value>
+  </data>
+  <data name="general.theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="general.theme.desc" xml:space="preserve">
+    <value>Bu pencere ve MicMute'un ekran açılır pencereleri için.</value>
+  </data>
+  <data name="general.integrations" xml:space="preserve">
+    <value>Entegrasyonlar</value>
+  </data>
+  <data name="general.voicemeeter.desc" xml:space="preserve">
+    <value>Voicemeeter şeritlerini ve veri yollarını mikrofon gibi kontrol edin.</value>
+  </data>
+  <data name="general.voicemeeterInAll" xml:space="preserve">
+    <value>Voicemeeter'ı “Tüm mikrofonlar”a dahil et</value>
+  </data>
+  <data name="general.openRgbAddress" xml:space="preserve">
+    <value>OpenRGB adresi</value>
+  </data>
+  <data name="general.openRgbAddress.desc" xml:space="preserve">
+    <value>OpenRGB aydınlatma eylemlerinin bağlandığı adres (ASUS SDK yüklü değilse Aura Sync için de kullanılır).</value>
+  </data>
+  <data name="general.updatesAndFiles" xml:space="preserve">
+    <value>Güncellemeler ve dosyalar</value>
+  </data>
+  <data name="general.autoUpdates" xml:space="preserve">
+    <value>Güncellemeleri otomatik denetle</value>
+  </data>
+  <data name="general.autoUpdates.desc" xml:space="preserve">
+    <value>MicMute her başladığında yeni bir sürüm arar.</value>
+  </data>
+  <data name="general.settingsFile" xml:space="preserve">
+    <value>Ayar dosyası</value>
+  </data>
+  <data name="general.openFile" xml:space="preserve">
+    <value>Dosyayı aç</value>
+  </data>
+  <data name="general.viewLogs" xml:space="preserve">
+    <value>Günlükleri görüntüle</value>
+  </data>
+  <data name="general.autostartUnsupported" xml:space="preserve">
+    <value>Bu sistemde desteklenmiyor.</value>
+  </data>
+  <data name="general.autostartNeedsMacOS13" xml:space="preserve">
+    <value>Giriş öğeleri macOS 13 veya üstünü gerektirir.</value>
+  </data>
+  <data name="about.tagline" xml:space="preserve">
+    <value>İsteyebileceğiniz tüm ince ayarlarla son derece basit mikrofon kontrolü.</value>
+  </data>
+  <data name="about.updates" xml:space="preserve">
+    <value>Güncellemeler</value>
+  </data>
+  <data name="about.checkForUpdates" xml:space="preserve">
+    <value>Güncellemeleri denetle</value>
+  </data>
+  <data name="about.installAndRestart" xml:space="preserve">
+    <value>Yükle ve yeniden başlat</value>
+  </data>
+  <data name="about.help" xml:space="preserve">
+    <value>Yardım ve belgeler</value>
+  </data>
+  <data name="about.source" xml:space="preserve">
+    <value>Kaynak kod ve hata bildirimleri</value>
+  </data>
+  <data name="about.license" xml:space="preserve">
+    <value>Kamu malı olarak yayımlandı (Unlicense).</value>
+  </data>
+  <data name="about.credits" xml:space="preserve">
+    <value>Simgeler: Material Design Icons (Apache 2.0). Avalonia ile geliştirildi. MicMute 1.x'i kullanan ve geliştiren herkese teşekkürler.</value>
+  </data>
+  <data name="update.checking" xml:space="preserve">
+    <value>Denetleniyor…</value>
+  </data>
+  <data name="update.downloading" xml:space="preserve">
+    <value>İndiriliyor…</value>
+  </data>
+  <data name="update.downloadingPercent" xml:space="preserve">
+    <value>İndiriliyor… %{0}</value>
+  </data>
+  <data name="update.upToDate" xml:space="preserve">
+    <value>En son sürümü kullanıyorsunuz ({0}).</value>
+  </data>
+  <data name="update.available" xml:space="preserve">
+    <value>MicMute {0} kullanılabilir.</value>
+  </data>
+  <data name="update.availableManual" xml:space="preserve">
+    <value>MicMute {0} kullanılabilir. GitHub'dan indirin veya paket yöneticinizle güncelleyin.</value>
+  </data>
+  <data name="update.checkFailed" xml:space="preserve">
+    <value>Güncellemeler denetlenemedi: {0}</value>
+  </data>
+  <data name="update.installFailed" xml:space="preserve">
+    <value>Güncelleme yüklenemedi: {0}</value>
+  </data>
+  <data name="update.nothingToDownload" xml:space="preserve">
+    <value>İndirilecek güncelleme yok.</value>
+  </data>
+  <data name="update.notDownloaded" xml:space="preserve">
+    <value>Henüz güncelleme indirilmedi.</value>
+  </data>
+  <data name="update.notify.available" xml:space="preserve">
+    <value>MicMute {0} kullanılabilir. Güncellemek için Ayarlar ▸ Hakkında'yı açın.</value>
+  </data>
+  <data name="update.notify.ready" xml:space="preserve">
+    <value>MicMute {0} hazır. MicMute bir sonraki başlatıldığında ya da Ayarlar ▸ Hakkında'dan yüklenir.</value>
+  </data>
+  <data name="permissions.subtitle" xml:space="preserve">
+    <value>MicMute'un bu bilgisayarda neler yapabildiği ve geri kalanına nasıl izin verileceği.</value>
+  </data>
+  <data name="permissions.hotkeys" xml:space="preserve">
+    <value>Kısayollar: {0}</value>
+  </data>
+  <data name="permissions.hotkeys.running" xml:space="preserve">
+    <value>Kısayollar dinleniyor.</value>
+  </data>
+  <data name="permissions.hotkeys.needsPermission" xml:space="preserve">
+    <value>İzin gerekiyor.</value>
+  </data>
+  <data name="permissions.hotkeys.notRunning" xml:space="preserve">
+    <value>Çalışmıyor.</value>
+  </data>
+  <data name="permissions.grantAccess" xml:space="preserve">
+    <value>Erişim ver</value>
+  </data>
+  <data name="permissions.openSettings" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
+  <data name="permissions.overlay" xml:space="preserve">
+    <value>Yüzen gösterge</value>
+  </data>
+  <data name="permissions.overlay.ok" xml:space="preserve">
+    <value>Her zaman üstte duran yüzen gösterge kullanılabilir.</value>
+  </data>
+  <data name="permissions.overlay.unavailable" xml:space="preserve">
+    <value>Bu masaüstünde kullanılamıyor.</value>
+  </data>
+  <data name="permissions.openRgb.ok" xml:space="preserve">
+    <value>OpenRGB SDK sunucusuna bağlanıldı.</value>
+  </data>
+  <data name="permissions.openRgb.missing" xml:space="preserve">
+    <value>RGB aydınlatma eylemlerini kullanmak için OpenRGB'yi SDK sunucusu etkin olarak başlatın.</value>
+  </data>
+  <data name="permissions.openRgb.get" xml:space="preserve">
+    <value>OpenRGB'yi edinin</value>
+  </data>
+  <data name="permissions.evdev" xml:space="preserve">
+    <value>Doğrudan giriş erişimi</value>
+  </data>
+  <data name="permissions.evdev.ok" xml:space="preserve">
+    <value>MicMute klavyeleri ve fareleri okuyabiliyor, bu yüzden Wayland'de tüm kısayollar çalışır (Ayarlar ▸ Uygulama ayarları ▸ Kısayolların okunma şekli).</value>
+  </data>
+  <data name="permissions.evdev.missing" xml:space="preserve">
+    <value>Tek değiştiriciler ve fare düğmeleri dahil tüm kısayolların Wayland'de çalışmasını sağlar. Bir udev kuralı yükler (parolanızı sorar); ardından çalıştırdığınız her uygulama, X11'de olduğu gibi tuş vuruşlarını okuyabilir.</value>
+  </data>
+  <data name="permissions.evdev.granted" xml:space="preserve">
+    <value>Doğrudan giriş erişimi verildi. Kısayollar Doğrudan girişe geçiriliyor.</value>
+  </data>
+  <data name="permissions.evdev.cancelled" xml:space="preserve">
+    <value>Yetkilendirme iptal edildi.</value>
+  </data>
+  <data name="permissions.evdev.failed" xml:space="preserve">
+    <value>pkexec başarısız oldu: {0}</value>
+  </data>
+  <data name="permissions.evdev.relogin" xml:space="preserve">
+    <value>Kural yüklendi ama erişim henüz etkin değil; oturumu kapatıp yeniden açın.</value>
+  </data>
+  <data name="permissions.tray" xml:space="preserve">
+    <value>Sistem tepsisi simgesi</value>
+  </data>
+  <data name="permissions.tray.ok" xml:space="preserve">
+    <value>Paneliniz MicMute'un tepsi simgesini gösteriyor.</value>
+  </data>
+  <data name="permissions.tray.missing" xml:space="preserve">
+    <value>Sistem tepsisi bulunamadı. GNOME'da AppIndicator uzantısını veya MicMute uzantısını yükleyin.</value>
+  </data>
+  <data name="permissions.gnome" xml:space="preserve">
+    <value>MicMute GNOME uzantısı</value>
+  </data>
+  <data name="permissions.gnome.ok" xml:space="preserve">
+    <value>Yerel ekran bildirimi, yüzen gösterge ve uygulama algılama etkin.</value>
+  </data>
+  <data name="permissions.gnome.missing" xml:space="preserve">
+    <value>GNOME'un kendi ekran bildirimini, tam ekran uygulamaların üstünde yüzen göstergeyi ve Wayland'de bağlı uygulama algılamayı ekler.</value>
+  </data>
+  <data name="permissions.macInput" xml:space="preserve">
+    <value>Giriş İzleme</value>
+  </data>
+  <data name="permissions.macInput.desc" xml:space="preserve">
+    <value>Kısayolları görmek için gerekli.</value>
+  </data>
+  <data name="permissions.macAccessibility" xml:space="preserve">
+    <value>Erişilebilirlik</value>
+  </data>
+  <data name="permissions.macAccessibility.desc" xml:space="preserve">
+    <value>Tuşu diğer uygulamalardan engelleyen kısayollar için gerekli.</value>
+  </data>
+  <data name="permissions.macMeter" xml:space="preserve">
+    <value>Ses etkinliği göstergesi</value>
+  </data>
+  <data name="permissions.macMeter.desc" xml:space="preserve">
+    <value>macOS'ta henüz kullanılamıyor (mikrofon erişimi gerektirir ve turuncu göstergeyi gösterir).</value>
+  </data>
+  <data name="permissions.macUpdates" xml:space="preserve">
+    <value>MicMute'u güncelledikten sonra</value>
+  </data>
+  <data name="permissions.macUpdates.desc" xml:space="preserve">
+    <value>MicMute noter onaylı olmadığından macOS her güncellemeden sonra bu izinleri yeniden ister.</value>
+  </data>
+  <data name="permissions.admin" xml:space="preserve">
+    <value>Yönetici uygulamaları</value>
+  </data>
+  <data name="permissions.admin.ok" xml:space="preserve">
+    <value>MicMute yönetici olarak çalışıyor, bu yüzden kısayollar her uygulamada çalışır.</value>
+  </data>
+  <data name="permissions.admin.missing" xml:space="preserve">
+    <value>Kısayollar yönetici olarak çalışan uygulamalara ulaşmaz. Gerekirse Uygulama ayarlarında Yönetici olarak çalıştır'ı açın.</value>
+  </data>
+  <data name="permissions.voicemeeter.missing" xml:space="preserve">
+    <value>Voicemeeter yüklü değil.</value>
+  </data>
+  <data name="permissions.voicemeeter.ok" xml:space="preserve">
+    <value>{0} konumunda bulundu.</value>
+  </data>
+  <data name="permissions.aura.ok" xml:space="preserve">
+    <value>Aura SDK (Armoury Crate) yüklü.</value>
+  </data>
+  <data name="permissions.aura.missing" xml:space="preserve">
+    <value>Aura Sync eylemleri için Armoury Crate'i yükleyin veya OpenRGB kullanın.</value>
+  </data>
+  <data name="input.windows" xml:space="preserve">
+    <value>Windows kancaları</value>
+  </data>
+  <data name="input.windows.running" xml:space="preserve">
+    <value>Genel kısayollar dinleniyor</value>
+  </data>
+  <data name="input.windows.failed" xml:space="preserve">
+    <value>Klavye kancası yüklenemedi (hata {0})</value>
+  </data>
+  <data name="input.mac" xml:space="preserve">
+    <value>macOS olay dinleyicisi</value>
+  </data>
+  <data name="input.mac.needsPermission" xml:space="preserve">
+    <value>Sistem Ayarları ▸ Gizlilik ve Güvenlik ▸ Giriş İzleme'de MicMute'a izin verin (tuş engelleyen kısayollar için Erişilebilirlik de gerekir).</value>
+  </data>
+  <data name="input.mac.refused" xml:space="preserve">
+    <value>macOS olay dinleyicisini reddetti. Giriş İzleme / Erişilebilirlik izinlerini kontrol edin.</value>
+  </data>
+  <data name="input.mac.blocking" xml:space="preserve">
+    <value>Kısayollar dinleniyor (engelleme açık)</value>
+  </data>
+  <data name="input.mac.passthrough" xml:space="preserve">
+    <value>Kısayollar dinleniyor (engelleme yok: tuşları engellemek için Erişilebilirlik izni verin)</value>
+  </data>
+  <data name="input.evdev" xml:space="preserve">
+    <value>Doğrudan giriş</value>
+  </data>
+  <data name="input.evdev.needsPermission" xml:space="preserve">
+    <value>MicMute henüz klavyenizi okuyamıyor. Ayarlar ▸ İzinler'den Doğrudan giriş erişimi verin.</value>
+  </data>
+  <data name="input.evdev.reading" xml:space="preserve">
+    <value>{0} giriş cihazı okunuyor</value>
+  </data>
+  <data name="input.evdev.readingBlocking" xml:space="preserve">
+    <value>{0} giriş cihazı okunuyor (engelleme açık)</value>
+  </data>
+  <data name="input.evdev.noDevices" xml:space="preserve">
+    <value>Okunabilir klavye veya fare bulunamadı.</value>
+  </data>
+  <data name="input.portal" xml:space="preserve">
+    <value>Masaüstü kısayolları</value>
+  </data>
+  <data name="input.portal.missing" xml:space="preserve">
+    <value>Masaüstünüz Genel Kısayollar (Global Shortcuts) portalını sağlamıyor. Bunun yerine Doğrudan girişi kullanın.</value>
+  </data>
+  <data name="input.portal.refused" xml:space="preserve">
+    <value>Masaüstü bir kısayol oturumu oluşturmayı reddetti.</value>
+  </data>
+  <data name="input.portal.running" xml:space="preserve">
+    <value>Masaüstünüzün genel kısayolları kullanılıyor</value>
+  </data>
+  <data name="input.x11.noDisplay" xml:space="preserve">
+    <value>X ekranı açılamıyor.</value>
+  </data>
+  <data name="input.x11.noXInput" xml:space="preserve">
+    <value>X sunucusunda XInput uzantısı yok.</value>
+  </data>
+  <data name="input.x11.running" xml:space="preserve">
+    <value>X11 girişi dinleniyor</value>
+  </data>
+  <data name="input.none" xml:space="preserve">
+    <value>Yalnızca komutlar</value>
+  </data>
+  <data name="input.none.status" xml:space="preserve">
+    <value>MicMute hiçbir tuşu dinlemiyor; masaüstünüzün klavye ayarlarında `micmute` komutlarını atayın.</value>
+  </data>
+  <data name="tray.named" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="tray.hotkeysPaused" xml:space="preserve">
+    <value>Kısayollar duraklatıldı</value>
+  </data>
+  <data name="tray.muteMicrophone" xml:space="preserve">
+    <value>Mikrofonu sessize al</value>
+  </data>
+  <data name="tray.unmuteMicrophone" xml:space="preserve">
+    <value>Mikrofonun sesini aç</value>
+  </data>
+  <data name="tray.mute" xml:space="preserve">
+    <value>{0} sessize al</value>
+  </data>
+  <data name="tray.unmute" xml:space="preserve">
+    <value>{0} sesini aç</value>
+  </data>
+  <data name="tray.pushToTalk.muted" xml:space="preserve">
+    <value>Mikrofon sessiz (bas konuş)</value>
+  </data>
+  <data name="tray.pushToTalk.online" xml:space="preserve">
+    <value>Mikrofon açık (bas konuş)</value>
+  </data>
+  <data name="tray.pushToTalk.unavailable" xml:space="preserve">
+    <value>Mikrofon kullanılamıyor (bas konuş)</value>
+  </data>
+  <data name="tray.pauseHotkeys" xml:space="preserve">
+    <value>Kısayolları duraklat</value>
+  </data>
+  <data name="tray.profileMenu" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="tray.overlay.hide" xml:space="preserve">
+    <value>Gizle</value>
+  </data>
+  <data name="tray.overlay.unlock" xml:space="preserve">
+    <value>Taşımak için kilidi aç</value>
+  </data>
+  <data name="tray.lighting" xml:space="preserve">
+    <value>RGB aydınlatma</value>
+  </data>
+  <data name="tray.lighting.pause" xml:space="preserve">
+    <value>Duraklat</value>
+  </data>
+  <data name="tray.update" xml:space="preserve">
+    <value>{0} sürümüne güncelle…</value>
+  </data>
+  <data name="tray.settings" xml:space="preserve">
+    <value>Ayarlar…</value>
+  </data>
+  <data name="tray.openConfig" xml:space="preserve">
+    <value>Yapılandırma dosyasını aç</value>
+  </data>
+  <data name="tray.viewLog" xml:space="preserve">
+    <value>Günlüğü görüntüle</value>
+  </data>
+  <data name="tray.quit" xml:space="preserve">
+    <value>MicMute'tan çık</value>
+  </data>
+  <data name="notify.adminApp" xml:space="preserve">
+    <value>Önde yönetici olarak çalışan bir uygulama var. Kısayolların orada çalışması için MicMute'u yönetici olarak başlatın (Ayarlar ▸ Uygulama ayarları ▸ Yönetici olarak çalıştır).</value>
+  </data>
+</root>

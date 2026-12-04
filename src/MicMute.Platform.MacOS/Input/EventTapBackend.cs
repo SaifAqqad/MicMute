@@ -1,7 +1,9 @@
 ﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
 using MicMute.Platform.MacOS.Native;
+using RentADeveloper.ResXLocalization;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 
@@ -44,7 +46,7 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     private nint _runLoop;
     private ulong _flags;
 
-    public string Name => "macOS event tap";
+    public string Name => Localizer.Current.Get(StringsKeys.input_mac);
 
     /// <summary>Use an active (blocking) tap; needs Accessibility permission.</summary>
     public bool EnableBlocking { get; set; } = true;
@@ -54,7 +56,10 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
 
     public InputBackendStatus Status { get; private set; } = InputBackendStatus.Stopped;
 
-    public string? StatusMessage { get; private set; }
+    /// <summary>Kept as a function so it reads in the current language when the language changes.</summary>
+    private Func<string>? _statusMessage;
+
+    public string? StatusMessage => _statusMessage?.Invoke();
 
     public event Action? StatusChanged;
 
@@ -87,7 +92,7 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
         var blocking = EnableBlocking && HasAccessibility();
         if (!blocking && !HasListenAccess())
         {
-            SetStatus(InputBackendStatus.NeedsPermission, "Allow MicMute in System Settings ▸ Privacy & Security ▸ Input Monitoring (and Accessibility for blocking hotkeys).");
+            SetStatus(InputBackendStatus.NeedsPermission, () => Localizer.Current.Get(StringsKeys.input_mac_needsPermission));
             return;
         }
 
@@ -100,7 +105,7 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
         _tap = CGEventTapCreate(CGSessionEventTap, CGHeadInsertEventTap, blocking ? CGEventTapOptionDefault : CGEventTapOptionListenOnly, mask, &TapCallback, 0);
         if (_tap == 0)
         {
-            SetStatus(InputBackendStatus.NeedsPermission, "macOS refused the event tap. Check Input Monitoring / Accessibility permissions.");
+            SetStatus(InputBackendStatus.NeedsPermission, () => Localizer.Current.Get(StringsKeys.input_mac_refused));
             return;
         }
 
@@ -108,7 +113,7 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
         _runLoop = ObjC.CFRunLoopGetCurrent();
         ObjC.CFRunLoopAddSource(_runLoop, source, ObjC.CommonModes);
         CGEventTapEnable(_tap, 1);
-        SetStatus(InputBackendStatus.Running, blocking ? "Listening for hotkeys (blocking enabled)" : "Listening for hotkeys (passthrough only: grant Accessibility to block keys)");
+        SetStatus(InputBackendStatus.Running, () => Localizer.Current.Get(blocking ? StringsKeys.input_mac_blocking : StringsKeys.input_mac_passthrough));
         ObjC.CFRunLoopRun();
     }
 
@@ -230,13 +235,13 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
 
     public void Dispose() => Stop();
 
-    private void SetStatus(InputBackendStatus status, string? message)
+    private void SetStatus(InputBackendStatus status, Func<string>? message)
     {
         Status = status;
-        StatusMessage = message;
+        _statusMessage = message;
         if (message is not null)
         {
-            Log.Info(Source, message);
+            Log.Info(Source, message());
         }
 
         StatusChanged?.Invoke();

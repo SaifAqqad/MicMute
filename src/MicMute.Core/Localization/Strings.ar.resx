@@ -1,0 +1,1188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Arabic. See Strings.resx for the rules: keep {0}-style placeholders and product names.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="common.close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="common.dismiss" xml:space="preserve">
+    <value>تجاهل</value>
+  </data>
+  <data name="common.done" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="common.open" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="common.remove" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="common.reset" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="common.refresh" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="common.browse" xml:space="preserve">
+    <value>استعراض…</value>
+  </data>
+  <data name="common.import" xml:space="preserve">
+    <value>استيراد…</value>
+  </data>
+  <data name="common.replace" xml:space="preserve">
+    <value>استبدال…</value>
+  </data>
+  <data name="common.install" xml:space="preserve">
+    <value>تثبيت</value>
+  </data>
+  <data name="common.allow" xml:space="preserve">
+    <value>سماح</value>
+  </data>
+  <data name="common.matchSystem" xml:space="preserve">
+    <value>مثل النظام</value>
+  </data>
+  <data name="common.light" xml:space="preserve">
+    <value>فاتح</value>
+  </data>
+  <data name="common.dark" xml:space="preserve">
+    <value>داكن</value>
+  </data>
+  <data name="common.off" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="common.automatic" xml:space="preserve">
+    <value>تلقائي</value>
+  </data>
+  <data name="units.ms" xml:space="preserve">
+    <value>{0:0} ملّي ثانية</value>
+  </data>
+  <data name="units.px" xml:space="preserve">
+    <value>{0:0} بكسل</value>
+  </data>
+  <data name="units.percent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="units.seconds" xml:space="preserve">
+    <value>ثوانٍ</value>
+  </data>
+  <data name="units.minutes" xml:space="preserve">
+    <value>دقائق</value>
+  </data>
+  <data name="app.version" xml:space="preserve">
+    <value>الإصدار {0}</value>
+  </data>
+  <data name="state.muted" xml:space="preserve">
+    <value>مكتوم</value>
+  </data>
+  <data name="state.live" xml:space="preserve">
+    <value>مفتوح</value>
+  </data>
+  <data name="state.online" xml:space="preserve">
+    <value>مفتوح</value>
+  </data>
+  <data name="state.unavailable" xml:space="preserve">
+    <value>غير متاح</value>
+  </data>
+  <data name="state.noMicrophone" xml:space="preserve">
+    <value>لا يوجد ميكروفون</value>
+  </data>
+  <data name="state.clickToUnmute" xml:space="preserve">
+    <value>انقر لإلغاء الكتم</value>
+  </data>
+  <data name="state.clickToMute" xml:space="preserve">
+    <value>انقر للكتم</value>
+  </data>
+  <data name="state.checkMicrophone" xml:space="preserve">
+    <value>تحقق من إعداد الميكروفون</value>
+  </data>
+  <data name="nav.appSettings" xml:space="preserve">
+    <value>إعدادات التطبيق</value>
+  </data>
+  <data name="nav.permissions" xml:space="preserve">
+    <value>الأذونات</value>
+  </data>
+  <data name="nav.about" xml:space="preserve">
+    <value>حول</value>
+  </data>
+  <data name="nav.profiles" xml:space="preserve">
+    <value>ملفات الإعدادات</value>
+  </data>
+  <data name="nav.newProfile" xml:space="preserve">
+    <value>ملف إعدادات جديد</value>
+  </data>
+  <data name="nav.inUseNow" xml:space="preserve">
+    <value>قيد الاستخدام الآن</value>
+  </data>
+  <data name="migration.welcome" xml:space="preserve">
+    <value>مرحبًا بك في MicMute 2. تم استيراد إعداداتك من MicMute 1.x.</value>
+  </data>
+  <data name="profile.defaultBadge" xml:space="preserve">
+    <value>الملف الافتراضي</value>
+  </data>
+  <data name="profile.inUse" xml:space="preserve">
+    <value>قيد الاستخدام</value>
+  </data>
+  <data name="profile.rename" xml:space="preserve">
+    <value>إعادة تسمية ملف الإعدادات</value>
+  </data>
+  <data name="profile.makeDefault" xml:space="preserve">
+    <value>تعيين كافتراضي</value>
+  </data>
+  <data name="profile.makeDefault.tip" xml:space="preserve">
+    <value>استخدم ملف الإعدادات هذا عندما لا يكون أي تطبيق مرتبط مفتوحًا</value>
+  </data>
+  <data name="profile.duplicate" xml:space="preserve">
+    <value>نسخ ملف الإعدادات</value>
+  </data>
+  <data name="profile.delete" xml:space="preserve">
+    <value>حذف ملف الإعدادات</value>
+  </data>
+  <data name="profile.newName" xml:space="preserve">
+    <value>ملف إعدادات {0}</value>
+  </data>
+  <data name="profile.copyName" xml:space="preserve">
+    <value>نسخة من {0}</value>
+  </data>
+  <data name="profile.copyNameNumbered" xml:space="preserve">
+    <value>نسخة {1} من {0}</value>
+  </data>
+  <data name="profile.tab.hotkeys" xml:space="preserve">
+    <value>الاختصارات</value>
+  </data>
+  <data name="profile.tab.soundDisplay" xml:space="preserve">
+    <value>الصوت والعرض</value>
+  </data>
+  <data name="profile.tab.behavior" xml:space="preserve">
+    <value>السلوك</value>
+  </data>
+  <data name="profile.tab.apps" xml:space="preserve">
+    <value>التطبيقات</value>
+  </data>
+  <data name="profile.tab.actions" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="mic.default" xml:space="preserve">
+    <value>الميكروفون الافتراضي</value>
+  </data>
+  <data name="mic.all" xml:space="preserve">
+    <value>كل الميكروفونات</value>
+  </data>
+  <data name="mic.allShort" xml:space="preserve">
+    <value>الميكروفونات</value>
+  </data>
+  <data name="mic.defaultDevice" xml:space="preserve">
+    <value>افتراضي</value>
+  </data>
+  <data name="mic.notConnected" xml:space="preserve">
+    <value>{0} (غير متصل)</value>
+  </data>
+  <data name="mic.remove" xml:space="preserve">
+    <value>التوقف عن التحكم بهذا الميكروفون</value>
+  </data>
+  <data name="mic.device" xml:space="preserve">
+    <value>الميكروفون</value>
+  </data>
+  <data name="mic.device.desc" xml:space="preserve">
+    <value>«الميكروفون الافتراضي» يتبع إعداد الإدخال في نظامك.</value>
+  </data>
+  <data name="mic.mode" xml:space="preserve">
+    <value>وضع الاختصار</value>
+  </data>
+  <data name="mic.mode.toggle" xml:space="preserve">
+    <value>تبديل</value>
+  </data>
+  <data name="mic.mode.toggle.desc" xml:space="preserve">
+    <value>اضغط مرة للكتم، واضغط مرة أخرى لإلغاء الكتم.</value>
+  </data>
+  <data name="mic.mode.pushToTalk" xml:space="preserve">
+    <value>اضغط للتحدث</value>
+  </data>
+  <data name="mic.mode.pushToTalk.desc" xml:space="preserve">
+    <value>مكتوم حتى تضغط مع الاستمرار على الاختصار.</value>
+  </data>
+  <data name="mic.mode.pushToMute" xml:space="preserve">
+    <value>اضغط للكتم</value>
+  </data>
+  <data name="mic.mode.pushToMute.desc" xml:space="preserve">
+    <value>مفتوح حتى تضغط مع الاستمرار على الاختصار.</value>
+  </data>
+  <data name="mic.mode.separate" xml:space="preserve">
+    <value>كتم وإلغاء كتم منفصلان</value>
+  </data>
+  <data name="mic.mode.separate.desc" xml:space="preserve">
+    <value>اختصار يكتم، وآخر يلغي الكتم.</value>
+  </data>
+  <data name="mic.tapToToggle" xml:space="preserve">
+    <value>نقرة للتبديل</value>
+  </data>
+  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
+    <value>نقرة سريعة تبدّل بين الكتم والفتح؛ والضغط المستمر يعمل كاضغط للتحدث.</value>
+  </data>
+  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
+    <value>نقرة سريعة تبدّل بين الفتح والكتم؛ والضغط المستمر يعمل كاضغط للكتم.</value>
+  </data>
+  <data name="mic.stayLive" xml:space="preserve">
+    <value>البقاء مفتوحًا بعد الإفلات</value>
+  </data>
+  <data name="mic.stayLive.desc" xml:space="preserve">
+    <value>يبقي الميكروفون مفتوحًا لحظة بعد إفلات مفتاح اضغط للتحدث، حتى لا تُقطع كلمتك الأخيرة.</value>
+  </data>
+  <data name="mic.add" xml:space="preserve">
+    <value>إضافة ميكروفون آخر</value>
+  </data>
+  <data name="hotkey.label.toggle" xml:space="preserve">
+    <value>اختصار الكتم / إلغاء الكتم</value>
+  </data>
+  <data name="hotkey.label.mute" xml:space="preserve">
+    <value>اختصار الكتم</value>
+  </data>
+  <data name="hotkey.label.unmute" xml:space="preserve">
+    <value>اختصار إلغاء الكتم</value>
+  </data>
+  <data name="hotkey.label.pushToTalk" xml:space="preserve">
+    <value>اختصار اضغط للتحدث</value>
+  </data>
+  <data name="hotkey.label.pushToMute" xml:space="preserve">
+    <value>اختصار اضغط للكتم</value>
+  </data>
+  <data name="hotkey.help" xml:space="preserve">
+    <value>اضغط «تسجيل» ثم المفاتيح التي تريدها. Enter للحفظ، وEsc للإلغاء.</value>
+  </data>
+  <data name="hotkey.record" xml:space="preserve">
+    <value>تسجيل</value>
+  </data>
+  <data name="hotkey.stop" xml:space="preserve">
+    <value>إيقاف · {0}</value>
+  </data>
+  <data name="hotkey.clear" xml:space="preserve">
+    <value>إزالة الاختصار</value>
+  </data>
+  <data name="hotkey.pressKeys" xml:space="preserve">
+    <value>اضغط المفاتيح…</value>
+  </data>
+  <data name="hotkey.notSet" xml:space="preserve">
+    <value>غير معيّن</value>
+  </data>
+  <data name="hotkey.passthrough" xml:space="preserve">
+    <value>السماح للتطبيقات الأخرى برؤية المفاتيح</value>
+  </data>
+  <data name="hotkey.passthrough.tip" xml:space="preserve">
+    <value>عند الإيقاف، يحجب MicMute المفاتيح فلا تستجيب لها التطبيقات الأخرى.</value>
+  </data>
+  <data name="hotkey.wildcard" xml:space="preserve">
+    <value>يعمل مع الضغط على مفاتيح تعديل إضافية</value>
+  </data>
+  <data name="hotkey.wildcard.tip" xml:space="preserve">
+    <value>يعمل أيضًا أثناء الضغط على مفاتيح تعديل أخرى (Ctrl وAlt وShift…).</value>
+  </data>
+  <data name="hotkey.neutral" xml:space="preserve">
+    <value>مفاتيح التعديل اليسرى واليمنى سواء</value>
+  </data>
+  <data name="hotkey.neutral.tip" xml:space="preserve">
+    <value>يُعدّ Ctrl الأيسر وCtrl الأيمن مفتاحًا واحدًا. اضبط هذا قبل التسجيل.</value>
+  </data>
+  <data name="hotkey.legacy" xml:space="preserve">
+    <value>تعذّر استيراد هذا الاختصار من MicMute 1.x: {0}. سجّله مرة أخرى.</value>
+  </data>
+  <data name="hotkey.error.noKeys" xml:space="preserve">
+    <value>لم يُضغط أي مفتاح.</value>
+  </data>
+  <data name="hotkey.error.twoModifiers" xml:space="preserve">
+    <value>استخدم مفتاحي تعديل مع مفتاح واحد على الأكثر.</value>
+  </data>
+  <data name="hotkey.error.manyModifiers" xml:space="preserve">
+    <value>استخدم 3–4 مفاتيح تعديل مع مفتاح واحد بالضبط.</value>
+  </data>
+  <data name="hotkey.unsupported.modifierOnly" xml:space="preserve">
+    <value>طريقة قراءة الاختصارات هذه لا تدعم الاختصارات المكوّنة من مفتاح تعديل واحد.</value>
+  </data>
+  <data name="hotkey.unsupported.mouse" xml:space="preserve">
+    <value>طريقة قراءة الاختصارات هذه لا تدعم اختصارات أزرار الفأرة.</value>
+  </data>
+  <data name="hotkey.unsupported.blocking" xml:space="preserve">
+    <value>حجب المفاتيح (مع إيقاف السماح بمرورها) يحتاج صلاحيات إضافية مع هذه الطريقة؛ سيعمل الاختصار دون حجب.</value>
+  </data>
+  <data name="sound.section" xml:space="preserve">
+    <value>الصوت</value>
+  </data>
+  <data name="sound.effects" xml:space="preserve">
+    <value>المؤثرات الصوتية</value>
+  </data>
+  <data name="sound.effects.desc" xml:space="preserve">
+    <value>تشغيل صوت قصير عند كتم الميكروفون أو فتحه.</value>
+  </data>
+  <data name="sound.playThrough" xml:space="preserve">
+    <value>التشغيل عبر</value>
+  </data>
+  <data name="sound.systemDefault" xml:space="preserve">
+    <value>افتراضي النظام</value>
+  </data>
+  <data name="sound.volume" xml:space="preserve">
+    <value>مستوى الصوت</value>
+  </data>
+  <data name="sound.custom" xml:space="preserve">
+    <value>أصوات مخصصة</value>
+  </data>
+  <data name="sound.choose" xml:space="preserve">
+    <value>اختيار الأصوات…</value>
+  </data>
+  <data name="sound.summary.builtIn" xml:space="preserve">
+    <value>تُستخدم الأصوات المدمجة</value>
+  </data>
+  <data name="sound.summary.all" xml:space="preserve">
+    <value>تُستخدم أصواتك الخاصة</value>
+  </data>
+  <data name="sound.summary.some" xml:space="preserve">
+    <value>يُستخدم صوتك الخاص لـ {0} من {1}</value>
+  </data>
+  <data name="osd.section" xml:space="preserve">
+    <value>الحالة على الشاشة</value>
+  </data>
+  <data name="osd.show" xml:space="preserve">
+    <value>إظهار الحالة على الشاشة</value>
+  </data>
+  <data name="osd.show.desc" xml:space="preserve">
+    <value>يعرض لحظيًا «الميكروفون مكتوم» أو «الميكروفون مفتوح» عند تغيّره.</value>
+  </data>
+  <data name="osd.popup" xml:space="preserve">
+    <value>النافذة المنبثقة</value>
+  </data>
+  <data name="osd.style.system" xml:space="preserve">
+    <value>النظام</value>
+  </data>
+  <data name="osd.style.system.desc" xml:space="preserve">
+    <value>النافذة المنبثقة الخاصة بسطح المكتب. تظهر دائمًا في الموضع نفسه.</value>
+  </data>
+  <data name="osd.style.micmute.desc" xml:space="preserve">
+    <value>نافذة MicMute المنبثقة، ويمكنك وضعها في أي مكان.</value>
+  </data>
+  <data name="osd.position" xml:space="preserve">
+    <value>الموضع</value>
+  </data>
+  <data name="osd.position.custom" xml:space="preserve">
+    <value>موضع مخصص ({0:P0} أفقيًا، {1:P0} رأسيًا)</value>
+  </data>
+  <data name="osd.position.default" xml:space="preserve">
+    <value>أسفل منتصف الشاشة</value>
+  </data>
+  <data name="osd.move" xml:space="preserve">
+    <value>نقل…</value>
+  </data>
+  <data name="osd.hideFullscreen" xml:space="preserve">
+    <value>الإخفاء فوق التطبيقات بملء الشاشة</value>
+  </data>
+  <data name="osd.hideFullscreen.desc" xml:space="preserve">
+    <value>تفقد بعض الألعاب التركيز أو تُصغَّر عند ظهور نافذة فوقها.</value>
+  </data>
+  <data name="osd.drag" xml:space="preserve">
+    <value>اسحبني · Enter للحفظ · Esc للإلغاء</value>
+  </data>
+  <data name="status.microphone.muted" xml:space="preserve">
+    <value>الميكروفون مكتوم</value>
+  </data>
+  <data name="status.microphone.online" xml:space="preserve">
+    <value>الميكروفون مفتوح</value>
+  </data>
+  <data name="status.microphone.unavailable" xml:space="preserve">
+    <value>الميكروفون غير متاح</value>
+  </data>
+  <data name="status.named.muted" xml:space="preserve">
+    <value>{0} مكتوم</value>
+  </data>
+  <data name="status.named.online" xml:space="preserve">
+    <value>{0} مفتوح</value>
+  </data>
+  <data name="status.named.unavailable" xml:space="preserve">
+    <value>{0} غير متاح</value>
+  </data>
+  <data name="status.profile" xml:space="preserve">
+    <value>ملف الإعدادات: {0}</value>
+  </data>
+  <data name="overlay.section" xml:space="preserve">
+    <value>المؤشر العائم</value>
+  </data>
+  <data name="overlay.enable" xml:space="preserve">
+    <value>مؤشر الميكروفون العائم</value>
+  </data>
+  <data name="overlay.enable.desc" xml:space="preserve">
+    <value>أيقونة صغيرة تبقى فوق كل النوافذ وتُظهر بنظرة واحدة إن كنت مكتومًا.</value>
+  </data>
+  <data name="overlay.showOrHide" xml:space="preserve">
+    <value>إظهار أو إخفاء</value>
+  </data>
+  <data name="overlay.unlockToDrag" xml:space="preserve">
+    <value>فك القفل للسحب</value>
+  </data>
+  <data name="overlay.show" xml:space="preserve">
+    <value>الإظهار</value>
+  </data>
+  <data name="overlay.show.always" xml:space="preserve">
+    <value>دائمًا</value>
+  </data>
+  <data name="overlay.show.muted" xml:space="preserve">
+    <value>عند الكتم فقط</value>
+  </data>
+  <data name="overlay.show.live" xml:space="preserve">
+    <value>عند الفتح فقط</value>
+  </data>
+  <data name="overlay.style" xml:space="preserve">
+    <value>النمط</value>
+  </data>
+  <data name="overlay.size" xml:space="preserve">
+    <value>الحجم</value>
+  </data>
+  <data name="overlay.icons" xml:space="preserve">
+    <value>الأيقونات</value>
+  </data>
+  <data name="overlay.chooseIcons" xml:space="preserve">
+    <value>اختيار الأيقونات…</value>
+  </data>
+  <data name="overlay.activityDot" xml:space="preserve">
+    <value>نقطة نشاط الصوت</value>
+  </data>
+  <data name="overlay.activityDot.desc" xml:space="preserve">
+    <value>نقطة خضراء على أيقونة الفتح تضيء عندما يلتقط الميكروفون صوتًا.</value>
+  </data>
+  <data name="overlay.threshold" xml:space="preserve">
+    <value>أدنى مستوى للصوت</value>
+  </data>
+  <data name="overlay.threshold.desc" xml:space="preserve">
+    <value>الأصوات الأخفض لا تضيء النقطة.</value>
+  </data>
+  <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
+    <value>في GNOME، يحتاج المؤشر العائم إلى إضافة MicMute لـ GNOME Shell (الإعدادات ◂ الأذونات).</value>
+  </data>
+  <data name="icons.summary.builtIn" xml:space="preserve">
+    <value>تُستخدم أيقونات MicMute</value>
+  </data>
+  <data name="icons.summary.all" xml:space="preserve">
+    <value>تُستخدم أيقوناتك الخاصة</value>
+  </data>
+  <data name="icons.summary.muted" xml:space="preserve">
+    <value>تُستخدم أيقونتك الخاصة للكتم</value>
+  </data>
+  <data name="icons.summary.live" xml:space="preserve">
+    <value>تُستخدم أيقونتك الخاصة للفتح</value>
+  </data>
+  <data name="behavior.away" xml:space="preserve">
+    <value>عندما تكون بعيدًا</value>
+  </data>
+  <data name="behavior.idle" xml:space="preserve">
+    <value>الكتم عند الخمول</value>
+  </data>
+  <data name="behavior.idle.desc" xml:space="preserve">
+    <value>يكتم الميكروفون إذا لم تستخدم لوحة المفاتيح أو الفأرة لفترة.</value>
+  </data>
+  <data name="behavior.idleTime" xml:space="preserve">
+    <value>مدة الخمول</value>
+  </data>
+  <data name="behavior.idleTime.desc" xml:space="preserve">
+    <value>المدة دون إدخال من لوحة المفاتيح أو الفأرة التي تُعدّ غيابًا.</value>
+  </data>
+  <data name="behavior.volumeSection" xml:space="preserve">
+    <value>مستوى صوت الميكروفون</value>
+  </data>
+  <data name="behavior.volumeLock" xml:space="preserve">
+    <value>تثبيت مستوى صوت الميكروفون</value>
+  </data>
+  <data name="behavior.volumeLock.desc" xml:space="preserve">
+    <value>يمنع التطبيقات الأخرى (وضبطها التلقائي للكسب) من تغيير مستوى صوت الميكروفون.</value>
+  </data>
+  <data name="apps.switchSection" xml:space="preserve">
+    <value>تبديل ملف الإعدادات تلقائيًا</value>
+  </data>
+  <data name="apps.linked" xml:space="preserve">
+    <value>استخدام ملف الإعدادات هذا لهذه التطبيقات</value>
+  </data>
+  <data name="apps.linked.desc" xml:space="preserve">
+    <value>ينتقل إلى ملف الإعدادات هذا ما دام أحد هذه التطبيقات مفتوحًا، ويعود إلى الملف الافتراضي عند إغلاقه.</value>
+  </data>
+  <data name="apps.visibleOnly" xml:space="preserve">
+    <value>احتساب التطبيقات ذات النافذة الظاهرة فقط</value>
+  </data>
+  <data name="apps.visibleOnly.desc" xml:space="preserve">
+    <value>التطبيقات المصغّرة والعاملة في الخلفية لن تبدّل ملف الإعدادات.</value>
+  </data>
+  <data name="apps.gamesSection" xml:space="preserve">
+    <value>الألعاب وأنظمة مكافحة الغش</value>
+  </data>
+  <data name="apps.pauseHotkeys" xml:space="preserve">
+    <value>إيقاف الاختصارات في هذه التطبيقات</value>
+  </data>
+  <data name="apps.pauseHotkeys.desc" xml:space="preserve">
+    <value>لا تعمل الاختصارات ما دام أحد هذه التطبيقات في المقدمة.</value>
+  </data>
+  <data name="apps.autoExit" xml:space="preserve">
+    <value>إغلاق MicMute من أجل هذه التطبيقات</value>
+  </data>
+  <data name="apps.autoExit.desc" xml:space="preserve">
+    <value>للألعاب التي يحظر نظام مكافحة الغش فيها أدوات الاختصارات: يُغلق MicMute عندما يصبح أحد هذه التطبيقات في المقدمة.</value>
+  </data>
+  <data name="appList.add" xml:space="preserve">
+    <value>إضافة تطبيق</value>
+  </data>
+  <data name="appList.search" xml:space="preserve">
+    <value>ابحث في التطبيقات العاملة، أو اكتب اسم العملية</value>
+  </data>
+  <data name="appList.runningNow" xml:space="preserve">
+    <value>قيد التشغيل الآن</value>
+  </data>
+  <data name="appList.hint" xml:space="preserve">
+    <value>ليس قيد التشغيل الآن؟ اكتب اسم عمليته (مثل discord أو steam) واضغط Enter.</value>
+  </data>
+  <data name="appList.addTyped" xml:space="preserve">
+    <value>إضافة «{0}»</value>
+  </data>
+  <data name="actions.intro" xml:space="preserve">
+    <value>تشغيل شيء ما عند تغيّر حالة الميكروفون</value>
+  </data>
+  <data name="actions.intro.desc" xml:space="preserve">
+    <value>تعمل الإجراءات في كل مرة يُكتم فيها ميكروفون ملف الإعدادات هذا أو يُفتح: شغّل برنامجًا، أو نفّذ نصًا برمجيًا، أو غيّر إضاءة RGB.</value>
+  </data>
+  <data name="actions.variables" xml:space="preserve">
+    <value>المتغيرات المتاحة</value>
+  </data>
+  <data name="actions.variables.desc" xml:space="preserve">
+    <value>في وسائط البرنامج والنصوص البرمجية، تُستبدل هذه بالقيم الحالية:</value>
+  </data>
+  <data name="actions.variables.env" xml:space="preserve">
+    <value>تحصل النصوص البرمجية عليها أيضًا كمتغيرات بيئة: MICMUTE_MIC_NAME وMICMUTE_MIC_STATE وMICMUTE_MIC_ISMUTED وMICMUTE_HOTKEY_TRIGGERED.</value>
+  </data>
+  <data name="actions.variable.name" xml:space="preserve">
+    <value>الاسم المختصر للميكروفون</value>
+  </data>
+  <data name="actions.variable.fullName" xml:space="preserve">
+    <value>الاسم الكامل لجهاز الميكروفون</value>
+  </data>
+  <data name="actions.variable.state" xml:space="preserve">
+    <value>«Muted» أو «Online»</value>
+  </data>
+  <data name="actions.variable.isMuted" xml:space="preserve">
+    <value>true أو false</value>
+  </data>
+  <data name="actions.variable.hotkeyTriggered" xml:space="preserve">
+    <value>true عندما يكون الاختصار سبب التغيير</value>
+  </data>
+  <data name="actions.whenMuted" xml:space="preserve">
+    <value>عند الكتم</value>
+  </data>
+  <data name="actions.whenLive" xml:space="preserve">
+    <value>عند الفتح</value>
+  </data>
+  <data name="actions.program" xml:space="preserve">
+    <value>البرنامج</value>
+  </data>
+  <data name="actions.program.placeholder" xml:space="preserve">
+    <value>مسار البرنامج، مثل /usr/bin/notify-send</value>
+  </data>
+  <data name="actions.arguments" xml:space="preserve">
+    <value>الوسائط</value>
+  </data>
+  <data name="actions.arguments.placeholder" xml:space="preserve">
+    <value>اختياري، مثل "Microphone ${microphone.state}"</value>
+  </data>
+  <data name="actions.runWith" xml:space="preserve">
+    <value>التشغيل باستخدام</value>
+  </data>
+  <data name="actions.runWith.placeholder" xml:space="preserve">
+    <value>sh أو bash أو zsh أو fish أو cmd</value>
+  </data>
+  <data name="actions.script" xml:space="preserve">
+    <value>النص البرمجي</value>
+  </data>
+  <data name="actions.enabled" xml:space="preserve">
+    <value>مفعّل</value>
+  </data>
+  <data name="actions.add" xml:space="preserve">
+    <value>إضافة إجراء</value>
+  </data>
+  <data name="actions.program.title" xml:space="preserve">
+    <value>تشغيل برنامج</value>
+  </data>
+  <data name="actions.program.tile" xml:space="preserve">
+    <value>شغّل تطبيقًا أو أمرًا مع وسائط.</value>
+  </data>
+  <data name="actions.shell.title" xml:space="preserve">
+    <value>نص Shell برمجي</value>
+  </data>
+  <data name="actions.shell.tile" xml:space="preserve">
+    <value>بضعة أسطر من sh أو bash أو cmd.</value>
+  </data>
+  <data name="actions.powershell.title" xml:space="preserve">
+    <value>نص PowerShell برمجي</value>
+  </data>
+  <data name="actions.powershell.tile" xml:space="preserve">
+    <value>يعمل باستخدام PowerShell ‏(pwsh).</value>
+  </data>
+  <data name="actions.openRgb.title" xml:space="preserve">
+    <value>إضاءة OpenRGB</value>
+  </data>
+  <data name="actions.openRgb.tile" xml:space="preserve">
+    <value>لوّن أجهزة RGB حسب حالة الميكروفون.</value>
+  </data>
+  <data name="actions.aura.title" xml:space="preserve">
+    <value>ASUS Aura Sync</value>
+  </data>
+  <data name="actions.aura.tile" xml:space="preserve">
+    <value>لوّن أجهزة ASUS Aura حسب حالة الميكروفون.</value>
+  </data>
+  <data name="actions.aura.kind" xml:space="preserve">
+    <value>إضاءة ASUS Aura Sync</value>
+  </data>
+  <data name="actions.noProgram" xml:space="preserve">
+    <value>لم يُختر برنامج بعد</value>
+  </data>
+  <data name="actions.lightingSummary" xml:space="preserve">
+    <value>يغيّر إضاءة RGB لتطابق حالة الميكروفون</value>
+  </data>
+  <data name="actions.emptyScript" xml:space="preserve">
+    <value>(فارغ)</value>
+  </data>
+  <data name="actions.chooseProgram" xml:space="preserve">
+    <value>اختر برنامجًا</value>
+  </data>
+  <data name="actions.programFiles" xml:space="preserve">
+    <value>البرامج</value>
+  </data>
+  <data name="sounds.title" xml:space="preserve">
+    <value>أصوات مخصصة</value>
+  </data>
+  <data name="sounds.desc" xml:space="preserve">
+    <value>استبدل أيًا من أصوات MicMute بملف WAV أو MP3 أو OGG أو FLAC من عندك. الأصوات المستوردة مشتركة بين كل ملفات الإعدادات.</value>
+  </data>
+  <data name="sounds.use" xml:space="preserve">
+    <value>استخدام الأصوات المخصصة في ملف الإعدادات هذا</value>
+  </data>
+  <data name="sounds.use.desc" xml:space="preserve">
+    <value>عند الإيقاف، يشغّل ملف الإعدادات هذا الأصوات المدمجة.</value>
+  </data>
+  <data name="sounds.play" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="sounds.useBuiltIn" xml:space="preserve">
+    <value>استخدام الصوت المدمج</value>
+  </data>
+  <data name="sounds.openFolder" xml:space="preserve">
+    <value>فتح مجلد الأصوات</value>
+  </data>
+  <data name="sounds.builtIn" xml:space="preserve">
+    <value>صوت مدمج</value>
+  </data>
+  <data name="sounds.pick" xml:space="preserve">
+    <value>اختر صوتًا لـ «{0}»</value>
+  </data>
+  <data name="sounds.fileType" xml:space="preserve">
+    <value>ملفات صوتية</value>
+  </data>
+  <data name="sounds.wrongType" xml:space="preserve">
+    <value>اختر ملف WAV أو MP3 أو OGG أو FLAC.</value>
+  </data>
+  <data name="sounds.slot.mute" xml:space="preserve">
+    <value>كتم</value>
+  </data>
+  <data name="sounds.slot.mute.desc" xml:space="preserve">
+    <value>عند كتم الميكروفون</value>
+  </data>
+  <data name="sounds.slot.unmute" xml:space="preserve">
+    <value>إلغاء الكتم</value>
+  </data>
+  <data name="sounds.slot.unmute.desc" xml:space="preserve">
+    <value>عند فتح الميكروفون</value>
+  </data>
+  <data name="sounds.slot.pttOn" xml:space="preserve">
+    <value>ضغط اضغط للتحدث</value>
+  </data>
+  <data name="sounds.slot.pttOn.desc" xml:space="preserve">
+    <value>عندما تبدأ التحدث باستخدام اضغط للتحدث</value>
+  </data>
+  <data name="sounds.slot.pttOff" xml:space="preserve">
+    <value>إفلات اضغط للتحدث</value>
+  </data>
+  <data name="sounds.slot.pttOff.desc" xml:space="preserve">
+    <value>عندما تفلت مفتاح اضغط للتحدث</value>
+  </data>
+  <data name="icons.title" xml:space="preserve">
+    <value>أيقونات مخصصة</value>
+  </data>
+  <data name="icons.desc" xml:space="preserve">
+    <value>استبدل أيقونات المؤشر العائم بصور PNG أو ICO أو JPEG من عندك. تبدو الصور المربعة بحجم 128 بكسل تقريبًا أفضل. الأيقونات المستوردة مشتركة بين كل ملفات الإعدادات.</value>
+  </data>
+  <data name="icons.use" xml:space="preserve">
+    <value>استخدام الأيقونات المخصصة في ملف الإعدادات هذا</value>
+  </data>
+  <data name="icons.use.desc" xml:space="preserve">
+    <value>عند الإيقاف، يعرض ملف الإعدادات هذا أيقونات MicMute.</value>
+  </data>
+  <data name="icons.useBuiltIn" xml:space="preserve">
+    <value>استخدام أيقونة MicMute</value>
+  </data>
+  <data name="icons.openFolder" xml:space="preserve">
+    <value>فتح مجلد الأيقونات</value>
+  </data>
+  <data name="icons.builtIn" xml:space="preserve">
+    <value>أيقونة مدمجة</value>
+  </data>
+  <data name="icons.slot.muted.desc" xml:space="preserve">
+    <value>تظهر أثناء كتم الميكروفون</value>
+  </data>
+  <data name="icons.slot.live.desc" xml:space="preserve">
+    <value>تظهر أثناء فتح الميكروفون</value>
+  </data>
+  <data name="icons.pick" xml:space="preserve">
+    <value>اختر أيقونة «{0}»</value>
+  </data>
+  <data name="icons.fileType" xml:space="preserve">
+    <value>الصور</value>
+  </data>
+  <data name="icons.wrongType" xml:space="preserve">
+    <value>اختر صورة PNG أو ICO أو JPEG.</value>
+  </data>
+  <data name="files.importFailed" xml:space="preserve">
+    <value>تعذّر استيراد الملف: {0}</value>
+  </data>
+  <data name="files.removeFailed" xml:space="preserve">
+    <value>تعذّرت إزالة الملف: {0}</value>
+  </data>
+  <data name="general.subtitle" xml:space="preserve">
+    <value>تنطبق هذه على MicMute بأكمله، أيًا كان ملف الإعدادات المستخدم.</value>
+  </data>
+  <data name="general.startup" xml:space="preserve">
+    <value>بدء التشغيل</value>
+  </data>
+  <data name="general.launchAtLogin" xml:space="preserve">
+    <value>التشغيل عند تسجيل الدخول</value>
+  </data>
+  <data name="general.launchAtLogin.desc" xml:space="preserve">
+    <value>يشغّل MicMute في الخلفية عند تسجيل دخولك.</value>
+  </data>
+  <data name="general.runAsAdmin" xml:space="preserve">
+    <value>التشغيل كمسؤول</value>
+  </data>
+  <data name="general.runAsAdmin.desc" xml:space="preserve">
+    <value>يتيح عمل الاختصارات أثناء وجود تطبيق يعمل كمسؤول في المقدمة.</value>
+  </data>
+  <data name="general.startMuted" xml:space="preserve">
+    <value>البدء مكتومًا</value>
+  </data>
+  <data name="general.startMuted.desc" xml:space="preserve">
+    <value>يكتم الميكروفون عند تشغيل MicMute وكلما تغيّر ملف الإعدادات.</value>
+  </data>
+  <data name="general.behavior" xml:space="preserve">
+    <value>السلوك</value>
+  </data>
+  <data name="general.profileOsd" xml:space="preserve">
+    <value>إظهار تبديل ملف الإعدادات على الشاشة</value>
+  </data>
+  <data name="general.profileOsd.desc" xml:space="preserve">
+    <value>يعرض لحظيًا اسم ملف الإعدادات الجديد عند تغيّره.</value>
+  </data>
+  <data name="general.lockState" xml:space="preserve">
+    <value>قفل حالة الكتم</value>
+  </data>
+  <data name="general.lockState.desc" xml:space="preserve">
+    <value>يتراجع عن تغييرات الكتم وإلغاء الكتم التي تجريها التطبيقات الأخرى. ستتوقف أزرار الكتم الخاصة بها عن العمل.</value>
+  </data>
+  <data name="general.warnAdmin" xml:space="preserve">
+    <value>التنبيه بشأن تطبيقات المسؤول</value>
+  </data>
+  <data name="general.warnAdmin.desc" xml:space="preserve">
+    <value>لا تعمل الاختصارات في التطبيقات العاملة كمسؤول إلا إذا عمل MicMute كمسؤول أيضًا.</value>
+  </data>
+  <data name="general.hotkeyMethod" xml:space="preserve">
+    <value>طريقة قراءة الاختصارات</value>
+  </data>
+  <data name="general.hotkeyMethod.auto.desc" xml:space="preserve">
+    <value>يختار أفضل طريقة متاحة: X11 في جلسات X11، وإلا الإدخال المباشر إن كان مسموحًا، وإلا اختصارات سطح المكتب.</value>
+  </data>
+  <data name="general.hotkeyMethod.evdev.desc" xml:space="preserve">
+    <value>كل الاختصارات تعمل، بما فيها مفاتيح التعديل المفردة وأزرار الفأرة. يحتاج إلى إذن وصول للإدخال لمرة واحدة.</value>
+  </data>
+  <data name="general.hotkeyMethod.portal.desc" xml:space="preserve">
+    <value>لا أذونات إضافية؛ يطلب منك سطح المكتب تأكيد المفاتيح. لا يمكن استخدام مفتاح تعديل مفرد كاختصار.</value>
+  </data>
+  <data name="general.hotkeyMethod.x11.desc" xml:space="preserve">
+    <value>لجلسات X11 فقط. لا يحتاج إلى أذونات، لكن المفاتيح تصل أيضًا إلى التطبيقات الأخرى.</value>
+  </data>
+  <data name="general.hotkeyMethod.off.desc" xml:space="preserve">
+    <value>لا يستمع MicMute لأي مفاتيح. اربط «micmute-cli toggle» في إعدادات لوحة المفاتيح بسطح المكتب بدلًا من ذلك.</value>
+  </data>
+  <data name="general.appearance" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="general.language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="general.language.desc" xml:space="preserve">
+    <value>لنوافذ MicMute وقوائمه ونوافذه المنبثقة على الشاشة.</value>
+  </data>
+  <data name="general.theme" xml:space="preserve">
+    <value>السمة</value>
+  </data>
+  <data name="general.theme.desc" xml:space="preserve">
+    <value>لهذه النافذة ولنوافذ MicMute المنبثقة على الشاشة.</value>
+  </data>
+  <data name="general.integrations" xml:space="preserve">
+    <value>التكاملات</value>
+  </data>
+  <data name="general.voicemeeter.desc" xml:space="preserve">
+    <value>تحكّم بمسارات Voicemeeter وقنواته كما لو كانت ميكروفونات.</value>
+  </data>
+  <data name="general.voicemeeterInAll" xml:space="preserve">
+    <value>تضمين Voicemeeter في «كل الميكروفونات»</value>
+  </data>
+  <data name="general.openRgbAddress" xml:space="preserve">
+    <value>عنوان OpenRGB</value>
+  </data>
+  <data name="general.openRgbAddress.desc" xml:space="preserve">
+    <value>العنوان الذي تتصل به إجراءات إضاءة OpenRGB (ويُستخدم أيضًا لـ Aura Sync عند عدم تثبيت حزمة ASUS SDK).</value>
+  </data>
+  <data name="general.updatesAndFiles" xml:space="preserve">
+    <value>التحديثات والملفات</value>
+  </data>
+  <data name="general.autoUpdates" xml:space="preserve">
+    <value>التحقق من التحديثات تلقائيًا</value>
+  </data>
+  <data name="general.autoUpdates.desc" xml:space="preserve">
+    <value>يبحث عن إصدار جديد في كل مرة يبدأ فيها MicMute.</value>
+  </data>
+  <data name="general.settingsFile" xml:space="preserve">
+    <value>ملف التهيئة</value>
+  </data>
+  <data name="general.openFile" xml:space="preserve">
+    <value>فتح الملف</value>
+  </data>
+  <data name="general.viewLogs" xml:space="preserve">
+    <value>عرض السجلات</value>
+  </data>
+  <data name="general.autostartUnsupported" xml:space="preserve">
+    <value>غير مدعوم على هذا النظام.</value>
+  </data>
+  <data name="general.autostartNeedsMacOS13" xml:space="preserve">
+    <value>تحتاج عناصر تسجيل الدخول إلى macOS 13 أو أحدث.</value>
+  </data>
+  <data name="about.tagline" xml:space="preserve">
+    <value>تحكّم بسيط جدًا بالميكروفون مع كل التعديلات التي قد تريدها.</value>
+  </data>
+  <data name="about.updates" xml:space="preserve">
+    <value>التحديثات</value>
+  </data>
+  <data name="about.checkForUpdates" xml:space="preserve">
+    <value>التحقق من التحديثات</value>
+  </data>
+  <data name="about.installAndRestart" xml:space="preserve">
+    <value>التثبيت وإعادة التشغيل</value>
+  </data>
+  <data name="about.help" xml:space="preserve">
+    <value>المساعدة والتوثيق</value>
+  </data>
+  <data name="about.source" xml:space="preserve">
+    <value>الشيفرة المصدرية والإبلاغ عن الأخطاء</value>
+  </data>
+  <data name="about.license" xml:space="preserve">
+    <value>منشور في الملكية العامة (Unlicense).</value>
+  </data>
+  <data name="about.credits" xml:space="preserve">
+    <value>الأيقونات: Material Design Icons ‏(Apache 2.0). مبني باستخدام Avalonia. شكرًا لكل من استخدم MicMute 1.x وحسّنه.</value>
+  </data>
+  <data name="update.checking" xml:space="preserve">
+    <value>جارٍ التحقق…</value>
+  </data>
+  <data name="update.downloading" xml:space="preserve">
+    <value>جارٍ التنزيل…</value>
+  </data>
+  <data name="update.downloadingPercent" xml:space="preserve">
+    <value>جارٍ التنزيل… {0}%</value>
+  </data>
+  <data name="update.upToDate" xml:space="preserve">
+    <value>لديك أحدث إصدار ({0}).</value>
+  </data>
+  <data name="update.available" xml:space="preserve">
+    <value>يتوفر MicMute {0}.</value>
+  </data>
+  <data name="update.availableManual" xml:space="preserve">
+    <value>يتوفر MicMute {0}. نزّله من GitHub أو حدّثه بمدير الحزم لديك.</value>
+  </data>
+  <data name="update.checkFailed" xml:space="preserve">
+    <value>تعذّر التحقق من التحديثات: {0}</value>
+  </data>
+  <data name="update.installFailed" xml:space="preserve">
+    <value>تعذّر تثبيت التحديث: {0}</value>
+  </data>
+  <data name="update.nothingToDownload" xml:space="preserve">
+    <value>لا يوجد تحديث لتنزيله.</value>
+  </data>
+  <data name="update.notDownloaded" xml:space="preserve">
+    <value>لم يُنزَّل أي تحديث.</value>
+  </data>
+  <data name="update.notify.available" xml:space="preserve">
+    <value>يتوفر MicMute {0}. افتح الإعدادات ◂ حول للتحديث.</value>
+  </data>
+  <data name="update.notify.ready" xml:space="preserve">
+    <value>MicMute {0} جاهز. سيُثبَّت عند التشغيل التالي لـ MicMute، أو من الإعدادات ◂ حول.</value>
+  </data>
+  <data name="permissions.subtitle" xml:space="preserve">
+    <value>ما يُسمح لـ MicMute بفعله على هذا الكمبيوتر، وكيف تسمح بالباقي.</value>
+  </data>
+  <data name="permissions.hotkeys" xml:space="preserve">
+    <value>الاختصارات: {0}</value>
+  </data>
+  <data name="permissions.hotkeys.running" xml:space="preserve">
+    <value>يستمع للاختصارات.</value>
+  </data>
+  <data name="permissions.hotkeys.needsPermission" xml:space="preserve">
+    <value>يحتاج إلى إذن.</value>
+  </data>
+  <data name="permissions.hotkeys.notRunning" xml:space="preserve">
+    <value>لا يعمل.</value>
+  </data>
+  <data name="permissions.grantAccess" xml:space="preserve">
+    <value>منح الوصول</value>
+  </data>
+  <data name="permissions.openSettings" xml:space="preserve">
+    <value>فتح الإعدادات</value>
+  </data>
+  <data name="permissions.overlay" xml:space="preserve">
+    <value>المؤشر العائم</value>
+  </data>
+  <data name="permissions.overlay.ok" xml:space="preserve">
+    <value>المؤشر العائم فوق كل النوافذ متاح.</value>
+  </data>
+  <data name="permissions.overlay.unavailable" xml:space="preserve">
+    <value>غير متاح على سطح المكتب هذا.</value>
+  </data>
+  <data name="permissions.openRgb.ok" xml:space="preserve">
+    <value>متصل بخادم OpenRGB SDK.</value>
+  </data>
+  <data name="permissions.openRgb.missing" xml:space="preserve">
+    <value>شغّل OpenRGB مع تفعيل خادم SDK لاستخدام إجراءات إضاءة RGB.</value>
+  </data>
+  <data name="permissions.openRgb.get" xml:space="preserve">
+    <value>الحصول على OpenRGB</value>
+  </data>
+  <data name="permissions.evdev" xml:space="preserve">
+    <value>الوصول المباشر للإدخال</value>
+  </data>
+  <data name="permissions.evdev.ok" xml:space="preserve">
+    <value>يستطيع MicMute قراءة لوحات المفاتيح والفأرات، فتعمل كل الاختصارات على Wayland (الإعدادات ◂ إعدادات التطبيق ◂ طريقة قراءة الاختصارات).</value>
+  </data>
+  <data name="permissions.evdev.missing" xml:space="preserve">
+    <value>يتيح عمل كل الاختصارات على Wayland، بما فيها مفاتيح التعديل المفردة وأزرار الفأرة. يثبّت قاعدة udev (يطلب كلمة مرورك)؛ وبعدها يمكن لأي تطبيق تشغّله قراءة ضغطات المفاتيح، كما في X11.</value>
+  </data>
+  <data name="permissions.evdev.granted" xml:space="preserve">
+    <value>تم منح الوصول المباشر للإدخال. جارٍ تحويل الاختصارات إلى الإدخال المباشر.</value>
+  </data>
+  <data name="permissions.evdev.cancelled" xml:space="preserve">
+    <value>أُلغي التفويض.</value>
+  </data>
+  <data name="permissions.evdev.failed" xml:space="preserve">
+    <value>فشل pkexec: {0}</value>
+  </data>
+  <data name="permissions.evdev.relogin" xml:space="preserve">
+    <value>ثُبّتت القاعدة لكن الوصول لم يُفعَّل بعد؛ سجّل الخروج ثم الدخول مجددًا.</value>
+  </data>
+  <data name="permissions.tray" xml:space="preserve">
+    <value>أيقونة شريط النظام</value>
+  </data>
+  <data name="permissions.tray.ok" xml:space="preserve">
+    <value>تعرض لوحتك أيقونة MicMute في شريط النظام.</value>
+  </data>
+  <data name="permissions.tray.missing" xml:space="preserve">
+    <value>لم يُعثر على مضيف لشريط النظام. في GNOME، ثبّت إضافة AppIndicator أو إضافة MicMute.</value>
+  </data>
+  <data name="permissions.gnome" xml:space="preserve">
+    <value>إضافة MicMute لـ GNOME</value>
+  </data>
+  <data name="permissions.gnome.ok" xml:space="preserve">
+    <value>العرض الأصلي على الشاشة والمؤشر العائم واكتشاف التطبيقات مفعّلة.</value>
+  </data>
+  <data name="permissions.gnome.missing" xml:space="preserve">
+    <value>تضيف العرض الخاص بـ GNOME على الشاشة، ومؤشرًا عائمًا فوق التطبيقات بملء الشاشة، واكتشاف التطبيقات المرتبطة على Wayland.</value>
+  </data>
+  <data name="permissions.macInput" xml:space="preserve">
+    <value>مراقبة الإدخال</value>
+  </data>
+  <data name="permissions.macInput.desc" xml:space="preserve">
+    <value>مطلوبة لرؤية الاختصارات.</value>
+  </data>
+  <data name="permissions.macAccessibility" xml:space="preserve">
+    <value>إمكانية الوصول</value>
+  </data>
+  <data name="permissions.macAccessibility.desc" xml:space="preserve">
+    <value>مطلوبة للاختصارات التي تحجب المفتاح عن التطبيقات الأخرى.</value>
+  </data>
+  <data name="permissions.macMeter" xml:space="preserve">
+    <value>مؤشر نشاط الصوت</value>
+  </data>
+  <data name="permissions.macMeter.desc" xml:space="preserve">
+    <value>غير متاح على macOS بعد (يحتاج إلى الوصول للميكروفون ويُظهر المؤشر البرتقالي).</value>
+  </data>
+  <data name="permissions.macUpdates" xml:space="preserve">
+    <value>بعد تحديث MicMute</value>
+  </data>
+  <data name="permissions.macUpdates.desc" xml:space="preserve">
+    <value>MicMute غير موثَّق من Apple، لذا يطلب macOS هذه الأذونات مجددًا بعد كل تحديث.</value>
+  </data>
+  <data name="permissions.admin" xml:space="preserve">
+    <value>تطبيقات المسؤول</value>
+  </data>
+  <data name="permissions.admin.ok" xml:space="preserve">
+    <value>يعمل MicMute كمسؤول، لذا تعمل الاختصارات في كل التطبيقات.</value>
+  </data>
+  <data name="permissions.admin.missing" xml:space="preserve">
+    <value>لا تصل الاختصارات إلى التطبيقات العاملة كمسؤول. فعّل «التشغيل كمسؤول» في إعدادات التطبيق إن احتجت إلى ذلك.</value>
+  </data>
+  <data name="permissions.voicemeeter.missing" xml:space="preserve">
+    <value>Voicemeeter غير مثبّت.</value>
+  </data>
+  <data name="permissions.voicemeeter.ok" xml:space="preserve">
+    <value>موجود في {0}.</value>
+  </data>
+  <data name="permissions.aura.ok" xml:space="preserve">
+    <value>حزمة Aura SDK ‏(Armoury Crate) مثبّتة.</value>
+  </data>
+  <data name="permissions.aura.missing" xml:space="preserve">
+    <value>ثبّت Armoury Crate لإجراءات Aura Sync، أو استخدم OpenRGB.</value>
+  </data>
+  <data name="input.windows" xml:space="preserve">
+    <value>خطافات Windows</value>
+  </data>
+  <data name="input.windows.running" xml:space="preserve">
+    <value>يستمع للاختصارات العامة</value>
+  </data>
+  <data name="input.windows.failed" xml:space="preserve">
+    <value>تعذّر تثبيت خطاف لوحة المفاتيح (الخطأ {0})</value>
+  </data>
+  <data name="input.mac" xml:space="preserve">
+    <value>اعتراض أحداث macOS</value>
+  </data>
+  <data name="input.mac.needsPermission" xml:space="preserve">
+    <value>اسمح لـ MicMute في إعدادات النظام ◂ الخصوصية والأمن ◂ مراقبة الإدخال (وإمكانية الوصول لحجب المفاتيح).</value>
+  </data>
+  <data name="input.mac.refused" xml:space="preserve">
+    <value>رفض macOS اعتراض الأحداث. تحقق من أذونات مراقبة الإدخال / إمكانية الوصول.</value>
+  </data>
+  <data name="input.mac.blocking" xml:space="preserve">
+    <value>يستمع للاختصارات (الحجب مفعّل)</value>
+  </data>
+  <data name="input.mac.passthrough" xml:space="preserve">
+    <value>يستمع للاختصارات (دون حجب: امنح إمكانية الوصول لحجب المفاتيح)</value>
+  </data>
+  <data name="input.evdev" xml:space="preserve">
+    <value>الإدخال المباشر</value>
+  </data>
+  <data name="input.evdev.needsPermission" xml:space="preserve">
+    <value>لا يستطيع MicMute قراءة لوحة مفاتيحك بعد. امنح الوصول المباشر للإدخال من الإعدادات ◂ الأذونات.</value>
+  </data>
+  <data name="input.evdev.reading" xml:space="preserve">
+    <value>يقرأ {0} جهاز إدخال</value>
+  </data>
+  <data name="input.evdev.readingBlocking" xml:space="preserve">
+    <value>يقرأ {0} جهاز إدخال (الحجب مفعّل)</value>
+  </data>
+  <data name="input.evdev.noDevices" xml:space="preserve">
+    <value>لم يُعثر على لوحات مفاتيح أو فأرات قابلة للقراءة.</value>
+  </data>
+  <data name="input.portal" xml:space="preserve">
+    <value>اختصارات سطح المكتب</value>
+  </data>
+  <data name="input.portal.missing" xml:space="preserve">
+    <value>سطح المكتب لديك لا يوفّر بوابة الاختصارات العامة (Global Shortcuts). استخدم الإدخال المباشر بدلًا منها.</value>
+  </data>
+  <data name="input.portal.refused" xml:space="preserve">
+    <value>رفض سطح المكتب إنشاء جلسة اختصارات.</value>
+  </data>
+  <data name="input.portal.running" xml:space="preserve">
+    <value>يستخدم الاختصارات العامة لسطح المكتب</value>
+  </data>
+  <data name="input.x11.noDisplay" xml:space="preserve">
+    <value>تعذّر فتح شاشة X.</value>
+  </data>
+  <data name="input.x11.noXInput" xml:space="preserve">
+    <value>خادم X لا يحتوي على امتداد XInput.</value>
+  </data>
+  <data name="input.x11.running" xml:space="preserve">
+    <value>يستمع لإدخال X11</value>
+  </data>
+  <data name="input.none" xml:space="preserve">
+    <value>الأوامر فقط</value>
+  </data>
+  <data name="input.none.status" xml:space="preserve">
+    <value>لا يستمع MicMute للمفاتيح؛ اربط أوامر `micmute` في إعدادات لوحة المفاتيح بسطح المكتب.</value>
+  </data>
+  <data name="tray.named" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="tray.hotkeysPaused" xml:space="preserve">
+    <value>الاختصارات متوقفة مؤقتًا</value>
+  </data>
+  <data name="tray.muteMicrophone" xml:space="preserve">
+    <value>كتم الميكروفون</value>
+  </data>
+  <data name="tray.unmuteMicrophone" xml:space="preserve">
+    <value>إلغاء كتم الميكروفون</value>
+  </data>
+  <data name="tray.mute" xml:space="preserve">
+    <value>كتم {0}</value>
+  </data>
+  <data name="tray.unmute" xml:space="preserve">
+    <value>إلغاء كتم {0}</value>
+  </data>
+  <data name="tray.pushToTalk.muted" xml:space="preserve">
+    <value>الميكروفون مكتوم (اضغط للتحدث)</value>
+  </data>
+  <data name="tray.pushToTalk.online" xml:space="preserve">
+    <value>الميكروفون مفتوح (اضغط للتحدث)</value>
+  </data>
+  <data name="tray.pushToTalk.unavailable" xml:space="preserve">
+    <value>الميكروفون غير متاح (اضغط للتحدث)</value>
+  </data>
+  <data name="tray.pauseHotkeys" xml:space="preserve">
+    <value>إيقاف الاختصارات مؤقتًا</value>
+  </data>
+  <data name="tray.profileMenu" xml:space="preserve">
+    <value>ملف الإعدادات</value>
+  </data>
+  <data name="tray.overlay.hide" xml:space="preserve">
+    <value>إخفاء</value>
+  </data>
+  <data name="tray.overlay.unlock" xml:space="preserve">
+    <value>فك القفل للنقل</value>
+  </data>
+  <data name="tray.lighting" xml:space="preserve">
+    <value>إضاءة RGB</value>
+  </data>
+  <data name="tray.lighting.pause" xml:space="preserve">
+    <value>إيقاف مؤقت</value>
+  </data>
+  <data name="tray.update" xml:space="preserve">
+    <value>التحديث إلى {0}…</value>
+  </data>
+  <data name="tray.settings" xml:space="preserve">
+    <value>الإعدادات…</value>
+  </data>
+  <data name="tray.openConfig" xml:space="preserve">
+    <value>فتح ملف التهيئة</value>
+  </data>
+  <data name="tray.viewLog" xml:space="preserve">
+    <value>عرض السجل</value>
+  </data>
+  <data name="tray.quit" xml:space="preserve">
+    <value>إنهاء MicMute</value>
+  </data>
+  <data name="notify.adminApp" xml:space="preserve">
+    <value>يوجد تطبيق يعمل كمسؤول في المقدمة. شغّل MicMute كمسؤول لتعمل الاختصارات فيه (الإعدادات ◂ إعدادات التطبيق ◂ التشغيل كمسؤول).</value>
+  </data>
+</root>

@@ -1,5 +1,7 @@
 ﻿using MicMute.App.ViewModels;
+using MicMute.Core.Localization;
 using MicMute.Platform.MacOS.Input;
+using RentADeveloper.ResXLocalization;
 using System.Runtime.Versioning;
 
 namespace MicMute.App.Services;
@@ -12,10 +14,10 @@ internal sealed partial class SettingsHost
     {
         var listen = EventTapBackend.HasListenAccess();
         var accessibility = EventTapBackend.HasAccessibility();
-        items.Add(new PermissionItem("mac-input", "Input Monitoring", "Needed to see hotkeys.", listen ? PermissionStatus.Ok : PermissionStatus.Required, listen ? null : "Allow"));
-        items.Add(new PermissionItem("mac-accessibility", "Accessibility", "Needed for hotkeys that block the key from other apps.", accessibility ? PermissionStatus.Ok : PermissionStatus.Recommended, accessibility ? null : "Allow"));
-        items.Add(new PermissionItem("mac-meter", "Voice activity indicator", "Not available on macOS yet (it needs microphone access and shows the orange indicator).", PermissionStatus.Info));
-        items.Add(new PermissionItem("mac-updates", "After updating MicMute", "MicMute isn't notarized, so macOS asks for these permissions again after each update.", PermissionStatus.Info));
+        items.Add(new PermissionItem("mac-input", Localizer.Current.Get(StringsKeys.permissions_macInput), Localizer.Current.Get(StringsKeys.permissions_macInput_desc), listen ? PermissionStatus.Ok : PermissionStatus.Required, listen ? null : Localizer.Current.Get(StringsKeys.common_allow)));
+        items.Add(new PermissionItem("mac-accessibility", Localizer.Current.Get(StringsKeys.permissions_macAccessibility), Localizer.Current.Get(StringsKeys.permissions_macAccessibility_desc), accessibility ? PermissionStatus.Ok : PermissionStatus.Recommended, accessibility ? null : Localizer.Current.Get(StringsKeys.common_allow)));
+        items.Add(new PermissionItem("mac-meter", Localizer.Current.Get(StringsKeys.permissions_macMeter), Localizer.Current.Get(StringsKeys.permissions_macMeter_desc), PermissionStatus.Info));
+        items.Add(new PermissionItem("mac-updates", Localizer.Current.Get(StringsKeys.permissions_macUpdates), Localizer.Current.Get(StringsKeys.permissions_macUpdates_desc), PermissionStatus.Info));
     }
 
     [SupportedOSPlatform("macos")]

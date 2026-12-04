@@ -1,0 +1,1188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Japanese. See Strings.resx for the rules: keep {0}-style placeholders and product names.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="common.close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="common.dismiss" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="common.done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="common.open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="common.remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="common.reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="common.refresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="common.browse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="common.import" xml:space="preserve">
+    <value>インポート…</value>
+  </data>
+  <data name="common.replace" xml:space="preserve">
+    <value>置き換え…</value>
+  </data>
+  <data name="common.install" xml:space="preserve">
+    <value>インストール</value>
+  </data>
+  <data name="common.allow" xml:space="preserve">
+    <value>許可</value>
+  </data>
+  <data name="common.matchSystem" xml:space="preserve">
+    <value>システムに合わせる</value>
+  </data>
+  <data name="common.light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="common.dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="common.off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="common.automatic" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="units.ms" xml:space="preserve">
+    <value>{0:0} ミリ秒</value>
+  </data>
+  <data name="units.px" xml:space="preserve">
+    <value>{0:0} px</value>
+  </data>
+  <data name="units.percent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="units.seconds" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="units.minutes" xml:space="preserve">
+    <value>分</value>
+  </data>
+  <data name="app.version" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="state.muted" xml:space="preserve">
+    <value>ミュート中</value>
+  </data>
+  <data name="state.live" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="state.online" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="state.unavailable" xml:space="preserve">
+    <value>使用不可</value>
+  </data>
+  <data name="state.noMicrophone" xml:space="preserve">
+    <value>マイクがありません</value>
+  </data>
+  <data name="state.clickToUnmute" xml:space="preserve">
+    <value>クリックでミュート解除</value>
+  </data>
+  <data name="state.clickToMute" xml:space="preserve">
+    <value>クリックでミュート</value>
+  </data>
+  <data name="state.checkMicrophone" xml:space="preserve">
+    <value>マイクの設定を確認してください</value>
+  </data>
+  <data name="nav.appSettings" xml:space="preserve">
+    <value>アプリの設定</value>
+  </data>
+  <data name="nav.permissions" xml:space="preserve">
+    <value>権限</value>
+  </data>
+  <data name="nav.about" xml:space="preserve">
+    <value>情報</value>
+  </data>
+  <data name="nav.profiles" xml:space="preserve">
+    <value>プロファイル</value>
+  </data>
+  <data name="nav.newProfile" xml:space="preserve">
+    <value>新しいプロファイル</value>
+  </data>
+  <data name="nav.inUseNow" xml:space="preserve">
+    <value>現在使用中</value>
+  </data>
+  <data name="migration.welcome" xml:space="preserve">
+    <value>MicMute 2 へようこそ。MicMute 1.x の設定を読み込みました。</value>
+  </data>
+  <data name="profile.defaultBadge" xml:space="preserve">
+    <value>既定のプロファイル</value>
+  </data>
+  <data name="profile.inUse" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="profile.rename" xml:space="preserve">
+    <value>プロファイル名を変更</value>
+  </data>
+  <data name="profile.makeDefault" xml:space="preserve">
+    <value>既定にする</value>
+  </data>
+  <data name="profile.makeDefault.tip" xml:space="preserve">
+    <value>関連付けたアプリが開いていないときにこのプロファイルを使う</value>
+  </data>
+  <data name="profile.duplicate" xml:space="preserve">
+    <value>プロファイルを複製</value>
+  </data>
+  <data name="profile.delete" xml:space="preserve">
+    <value>プロファイルを削除</value>
+  </data>
+  <data name="profile.newName" xml:space="preserve">
+    <value>プロファイル {0}</value>
+  </data>
+  <data name="profile.copyName" xml:space="preserve">
+    <value>{0} のコピー</value>
+  </data>
+  <data name="profile.copyNameNumbered" xml:space="preserve">
+    <value>{0} のコピー {1}</value>
+  </data>
+  <data name="profile.tab.hotkeys" xml:space="preserve">
+    <value>ホットキー</value>
+  </data>
+  <data name="profile.tab.soundDisplay" xml:space="preserve">
+    <value>サウンドと表示</value>
+  </data>
+  <data name="profile.tab.behavior" xml:space="preserve">
+    <value>動作</value>
+  </data>
+  <data name="profile.tab.apps" xml:space="preserve">
+    <value>アプリ</value>
+  </data>
+  <data name="profile.tab.actions" xml:space="preserve">
+    <value>アクション</value>
+  </data>
+  <data name="mic.default" xml:space="preserve">
+    <value>既定のマイク</value>
+  </data>
+  <data name="mic.all" xml:space="preserve">
+    <value>すべてのマイク</value>
+  </data>
+  <data name="mic.allShort" xml:space="preserve">
+    <value>マイク</value>
+  </data>
+  <data name="mic.defaultDevice" xml:space="preserve">
+    <value>既定</value>
+  </data>
+  <data name="mic.notConnected" xml:space="preserve">
+    <value>{0}（未接続）</value>
+  </data>
+  <data name="mic.remove" xml:space="preserve">
+    <value>このマイクの制御をやめる</value>
+  </data>
+  <data name="mic.device" xml:space="preserve">
+    <value>マイク</value>
+  </data>
+  <data name="mic.device.desc" xml:space="preserve">
+    <value>「既定のマイク」はシステムの入力設定に従います。</value>
+  </data>
+  <data name="mic.mode" xml:space="preserve">
+    <value>ホットキーのモード</value>
+  </data>
+  <data name="mic.mode.toggle" xml:space="preserve">
+    <value>切り替え</value>
+  </data>
+  <data name="mic.mode.toggle.desc" xml:space="preserve">
+    <value>1 回押すとミュート、もう一度押すと解除します。</value>
+  </data>
+  <data name="mic.mode.pushToTalk" xml:space="preserve">
+    <value>プッシュトゥトーク</value>
+  </data>
+  <data name="mic.mode.pushToTalk.desc" xml:space="preserve">
+    <value>ホットキーを押している間だけオンになります。</value>
+  </data>
+  <data name="mic.mode.pushToMute" xml:space="preserve">
+    <value>プッシュトゥミュート</value>
+  </data>
+  <data name="mic.mode.pushToMute.desc" xml:space="preserve">
+    <value>ホットキーを押している間だけミュートになります。</value>
+  </data>
+  <data name="mic.mode.separate" xml:space="preserve">
+    <value>ミュートと解除を別々に</value>
+  </data>
+  <data name="mic.mode.separate.desc" xml:space="preserve">
+    <value>一方のホットキーでミュート、もう一方で解除します。</value>
+  </data>
+  <data name="mic.tapToToggle" xml:space="preserve">
+    <value>タップで切り替え</value>
+  </data>
+  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
+    <value>短く押すとミュートとオンを切り替え、長押しするとプッシュトゥトークとして動作します。</value>
+  </data>
+  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
+    <value>短く押すとオンとミュートを切り替え、長押しするとプッシュトゥミュートとして動作します。</value>
+  </data>
+  <data name="mic.stayLive" xml:space="preserve">
+    <value>離した後もしばらくオン</value>
+  </data>
+  <data name="mic.stayLive.desc" xml:space="preserve">
+    <value>プッシュトゥトークのキーを離した後も少しの間マイクをオンにして、最後の言葉が切れないようにします。</value>
+  </data>
+  <data name="mic.add" xml:space="preserve">
+    <value>マイクを追加</value>
+  </data>
+  <data name="hotkey.label.toggle" xml:space="preserve">
+    <value>ミュート／解除のホットキー</value>
+  </data>
+  <data name="hotkey.label.mute" xml:space="preserve">
+    <value>ミュートのホットキー</value>
+  </data>
+  <data name="hotkey.label.unmute" xml:space="preserve">
+    <value>ミュート解除のホットキー</value>
+  </data>
+  <data name="hotkey.label.pushToTalk" xml:space="preserve">
+    <value>プッシュトゥトークのホットキー</value>
+  </data>
+  <data name="hotkey.label.pushToMute" xml:space="preserve">
+    <value>プッシュトゥミュートのホットキー</value>
+  </data>
+  <data name="hotkey.help" xml:space="preserve">
+    <value>「記録」を押してから、使いたいキーを押します。Enter で保存、Esc でキャンセル。</value>
+  </data>
+  <data name="hotkey.record" xml:space="preserve">
+    <value>記録</value>
+  </data>
+  <data name="hotkey.stop" xml:space="preserve">
+    <value>停止 · {0}</value>
+  </data>
+  <data name="hotkey.clear" xml:space="preserve">
+    <value>ホットキーを削除</value>
+  </data>
+  <data name="hotkey.pressKeys" xml:space="preserve">
+    <value>キーを押してください…</value>
+  </data>
+  <data name="hotkey.notSet" xml:space="preserve">
+    <value>未設定</value>
+  </data>
+  <data name="hotkey.passthrough" xml:space="preserve">
+    <value>他のアプリにもキーを渡す</value>
+  </data>
+  <data name="hotkey.passthrough.tip" xml:space="preserve">
+    <value>オフにすると、MicMute がキーをブロックし、他のアプリは反応しません。</value>
+  </data>
+  <data name="hotkey.wildcard" xml:space="preserve">
+    <value>他の修飾キーを押していても動作</value>
+  </data>
+  <data name="hotkey.wildcard.tip" xml:space="preserve">
+    <value>他の修飾キー（Ctrl、Alt、Shift など）を押している間も動作します。</value>
+  </data>
+  <data name="hotkey.neutral" xml:space="preserve">
+    <value>左右の修飾キーを区別しない</value>
+  </data>
+  <data name="hotkey.neutral.tip" xml:space="preserve">
+    <value>左 Ctrl と右 Ctrl を同じキーとして扱います。記録の前に設定してください。</value>
+  </data>
+  <data name="hotkey.legacy" xml:space="preserve">
+    <value>MicMute 1.x のこのホットキーは読み込めませんでした：{0}。もう一度記録してください。</value>
+  </data>
+  <data name="hotkey.error.noKeys" xml:space="preserve">
+    <value>キーが押されませんでした。</value>
+  </data>
+  <data name="hotkey.error.twoModifiers" xml:space="preserve">
+    <value>修飾キー 2 つと、キーを最大 1 つ使ってください。</value>
+  </data>
+  <data name="hotkey.error.manyModifiers" xml:space="preserve">
+    <value>修飾キー 3～4 つと、キーをちょうど 1 つ使ってください。</value>
+  </data>
+  <data name="hotkey.unsupported.modifierOnly" xml:space="preserve">
+    <value>この方式では修飾キー 1 つだけのホットキーは使えません。</value>
+  </data>
+  <data name="hotkey.unsupported.mouse" xml:space="preserve">
+    <value>この方式ではマウスボタンのホットキーは使えません。</value>
+  </data>
+  <data name="hotkey.unsupported.blocking" xml:space="preserve">
+    <value>この方式でキーをブロックするには追加のアクセス権が必要です。キーは他のアプリにも渡されます。</value>
+  </data>
+  <data name="sound.section" xml:space="preserve">
+    <value>サウンド</value>
+  </data>
+  <data name="sound.effects" xml:space="preserve">
+    <value>効果音</value>
+  </data>
+  <data name="sound.effects.desc" xml:space="preserve">
+    <value>マイクがミュートまたはオンになったときに短い音を鳴らします。</value>
+  </data>
+  <data name="sound.playThrough" xml:space="preserve">
+    <value>再生デバイス</value>
+  </data>
+  <data name="sound.systemDefault" xml:space="preserve">
+    <value>システムの既定</value>
+  </data>
+  <data name="sound.volume" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="sound.custom" xml:space="preserve">
+    <value>カスタムサウンド</value>
+  </data>
+  <data name="sound.choose" xml:space="preserve">
+    <value>サウンドを選択…</value>
+  </data>
+  <data name="sound.summary.builtIn" xml:space="preserve">
+    <value>内蔵サウンドを使用中</value>
+  </data>
+  <data name="sound.summary.all" xml:space="preserve">
+    <value>独自のサウンドを使用中</value>
+  </data>
+  <data name="sound.summary.some" xml:space="preserve">
+    <value>{1} 個中 {0} 個で独自のサウンドを使用中</value>
+  </data>
+  <data name="osd.section" xml:space="preserve">
+    <value>画面表示</value>
+  </data>
+  <data name="osd.show" xml:space="preserve">
+    <value>状態を画面に表示</value>
+  </data>
+  <data name="osd.show.desc" xml:space="preserve">
+    <value>状態が変わったときに「マイク ミュート中」または「マイク オン」を短く表示します。</value>
+  </data>
+  <data name="osd.popup" xml:space="preserve">
+    <value>ポップアップ</value>
+  </data>
+  <data name="osd.style.system" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="osd.style.system.desc" xml:space="preserve">
+    <value>デスクトップ標準のポップアップ。常に同じ位置に表示されます。</value>
+  </data>
+  <data name="osd.style.micmute.desc" xml:space="preserve">
+    <value>MicMute のポップアップ。好きな位置に置けます。</value>
+  </data>
+  <data name="osd.position" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="osd.position.custom" xml:space="preserve">
+    <value>カスタム位置（横 {0:P0}、縦 {1:P0}）</value>
+  </data>
+  <data name="osd.position.default" xml:space="preserve">
+    <value>画面の下中央</value>
+  </data>
+  <data name="osd.move" xml:space="preserve">
+    <value>移動…</value>
+  </data>
+  <data name="osd.hideFullscreen" xml:space="preserve">
+    <value>全画面アプリの上では表示しない</value>
+  </data>
+  <data name="osd.hideFullscreen.desc" xml:space="preserve">
+    <value>ウィンドウが上に表示されると、フォーカスを失ったり最小化したりするゲームがあります。</value>
+  </data>
+  <data name="osd.drag" xml:space="preserve">
+    <value>ドラッグで移動 · Enter で保存 · Esc でキャンセル</value>
+  </data>
+  <data name="status.microphone.muted" xml:space="preserve">
+    <value>マイク ミュート中</value>
+  </data>
+  <data name="status.microphone.online" xml:space="preserve">
+    <value>マイク オン</value>
+  </data>
+  <data name="status.microphone.unavailable" xml:space="preserve">
+    <value>マイク 使用不可</value>
+  </data>
+  <data name="status.named.muted" xml:space="preserve">
+    <value>{0} ミュート中</value>
+  </data>
+  <data name="status.named.online" xml:space="preserve">
+    <value>{0} オン</value>
+  </data>
+  <data name="status.named.unavailable" xml:space="preserve">
+    <value>{0} 使用不可</value>
+  </data>
+  <data name="status.profile" xml:space="preserve">
+    <value>プロファイル：{0}</value>
+  </data>
+  <data name="overlay.section" xml:space="preserve">
+    <value>フローティング表示</value>
+  </data>
+  <data name="overlay.enable" xml:space="preserve">
+    <value>フローティングマイク表示</value>
+  </data>
+  <data name="overlay.enable.desc" xml:space="preserve">
+    <value>常に最前面に表示される小さなアイコンで、ミュート中かどうかがひと目でわかります。</value>
+  </data>
+  <data name="overlay.showOrHide" xml:space="preserve">
+    <value>表示／非表示</value>
+  </data>
+  <data name="overlay.unlockToDrag" xml:space="preserve">
+    <value>ロック解除して移動</value>
+  </data>
+  <data name="overlay.show" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="overlay.show.always" xml:space="preserve">
+    <value>常に</value>
+  </data>
+  <data name="overlay.show.muted" xml:space="preserve">
+    <value>ミュート中のみ</value>
+  </data>
+  <data name="overlay.show.live" xml:space="preserve">
+    <value>オンのときのみ</value>
+  </data>
+  <data name="overlay.style" xml:space="preserve">
+    <value>スタイル</value>
+  </data>
+  <data name="overlay.size" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="overlay.icons" xml:space="preserve">
+    <value>アイコン</value>
+  </data>
+  <data name="overlay.chooseIcons" xml:space="preserve">
+    <value>アイコンを選択…</value>
+  </data>
+  <data name="overlay.activityDot" xml:space="preserve">
+    <value>音声アクティビティの点</value>
+  </data>
+  <data name="overlay.activityDot.desc" xml:space="preserve">
+    <value>マイクが音を拾っている間、オンのアイコンに緑の点が灯ります。</value>
+  </data>
+  <data name="overlay.threshold" xml:space="preserve">
+    <value>最小音量レベル</value>
+  </data>
+  <data name="overlay.threshold.desc" xml:space="preserve">
+    <value>これより小さい音では点は灯りません。</value>
+  </data>
+  <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
+    <value>GNOME では、フローティング表示に GNOME Shell 用の MicMute 拡張機能が必要です（設定 ▸ 権限）。</value>
+  </data>
+  <data name="icons.summary.builtIn" xml:space="preserve">
+    <value>MicMute のアイコンを使用中</value>
+  </data>
+  <data name="icons.summary.all" xml:space="preserve">
+    <value>独自のアイコンを使用中</value>
+  </data>
+  <data name="icons.summary.muted" xml:space="preserve">
+    <value>ミュート用に独自のアイコンを使用中</value>
+  </data>
+  <data name="icons.summary.live" xml:space="preserve">
+    <value>オン用に独自のアイコンを使用中</value>
+  </data>
+  <data name="behavior.away" xml:space="preserve">
+    <value>離席中</value>
+  </data>
+  <data name="behavior.idle" xml:space="preserve">
+    <value>操作がないときにミュート</value>
+  </data>
+  <data name="behavior.idle.desc" xml:space="preserve">
+    <value>キーボードやマウスをしばらく使っていないときにマイクをミュートします。</value>
+  </data>
+  <data name="behavior.idleTime" xml:space="preserve">
+    <value>待機時間</value>
+  </data>
+  <data name="behavior.idleTime.desc" xml:space="preserve">
+    <value>キーボードやマウスの操作がない状態をどれだけ続けたら離席とみなすか。</value>
+  </data>
+  <data name="behavior.volumeSection" xml:space="preserve">
+    <value>マイクの音量</value>
+  </data>
+  <data name="behavior.volumeLock" xml:space="preserve">
+    <value>マイクの音量を固定</value>
+  </data>
+  <data name="behavior.volumeLock.desc" xml:space="preserve">
+    <value>他のアプリ（とその自動ゲイン調整）がマイクの音量を変えないようにします。</value>
+  </data>
+  <data name="apps.switchSection" xml:space="preserve">
+    <value>プロファイルを自動で切り替え</value>
+  </data>
+  <data name="apps.linked" xml:space="preserve">
+    <value>これらのアプリでこのプロファイルを使う</value>
+  </data>
+  <data name="apps.linked.desc" xml:space="preserve">
+    <value>これらのアプリが開いている間はこのプロファイルに切り替え、閉じると既定のプロファイルに戻ります。</value>
+  </data>
+  <data name="apps.visibleOnly" xml:space="preserve">
+    <value>ウィンドウが表示されているアプリだけを対象にする</value>
+  </data>
+  <data name="apps.visibleOnly.desc" xml:space="preserve">
+    <value>最小化されたアプリやバックグラウンドのアプリではプロファイルは切り替わりません。</value>
+  </data>
+  <data name="apps.gamesSection" xml:space="preserve">
+    <value>ゲームとチート対策</value>
+  </data>
+  <data name="apps.pauseHotkeys" xml:space="preserve">
+    <value>これらのアプリではホットキーを無効にする</value>
+  </data>
+  <data name="apps.pauseHotkeys.desc" xml:space="preserve">
+    <value>これらのアプリが前面にある間、ホットキーは何もしません。</value>
+  </data>
+  <data name="apps.autoExit" xml:space="preserve">
+    <value>これらのアプリでは MicMute を終了する</value>
+  </data>
+  <data name="apps.autoExit.desc" xml:space="preserve">
+    <value>チート対策がホットキーツールをブロックするゲーム向け：これらのアプリが前面になると MicMute を終了します。</value>
+  </data>
+  <data name="appList.add" xml:space="preserve">
+    <value>アプリを追加</value>
+  </data>
+  <data name="appList.search" xml:space="preserve">
+    <value>実行中のアプリを検索、またはプロセス名を入力</value>
+  </data>
+  <data name="appList.runningNow" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="appList.hint" xml:space="preserve">
+    <value>実行していない場合は、プロセス名（discord や steam など）を入力して Enter を押してください。</value>
+  </data>
+  <data name="appList.addTyped" xml:space="preserve">
+    <value>「{0}」を追加</value>
+  </data>
+  <data name="actions.intro" xml:space="preserve">
+    <value>マイクの状態が変わったときに何かを実行</value>
+  </data>
+  <data name="actions.intro.desc" xml:space="preserve">
+    <value>このプロファイルのマイクがミュートまたはオンになるたびにアクションが実行されます。プログラムの起動、スクリプトの実行、RGB ライティングの変更ができます。</value>
+  </data>
+  <data name="actions.variables" xml:space="preserve">
+    <value>使える変数</value>
+  </data>
+  <data name="actions.variables.desc" xml:space="preserve">
+    <value>プログラムの引数やスクリプト内では、次の値に置き換えられます：</value>
+  </data>
+  <data name="actions.variables.env" xml:space="preserve">
+    <value>スクリプトには環境変数としても渡されます：MICMUTE_MIC_NAME、MICMUTE_MIC_STATE、MICMUTE_MIC_ISMUTED、MICMUTE_HOTKEY_TRIGGERED。</value>
+  </data>
+  <data name="actions.variable.name" xml:space="preserve">
+    <value>マイクの短い名前</value>
+  </data>
+  <data name="actions.variable.fullName" xml:space="preserve">
+    <value>マイクのデバイス名（完全）</value>
+  </data>
+  <data name="actions.variable.state" xml:space="preserve">
+    <value>「Muted」または「Online」</value>
+  </data>
+  <data name="actions.variable.isMuted" xml:space="preserve">
+    <value>true または false</value>
+  </data>
+  <data name="actions.variable.hotkeyTriggered" xml:space="preserve">
+    <value>ホットキーによる変更なら true</value>
+  </data>
+  <data name="actions.whenMuted" xml:space="preserve">
+    <value>ミュート時</value>
+  </data>
+  <data name="actions.whenLive" xml:space="preserve">
+    <value>オン時</value>
+  </data>
+  <data name="actions.program" xml:space="preserve">
+    <value>プログラム</value>
+  </data>
+  <data name="actions.program.placeholder" xml:space="preserve">
+    <value>プログラムのパス（例：/usr/bin/notify-send）</value>
+  </data>
+  <data name="actions.arguments" xml:space="preserve">
+    <value>引数</value>
+  </data>
+  <data name="actions.arguments.placeholder" xml:space="preserve">
+    <value>省略可（例："Microphone ${microphone.state}"）</value>
+  </data>
+  <data name="actions.runWith" xml:space="preserve">
+    <value>実行環境</value>
+  </data>
+  <data name="actions.runWith.placeholder" xml:space="preserve">
+    <value>sh、bash、zsh、fish、cmd</value>
+  </data>
+  <data name="actions.script" xml:space="preserve">
+    <value>スクリプト</value>
+  </data>
+  <data name="actions.enabled" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="actions.add" xml:space="preserve">
+    <value>アクションを追加</value>
+  </data>
+  <data name="actions.program.title" xml:space="preserve">
+    <value>プログラムを実行</value>
+  </data>
+  <data name="actions.program.tile" xml:space="preserve">
+    <value>アプリやコマンドを引数付きで起動します。</value>
+  </data>
+  <data name="actions.shell.title" xml:space="preserve">
+    <value>シェルスクリプト</value>
+  </data>
+  <data name="actions.shell.tile" xml:space="preserve">
+    <value>sh、bash、cmd の数行のスクリプト。</value>
+  </data>
+  <data name="actions.powershell.title" xml:space="preserve">
+    <value>PowerShell スクリプト</value>
+  </data>
+  <data name="actions.powershell.tile" xml:space="preserve">
+    <value>PowerShell（pwsh）で実行します。</value>
+  </data>
+  <data name="actions.openRgb.title" xml:space="preserve">
+    <value>OpenRGB ライティング</value>
+  </data>
+  <data name="actions.openRgb.tile" xml:space="preserve">
+    <value>マイクの状態に合わせて RGB デバイスの色を変えます。</value>
+  </data>
+  <data name="actions.aura.title" xml:space="preserve">
+    <value>ASUS Aura Sync</value>
+  </data>
+  <data name="actions.aura.tile" xml:space="preserve">
+    <value>マイクの状態に合わせて ASUS Aura デバイスの色を変えます。</value>
+  </data>
+  <data name="actions.aura.kind" xml:space="preserve">
+    <value>ASUS Aura Sync ライティング</value>
+  </data>
+  <data name="actions.noProgram" xml:space="preserve">
+    <value>プログラムが未選択です</value>
+  </data>
+  <data name="actions.lightingSummary" xml:space="preserve">
+    <value>マイクの状態に合わせて RGB ライティングを変更</value>
+  </data>
+  <data name="actions.emptyScript" xml:space="preserve">
+    <value>（空）</value>
+  </data>
+  <data name="actions.chooseProgram" xml:space="preserve">
+    <value>プログラムを選択</value>
+  </data>
+  <data name="actions.programFiles" xml:space="preserve">
+    <value>プログラム</value>
+  </data>
+  <data name="sounds.title" xml:space="preserve">
+    <value>カスタムサウンド</value>
+  </data>
+  <data name="sounds.desc" xml:space="preserve">
+    <value>MicMute のサウンドを独自の WAV、MP3、OGG、FLAC ファイルに置き換えられます。インポートしたサウンドはすべてのプロファイルで共有されます。</value>
+  </data>
+  <data name="sounds.use" xml:space="preserve">
+    <value>このプロファイルでカスタムサウンドを使う</value>
+  </data>
+  <data name="sounds.use.desc" xml:space="preserve">
+    <value>オフのときは内蔵サウンドを再生します。</value>
+  </data>
+  <data name="sounds.play" xml:space="preserve">
+    <value>再生</value>
+  </data>
+  <data name="sounds.useBuiltIn" xml:space="preserve">
+    <value>内蔵サウンドを使う</value>
+  </data>
+  <data name="sounds.openFolder" xml:space="preserve">
+    <value>サウンドフォルダーを開く</value>
+  </data>
+  <data name="sounds.builtIn" xml:space="preserve">
+    <value>内蔵サウンド</value>
+  </data>
+  <data name="sounds.pick" xml:space="preserve">
+    <value>「{0}」のサウンドを選択</value>
+  </data>
+  <data name="sounds.fileType" xml:space="preserve">
+    <value>オーディオファイル</value>
+  </data>
+  <data name="sounds.wrongType" xml:space="preserve">
+    <value>WAV、MP3、OGG、FLAC のファイルを選んでください。</value>
+  </data>
+  <data name="sounds.slot.mute" xml:space="preserve">
+    <value>ミュート</value>
+  </data>
+  <data name="sounds.slot.mute.desc" xml:space="preserve">
+    <value>マイクがミュートになったとき</value>
+  </data>
+  <data name="sounds.slot.unmute" xml:space="preserve">
+    <value>ミュート解除</value>
+  </data>
+  <data name="sounds.slot.unmute.desc" xml:space="preserve">
+    <value>マイクがオンになったとき</value>
+  </data>
+  <data name="sounds.slot.pttOn" xml:space="preserve">
+    <value>プッシュトゥトーク：押下</value>
+  </data>
+  <data name="sounds.slot.pttOn.desc" xml:space="preserve">
+    <value>プッシュトゥトークで話し始めたとき</value>
+  </data>
+  <data name="sounds.slot.pttOff" xml:space="preserve">
+    <value>プッシュトゥトーク：解放</value>
+  </data>
+  <data name="sounds.slot.pttOff.desc" xml:space="preserve">
+    <value>プッシュトゥトークのキーを離したとき</value>
+  </data>
+  <data name="icons.title" xml:space="preserve">
+    <value>カスタムアイコン</value>
+  </data>
+  <data name="icons.desc" xml:space="preserve">
+    <value>フローティング表示のアイコンを独自の PNG、ICO、JPEG 画像に置き換えられます。128 px 程度の正方形の画像がきれいに表示されます。インポートしたアイコンはすべてのプロファイルで共有されます。</value>
+  </data>
+  <data name="icons.use" xml:space="preserve">
+    <value>このプロファイルでカスタムアイコンを使う</value>
+  </data>
+  <data name="icons.use.desc" xml:space="preserve">
+    <value>オフのときは MicMute のアイコンを表示します。</value>
+  </data>
+  <data name="icons.useBuiltIn" xml:space="preserve">
+    <value>MicMute のアイコンを使う</value>
+  </data>
+  <data name="icons.openFolder" xml:space="preserve">
+    <value>アイコンフォルダーを開く</value>
+  </data>
+  <data name="icons.builtIn" xml:space="preserve">
+    <value>内蔵アイコン</value>
+  </data>
+  <data name="icons.slot.muted.desc" xml:space="preserve">
+    <value>マイクがミュートの間に表示</value>
+  </data>
+  <data name="icons.slot.live.desc" xml:space="preserve">
+    <value>マイクがオンの間に表示</value>
+  </data>
+  <data name="icons.pick" xml:space="preserve">
+    <value>「{0}」のアイコンを選択</value>
+  </data>
+  <data name="icons.fileType" xml:space="preserve">
+    <value>画像</value>
+  </data>
+  <data name="icons.wrongType" xml:space="preserve">
+    <value>PNG、ICO、JPEG の画像を選んでください。</value>
+  </data>
+  <data name="files.importFailed" xml:space="preserve">
+    <value>ファイルをインポートできませんでした：{0}</value>
+  </data>
+  <data name="files.removeFailed" xml:space="preserve">
+    <value>ファイルを削除できませんでした：{0}</value>
+  </data>
+  <data name="general.subtitle" xml:space="preserve">
+    <value>使用中のプロファイルに関係なく、MicMute 全体に適用されます。</value>
+  </data>
+  <data name="general.startup" xml:space="preserve">
+    <value>起動</value>
+  </data>
+  <data name="general.launchAtLogin" xml:space="preserve">
+    <value>ログイン時に起動</value>
+  </data>
+  <data name="general.launchAtLogin.desc" xml:space="preserve">
+    <value>ログインしたときに MicMute をバックグラウンドで起動します。</value>
+  </data>
+  <data name="general.runAsAdmin" xml:space="preserve">
+    <value>管理者として実行</value>
+  </data>
+  <data name="general.runAsAdmin.desc" xml:space="preserve">
+    <value>管理者として実行中のアプリが前面にあってもホットキーが動作するようにします。</value>
+  </data>
+  <data name="general.startMuted" xml:space="preserve">
+    <value>ミュートで起動</value>
+  </data>
+  <data name="general.startMuted.desc" xml:space="preserve">
+    <value>MicMute の起動時とプロファイルが変わるたびにマイクをミュートします。</value>
+  </data>
+  <data name="general.behavior" xml:space="preserve">
+    <value>動作</value>
+  </data>
+  <data name="general.profileOsd" xml:space="preserve">
+    <value>プロファイルの切り替えを画面に表示</value>
+  </data>
+  <data name="general.profileOsd.desc" xml:space="preserve">
+    <value>プロファイルが変わったときに新しいプロファイル名を短く表示します。</value>
+  </data>
+  <data name="general.lockState" xml:space="preserve">
+    <value>ミュート状態をロック</value>
+  </data>
+  <data name="general.lockState.desc" xml:space="preserve">
+    <value>他のアプリによるミュートや解除を元に戻します。他のアプリのミュートボタンは効かなくなります。</value>
+  </data>
+  <data name="general.warnAdmin" xml:space="preserve">
+    <value>管理者アプリについて警告</value>
+  </data>
+  <data name="general.warnAdmin.desc" xml:space="preserve">
+    <value>MicMute も管理者として実行していない限り、管理者として実行中のアプリではホットキーが動作しません。</value>
+  </data>
+  <data name="general.hotkeyMethod" xml:space="preserve">
+    <value>ホットキーの読み取り方法</value>
+  </data>
+  <data name="general.hotkeyMethod.auto.desc" xml:space="preserve">
+    <value>利用できる最適な方法を選びます：X11 セッションでは X11、それ以外は許可されていれば直接入力、なければデスクトップのショートカット。</value>
+  </data>
+  <data name="general.hotkeyMethod.evdev.desc" xml:space="preserve">
+    <value>単独の修飾キーやマウスボタンを含め、すべてのホットキーが使えます。入力へのアクセス許可が一度だけ必要です。</value>
+  </data>
+  <data name="general.hotkeyMethod.portal.desc" xml:space="preserve">
+    <value>追加の権限は不要で、キーはデスクトップ側で確認します。単独の修飾キーはホットキーにできません。</value>
+  </data>
+  <data name="general.hotkeyMethod.x11.desc" xml:space="preserve">
+    <value>X11 セッション専用。権限は不要ですが、キーは他のアプリにも届きます。</value>
+  </data>
+  <data name="general.hotkeyMethod.off.desc" xml:space="preserve">
+    <value>MicMute はキーを監視しません。代わりにデスクトップのキーボード設定で「micmute-cli toggle」を割り当ててください。</value>
+  </data>
+  <data name="general.appearance" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="general.language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="general.language.desc" xml:space="preserve">
+    <value>MicMute のウィンドウ、メニュー、画面上のポップアップに使います。</value>
+  </data>
+  <data name="general.theme" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="general.theme.desc" xml:space="preserve">
+    <value>このウィンドウと MicMute の画面上のポップアップに使います。</value>
+  </data>
+  <data name="general.integrations" xml:space="preserve">
+    <value>連携</value>
+  </data>
+  <data name="general.voicemeeter.desc" xml:space="preserve">
+    <value>Voicemeeter のストリップやバスをマイクのように操作します。</value>
+  </data>
+  <data name="general.voicemeeterInAll" xml:space="preserve">
+    <value>「すべてのマイク」に Voicemeeter を含める</value>
+  </data>
+  <data name="general.openRgbAddress" xml:space="preserve">
+    <value>OpenRGB のアドレス</value>
+  </data>
+  <data name="general.openRgbAddress.desc" xml:space="preserve">
+    <value>OpenRGB ライティングのアクションの接続先（ASUS SDK がインストールされていない場合は Aura Sync にも使われます）。</value>
+  </data>
+  <data name="general.updatesAndFiles" xml:space="preserve">
+    <value>更新とファイル</value>
+  </data>
+  <data name="general.autoUpdates" xml:space="preserve">
+    <value>更新を自動的に確認</value>
+  </data>
+  <data name="general.autoUpdates.desc" xml:space="preserve">
+    <value>MicMute を起動するたびに新しいバージョンを確認します。</value>
+  </data>
+  <data name="general.settingsFile" xml:space="preserve">
+    <value>設定ファイル</value>
+  </data>
+  <data name="general.openFile" xml:space="preserve">
+    <value>ファイルを開く</value>
+  </data>
+  <data name="general.viewLogs" xml:space="preserve">
+    <value>ログを表示</value>
+  </data>
+  <data name="general.autostartUnsupported" xml:space="preserve">
+    <value>このシステムではサポートされていません。</value>
+  </data>
+  <data name="general.autostartNeedsMacOS13" xml:space="preserve">
+    <value>ログイン項目には macOS 13 以降が必要です。</value>
+  </data>
+  <data name="about.tagline" xml:space="preserve">
+    <value>とてもシンプルで、欲しい調整がすべてそろったマイク操作。</value>
+  </data>
+  <data name="about.updates" xml:space="preserve">
+    <value>アップデート</value>
+  </data>
+  <data name="about.checkForUpdates" xml:space="preserve">
+    <value>アップデートを確認</value>
+  </data>
+  <data name="about.installAndRestart" xml:space="preserve">
+    <value>インストールして再起動</value>
+  </data>
+  <data name="about.help" xml:space="preserve">
+    <value>ヘルプとドキュメント</value>
+  </data>
+  <data name="about.source" xml:space="preserve">
+    <value>ソースコードとバグ報告</value>
+  </data>
+  <data name="about.license" xml:space="preserve">
+    <value>パブリックドメインで公開（Unlicense）。</value>
+  </data>
+  <data name="about.credits" xml:space="preserve">
+    <value>アイコン：Material Design Icons（Apache 2.0）。Avalonia で作成。MicMute 1.x を使い、改善してくださった皆さんに感謝します。</value>
+  </data>
+  <data name="update.checking" xml:space="preserve">
+    <value>確認中…</value>
+  </data>
+  <data name="update.downloading" xml:space="preserve">
+    <value>ダウンロード中…</value>
+  </data>
+  <data name="update.downloadingPercent" xml:space="preserve">
+    <value>ダウンロード中… {0}%</value>
+  </data>
+  <data name="update.upToDate" xml:space="preserve">
+    <value>最新バージョン（{0}）を使用しています。</value>
+  </data>
+  <data name="update.available" xml:space="preserve">
+    <value>MicMute {0} が利用できます。</value>
+  </data>
+  <data name="update.availableManual" xml:space="preserve">
+    <value>MicMute {0} が利用できます。GitHub からダウンロードするか、パッケージマネージャーで更新してください。</value>
+  </data>
+  <data name="update.checkFailed" xml:space="preserve">
+    <value>アップデートを確認できませんでした：{0}</value>
+  </data>
+  <data name="update.installFailed" xml:space="preserve">
+    <value>アップデートをインストールできませんでした：{0}</value>
+  </data>
+  <data name="update.nothingToDownload" xml:space="preserve">
+    <value>ダウンロードするアップデートはありません。</value>
+  </data>
+  <data name="update.notDownloaded" xml:space="preserve">
+    <value>アップデートはダウンロードされていません。</value>
+  </data>
+  <data name="update.notify.available" xml:space="preserve">
+    <value>MicMute {0} が利用できます。設定 ▸ 情報 から更新してください。</value>
+  </data>
+  <data name="update.notify.ready" xml:space="preserve">
+    <value>MicMute {0} の準備ができました。次回 MicMute の起動時、または 設定 ▸ 情報 からインストールされます。</value>
+  </data>
+  <data name="permissions.subtitle" xml:space="preserve">
+    <value>このコンピューターで MicMute に許可されていること、そして残りを許可する方法。</value>
+  </data>
+  <data name="permissions.hotkeys" xml:space="preserve">
+    <value>ホットキー：{0}</value>
+  </data>
+  <data name="permissions.hotkeys.running" xml:space="preserve">
+    <value>ホットキーを監視しています。</value>
+  </data>
+  <data name="permissions.hotkeys.needsPermission" xml:space="preserve">
+    <value>権限が必要です。</value>
+  </data>
+  <data name="permissions.hotkeys.notRunning" xml:space="preserve">
+    <value>動作していません。</value>
+  </data>
+  <data name="permissions.grantAccess" xml:space="preserve">
+    <value>アクセスを許可</value>
+  </data>
+  <data name="permissions.openSettings" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="permissions.overlay" xml:space="preserve">
+    <value>フローティング表示</value>
+  </data>
+  <data name="permissions.overlay.ok" xml:space="preserve">
+    <value>最前面のフローティング表示を利用できます。</value>
+  </data>
+  <data name="permissions.overlay.unavailable" xml:space="preserve">
+    <value>このデスクトップでは利用できません。</value>
+  </data>
+  <data name="permissions.openRgb.ok" xml:space="preserve">
+    <value>OpenRGB SDK サーバーに接続しました。</value>
+  </data>
+  <data name="permissions.openRgb.missing" xml:space="preserve">
+    <value>RGB ライティングのアクションを使うには、SDK サーバーを有効にして OpenRGB を起動してください。</value>
+  </data>
+  <data name="permissions.openRgb.get" xml:space="preserve">
+    <value>OpenRGB を入手</value>
+  </data>
+  <data name="permissions.evdev" xml:space="preserve">
+    <value>直接入力アクセス</value>
+  </data>
+  <data name="permissions.evdev.ok" xml:space="preserve">
+    <value>MicMute はキーボードとマウスを読み取れるため、Wayland ですべてのホットキーが使えます（設定 ▸ アプリの設定 ▸ ホットキーの読み取り方法）。</value>
+  </data>
+  <data name="permissions.evdev.missing" xml:space="preserve">
+    <value>単独の修飾キーやマウスボタンを含め、Wayland ですべてのホットキーが使えるようになります。udev ルールをインストールします（パスワードを求められます）。X11 と同様に、実行するどのアプリもキー入力を読み取れるようになります。</value>
+  </data>
+  <data name="permissions.evdev.granted" xml:space="preserve">
+    <value>直接入力アクセスを許可しました。ホットキーを直接入力に切り替えます。</value>
+  </data>
+  <data name="permissions.evdev.cancelled" xml:space="preserve">
+    <value>認証がキャンセルされました。</value>
+  </data>
+  <data name="permissions.evdev.failed" xml:space="preserve">
+    <value>pkexec に失敗しました：{0}</value>
+  </data>
+  <data name="permissions.evdev.relogin" xml:space="preserve">
+    <value>ルールはインストールされましたが、アクセスはまだ有効ではありません。ログアウトして再ログインしてください。</value>
+  </data>
+  <data name="permissions.tray" xml:space="preserve">
+    <value>トレイアイコン</value>
+  </data>
+  <data name="permissions.tray.ok" xml:space="preserve">
+    <value>パネルに MicMute のトレイアイコンが表示されています。</value>
+  </data>
+  <data name="permissions.tray.missing" xml:space="preserve">
+    <value>トレイが見つかりません。GNOME では AppIndicator 拡張機能か MicMute 拡張機能をインストールしてください。</value>
+  </data>
+  <data name="permissions.gnome" xml:space="preserve">
+    <value>MicMute GNOME 拡張機能</value>
+  </data>
+  <data name="permissions.gnome.ok" xml:space="preserve">
+    <value>ネイティブの画面表示、フローティング表示、アプリ検出が有効です。</value>
+  </data>
+  <data name="permissions.gnome.missing" xml:space="preserve">
+    <value>GNOME 標準の画面表示、全画面アプリの上に出るフローティング表示、Wayland での関連付けアプリ検出を追加します。</value>
+  </data>
+  <data name="permissions.macInput" xml:space="preserve">
+    <value>入力監視</value>
+  </data>
+  <data name="permissions.macInput.desc" xml:space="preserve">
+    <value>ホットキーを検出するために必要です。</value>
+  </data>
+  <data name="permissions.macAccessibility" xml:space="preserve">
+    <value>アクセシビリティ</value>
+  </data>
+  <data name="permissions.macAccessibility.desc" xml:space="preserve">
+    <value>キーを他のアプリからブロックするホットキーに必要です。</value>
+  </data>
+  <data name="permissions.macMeter" xml:space="preserve">
+    <value>音声アクティビティ表示</value>
+  </data>
+  <data name="permissions.macMeter.desc" xml:space="preserve">
+    <value>macOS ではまだ使えません（マイクへのアクセスが必要で、オレンジ色のインジケーターが表示されます）。</value>
+  </data>
+  <data name="permissions.macUpdates" xml:space="preserve">
+    <value>MicMute を更新した後</value>
+  </data>
+  <data name="permissions.macUpdates.desc" xml:space="preserve">
+    <value>MicMute は公証されていないため、更新のたびに macOS がこれらの権限を再度求めます。</value>
+  </data>
+  <data name="permissions.admin" xml:space="preserve">
+    <value>管理者アプリ</value>
+  </data>
+  <data name="permissions.admin.ok" xml:space="preserve">
+    <value>MicMute は管理者として実行中のため、すべてのアプリでホットキーが使えます。</value>
+  </data>
+  <data name="permissions.admin.missing" xml:space="preserve">
+    <value>管理者として実行中のアプリにはホットキーが届きません。必要ならアプリの設定で「管理者として実行」をオンにしてください。</value>
+  </data>
+  <data name="permissions.voicemeeter.missing" xml:space="preserve">
+    <value>Voicemeeter はインストールされていません。</value>
+  </data>
+  <data name="permissions.voicemeeter.ok" xml:space="preserve">
+    <value>{0} にあります。</value>
+  </data>
+  <data name="permissions.aura.ok" xml:space="preserve">
+    <value>Aura SDK（Armoury Crate）がインストールされています。</value>
+  </data>
+  <data name="permissions.aura.missing" xml:space="preserve">
+    <value>Aura Sync のアクションには Armoury Crate をインストールするか、OpenRGB を使ってください。</value>
+  </data>
+  <data name="input.windows" xml:space="preserve">
+    <value>Windows フック</value>
+  </data>
+  <data name="input.windows.running" xml:space="preserve">
+    <value>グローバルホットキーを監視しています</value>
+  </data>
+  <data name="input.windows.failed" xml:space="preserve">
+    <value>キーボードフックをインストールできませんでした（エラー {0}）</value>
+  </data>
+  <data name="input.mac" xml:space="preserve">
+    <value>macOS イベントタップ</value>
+  </data>
+  <data name="input.mac.needsPermission" xml:space="preserve">
+    <value>システム設定 ▸ プライバシーとセキュリティ ▸ 入力監視 で MicMute を許可してください（キーをブロックするホットキーにはアクセシビリティも必要です）。</value>
+  </data>
+  <data name="input.mac.refused" xml:space="preserve">
+    <value>macOS がイベントタップを拒否しました。入力監視／アクセシビリティの権限を確認してください。</value>
+  </data>
+  <data name="input.mac.blocking" xml:space="preserve">
+    <value>ホットキーを監視しています（ブロック有効）</value>
+  </data>
+  <data name="input.mac.passthrough" xml:space="preserve">
+    <value>ホットキーを監視しています（ブロックなし：キーをブロックするにはアクセシビリティを許可してください）</value>
+  </data>
+  <data name="input.evdev" xml:space="preserve">
+    <value>直接入力</value>
+  </data>
+  <data name="input.evdev.needsPermission" xml:space="preserve">
+    <value>MicMute はまだキーボードを読み取れません。設定 ▸ 権限 で直接入力アクセスを許可してください。</value>
+  </data>
+  <data name="input.evdev.reading" xml:space="preserve">
+    <value>{0} 台の入力デバイスを読み取り中</value>
+  </data>
+  <data name="input.evdev.readingBlocking" xml:space="preserve">
+    <value>{0} 台の入力デバイスを読み取り中（ブロック有効）</value>
+  </data>
+  <data name="input.evdev.noDevices" xml:space="preserve">
+    <value>読み取れるキーボードやマウスが見つかりません。</value>
+  </data>
+  <data name="input.portal" xml:space="preserve">
+    <value>デスクトップのショートカット</value>
+  </data>
+  <data name="input.portal.missing" xml:space="preserve">
+    <value>このデスクトップはグローバルショートカット（Global Shortcuts）ポータルを提供していません。代わりに直接入力を使ってください。</value>
+  </data>
+  <data name="input.portal.refused" xml:space="preserve">
+    <value>デスクトップがショートカットのセッション作成を拒否しました。</value>
+  </data>
+  <data name="input.portal.running" xml:space="preserve">
+    <value>デスクトップのグローバルショートカットを使用中</value>
+  </data>
+  <data name="input.x11.noDisplay" xml:space="preserve">
+    <value>X ディスプレイを開けません。</value>
+  </data>
+  <data name="input.x11.noXInput" xml:space="preserve">
+    <value>X サーバーに XInput 拡張がありません。</value>
+  </data>
+  <data name="input.x11.running" xml:space="preserve">
+    <value>X11 の入力を監視しています</value>
+  </data>
+  <data name="input.none" xml:space="preserve">
+    <value>コマンドのみ</value>
+  </data>
+  <data name="input.none.status" xml:space="preserve">
+    <value>MicMute はキーを監視していません。デスクトップのキーボード設定で `micmute` コマンドを割り当ててください。</value>
+  </data>
+  <data name="tray.named" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="tray.hotkeysPaused" xml:space="preserve">
+    <value>ホットキー一時停止中</value>
+  </data>
+  <data name="tray.muteMicrophone" xml:space="preserve">
+    <value>マイクをミュート</value>
+  </data>
+  <data name="tray.unmuteMicrophone" xml:space="preserve">
+    <value>マイクのミュートを解除</value>
+  </data>
+  <data name="tray.mute" xml:space="preserve">
+    <value>{0} をミュート</value>
+  </data>
+  <data name="tray.unmute" xml:space="preserve">
+    <value>{0} のミュートを解除</value>
+  </data>
+  <data name="tray.pushToTalk.muted" xml:space="preserve">
+    <value>マイク ミュート中（プッシュトゥトーク）</value>
+  </data>
+  <data name="tray.pushToTalk.online" xml:space="preserve">
+    <value>マイク オン（プッシュトゥトーク）</value>
+  </data>
+  <data name="tray.pushToTalk.unavailable" xml:space="preserve">
+    <value>マイク 使用不可（プッシュトゥトーク）</value>
+  </data>
+  <data name="tray.pauseHotkeys" xml:space="preserve">
+    <value>ホットキーを一時停止</value>
+  </data>
+  <data name="tray.profileMenu" xml:space="preserve">
+    <value>プロファイル</value>
+  </data>
+  <data name="tray.overlay.hide" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="tray.overlay.unlock" xml:space="preserve">
+    <value>ロック解除して移動</value>
+  </data>
+  <data name="tray.lighting" xml:space="preserve">
+    <value>RGB ライティング</value>
+  </data>
+  <data name="tray.lighting.pause" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="tray.update" xml:space="preserve">
+    <value>{0} に更新…</value>
+  </data>
+  <data name="tray.settings" xml:space="preserve">
+    <value>設定…</value>
+  </data>
+  <data name="tray.openConfig" xml:space="preserve">
+    <value>設定ファイルを開く</value>
+  </data>
+  <data name="tray.viewLog" xml:space="preserve">
+    <value>ログを表示</value>
+  </data>
+  <data name="tray.quit" xml:space="preserve">
+    <value>MicMute を終了</value>
+  </data>
+  <data name="notify.adminApp" xml:space="preserve">
+    <value>管理者として実行中のアプリが前面にあります。そのアプリでホットキーを使うには MicMute を管理者として起動してください（設定 ▸ アプリの設定 ▸ 管理者として実行）。</value>
+  </data>
+</root>

@@ -77,6 +77,7 @@ internal sealed partial class AppHost
         var config = result.Config;
         _state = _store.LoadState();
         _app.ApplyTheme(config.Theme);
+        ApplyLanguage(config.Language);
 
         _platform = await CreatePlatformAsync(config);
         AddIntegrations(config);
@@ -161,7 +162,7 @@ internal sealed partial class AppHost
             var reload = _store.Load();
             if (reload.Status == ConfigLoadStatus.Loaded)
             {
-                _dispatcher.Post(() => _service.ApplyConfig(reload.Config));
+                _dispatcher.Post(() => ApplyToService(reload.Config));
             }
         };
         _store.StartWatching();
@@ -209,7 +210,24 @@ internal sealed partial class AppHost
                 SwapLinuxInput(config.Hotkeys.LinuxBackend);
             }
 
-            _service.ApplyConfig(config);
+            ApplyToService(config);
+        });
+    }
+
+    /// <summary>
+    /// On the core thread. A language change is applied on the UI thread, where the localizer
+    /// updates bound text, and then the tray menu and the settings window follow it.
+    /// </summary>
+    private void ApplyToService(AppConfig config)
+    {
+        _service.ApplyConfig(config);
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (ApplyLanguage(config.Language))
+            {
+                _dispatcher.Post(_service.RefreshTray);
+                RebuildSettingsWindow();
+            }
         });
     }
 }

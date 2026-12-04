@@ -1,7 +1,9 @@
 ﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.DBus;
+using RentADeveloper.ResXLocalization;
 using System.Text;
 using Tmds.DBus.Protocol;
 
@@ -28,13 +30,16 @@ public sealed class PortalShortcutsBackend : IInputBackend
     private string? _session;
     private Timer? _rebind;
 
-    public string Name => "Desktop shortcuts";
+    public string Name => Localizer.Current.Get(StringsKeys.input_portal);
 
     public InputCapabilities Capabilities => InputCapabilities.KeyRelease | InputCapabilities.DesktopBound;
 
     public InputBackendStatus Status { get; private set; } = InputBackendStatus.Stopped;
 
-    public string? StatusMessage { get; private set; }
+    /// <summary>Kept as a function so it reads in the current language when the language changes.</summary>
+    private Func<string>? _statusMessage;
+
+    public string? StatusMessage => _statusMessage?.Invoke();
 
     /// <summary>What the desktop actually bound, by MicMute hotkey (from BindShortcuts / ShortcutsChanged).</summary>
     public IReadOnlyDictionary<string, string> BoundTriggers => _bound;
@@ -72,7 +77,7 @@ public sealed class PortalShortcutsBackend : IInputBackend
         {
             if (!await IsAvailableAsync().ConfigureAwait(false))
             {
-                SetStatus(InputBackendStatus.Failed, "Your desktop doesn't provide the Global Shortcuts portal. Use Direct input instead.");
+                SetStatus(InputBackendStatus.Failed, () => Localizer.Current.Get(StringsKeys.input_portal_missing));
                 return;
             }
 
@@ -86,17 +91,17 @@ public sealed class PortalShortcutsBackend : IInputBackend
                 ("session_handle_token", VariantValue.String(token)))).ConfigureAwait(false);
             if (results is null || !results.TryGetValue("session_handle", out var handle))
             {
-                SetStatus(InputBackendStatus.Failed, "The desktop refused to create a shortcuts session.");
+                SetStatus(InputBackendStatus.Failed, () => Localizer.Current.Get(StringsKeys.input_portal_refused));
                 return;
             }
             _session = handle.Type == VariantValueType.ObjectPath ? handle.GetObjectPath().ToString() : handle.GetString();
-            SetStatus(InputBackendStatus.Running, "Using your desktop's global shortcuts");
+            SetStatus(InputBackendStatus.Running, () => Localizer.Current.Get(StringsKeys.input_portal_running));
             await BindAsync().ConfigureAwait(false);
         }
         catch (Exception ex)
         {
             Log.Error(Source, "Global Shortcuts portal failed", ex);
-            SetStatus(InputBackendStatus.Failed, ex.Message);
+            SetStatus(InputBackendStatus.Failed, () => ex.Message);
         }
     }
 
@@ -261,13 +266,13 @@ public sealed class PortalShortcutsBackend : IInputBackend
 
     public void Dispose() => Stop();
 
-    private void SetStatus(InputBackendStatus status, string? message)
+    private void SetStatus(InputBackendStatus status, Func<string>? message)
     {
         Status = status;
-        StatusMessage = message;
+        _statusMessage = message;
         if (message is not null)
         {
-            Log.Info(Source, message);
+            Log.Info(Source, message());
         }
 
         StatusChanged?.Invoke();

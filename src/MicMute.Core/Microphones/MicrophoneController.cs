@@ -1,8 +1,10 @@
 ﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
 using MicMute.Core.Runtime;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.Core.Microphones;
 
@@ -55,15 +57,29 @@ public sealed class MicrophoneController : IDisposable
         get
         {
             var name = ShortName.Length > 14 ? ShortName[..12] + "…" : ShortName;
-            return $"{name} {StateWord(State)}";
+            return State switch
+            {
+                MicState.Muted => Localizer.Current.Get(StringsKeys.status_named_muted, MessageArguments.FromValues(name)),
+                MicState.Online => Localizer.Current.Get(StringsKeys.status_named_online, MessageArguments.FromValues(name)),
+                _ => Localizer.Current.Get(StringsKeys.status_named_unavailable, MessageArguments.FromValues(name)),
+            };
         }
     }
 
+    /// <summary>"Muted", "Online" or "Unavailable" in the interface language.</summary>
     public static string StateWord(MicState state) => state switch
     {
-        MicState.Muted => "Muted",
-        MicState.Online => "Online",
-        _ => "Unavailable",
+        MicState.Muted => Localizer.Current.Get(StringsKeys.state_muted),
+        MicState.Online => Localizer.Current.Get(StringsKeys.state_online),
+        _ => Localizer.Current.Get(StringsKeys.state_unavailable),
+    };
+
+    /// <summary>"Microphone Muted": the state without naming the microphone.</summary>
+    public static string MicrophoneStateText(MicState state) => state switch
+    {
+        MicState.Muted => Localizer.Current.Get(StringsKeys.status_microphone_muted),
+        MicState.Online => Localizer.Current.Get(StringsKeys.status_microphone_online),
+        _ => Localizer.Current.Get(StringsKeys.status_microphone_unavailable),
     };
 
     public event Action<MicrophoneController, MicStateChange>? StateChanged;

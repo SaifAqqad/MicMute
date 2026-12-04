@@ -1,5 +1,7 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:RentADeveloper.ResXLocalization.Avalonia;assembly=ResXLocalization.Avalonia"
+        xmlns:res="using:MicMute.Core.Localization"
         xmlns:vm="using:MicMute.App.ViewModels"
         xmlns:c="using:MicMute.App.Controls"
         xmlns:v="using:MicMute.App.Views"
@@ -21,7 +23,11 @@
             <Image Source="avares://MicMute/Assets/micmute.png" Width="34" Height="34" />
             <StackPanel VerticalAlignment="Center">
               <TextBlock Text="MicMute" FontSize="18" FontWeight="SemiBold" />
-              <TextBlock Classes="caption" Text="{Binding Version, StringFormat='Version {0}'}" />
+              <TextBlock Classes="caption">
+                <TextBlock.Text>
+                  <l:Localize Key="{x:Static res:StringsKeys.app_version}"><l:Argument Value="{Binding Version}" /></l:Localize>
+                </TextBlock.Text>
+              </TextBlock>
             </StackPanel>
           </StackPanel>
 
@@ -48,19 +54,19 @@
             <Button Classes="nav" Classes.selected="{Binding IsGeneralPage}" Command="{Binding NavigateCommand}" CommandParameter="General">
               <StackPanel Orientation="Horizontal" Spacing="12">
                 <PathIcon Data="{StaticResource Icon.Tune}" Width="16" Height="16" />
-                <TextBlock Text="App settings" />
+                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.nav_appSettings}}" />
               </StackPanel>
             </Button>
             <Button Classes="nav" Classes.selected="{Binding IsPermissionsPage}" Command="{Binding NavigateCommand}" CommandParameter="Permissions">
               <StackPanel Orientation="Horizontal" Spacing="12">
                 <PathIcon Data="{StaticResource Icon.Shield}" Width="16" Height="16" />
-                <TextBlock Text="Permissions" />
+                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.nav_permissions}}" />
               </StackPanel>
             </Button>
             <Button Classes="nav" Classes.selected="{Binding IsAboutPage}" Command="{Binding NavigateCommand}" CommandParameter="About">
               <StackPanel Orientation="Horizontal" Spacing="12">
                 <PathIcon Data="{StaticResource Icon.Info}" Width="16" Height="16" />
-                <TextBlock Text="About" />
+                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.nav_about}}" />
               </StackPanel>
             </Button>
           </StackPanel>
@@ -68,8 +74,8 @@
           <!-- Profiles -->
           <DockPanel>
             <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="8,0,0,6">
-              <TextBlock Classes="overline" Text="PROFILES" VerticalAlignment="Center" />
-              <Button Grid.Column="1" Classes="subtle" Command="{Binding AddProfileCommand}" ToolTip.Tip="New profile">
+              <TextBlock Classes="overline" Text="{l:Localize {x:Static res:StringsKeys.nav_profiles}}" VerticalAlignment="Center" />
+              <Button Grid.Column="1" Classes="subtle" Command="{Binding AddProfileCommand}" ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.nav_newProfile}}">
                 <PathIcon Data="{StaticResource Icon.Plus}" Width="14" Height="14" />
               </Button>
             </Grid>
@@ -80,9 +86,9 @@
                     <PathIcon Data="{StaticResource Icon.Account}" Width="16" Height="16" Margin="0,0,12,0" />
                     <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                     <PathIcon Grid.Column="2" Data="{StaticResource Icon.Star}" Width="12" Height="12" Margin="6,0,0,0"
-                              Foreground="{StaticResource MM.Warning}" IsVisible="{Binding IsDefault}" ToolTip.Tip="Default profile" />
+                              Foreground="{StaticResource MM.Warning}" IsVisible="{Binding IsDefault}" ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.profile_defaultBadge}}" />
                     <Ellipse Grid.Column="3" Width="7" Height="7" Margin="8,0,2,0" Fill="{StaticResource MM.Live}"
-                             IsVisible="{Binding IsActive}" ToolTip.Tip="In use now" />
+                             IsVisible="{Binding IsActive}" ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.nav_inUseNow}}" />
                   </Grid>
                 </DataTemplate>
               </ListBox.ItemTemplate>
@@ -100,7 +106,7 @@
             <Grid ColumnDefinitions="Auto,*,Auto">
               <PathIcon Data="{StaticResource Icon.Rocket}" Width="20" Height="20" Margin="0,2,14,0" VerticalAlignment="Top" />
               <StackPanel Grid.Column="1" Spacing="6">
-                <TextBlock Text="Welcome to MicMute 2. Your settings from MicMute 1.x were imported." FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.migration_welcome}}" FontWeight="SemiBold" TextWrapping="Wrap" />
                 <ItemsControl ItemsSource="{Binding MigrationNotes}">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -109,7 +115,7 @@
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>
               </StackPanel>
-              <Button Grid.Column="2" Classes="subtle" Content="Dismiss" Command="{Binding DismissMigrationReportCommand}" VerticalAlignment="Top" />
+              <Button Grid.Column="2" Classes="subtle" Content="{l:Localize {x:Static res:StringsKeys.common_dismiss}}" Command="{Binding DismissMigrationReportCommand}" VerticalAlignment="Top" />
             </Grid>
           </Border>
 

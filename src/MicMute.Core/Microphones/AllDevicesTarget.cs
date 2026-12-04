@@ -1,6 +1,8 @@
 ﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.Core.Microphones;
 
@@ -25,7 +27,7 @@ public sealed class AllDevicesTarget : IMicrophoneTarget
         }
     }
 
-    public string ShortName => "Microphones";
+    public string ShortName => Localizer.Current.Get(StringsKeys.mic_allShort);
 
     public string FullName => string.Join(", ", _devices.Select(d => d.Name.Replace(",", string.Empty, StringComparison.Ordinal)).Concat(_extra.Select(e => e.FullName)));
 

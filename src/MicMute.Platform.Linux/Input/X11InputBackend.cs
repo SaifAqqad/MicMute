@@ -1,7 +1,9 @@
 ﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
 using MicMute.Platform.Linux.Input.Native;
+using RentADeveloper.ResXLocalization;
 using System.Runtime.InteropServices;
 
 namespace MicMute.Platform.Linux.Input;
@@ -36,7 +38,10 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
 
     public InputBackendStatus Status { get; private set; } = InputBackendStatus.Stopped;
 
-    public string? StatusMessage { get; private set; }
+    /// <summary>Kept as a function so it reads in the current language when the language changes.</summary>
+    private Func<string>? _statusMessage;
+
+    public string? StatusMessage => _statusMessage?.Invoke();
 
     public event Action? StatusChanged;
 
@@ -60,14 +65,14 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
             display = XOpenDisplay(0);
             if (display == 0)
             {
-                SetStatus(InputBackendStatus.Failed, "Can't open the X display.");
+                SetStatus(InputBackendStatus.Failed, () => Localizer.Current.Get(StringsKeys.input_x11_noDisplay));
                 return;
             }
 
             int opcode, firstEvent, firstError;
             if (XQueryExtension(display, "XInputExtension", &opcode, &firstEvent, &firstError) == 0)
             {
-                SetStatus(InputBackendStatus.Failed, "The X server has no XInput extension.");
+                SetStatus(InputBackendStatus.Failed, () => Localizer.Current.Get(StringsKeys.input_x11_noXInput));
                 return;
             }
 
@@ -80,7 +85,7 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
             var mask = new XIEventMask { deviceid = XIAllMasterDevices, mask_len = 4, mask = maskBytes };
             XISelectEvents(display, XDefaultRootWindow(display), &mask, 1);
             XFlush(display);
-            SetStatus(InputBackendStatus.Running, "Listening for X11 input");
+            SetStatus(InputBackendStatus.Running, () => Localizer.Current.Get(StringsKeys.input_x11_running));
 
             var fd = XConnectionNumber(display);
             var ev = stackalloc byte[192]; // XEvent union
@@ -114,7 +119,7 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
         catch (Exception ex)
         {
             Log.Error(Source, "X11 input failed", ex);
-            SetStatus(InputBackendStatus.Failed, ex.Message);
+            SetStatus(InputBackendStatus.Failed, () => ex.Message);
         }
         finally
         {
@@ -184,13 +189,13 @@ public sealed unsafe partial class X11InputBackend : IInputBackend, IIdleService
 
     public void Dispose() => Stop();
 
-    private void SetStatus(InputBackendStatus status, string? message)
+    private void SetStatus(InputBackendStatus status, Func<string>? message)
     {
         Status = status;
-        StatusMessage = message;
+        _statusMessage = message;
         if (message is not null)
         {
-            Log.Info(Source, message);
+            Log.Info(Source, message());
         }
 
         StatusChanged?.Invoke();

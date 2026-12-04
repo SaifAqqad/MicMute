@@ -1,5 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MicMute.Core.Localization;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.ViewModels;
 
@@ -23,9 +25,9 @@ public sealed partial class IconSlotViewModel : ObservableObject
 
     public bool Muted { get; }
 
-    public string Title => Muted ? "Muted" : "Live";
+    public string Title => Localizer.Current.Get(Muted ? StringsKeys.state_muted : StringsKeys.state_live);
 
-    public string Description => Muted ? "Shown while the microphone is muted" : "Shown while the microphone is live";
+    public string Description => Localizer.Current.Get(Muted ? StringsKeys.icons_slot_muted_desc : StringsKeys.icons_slot_live_desc);
 
     /// <summary>The imported image, or null for MicMute's own icon.</summary>
     [ObservableProperty]
@@ -37,16 +39,16 @@ public sealed partial class IconSlotViewModel : ObservableObject
 
     public bool IsCustom => File is not null;
 
-    public string Source => File is null ? "Built-in icon" : Path.GetFileName(File);
+    public string Source => File is null ? Localizer.Current.Get(StringsKeys.icons_builtIn) : Path.GetFileName(File);
 
-    public string ImportText => IsCustom ? "Replace…" : "Import…";
+    public string ImportText => Localizer.Current.Get(IsCustom ? StringsKeys.common_replace : StringsKeys.common_import);
 
     internal void Refresh() => File = _host.FindCustomIcon(Muted);
 
     [RelayCommand]
     private async Task Import()
     {
-        var file = await _host.PickFileAsync($"Choose the “{Title}” icon", "Images", Patterns);
+        var file = await _host.PickFileAsync(Localizer.Current.Get(StringsKeys.icons_pick, MessageArguments.FromValues(Title)), Localizer.Current.Get(StringsKeys.icons_fileType), Patterns);
         if (file is null)
         {
             return;

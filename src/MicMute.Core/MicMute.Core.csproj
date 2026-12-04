@@ -5,4 +5,20 @@
   <ItemGroup>
     <EmbeddedResource Include="Resources/**" LogicalName="MicMute.%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
+
+  <!--
+  Interface text: Localization/Strings.resx (English) and Strings.<culture>.resx, read through
+  ResXLocalization. Core stays free of Avalonia, so it references only ResXLocalization.Core and
+  borrows the typed-key source generator (StringsKeys) from the Avalonia package without
+  referencing that package, which would bring Avalonia along.
+  -->
+  <PropertyGroup>
+    <ResXLocalizationGenerator>$(NuGetPackageRoot)resxlocalization.avalonia/$(ResXLocalizationVersion)/</ResXLocalizationGenerator>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ResXLocalization.Core" />
+    <PackageDownload Include="ResXLocalization.Avalonia" Version="[$(ResXLocalizationVersion)]" />
+    <Analyzer Include="$(ResXLocalizationGenerator)analyzers/dotnet/cs/ResXLocalization.SourceGenerators.dll" Condition="Exists('$(ResXLocalizationGenerator)')" />
+  </ItemGroup>
+  <Import Project="$(ResXLocalizationGenerator)buildTransitive/ResXLocalization.Avalonia.targets" Condition="Exists('$(ResXLocalizationGenerator)buildTransitive/ResXLocalization.Avalonia.targets')" />
 </Project>

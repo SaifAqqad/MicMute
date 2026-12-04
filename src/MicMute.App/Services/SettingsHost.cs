@@ -2,8 +2,10 @@
 using MicMute.App.ViewModels;
 using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.Services;
 
@@ -34,14 +36,14 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
     {
         var options = new List<DeviceOption>
         {
-            new(DeviceSelector.Default, "Default microphone"),
-            new(DeviceSelector.All, "All microphones"),
+            new(DeviceSelector.Default, Localizer.Current.Get(StringsKeys.mic_default)),
+            new(DeviceSelector.All, Localizer.Current.Get(StringsKeys.mic_all)),
         };
         try
         {
             foreach (var device in host.Services.Audio.GetCaptureDevices())
             {
-                options.Add(new DeviceOption(DeviceSelector.Named(device.Name, device.Id), device.Name, device.IsDefault ? "Default" : null));
+                options.Add(new DeviceOption(DeviceSelector.Named(device.Name, device.Id), device.Name, device.IsDefault ? Localizer.Current.Get(StringsKeys.mic_defaultDevice) : null));
             }
 
             foreach (var provider in host.Services.TargetProviders)
@@ -145,7 +147,7 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
     public bool HasSystemOsd => host.Services.Osd?.HasSystemOsd ?? false;
 
     public string? SetAutostart(bool enabled, bool elevated) =>
-        host.Services.Autostart?.SetEnabled(enabled, elevated, "--background") ?? "Not supported on this system.";
+        host.Services.Autostart?.SetEnabled(enabled, elevated, "--background") ?? Localizer.Current.Get(StringsKeys.general_autostartUnsupported);
 
     public void OpenConfigFile() => host.OpenConfigFile();
 

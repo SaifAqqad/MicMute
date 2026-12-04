@@ -1,7 +1,9 @@
 ﻿using MicMute.App.ViewModels;
 using MicMute.Core.Config;
+using MicMute.Core.Localization;
 using MicMute.Platform.Linux.Desktop;
 using MicMute.Platform.Linux.Input;
+using RentADeveloper.ResXLocalization;
 using System.Runtime.Versioning;
 
 namespace MicMute.App.Services;
@@ -13,14 +15,12 @@ internal sealed partial class SettingsHost
     private void AddLinuxPermissions(List<PermissionItem> items)
     {
         items.Add(EvdevInputBackend.HasAccess()
-            ? new PermissionItem("evdev", "Direct input access", "MicMute can read keyboards and mice, so every hotkey works on Wayland (Settings ▸ App settings ▸ How hotkeys are read).", PermissionStatus.Ok)
-            : new PermissionItem("evdev", "Direct input access",
-                "Lets every hotkey work on Wayland, including single modifiers and mouse buttons. Installs a udev rule (asks for your password); any app you run could then read keystrokes, as on X11.",
-                PermissionStatus.Recommended, "Grant access"));
+            ? new PermissionItem("evdev", Localizer.Current.Get(StringsKeys.permissions_evdev), Localizer.Current.Get(StringsKeys.permissions_evdev_ok), PermissionStatus.Ok)
+            : new PermissionItem("evdev", Localizer.Current.Get(StringsKeys.permissions_evdev), Localizer.Current.Get(StringsKeys.permissions_evdev_missing), PermissionStatus.Recommended, Localizer.Current.Get(StringsKeys.permissions_grantAccess)));
 
         items.Add(host.Services.Tray is { IsAvailable: true }
-            ? new PermissionItem("tray", "Tray icon", "Your panel shows MicMute's tray icon.", PermissionStatus.Ok)
-            : new PermissionItem("tray", "Tray icon", "No tray host found. On GNOME, install the AppIndicator extension or the MicMute extension.", PermissionStatus.Info));
+            ? new PermissionItem("tray", Localizer.Current.Get(StringsKeys.permissions_tray), Localizer.Current.Get(StringsKeys.permissions_tray_ok), PermissionStatus.Ok)
+            : new PermissionItem("tray", Localizer.Current.Get(StringsKeys.permissions_tray), Localizer.Current.Get(StringsKeys.permissions_tray_missing), PermissionStatus.Info));
 
         if (LinuxSession.Desktop != LinuxDesktop.Gnome)
         {
@@ -28,10 +28,12 @@ internal sealed partial class SettingsHost
         }
 
         items.Add(GnomeShellExtension.IsAvailable
-            ? new PermissionItem("gnome-extension", "MicMute GNOME extension", "Native OSD, overlay and app detection are active.", PermissionStatus.Ok)
-            : new PermissionItem("gnome-extension", "MicMute GNOME extension",
-                "Adds GNOME's own OSD, an overlay above fullscreen apps and linked-app detection on Wayland.", PermissionStatus.Recommended, "Install"));
+            ? new PermissionItem("gnome-extension", Localizer.Current.Get(StringsKeys.permissions_gnome), Localizer.Current.Get(StringsKeys.permissions_gnome_ok), PermissionStatus.Ok)
+            : new PermissionItem("gnome-extension", Localizer.Current.Get(StringsKeys.permissions_gnome), Localizer.Current.Get(StringsKeys.permissions_gnome_missing), PermissionStatus.Recommended, Localizer.Current.Get(StringsKeys.common_install)));
     }
+
+    [SupportedOSPlatform("linux")]
+    private bool IsDirectInput() => host.Services.Input is EvdevInputBackend;
 
     [SupportedOSPlatform("linux")]
     private async Task<LinuxHotkeyBackend?> RunLinuxPermissionActionAsync(string id)
@@ -68,7 +70,7 @@ internal sealed partial class SettingsHost
             return false;
         }
 
-        host.Services.Notifications?.Notify("MicMute", "Direct input access granted. Switching hotkeys to Direct input.");
+        host.Services.Notifications?.Notify("MicMute", Localizer.Current.Get(StringsKeys.permissions_evdev_granted));
         return true;
     }
 }

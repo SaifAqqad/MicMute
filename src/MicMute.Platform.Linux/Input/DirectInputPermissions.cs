@@ -1,6 +1,8 @@
 ﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
+using RentADeveloper.ResXLocalization;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -41,7 +43,7 @@ public static class DirectInputPermissions
             await process.WaitForExitAsync().ConfigureAwait(false);
             if (process.ExitCode != 0)
             {
-                return process.ExitCode is 126 or 127 ? "Authorization was cancelled." : $"pkexec failed: {error.Trim()}";
+                return process.ExitCode is 126 or 127 ? Localizer.Current.Get(StringsKeys.permissions_evdev_cancelled) : Localizer.Current.Get(StringsKeys.permissions_evdev_failed, MessageArguments.FromValues(error.Trim()));
             }
 
             // udev applies the ACLs asynchronously.
@@ -50,7 +52,7 @@ public static class DirectInputPermissions
                 await Task.Delay(100).ConfigureAwait(false);
             }
 
-            return EvdevInputBackend.HasAccess() ? null : "The rule was installed but access isn't active yet; log out and back in.";
+            return EvdevInputBackend.HasAccess() ? null : Localizer.Current.Get(StringsKeys.permissions_evdev_relogin);
         }
         catch (Exception ex)
         {

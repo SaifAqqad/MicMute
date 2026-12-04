@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MicMute.Core.Localization;
 using MicMute.Core.Platform;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.ViewModels;
 
@@ -40,9 +42,9 @@ public sealed partial class SoundSlotViewModel : ObservableObject
 
     public bool IsCustom => File is not null;
 
-    public string Source => File is null ? "Built-in sound" : Path.GetFileName(File);
+    public string Source => File is null ? Localizer.Current.Get(StringsKeys.sounds_builtIn) : Path.GetFileName(File);
 
-    public string ImportText => IsCustom ? "Replace…" : "Import…";
+    public string ImportText => Localizer.Current.Get(IsCustom ? StringsKeys.common_replace : StringsKeys.common_import);
 
     internal void Refresh() => File = _host.FindCustomSound(Kind);
 
@@ -52,7 +54,7 @@ public sealed partial class SoundSlotViewModel : ObservableObject
     [RelayCommand]
     private async Task Import()
     {
-        var file = await _host.PickFileAsync($"Choose a sound for “{Title}”", "Audio files", Patterns);
+        var file = await _host.PickFileAsync(Localizer.Current.Get(StringsKeys.sounds_pick, MessageArguments.FromValues(Title)), Localizer.Current.Get(StringsKeys.sounds_fileType), Patterns);
         if (file is null)
         {
             return;

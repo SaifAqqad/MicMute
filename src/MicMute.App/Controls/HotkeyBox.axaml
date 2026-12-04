@@ -1,5 +1,7 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:RentADeveloper.ResXLocalization.Avalonia;assembly=ResXLocalization.Avalonia"
+             xmlns:res="using:MicMute.Core.Localization"
              xmlns:vm="using:MicMute.App.ViewModels"
              x:Class="MicMute.App.Controls.HotkeyBox"
              x:DataType="vm:HotkeyViewModel">
@@ -9,7 +11,7 @@
         <PathIcon Data="{StaticResource Icon.Keyboard}" Width="20" Height="20" Margin="0,0,16,0" VerticalAlignment="Center" />
         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
           <TextBlock Text="{Binding Label}" FontSize="14" />
-          <TextBlock Classes="caption" Text="Press Record, then the keys you want. Enter saves, Esc cancels." />
+          <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.hotkey_help}}" />
         </StackPanel>
         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
           <Button Classes="pill" Classes.recording="{Binding IsRecording}" Command="{Binding ToggleRecordingCommand}" MinWidth="104">
@@ -17,13 +19,15 @@
               <Ellipse Width="9" Height="9" Fill="{StaticResource MM.Muted}" Classes.pulse="{Binding IsRecording}"
                        IsVisible="{Binding !IsRecording}" />
               <Ellipse Width="9" Height="9" Fill="White" Classes="pulse" IsVisible="{Binding IsRecording}" />
-              <TextBlock Text="Record" IsVisible="{Binding !IsRecording}" />
+              <TextBlock Text="{l:Localize {x:Static res:StringsKeys.hotkey_record}}" IsVisible="{Binding !IsRecording}" />
               <TextBlock IsVisible="{Binding IsRecording}">
-                <Run Text="Stop · " /><Run Text="{Binding SecondsLeft}" />
+                <TextBlock.Text>
+                  <l:Localize Key="{x:Static res:StringsKeys.hotkey_stop}"><l:Argument Value="{Binding SecondsLeft}" /></l:Localize>
+                </TextBlock.Text>
               </TextBlock>
             </StackPanel>
           </Button>
-          <Button Classes="subtle icon danger" Command="{Binding ClearCommand}" ToolTip.Tip="Remove hotkey" IsVisible="{Binding HasHotkey}">
+          <Button Classes="subtle icon danger" Command="{Binding ClearCommand}" ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.hotkey_clear}}" IsVisible="{Binding HasHotkey}">
             <PathIcon Data="{StaticResource Icon.Delete}" Width="15" Height="15" />
           </Button>
         </StackPanel>
@@ -54,11 +58,11 @@
       <!-- Options -->
       <WrapPanel Orientation="Horizontal">
         <CheckBox IsChecked="{Binding Passthrough}" Margin="0,0,24,0"
-                  ToolTip.Tip="When off, MicMute blocks the keys so other apps don't react to them.">Let other apps see the keys</CheckBox>
+                  ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.hotkey_passthrough_tip}}" Content="{l:Localize {x:Static res:StringsKeys.hotkey_passthrough}}" />
         <CheckBox IsChecked="{Binding Wildcard}" Margin="0,0,24,0"
-                  ToolTip.Tip="Also works while other modifiers (Ctrl, Alt, Shift…) are held down.">Work with extra modifiers held</CheckBox>
+                  ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.hotkey_wildcard_tip}}" Content="{l:Localize {x:Static res:StringsKeys.hotkey_wildcard}}" />
         <CheckBox IsChecked="{Binding NeutralModifiers}" Margin="0,0,24,0"
-                  ToolTip.Tip="Left Ctrl and Right Ctrl count as the same key. Set this before recording.">Left and right modifiers are the same</CheckBox>
+                  ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.hotkey_neutral_tip}}" Content="{l:Localize {x:Static res:StringsKeys.hotkey_neutral}}" />
       </WrapPanel>
 
       <Border Classes="banner warning" Margin="0" IsVisible="{Binding Warning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
@@ -72,7 +76,9 @@
       </Border>
       <Border Classes="banner warning" Margin="0" IsVisible="{Binding LegacyToReRecord, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
         <TextBlock TextWrapping="Wrap" FontSize="13">
-          <Run Text="This hotkey from MicMute 1.x couldn't be imported: " /><Run Text="{Binding LegacyToReRecord}" FontFamily="monospace" /><Run Text=". Record it again." />
+          <TextBlock.Text>
+            <l:Localize Key="{x:Static res:StringsKeys.hotkey_legacy}"><l:Argument Value="{Binding LegacyToReRecord}" /></l:Localize>
+          </TextBlock.Text>
         </TextBlock>
       </Border>
     </StackPanel>

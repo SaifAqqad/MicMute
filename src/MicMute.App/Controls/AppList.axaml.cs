@@ -3,6 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using MicMute.App.ViewModels;
+using MicMute.Core.Localization;
+using RentADeveloper.ResXLocalization;
 using System.Collections;
 using System.Windows.Input;
 
@@ -67,7 +69,7 @@ public partial class AppList : UserControl
 
         var exact = matches.Any(a => a.Match.Equals(query, StringComparison.OrdinalIgnoreCase));
         AddTyped.IsVisible = query.Length > 0 && !exact && !added.Contains(query);
-        AddTyped.Content = $"Add “{query}”";
+        AddTyped.Content = Localizer.Current.Get(StringsKeys.appList_addTyped, MessageArguments.FromValues(query));
         Hint.IsVisible = query.Length == 0;
     }
 

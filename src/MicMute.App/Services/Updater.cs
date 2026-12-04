@@ -1,4 +1,6 @@
 ﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Localization;
+using RentADeveloper.ResXLocalization;
 using System.Text.Json;
 using Velopack;
 using Velopack.Sources;
@@ -60,7 +62,7 @@ internal sealed class Updater
     {
         if (_manager is null || _available is null)
         {
-            throw new InvalidOperationException("There's no update to download.");
+            throw new InvalidOperationException(Localizer.Current.Get(StringsKeys.update_nothingToDownload));
         }
 
         await _manager.DownloadUpdatesAsync(_available, progress, cancellationToken);
@@ -71,7 +73,7 @@ internal sealed class Updater
     {
         if (_manager?.UpdatePendingRestart is not { } update)
         {
-            throw new InvalidOperationException("No update has been downloaded.");
+            throw new InvalidOperationException(Localizer.Current.Get(StringsKeys.update_notDownloaded));
         }
 
         Log.Info(Source, $"Installing MicMute {update.Version} and restarting");

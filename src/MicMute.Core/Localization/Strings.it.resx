@@ -1,0 +1,1188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Italian. See Strings.resx for the rules: keep {0}-style placeholders and product names.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="common.close" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="common.dismiss" xml:space="preserve">
+    <value>Ignora</value>
+  </data>
+  <data name="common.done" xml:space="preserve">
+    <value>Fatto</value>
+  </data>
+  <data name="common.open" xml:space="preserve">
+    <value>Apri</value>
+  </data>
+  <data name="common.remove" xml:space="preserve">
+    <value>Rimuovi</value>
+  </data>
+  <data name="common.reset" xml:space="preserve">
+    <value>Ripristina</value>
+  </data>
+  <data name="common.refresh" xml:space="preserve">
+    <value>Aggiorna</value>
+  </data>
+  <data name="common.browse" xml:space="preserve">
+    <value>Sfoglia…</value>
+  </data>
+  <data name="common.import" xml:space="preserve">
+    <value>Importa…</value>
+  </data>
+  <data name="common.replace" xml:space="preserve">
+    <value>Sostituisci…</value>
+  </data>
+  <data name="common.install" xml:space="preserve">
+    <value>Installa</value>
+  </data>
+  <data name="common.allow" xml:space="preserve">
+    <value>Consenti</value>
+  </data>
+  <data name="common.matchSystem" xml:space="preserve">
+    <value>Come il sistema</value>
+  </data>
+  <data name="common.light" xml:space="preserve">
+    <value>Chiaro</value>
+  </data>
+  <data name="common.dark" xml:space="preserve">
+    <value>Scuro</value>
+  </data>
+  <data name="common.off" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="common.automatic" xml:space="preserve">
+    <value>Automatico</value>
+  </data>
+  <data name="units.ms" xml:space="preserve">
+    <value>{0:0} ms</value>
+  </data>
+  <data name="units.px" xml:space="preserve">
+    <value>{0:0} px</value>
+  </data>
+  <data name="units.percent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="units.seconds" xml:space="preserve">
+    <value>secondi</value>
+  </data>
+  <data name="units.minutes" xml:space="preserve">
+    <value>minuti</value>
+  </data>
+  <data name="app.version" xml:space="preserve">
+    <value>Versione {0}</value>
+  </data>
+  <data name="state.muted" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="state.live" xml:space="preserve">
+    <value>Attivo</value>
+  </data>
+  <data name="state.online" xml:space="preserve">
+    <value>Attivo</value>
+  </data>
+  <data name="state.unavailable" xml:space="preserve">
+    <value>Non disponibile</value>
+  </data>
+  <data name="state.noMicrophone" xml:space="preserve">
+    <value>Nessun microfono</value>
+  </data>
+  <data name="state.clickToUnmute" xml:space="preserve">
+    <value>Fai clic per riattivare</value>
+  </data>
+  <data name="state.clickToMute" xml:space="preserve">
+    <value>Fai clic per disattivare</value>
+  </data>
+  <data name="state.checkMicrophone" xml:space="preserve">
+    <value>Controlla l'impostazione del microfono</value>
+  </data>
+  <data name="nav.appSettings" xml:space="preserve">
+    <value>Impostazioni app</value>
+  </data>
+  <data name="nav.permissions" xml:space="preserve">
+    <value>Autorizzazioni</value>
+  </data>
+  <data name="nav.about" xml:space="preserve">
+    <value>Informazioni</value>
+  </data>
+  <data name="nav.profiles" xml:space="preserve">
+    <value>PROFILI</value>
+  </data>
+  <data name="nav.newProfile" xml:space="preserve">
+    <value>Nuovo profilo</value>
+  </data>
+  <data name="nav.inUseNow" xml:space="preserve">
+    <value>In uso ora</value>
+  </data>
+  <data name="migration.welcome" xml:space="preserve">
+    <value>Benvenuto in MicMute 2. Le tue impostazioni di MicMute 1.x sono state importate.</value>
+  </data>
+  <data name="profile.defaultBadge" xml:space="preserve">
+    <value>Profilo predefinito</value>
+  </data>
+  <data name="profile.inUse" xml:space="preserve">
+    <value>In uso</value>
+  </data>
+  <data name="profile.rename" xml:space="preserve">
+    <value>Rinomina profilo</value>
+  </data>
+  <data name="profile.makeDefault" xml:space="preserve">
+    <value>Imposta come predefinito</value>
+  </data>
+  <data name="profile.makeDefault.tip" xml:space="preserve">
+    <value>Usa questo profilo quando nessuna app collegata è aperta</value>
+  </data>
+  <data name="profile.duplicate" xml:space="preserve">
+    <value>Duplica profilo</value>
+  </data>
+  <data name="profile.delete" xml:space="preserve">
+    <value>Elimina profilo</value>
+  </data>
+  <data name="profile.newName" xml:space="preserve">
+    <value>Profilo {0}</value>
+  </data>
+  <data name="profile.copyName" xml:space="preserve">
+    <value>{0} (copia)</value>
+  </data>
+  <data name="profile.copyNameNumbered" xml:space="preserve">
+    <value>{0} (copia {1})</value>
+  </data>
+  <data name="profile.tab.hotkeys" xml:space="preserve">
+    <value>Scorciatoie</value>
+  </data>
+  <data name="profile.tab.soundDisplay" xml:space="preserve">
+    <value>Suono e schermo</value>
+  </data>
+  <data name="profile.tab.behavior" xml:space="preserve">
+    <value>Comportamento</value>
+  </data>
+  <data name="profile.tab.apps" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="profile.tab.actions" xml:space="preserve">
+    <value>Azioni</value>
+  </data>
+  <data name="mic.default" xml:space="preserve">
+    <value>Microfono predefinito</value>
+  </data>
+  <data name="mic.all" xml:space="preserve">
+    <value>Tutti i microfoni</value>
+  </data>
+  <data name="mic.allShort" xml:space="preserve">
+    <value>Microfoni</value>
+  </data>
+  <data name="mic.defaultDevice" xml:space="preserve">
+    <value>Predefinito</value>
+  </data>
+  <data name="mic.notConnected" xml:space="preserve">
+    <value>{0} (non collegato)</value>
+  </data>
+  <data name="mic.remove" xml:space="preserve">
+    <value>Smetti di controllare questo microfono</value>
+  </data>
+  <data name="mic.device" xml:space="preserve">
+    <value>Microfono</value>
+  </data>
+  <data name="mic.device.desc" xml:space="preserve">
+    <value>«Microfono predefinito» segue l'impostazione di ingresso del sistema.</value>
+  </data>
+  <data name="mic.mode" xml:space="preserve">
+    <value>Modalità scorciatoia</value>
+  </data>
+  <data name="mic.mode.toggle" xml:space="preserve">
+    <value>Alterna</value>
+  </data>
+  <data name="mic.mode.toggle.desc" xml:space="preserve">
+    <value>Premi una volta per disattivare, di nuovo per riattivare.</value>
+  </data>
+  <data name="mic.mode.pushToTalk" xml:space="preserve">
+    <value>Premi per parlare</value>
+  </data>
+  <data name="mic.mode.pushToTalk.desc" xml:space="preserve">
+    <value>Disattivato finché non tieni premuta la scorciatoia.</value>
+  </data>
+  <data name="mic.mode.pushToMute" xml:space="preserve">
+    <value>Premi per silenziare</value>
+  </data>
+  <data name="mic.mode.pushToMute.desc" xml:space="preserve">
+    <value>Attivo finché non tieni premuta la scorciatoia.</value>
+  </data>
+  <data name="mic.mode.separate" xml:space="preserve">
+    <value>Disattiva e riattiva separati</value>
+  </data>
+  <data name="mic.mode.separate.desc" xml:space="preserve">
+    <value>Una scorciatoia disattiva, un'altra riattiva.</value>
+  </data>
+  <data name="mic.tapToToggle" xml:space="preserve">
+    <value>Tocco per alternare</value>
+  </data>
+  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
+    <value>Un tocco rapido alterna tra disattivato e attivo; tenendo premuto funziona come premi per parlare.</value>
+  </data>
+  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
+    <value>Un tocco rapido alterna tra attivo e disattivato; tenendo premuto funziona come premi per silenziare.</value>
+  </data>
+  <data name="mic.stayLive" xml:space="preserve">
+    <value>Resta attivo dopo il rilascio</value>
+  </data>
+  <data name="mic.stayLive.desc" xml:space="preserve">
+    <value>Tiene il microfono aperto per un attimo dopo il rilascio del tasto premi per parlare, così l'ultima parola non viene tagliata.</value>
+  </data>
+  <data name="mic.add" xml:space="preserve">
+    <value>Aggiungi un altro microfono</value>
+  </data>
+  <data name="hotkey.label.toggle" xml:space="preserve">
+    <value>Scorciatoia disattiva / riattiva</value>
+  </data>
+  <data name="hotkey.label.mute" xml:space="preserve">
+    <value>Scorciatoia per disattivare</value>
+  </data>
+  <data name="hotkey.label.unmute" xml:space="preserve">
+    <value>Scorciatoia per riattivare</value>
+  </data>
+  <data name="hotkey.label.pushToTalk" xml:space="preserve">
+    <value>Scorciatoia premi per parlare</value>
+  </data>
+  <data name="hotkey.label.pushToMute" xml:space="preserve">
+    <value>Scorciatoia premi per silenziare</value>
+  </data>
+  <data name="hotkey.help" xml:space="preserve">
+    <value>Premi Registra, poi i tasti che vuoi. Invio salva, Esc annulla.</value>
+  </data>
+  <data name="hotkey.record" xml:space="preserve">
+    <value>Registra</value>
+  </data>
+  <data name="hotkey.stop" xml:space="preserve">
+    <value>Ferma · {0}</value>
+  </data>
+  <data name="hotkey.clear" xml:space="preserve">
+    <value>Rimuovi scorciatoia</value>
+  </data>
+  <data name="hotkey.pressKeys" xml:space="preserve">
+    <value>Premi i tasti…</value>
+  </data>
+  <data name="hotkey.notSet" xml:space="preserve">
+    <value>Non impostata</value>
+  </data>
+  <data name="hotkey.passthrough" xml:space="preserve">
+    <value>Le altre app vedono i tasti</value>
+  </data>
+  <data name="hotkey.passthrough.tip" xml:space="preserve">
+    <value>Se disattivato, MicMute blocca i tasti così le altre app non reagiscono.</value>
+  </data>
+  <data name="hotkey.wildcard" xml:space="preserve">
+    <value>Funziona con altri modificatori premuti</value>
+  </data>
+  <data name="hotkey.wildcard.tip" xml:space="preserve">
+    <value>Funziona anche mentre sono premuti altri modificatori (Ctrl, Alt, Maiusc…).</value>
+  </data>
+  <data name="hotkey.neutral" xml:space="preserve">
+    <value>Modificatori sinistro e destro uguali</value>
+  </data>
+  <data name="hotkey.neutral.tip" xml:space="preserve">
+    <value>Ctrl sinistro e Ctrl destro contano come lo stesso tasto. Impostalo prima di registrare.</value>
+  </data>
+  <data name="hotkey.legacy" xml:space="preserve">
+    <value>Impossibile importare questa scorciatoia da MicMute 1.x: {0}. Registrala di nuovo.</value>
+  </data>
+  <data name="hotkey.error.noKeys" xml:space="preserve">
+    <value>Nessun tasto premuto.</value>
+  </data>
+  <data name="hotkey.error.twoModifiers" xml:space="preserve">
+    <value>Usa due modificatori con al massimo un tasto.</value>
+  </data>
+  <data name="hotkey.error.manyModifiers" xml:space="preserve">
+    <value>Usa 3–4 modificatori con esattamente un tasto.</value>
+  </data>
+  <data name="hotkey.unsupported.modifierOnly" xml:space="preserve">
+    <value>Questo metodo non supporta scorciatoie con un solo modificatore.</value>
+  </data>
+  <data name="hotkey.unsupported.mouse" xml:space="preserve">
+    <value>Questo metodo non supporta scorciatoie con i pulsanti del mouse.</value>
+  </data>
+  <data name="hotkey.unsupported.blocking" xml:space="preserve">
+    <value>Bloccare i tasti richiede accesso aggiuntivo con questo metodo; la scorciatoia lascerà passare i tasti.</value>
+  </data>
+  <data name="sound.section" xml:space="preserve">
+    <value>Suono</value>
+  </data>
+  <data name="sound.effects" xml:space="preserve">
+    <value>Effetti sonori</value>
+  </data>
+  <data name="sound.effects.desc" xml:space="preserve">
+    <value>Riproduce un breve suono quando il microfono si disattiva o si attiva.</value>
+  </data>
+  <data name="sound.playThrough" xml:space="preserve">
+    <value>Riproduci su</value>
+  </data>
+  <data name="sound.systemDefault" xml:space="preserve">
+    <value>Predefinito di sistema</value>
+  </data>
+  <data name="sound.volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="sound.custom" xml:space="preserve">
+    <value>Suoni personalizzati</value>
+  </data>
+  <data name="sound.choose" xml:space="preserve">
+    <value>Scegli suoni…</value>
+  </data>
+  <data name="sound.summary.builtIn" xml:space="preserve">
+    <value>Suoni integrati in uso</value>
+  </data>
+  <data name="sound.summary.all" xml:space="preserve">
+    <value>I tuoi suoni in uso</value>
+  </data>
+  <data name="sound.summary.some" xml:space="preserve">
+    <value>Il tuo suono per {0} su {1}</value>
+  </data>
+  <data name="osd.section" xml:space="preserve">
+    <value>Stato sullo schermo</value>
+  </data>
+  <data name="osd.show" xml:space="preserve">
+    <value>Mostra lo stato sullo schermo</value>
+  </data>
+  <data name="osd.show.desc" xml:space="preserve">
+    <value>Mostra brevemente «Microfono disattivato» o «Microfono attivo» quando cambia.</value>
+  </data>
+  <data name="osd.popup" xml:space="preserve">
+    <value>Notifica a comparsa</value>
+  </data>
+  <data name="osd.style.system" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="osd.style.system.desc" xml:space="preserve">
+    <value>La notifica a comparsa del desktop. Appare sempre nello stesso punto.</value>
+  </data>
+  <data name="osd.style.micmute.desc" xml:space="preserve">
+    <value>La notifica a comparsa di MicMute, che puoi posizionare ovunque.</value>
+  </data>
+  <data name="osd.position" xml:space="preserve">
+    <value>Posizione</value>
+  </data>
+  <data name="osd.position.custom" xml:space="preserve">
+    <value>Posizione personalizzata ({0:P0} in orizzontale, {1:P0} in verticale)</value>
+  </data>
+  <data name="osd.position.default" xml:space="preserve">
+    <value>In basso al centro dello schermo</value>
+  </data>
+  <data name="osd.move" xml:space="preserve">
+    <value>Sposta…</value>
+  </data>
+  <data name="osd.hideFullscreen" xml:space="preserve">
+    <value>Nascondi sopra le app a schermo intero</value>
+  </data>
+  <data name="osd.hideFullscreen.desc" xml:space="preserve">
+    <value>Alcuni giochi perdono il focus o si riducono a icona quando compare una finestra sopra.</value>
+  </data>
+  <data name="osd.drag" xml:space="preserve">
+    <value>Trascinami · Invio per salvare · Esc per annullare</value>
+  </data>
+  <data name="status.microphone.muted" xml:space="preserve">
+    <value>Microfono disattivato</value>
+  </data>
+  <data name="status.microphone.online" xml:space="preserve">
+    <value>Microfono attivo</value>
+  </data>
+  <data name="status.microphone.unavailable" xml:space="preserve">
+    <value>Microfono non disponibile</value>
+  </data>
+  <data name="status.named.muted" xml:space="preserve">
+    <value>{0} disattivato</value>
+  </data>
+  <data name="status.named.online" xml:space="preserve">
+    <value>{0} attivo</value>
+  </data>
+  <data name="status.named.unavailable" xml:space="preserve">
+    <value>{0} non disponibile</value>
+  </data>
+  <data name="status.profile" xml:space="preserve">
+    <value>Profilo: {0}</value>
+  </data>
+  <data name="overlay.section" xml:space="preserve">
+    <value>Indicatore mobile</value>
+  </data>
+  <data name="overlay.enable" xml:space="preserve">
+    <value>Indicatore mobile del microfono</value>
+  </data>
+  <data name="overlay.enable.desc" xml:space="preserve">
+    <value>Una piccola icona sempre in primo piano che mostra a colpo d'occhio se sei disattivato.</value>
+  </data>
+  <data name="overlay.showOrHide" xml:space="preserve">
+    <value>mostra o nascondi</value>
+  </data>
+  <data name="overlay.unlockToDrag" xml:space="preserve">
+    <value>sblocca per trascinare</value>
+  </data>
+  <data name="overlay.show" xml:space="preserve">
+    <value>Mostra</value>
+  </data>
+  <data name="overlay.show.always" xml:space="preserve">
+    <value>Sempre</value>
+  </data>
+  <data name="overlay.show.muted" xml:space="preserve">
+    <value>Solo quando disattivato</value>
+  </data>
+  <data name="overlay.show.live" xml:space="preserve">
+    <value>Solo quando attivo</value>
+  </data>
+  <data name="overlay.style" xml:space="preserve">
+    <value>Stile</value>
+  </data>
+  <data name="overlay.size" xml:space="preserve">
+    <value>Dimensione</value>
+  </data>
+  <data name="overlay.icons" xml:space="preserve">
+    <value>Icone</value>
+  </data>
+  <data name="overlay.chooseIcons" xml:space="preserve">
+    <value>Scegli icone…</value>
+  </data>
+  <data name="overlay.activityDot" xml:space="preserve">
+    <value>Punto di attività vocale</value>
+  </data>
+  <data name="overlay.activityDot.desc" xml:space="preserve">
+    <value>Un punto verde sull'icona attiva si accende quando il microfono capta un suono.</value>
+  </data>
+  <data name="overlay.threshold" xml:space="preserve">
+    <value>Livello sonoro minimo</value>
+  </data>
+  <data name="overlay.threshold.desc" xml:space="preserve">
+    <value>I suoni più deboli non accendono il punto.</value>
+  </data>
+  <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
+    <value>Su GNOME, l'indicatore mobile richiede l'estensione MicMute per GNOME Shell (Impostazioni ▸ Autorizzazioni).</value>
+  </data>
+  <data name="icons.summary.builtIn" xml:space="preserve">
+    <value>Icone di MicMute in uso</value>
+  </data>
+  <data name="icons.summary.all" xml:space="preserve">
+    <value>Le tue icone in uso</value>
+  </data>
+  <data name="icons.summary.muted" xml:space="preserve">
+    <value>La tua icona «disattivato» in uso</value>
+  </data>
+  <data name="icons.summary.live" xml:space="preserve">
+    <value>La tua icona «attivo» in uso</value>
+  </data>
+  <data name="behavior.away" xml:space="preserve">
+    <value>Quando sei via</value>
+  </data>
+  <data name="behavior.idle" xml:space="preserve">
+    <value>Disattiva se inattivo</value>
+  </data>
+  <data name="behavior.idle.desc" xml:space="preserve">
+    <value>Disattiva il microfono se non usi tastiera o mouse per un po'.</value>
+  </data>
+  <data name="behavior.idleTime" xml:space="preserve">
+    <value>Tempo di inattività</value>
+  </data>
+  <data name="behavior.idleTime.desc" xml:space="preserve">
+    <value>Quanto tempo senza tastiera o mouse conta come assenza.</value>
+  </data>
+  <data name="behavior.volumeSection" xml:space="preserve">
+    <value>Volume del microfono</value>
+  </data>
+  <data name="behavior.volumeLock" xml:space="preserve">
+    <value>Blocca il volume del microfono</value>
+  </data>
+  <data name="behavior.volumeLock.desc" xml:space="preserve">
+    <value>Impedisce ad altre app (e al loro guadagno automatico) di cambiare il volume del microfono.</value>
+  </data>
+  <data name="apps.switchSection" xml:space="preserve">
+    <value>Cambia profilo automaticamente</value>
+  </data>
+  <data name="apps.linked" xml:space="preserve">
+    <value>Usa questo profilo per queste app</value>
+  </data>
+  <data name="apps.linked.desc" xml:space="preserve">
+    <value>Passa a questo profilo finché una di queste app è aperta e torna al profilo predefinito quando si chiude.</value>
+  </data>
+  <data name="apps.visibleOnly" xml:space="preserve">
+    <value>Conta solo le app con una finestra visibile</value>
+  </data>
+  <data name="apps.visibleOnly.desc" xml:space="preserve">
+    <value>Le app ridotte a icona o in background non cambiano il profilo.</value>
+  </data>
+  <data name="apps.gamesSection" xml:space="preserve">
+    <value>Giochi e anti-cheat</value>
+  </data>
+  <data name="apps.pauseHotkeys" xml:space="preserve">
+    <value>Disattiva le scorciatoie in queste app</value>
+  </data>
+  <data name="apps.pauseHotkeys.desc" xml:space="preserve">
+    <value>Le scorciatoie non fanno nulla mentre una di queste app è in primo piano.</value>
+  </data>
+  <data name="apps.autoExit" xml:space="preserve">
+    <value>Chiudi MicMute per queste app</value>
+  </data>
+  <data name="apps.autoExit.desc" xml:space="preserve">
+    <value>Per i giochi il cui anti-cheat blocca gli strumenti di scorciatoia: MicMute si chiude quando una di queste app è in primo piano.</value>
+  </data>
+  <data name="appList.add" xml:space="preserve">
+    <value>Aggiungi app</value>
+  </data>
+  <data name="appList.search" xml:space="preserve">
+    <value>Cerca tra le app in esecuzione o digita un nome di processo</value>
+  </data>
+  <data name="appList.runningNow" xml:space="preserve">
+    <value>IN ESECUZIONE</value>
+  </data>
+  <data name="appList.hint" xml:space="preserve">
+    <value>Non è in esecuzione? Digita il nome del processo (come discord o steam) e premi Invio.</value>
+  </data>
+  <data name="appList.addTyped" xml:space="preserve">
+    <value>Aggiungi «{0}»</value>
+  </data>
+  <data name="actions.intro" xml:space="preserve">
+    <value>Esegui qualcosa quando il microfono cambia</value>
+  </data>
+  <data name="actions.intro.desc" xml:space="preserve">
+    <value>Le azioni vengono eseguite ogni volta che il microfono di questo profilo si disattiva o si attiva: avvia un programma, esegui uno script o cambia l'illuminazione RGB.</value>
+  </data>
+  <data name="actions.variables" xml:space="preserve">
+    <value>Variabili disponibili</value>
+  </data>
+  <data name="actions.variables.desc" xml:space="preserve">
+    <value>Negli argomenti dei programmi e negli script, queste vengono sostituite con i valori attuali:</value>
+  </data>
+  <data name="actions.variables.env" xml:space="preserve">
+    <value>Gli script le ricevono anche come variabili d'ambiente: MICMUTE_MIC_NAME, MICMUTE_MIC_STATE, MICMUTE_MIC_ISMUTED e MICMUTE_HOTKEY_TRIGGERED.</value>
+  </data>
+  <data name="actions.variable.name" xml:space="preserve">
+    <value>Il nome breve del microfono</value>
+  </data>
+  <data name="actions.variable.fullName" xml:space="preserve">
+    <value>Il nome completo del dispositivo</value>
+  </data>
+  <data name="actions.variable.state" xml:space="preserve">
+    <value>«Muted» o «Online»</value>
+  </data>
+  <data name="actions.variable.isMuted" xml:space="preserve">
+    <value>true o false</value>
+  </data>
+  <data name="actions.variable.hotkeyTriggered" xml:space="preserve">
+    <value>true quando il cambio è dovuto a una scorciatoia</value>
+  </data>
+  <data name="actions.whenMuted" xml:space="preserve">
+    <value>Quando disattivato</value>
+  </data>
+  <data name="actions.whenLive" xml:space="preserve">
+    <value>Quando attivo</value>
+  </data>
+  <data name="actions.program" xml:space="preserve">
+    <value>Programma</value>
+  </data>
+  <data name="actions.program.placeholder" xml:space="preserve">
+    <value>Percorso del programma, ad es. /usr/bin/notify-send</value>
+  </data>
+  <data name="actions.arguments" xml:space="preserve">
+    <value>Argomenti</value>
+  </data>
+  <data name="actions.arguments.placeholder" xml:space="preserve">
+    <value>Facoltativo, ad es. "Microphone ${microphone.state}"</value>
+  </data>
+  <data name="actions.runWith" xml:space="preserve">
+    <value>Esegui con</value>
+  </data>
+  <data name="actions.runWith.placeholder" xml:space="preserve">
+    <value>sh, bash, zsh, fish o cmd</value>
+  </data>
+  <data name="actions.script" xml:space="preserve">
+    <value>Script</value>
+  </data>
+  <data name="actions.enabled" xml:space="preserve">
+    <value>Attiva</value>
+  </data>
+  <data name="actions.add" xml:space="preserve">
+    <value>Aggiungi un'azione</value>
+  </data>
+  <data name="actions.program.title" xml:space="preserve">
+    <value>Esegui un programma</value>
+  </data>
+  <data name="actions.program.tile" xml:space="preserve">
+    <value>Avvia un'app o un comando con argomenti.</value>
+  </data>
+  <data name="actions.shell.title" xml:space="preserve">
+    <value>Script shell</value>
+  </data>
+  <data name="actions.shell.tile" xml:space="preserve">
+    <value>Qualche riga di sh, bash o cmd.</value>
+  </data>
+  <data name="actions.powershell.title" xml:space="preserve">
+    <value>Script PowerShell</value>
+  </data>
+  <data name="actions.powershell.tile" xml:space="preserve">
+    <value>Viene eseguito con PowerShell (pwsh).</value>
+  </data>
+  <data name="actions.openRgb.title" xml:space="preserve">
+    <value>Illuminazione OpenRGB</value>
+  </data>
+  <data name="actions.openRgb.tile" xml:space="preserve">
+    <value>Colora i tuoi dispositivi RGB in base allo stato del microfono.</value>
+  </data>
+  <data name="actions.aura.title" xml:space="preserve">
+    <value>ASUS Aura Sync</value>
+  </data>
+  <data name="actions.aura.tile" xml:space="preserve">
+    <value>Colora i dispositivi ASUS Aura in base allo stato del microfono.</value>
+  </data>
+  <data name="actions.aura.kind" xml:space="preserve">
+    <value>Illuminazione ASUS Aura Sync</value>
+  </data>
+  <data name="actions.noProgram" xml:space="preserve">
+    <value>Nessun programma scelto</value>
+  </data>
+  <data name="actions.lightingSummary" xml:space="preserve">
+    <value>Adatta l'illuminazione RGB allo stato del microfono</value>
+  </data>
+  <data name="actions.emptyScript" xml:space="preserve">
+    <value>(vuoto)</value>
+  </data>
+  <data name="actions.chooseProgram" xml:space="preserve">
+    <value>Scegli un programma</value>
+  </data>
+  <data name="actions.programFiles" xml:space="preserve">
+    <value>Programmi</value>
+  </data>
+  <data name="sounds.title" xml:space="preserve">
+    <value>Suoni personalizzati</value>
+  </data>
+  <data name="sounds.desc" xml:space="preserve">
+    <value>Sostituisci qualsiasi suono di MicMute con un tuo file WAV, MP3, OGG o FLAC. I suoni importati sono condivisi da tutti i profili.</value>
+  </data>
+  <data name="sounds.use" xml:space="preserve">
+    <value>Usa suoni personalizzati in questo profilo</value>
+  </data>
+  <data name="sounds.use.desc" xml:space="preserve">
+    <value>Se disattivato, questo profilo riproduce i suoni integrati.</value>
+  </data>
+  <data name="sounds.play" xml:space="preserve">
+    <value>Riproduci</value>
+  </data>
+  <data name="sounds.useBuiltIn" xml:space="preserve">
+    <value>Usa il suono integrato</value>
+  </data>
+  <data name="sounds.openFolder" xml:space="preserve">
+    <value>Apri la cartella dei suoni</value>
+  </data>
+  <data name="sounds.builtIn" xml:space="preserve">
+    <value>Suono integrato</value>
+  </data>
+  <data name="sounds.pick" xml:space="preserve">
+    <value>Scegli un suono per «{0}»</value>
+  </data>
+  <data name="sounds.fileType" xml:space="preserve">
+    <value>File audio</value>
+  </data>
+  <data name="sounds.wrongType" xml:space="preserve">
+    <value>Scegli un file WAV, MP3, OGG o FLAC.</value>
+  </data>
+  <data name="sounds.slot.mute" xml:space="preserve">
+    <value>Disattiva</value>
+  </data>
+  <data name="sounds.slot.mute.desc" xml:space="preserve">
+    <value>Quando il microfono viene disattivato</value>
+  </data>
+  <data name="sounds.slot.unmute" xml:space="preserve">
+    <value>Riattiva</value>
+  </data>
+  <data name="sounds.slot.unmute.desc" xml:space="preserve">
+    <value>Quando il microfono diventa attivo</value>
+  </data>
+  <data name="sounds.slot.pttOn" xml:space="preserve">
+    <value>Premi per parlare: premuto</value>
+  </data>
+  <data name="sounds.slot.pttOn.desc" xml:space="preserve">
+    <value>Quando inizi a parlare con premi per parlare</value>
+  </data>
+  <data name="sounds.slot.pttOff" xml:space="preserve">
+    <value>Premi per parlare: rilasciato</value>
+  </data>
+  <data name="sounds.slot.pttOff.desc" xml:space="preserve">
+    <value>Quando rilasci il tasto premi per parlare</value>
+  </data>
+  <data name="icons.title" xml:space="preserve">
+    <value>Icone personalizzate</value>
+  </data>
+  <data name="icons.desc" xml:space="preserve">
+    <value>Sostituisci le icone dell'indicatore mobile con tue immagini PNG, ICO o JPEG. Le immagini quadrate di circa 128 px rendono meglio. Le icone importate sono condivise da tutti i profili.</value>
+  </data>
+  <data name="icons.use" xml:space="preserve">
+    <value>Usa icone personalizzate in questo profilo</value>
+  </data>
+  <data name="icons.use.desc" xml:space="preserve">
+    <value>Se disattivato, questo profilo mostra le icone di MicMute.</value>
+  </data>
+  <data name="icons.useBuiltIn" xml:space="preserve">
+    <value>Usa l'icona di MicMute</value>
+  </data>
+  <data name="icons.openFolder" xml:space="preserve">
+    <value>Apri la cartella delle icone</value>
+  </data>
+  <data name="icons.builtIn" xml:space="preserve">
+    <value>Icona integrata</value>
+  </data>
+  <data name="icons.slot.muted.desc" xml:space="preserve">
+    <value>Mostrata quando il microfono è disattivato</value>
+  </data>
+  <data name="icons.slot.live.desc" xml:space="preserve">
+    <value>Mostrata quando il microfono è attivo</value>
+  </data>
+  <data name="icons.pick" xml:space="preserve">
+    <value>Scegli l'icona «{0}»</value>
+  </data>
+  <data name="icons.fileType" xml:space="preserve">
+    <value>Immagini</value>
+  </data>
+  <data name="icons.wrongType" xml:space="preserve">
+    <value>Scegli un'immagine PNG, ICO o JPEG.</value>
+  </data>
+  <data name="files.importFailed" xml:space="preserve">
+    <value>Impossibile importare il file: {0}</value>
+  </data>
+  <data name="files.removeFailed" xml:space="preserve">
+    <value>Impossibile rimuovere il file: {0}</value>
+  </data>
+  <data name="general.subtitle" xml:space="preserve">
+    <value>Valgono per tutto MicMute, qualunque sia il profilo in uso.</value>
+  </data>
+  <data name="general.startup" xml:space="preserve">
+    <value>Avvio</value>
+  </data>
+  <data name="general.launchAtLogin" xml:space="preserve">
+    <value>Avvia all'accesso</value>
+  </data>
+  <data name="general.launchAtLogin.desc" xml:space="preserve">
+    <value>Avvia MicMute in background quando accedi.</value>
+  </data>
+  <data name="general.runAsAdmin" xml:space="preserve">
+    <value>Esegui come amministratore</value>
+  </data>
+  <data name="general.runAsAdmin.desc" xml:space="preserve">
+    <value>Fa funzionare le scorciatoie mentre è in primo piano un'app eseguita come amministratore.</value>
+  </data>
+  <data name="general.startMuted" xml:space="preserve">
+    <value>Avvia disattivato</value>
+  </data>
+  <data name="general.startMuted.desc" xml:space="preserve">
+    <value>Disattiva il microfono all'avvio di MicMute e ogni volta che cambia il profilo.</value>
+  </data>
+  <data name="general.behavior" xml:space="preserve">
+    <value>Comportamento</value>
+  </data>
+  <data name="general.profileOsd" xml:space="preserve">
+    <value>Mostra sullo schermo i cambi di profilo</value>
+  </data>
+  <data name="general.profileOsd.desc" xml:space="preserve">
+    <value>Mostra brevemente il nome del nuovo profilo quando cambia.</value>
+  </data>
+  <data name="general.lockState" xml:space="preserve">
+    <value>Blocca lo stato del microfono</value>
+  </data>
+  <data name="general.lockState.desc" xml:space="preserve">
+    <value>Annulla le disattivazioni e riattivazioni fatte da altre app. I loro pulsanti di disattivazione smetteranno di funzionare.</value>
+  </data>
+  <data name="general.warnAdmin" xml:space="preserve">
+    <value>Avvisa per le app amministratore</value>
+  </data>
+  <data name="general.warnAdmin.desc" xml:space="preserve">
+    <value>Le scorciatoie non funzionano nelle app eseguite come amministratore, a meno che anche MicMute lo sia.</value>
+  </data>
+  <data name="general.hotkeyMethod" xml:space="preserve">
+    <value>Come vengono lette le scorciatoie</value>
+  </data>
+  <data name="general.hotkeyMethod.auto.desc" xml:space="preserve">
+    <value>Sceglie il metodo migliore disponibile: X11 nelle sessioni X11, altrimenti Input diretto se consentito, altrimenti Scorciatoie del desktop.</value>
+  </data>
+  <data name="general.hotkeyMethod.evdev.desc" xml:space="preserve">
+    <value>Funzionano tutte le scorciatoie, inclusi modificatori singoli e pulsanti del mouse. Richiede un accesso all'input una tantum.</value>
+  </data>
+  <data name="general.hotkeyMethod.portal.desc" xml:space="preserve">
+    <value>Nessuna autorizzazione aggiuntiva; il desktop ti chiede di confermare i tasti. I modificatori singoli non possono essere scorciatoie.</value>
+  </data>
+  <data name="general.hotkeyMethod.x11.desc" xml:space="preserve">
+    <value>Solo sessioni X11. Nessuna autorizzazione necessaria, ma i tasti arrivano anche alle altre app.</value>
+  </data>
+  <data name="general.hotkeyMethod.off.desc" xml:space="preserve">
+    <value>MicMute non ascolta alcun tasto. Associa invece «micmute-cli toggle» nelle impostazioni della tastiera del desktop.</value>
+  </data>
+  <data name="general.appearance" xml:space="preserve">
+    <value>Aspetto</value>
+  </data>
+  <data name="general.language" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="general.language.desc" xml:space="preserve">
+    <value>Per le finestre, i menu e le notifiche a comparsa di MicMute.</value>
+  </data>
+  <data name="general.theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="general.theme.desc" xml:space="preserve">
+    <value>Per questa finestra e le notifiche a comparsa di MicMute.</value>
+  </data>
+  <data name="general.integrations" xml:space="preserve">
+    <value>Integrazioni</value>
+  </data>
+  <data name="general.voicemeeter.desc" xml:space="preserve">
+    <value>Controlla strip e bus di Voicemeeter come microfoni.</value>
+  </data>
+  <data name="general.voicemeeterInAll" xml:space="preserve">
+    <value>Includi Voicemeeter in «Tutti i microfoni»</value>
+  </data>
+  <data name="general.openRgbAddress" xml:space="preserve">
+    <value>Indirizzo OpenRGB</value>
+  </data>
+  <data name="general.openRgbAddress.desc" xml:space="preserve">
+    <value>Dove si collegano le azioni di illuminazione OpenRGB (usato anche per Aura Sync se l'SDK ASUS non è installato).</value>
+  </data>
+  <data name="general.updatesAndFiles" xml:space="preserve">
+    <value>Aggiornamenti e file</value>
+  </data>
+  <data name="general.autoUpdates" xml:space="preserve">
+    <value>Cerca aggiornamenti automaticamente</value>
+  </data>
+  <data name="general.autoUpdates.desc" xml:space="preserve">
+    <value>Cerca una nuova versione a ogni avvio di MicMute.</value>
+  </data>
+  <data name="general.settingsFile" xml:space="preserve">
+    <value>File delle impostazioni</value>
+  </data>
+  <data name="general.openFile" xml:space="preserve">
+    <value>Apri file</value>
+  </data>
+  <data name="general.viewLogs" xml:space="preserve">
+    <value>Visualizza i log</value>
+  </data>
+  <data name="general.autostartUnsupported" xml:space="preserve">
+    <value>Non supportato su questo sistema.</value>
+  </data>
+  <data name="general.autostartNeedsMacOS13" xml:space="preserve">
+    <value>Gli elementi di login richiedono macOS 13 o versioni successive.</value>
+  </data>
+  <data name="about.tagline" xml:space="preserve">
+    <value>Controllo del microfono semplicissimo, con tutte le regolazioni che potresti desiderare.</value>
+  </data>
+  <data name="about.updates" xml:space="preserve">
+    <value>Aggiornamenti</value>
+  </data>
+  <data name="about.checkForUpdates" xml:space="preserve">
+    <value>Cerca aggiornamenti</value>
+  </data>
+  <data name="about.installAndRestart" xml:space="preserve">
+    <value>Installa e riavvia</value>
+  </data>
+  <data name="about.help" xml:space="preserve">
+    <value>Guida e documentazione</value>
+  </data>
+  <data name="about.source" xml:space="preserve">
+    <value>Codice sorgente e segnalazione bug</value>
+  </data>
+  <data name="about.license" xml:space="preserve">
+    <value>Rilasciato nel pubblico dominio (Unlicense).</value>
+  </data>
+  <data name="about.credits" xml:space="preserve">
+    <value>Icone: Material Design Icons (Apache 2.0). Realizzato con Avalonia. Grazie a tutti coloro che hanno usato e migliorato MicMute 1.x.</value>
+  </data>
+  <data name="update.checking" xml:space="preserve">
+    <value>Verifica in corso…</value>
+  </data>
+  <data name="update.downloading" xml:space="preserve">
+    <value>Download in corso…</value>
+  </data>
+  <data name="update.downloadingPercent" xml:space="preserve">
+    <value>Download in corso… {0}%</value>
+  </data>
+  <data name="update.upToDate" xml:space="preserve">
+    <value>Hai la versione più recente ({0}).</value>
+  </data>
+  <data name="update.available" xml:space="preserve">
+    <value>MicMute {0} è disponibile.</value>
+  </data>
+  <data name="update.availableManual" xml:space="preserve">
+    <value>MicMute {0} è disponibile. Scaricalo da GitHub o aggiornalo con il tuo gestore di pacchetti.</value>
+  </data>
+  <data name="update.checkFailed" xml:space="preserve">
+    <value>Impossibile cercare aggiornamenti: {0}</value>
+  </data>
+  <data name="update.installFailed" xml:space="preserve">
+    <value>Impossibile installare l'aggiornamento: {0}</value>
+  </data>
+  <data name="update.nothingToDownload" xml:space="preserve">
+    <value>Non ci sono aggiornamenti da scaricare.</value>
+  </data>
+  <data name="update.notDownloaded" xml:space="preserve">
+    <value>Nessun aggiornamento è stato scaricato.</value>
+  </data>
+  <data name="update.notify.available" xml:space="preserve">
+    <value>MicMute {0} è disponibile. Apri Impostazioni ▸ Informazioni per aggiornare.</value>
+  </data>
+  <data name="update.notify.ready" xml:space="preserve">
+    <value>MicMute {0} è pronto. Verrà installato al prossimo avvio di MicMute, oppure da Impostazioni ▸ Informazioni.</value>
+  </data>
+  <data name="permissions.subtitle" xml:space="preserve">
+    <value>Cosa può fare MicMute su questo computer e come consentire il resto.</value>
+  </data>
+  <data name="permissions.hotkeys" xml:space="preserve">
+    <value>Scorciatoie: {0}</value>
+  </data>
+  <data name="permissions.hotkeys.running" xml:space="preserve">
+    <value>In ascolto delle scorciatoie.</value>
+  </data>
+  <data name="permissions.hotkeys.needsPermission" xml:space="preserve">
+    <value>Serve un'autorizzazione.</value>
+  </data>
+  <data name="permissions.hotkeys.notRunning" xml:space="preserve">
+    <value>Non in esecuzione.</value>
+  </data>
+  <data name="permissions.grantAccess" xml:space="preserve">
+    <value>Concedi l'accesso</value>
+  </data>
+  <data name="permissions.openSettings" xml:space="preserve">
+    <value>Apri impostazioni</value>
+  </data>
+  <data name="permissions.overlay" xml:space="preserve">
+    <value>Indicatore mobile</value>
+  </data>
+  <data name="permissions.overlay.ok" xml:space="preserve">
+    <value>L'indicatore mobile sempre in primo piano è disponibile.</value>
+  </data>
+  <data name="permissions.overlay.unavailable" xml:space="preserve">
+    <value>Non disponibile su questo desktop.</value>
+  </data>
+  <data name="permissions.openRgb.ok" xml:space="preserve">
+    <value>Collegato al server SDK di OpenRGB.</value>
+  </data>
+  <data name="permissions.openRgb.missing" xml:space="preserve">
+    <value>Avvia OpenRGB con il server SDK attivo per usare le azioni di illuminazione RGB.</value>
+  </data>
+  <data name="permissions.openRgb.get" xml:space="preserve">
+    <value>Ottieni OpenRGB</value>
+  </data>
+  <data name="permissions.evdev" xml:space="preserve">
+    <value>Accesso diretto all'input</value>
+  </data>
+  <data name="permissions.evdev.ok" xml:space="preserve">
+    <value>MicMute può leggere tastiere e mouse, quindi tutte le scorciatoie funzionano su Wayland (Impostazioni ▸ Impostazioni app ▸ Come vengono lette le scorciatoie).</value>
+  </data>
+  <data name="permissions.evdev.missing" xml:space="preserve">
+    <value>Fa funzionare tutte le scorciatoie su Wayland, inclusi modificatori singoli e pulsanti del mouse. Installa una regola udev (chiede la password); qualsiasi app che avvii potrebbe poi leggere i tasti premuti, come su X11.</value>
+  </data>
+  <data name="permissions.evdev.granted" xml:space="preserve">
+    <value>Accesso diretto all'input concesso. Le scorciatoie passano a Input diretto.</value>
+  </data>
+  <data name="permissions.evdev.cancelled" xml:space="preserve">
+    <value>L'autorizzazione è stata annullata.</value>
+  </data>
+  <data name="permissions.evdev.failed" xml:space="preserve">
+    <value>pkexec non riuscito: {0}</value>
+  </data>
+  <data name="permissions.evdev.relogin" xml:space="preserve">
+    <value>La regola è installata ma l'accesso non è ancora attivo; esci e accedi di nuovo.</value>
+  </data>
+  <data name="permissions.tray" xml:space="preserve">
+    <value>Icona nell'area di notifica</value>
+  </data>
+  <data name="permissions.tray.ok" xml:space="preserve">
+    <value>Il pannello mostra l'icona di MicMute.</value>
+  </data>
+  <data name="permissions.tray.missing" xml:space="preserve">
+    <value>Nessuna area di notifica trovata. Su GNOME, installa l'estensione AppIndicator o l'estensione MicMute.</value>
+  </data>
+  <data name="permissions.gnome" xml:space="preserve">
+    <value>Estensione MicMute per GNOME</value>
+  </data>
+  <data name="permissions.gnome.ok" xml:space="preserve">
+    <value>Notifica nativa, indicatore mobile e rilevamento delle app sono attivi.</value>
+  </data>
+  <data name="permissions.gnome.missing" xml:space="preserve">
+    <value>Aggiunge la notifica a schermo di GNOME, un indicatore mobile sopra le app a schermo intero e il rilevamento delle app collegate su Wayland.</value>
+  </data>
+  <data name="permissions.macInput" xml:space="preserve">
+    <value>Monitoraggio dell'input</value>
+  </data>
+  <data name="permissions.macInput.desc" xml:space="preserve">
+    <value>Necessario per rilevare le scorciatoie.</value>
+  </data>
+  <data name="permissions.macAccessibility" xml:space="preserve">
+    <value>Accessibilità</value>
+  </data>
+  <data name="permissions.macAccessibility.desc" xml:space="preserve">
+    <value>Necessaria per le scorciatoie che bloccano il tasto alle altre app.</value>
+  </data>
+  <data name="permissions.macMeter" xml:space="preserve">
+    <value>Indicatore di attività vocale</value>
+  </data>
+  <data name="permissions.macMeter.desc" xml:space="preserve">
+    <value>Non ancora disponibile su macOS (richiede l'accesso al microfono e mostra l'indicatore arancione).</value>
+  </data>
+  <data name="permissions.macUpdates" xml:space="preserve">
+    <value>Dopo aver aggiornato MicMute</value>
+  </data>
+  <data name="permissions.macUpdates.desc" xml:space="preserve">
+    <value>MicMute non è autenticato da Apple, quindi macOS richiede di nuovo queste autorizzazioni dopo ogni aggiornamento.</value>
+  </data>
+  <data name="permissions.admin" xml:space="preserve">
+    <value>App amministratore</value>
+  </data>
+  <data name="permissions.admin.ok" xml:space="preserve">
+    <value>MicMute è eseguito come amministratore, quindi le scorciatoie funzionano in tutte le app.</value>
+  </data>
+  <data name="permissions.admin.missing" xml:space="preserve">
+    <value>Le scorciatoie non raggiungono le app eseguite come amministratore. Attiva Esegui come amministratore nelle impostazioni app se ti serve.</value>
+  </data>
+  <data name="permissions.voicemeeter.missing" xml:space="preserve">
+    <value>Voicemeeter non è installato.</value>
+  </data>
+  <data name="permissions.voicemeeter.ok" xml:space="preserve">
+    <value>Trovato in {0}.</value>
+  </data>
+  <data name="permissions.aura.ok" xml:space="preserve">
+    <value>L'SDK Aura (Armoury Crate) è installato.</value>
+  </data>
+  <data name="permissions.aura.missing" xml:space="preserve">
+    <value>Installa Armoury Crate per le azioni Aura Sync, oppure usa OpenRGB.</value>
+  </data>
+  <data name="input.windows" xml:space="preserve">
+    <value>Hook di Windows</value>
+  </data>
+  <data name="input.windows.running" xml:space="preserve">
+    <value>In ascolto delle scorciatoie globali</value>
+  </data>
+  <data name="input.windows.failed" xml:space="preserve">
+    <value>Impossibile installare l'hook della tastiera (errore {0})</value>
+  </data>
+  <data name="input.mac" xml:space="preserve">
+    <value>Event tap di macOS</value>
+  </data>
+  <data name="input.mac.needsPermission" xml:space="preserve">
+    <value>Consenti MicMute in Impostazioni di Sistema ▸ Privacy e sicurezza ▸ Monitoraggio dell'input (e Accessibilità per le scorciatoie che bloccano).</value>
+  </data>
+  <data name="input.mac.refused" xml:space="preserve">
+    <value>macOS ha rifiutato l'event tap. Controlla le autorizzazioni Monitoraggio dell'input / Accessibilità.</value>
+  </data>
+  <data name="input.mac.blocking" xml:space="preserve">
+    <value>In ascolto delle scorciatoie (blocco attivo)</value>
+  </data>
+  <data name="input.mac.passthrough" xml:space="preserve">
+    <value>In ascolto delle scorciatoie (senza blocco: concedi Accessibilità per bloccare i tasti)</value>
+  </data>
+  <data name="input.evdev" xml:space="preserve">
+    <value>Input diretto</value>
+  </data>
+  <data name="input.evdev.needsPermission" xml:space="preserve">
+    <value>MicMute non può ancora leggere la tastiera. Concedi l'accesso diretto all'input in Impostazioni ▸ Autorizzazioni.</value>
+  </data>
+  <data name="input.evdev.reading" xml:space="preserve">
+    <value>Lettura di {0} dispositivi di input</value>
+  </data>
+  <data name="input.evdev.readingBlocking" xml:space="preserve">
+    <value>Lettura di {0} dispositivi di input (blocco attivo)</value>
+  </data>
+  <data name="input.evdev.noDevices" xml:space="preserve">
+    <value>Nessuna tastiera o mouse leggibile trovato.</value>
+  </data>
+  <data name="input.portal" xml:space="preserve">
+    <value>Scorciatoie del desktop</value>
+  </data>
+  <data name="input.portal.missing" xml:space="preserve">
+    <value>Il tuo desktop non fornisce il portale delle scorciatoie globali (Global Shortcuts). Usa invece Input diretto.</value>
+  </data>
+  <data name="input.portal.refused" xml:space="preserve">
+    <value>Il desktop ha rifiutato di creare una sessione di scorciatoie.</value>
+  </data>
+  <data name="input.portal.running" xml:space="preserve">
+    <value>Usa le scorciatoie globali del desktop</value>
+  </data>
+  <data name="input.x11.noDisplay" xml:space="preserve">
+    <value>Impossibile aprire il display X.</value>
+  </data>
+  <data name="input.x11.noXInput" xml:space="preserve">
+    <value>Il server X non ha l'estensione XInput.</value>
+  </data>
+  <data name="input.x11.running" xml:space="preserve">
+    <value>In ascolto dell'input X11</value>
+  </data>
+  <data name="input.none" xml:space="preserve">
+    <value>Solo comandi</value>
+  </data>
+  <data name="input.none.status" xml:space="preserve">
+    <value>MicMute non ascolta alcun tasto; associa i comandi `micmute` nelle impostazioni della tastiera del desktop.</value>
+  </data>
+  <data name="tray.named" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="tray.hotkeysPaused" xml:space="preserve">
+    <value>Scorciatoie in pausa</value>
+  </data>
+  <data name="tray.muteMicrophone" xml:space="preserve">
+    <value>Disattiva microfono</value>
+  </data>
+  <data name="tray.unmuteMicrophone" xml:space="preserve">
+    <value>Riattiva microfono</value>
+  </data>
+  <data name="tray.mute" xml:space="preserve">
+    <value>Disattiva {0}</value>
+  </data>
+  <data name="tray.unmute" xml:space="preserve">
+    <value>Riattiva {0}</value>
+  </data>
+  <data name="tray.pushToTalk.muted" xml:space="preserve">
+    <value>Microfono disattivato (premi per parlare)</value>
+  </data>
+  <data name="tray.pushToTalk.online" xml:space="preserve">
+    <value>Microfono attivo (premi per parlare)</value>
+  </data>
+  <data name="tray.pushToTalk.unavailable" xml:space="preserve">
+    <value>Microfono non disponibile (premi per parlare)</value>
+  </data>
+  <data name="tray.pauseHotkeys" xml:space="preserve">
+    <value>Metti in pausa le scorciatoie</value>
+  </data>
+  <data name="tray.profileMenu" xml:space="preserve">
+    <value>Profilo</value>
+  </data>
+  <data name="tray.overlay.hide" xml:space="preserve">
+    <value>Nascondi</value>
+  </data>
+  <data name="tray.overlay.unlock" xml:space="preserve">
+    <value>Sblocca per spostare</value>
+  </data>
+  <data name="tray.lighting" xml:space="preserve">
+    <value>Illuminazione RGB</value>
+  </data>
+  <data name="tray.lighting.pause" xml:space="preserve">
+    <value>Pausa</value>
+  </data>
+  <data name="tray.update" xml:space="preserve">
+    <value>Aggiorna a {0}…</value>
+  </data>
+  <data name="tray.settings" xml:space="preserve">
+    <value>Impostazioni…</value>
+  </data>
+  <data name="tray.openConfig" xml:space="preserve">
+    <value>Apri il file di configurazione</value>
+  </data>
+  <data name="tray.viewLog" xml:space="preserve">
+    <value>Visualizza il log</value>
+  </data>
+  <data name="tray.quit" xml:space="preserve">
+    <value>Esci da MicMute</value>
+  </data>
+  <data name="notify.adminApp" xml:space="preserve">
+    <value>Un'app eseguita come amministratore è in primo piano. Avvia MicMute come amministratore perché le scorciatoie funzionino al suo interno (Impostazioni ▸ Impostazioni app ▸ Esegui come amministratore).</value>
+  </data>
+</root>
