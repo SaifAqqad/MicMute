@@ -57,5 +57,8 @@
     <Style Selector="^:fullscreen /template/ Grid#PART_ButtonBar">
       <Setter Property="IsVisible" Value="False" />
     </Style>
+    <Style Selector="^:maximized /template/ Panel#PART_ResizeGrips, ^:fullscreen /template/ Panel#PART_ResizeGrips">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
   </ControlTheme>
 </ResourceDictionary>
