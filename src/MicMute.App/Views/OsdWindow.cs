@@ -65,7 +65,14 @@ internal sealed class OsdWindow : Window
         {
             _hideTimer.Stop();
             _card.Opacity = 0;
-            DispatcherTimer.RunOnce(Hide, TimeSpan.FromMilliseconds(160));
+            DispatcherTimer.RunOnce(() =>
+            {
+                // A new message during the fade-out made the card visible again: keep it.
+                if (_card.Opacity == 0 && _pick is null)
+                {
+                    Hide();
+                }
+            }, TimeSpan.FromMilliseconds(160));
         };
     }
 
