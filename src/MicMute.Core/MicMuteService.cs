@@ -347,6 +347,14 @@ public sealed partial class MicMuteService : IDisposable
 
         _profileResources.Clear();
 
+        // Pending CLI push-to-talk releases belong to the old controllers.
+        foreach (var timer in _commandPttTimers.Values)
+        {
+            timer.Dispose();
+        }
+
+        _commandPttTimers.Clear();
+
         _meter?.Dispose();
         _meter = null;
         _platform.Overlay?.Hide();
