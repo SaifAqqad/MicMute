@@ -58,15 +58,15 @@ const micIcon = muted => iconDir
 class Overlay {
     constructor(onMoved) {
         this._onMoved = onMoved;
+        // Children are placed at explicit positions: newer shells ignore the dot's alignment in a
+        // BinLayout and center it over the icon.
         this._actor = new St.Widget({
             style_class: 'micmute-overlay',
-            layout_manager: new Clutter.BinLayout(),
             reactive: false,
             visible: false,
         });
-        this._icon = new St.Icon({x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER});
-        this._dot = new St.Widget({style_class: 'micmute-overlay-activity', opacity: 0,
-            x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.START});
+        this._icon = new St.Icon();
+        this._dot = new St.Widget({style_class: 'micmute-overlay-activity', opacity: 0});
         this._key = null;
         this._actor.add_child(this._icon);
         this._actor.add_child(this._dot);
@@ -128,6 +128,12 @@ class Overlay {
             const padding = Math.round(Math.max(4, size / 6)) * scale;
             const total = size * scale + 2 * padding;
             this._icon.icon_size = size;
+            this._icon.set_size(size * scale, size * scale);
+            this._icon.set_position(padding, padding);
+            // A soft halo in the opposite tone keeps the icon readable on any background: a white
+            // icon on a white page, a dark one on a black game. Red reads on both, so it gets the
+            // dark halo.
+            this._icon.style = `icon-shadow: 0 0 6px ${!muted && light ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.9)'}`;
             this._actor.set_size(total, total);
             this._actor.style = [
                 `border-radius: ${Math.round(total / 4)}px`,
@@ -135,8 +141,9 @@ class Overlay {
                 `color: ${muted ? MUTED_COLOR : (light ? '#18181b' : '#ffffff')}`,
             ].join(';');
             const dot = Math.max(6, Math.round(total / 5));
+            const inset = Math.round(padding / 2);
             this._dot.set_size(dot, dot);
-            this._dot.margin_top = this._dot.margin_right = Math.round(padding / 2);
+            this._dot.set_position(total - dot - inset, inset);
             this._dot.style = `border-radius: ${dot / 2}px; background-color: #30a46c; border: ${scale}px solid rgba(0,0,0,0.35);`;
         }
 
