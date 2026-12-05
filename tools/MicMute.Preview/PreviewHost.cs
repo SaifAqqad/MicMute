@@ -26,6 +26,7 @@ internal sealed class PreviewHost : ISettingsHost
     public bool SupportsElevatedAutostart => false;
     public bool HasSystemOsd => true;
     public string? OverlayUnavailableReason => Localizer.Current.Get(StringsKeys.overlay_gnomeNeedsExtension);
+    public bool OverlayOverFullscreenIsOptional => true;
     public event Action? StatusChanged { add { } remove { } }
     public IReadOnlyList<DeviceOption> GetMicrophoneOptions() =>
     [

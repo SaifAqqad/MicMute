@@ -243,6 +243,26 @@
                   <TextBlock Text="{l:Localize {x:Static res:StringsKeys.overlay_show}}" VerticalAlignment="Center" />
                   <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:ProfileViewModel.OverlayShowOptions}" SelectedItem="{Binding OverlayShowWhen}" MinWidth="200" />
                 </Grid>
+                <!-- GNOME: staying above fullscreen games stops them going straight to the display. -->
+                <StackPanel IsVisible="{Binding OverlayOverFullscreenIsOptional}">
+                  <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                    <StackPanel VerticalAlignment="Center" Spacing="2">
+                      <TextBlock Text="{l:Localize {x:Static res:StringsKeys.overlay_overFullscreen}}" />
+                      <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.overlay_overFullscreen_desc}}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <ToggleSwitch Grid.Column="1" IsChecked="{Binding OverlayOverFullscreen}" />
+                  </Grid>
+                  <Border Classes="fullscreenNote" IsVisible="{Binding OverlayOverFullscreen}">
+                    <Grid ColumnDefinitions="Auto,*">
+                      <PathIcon Data="{StaticResource Icon.Warning}" Foreground="{StaticResource MM.Warning}"
+                                Width="16" Height="16" VerticalAlignment="Top" Margin="0,1,12,0" />
+                      <StackPanel Grid.Column="1" Spacing="3">
+                        <TextBlock Text="{l:Localize {x:Static res:StringsKeys.overlay_overFullscreen_costTitle}}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.overlay_overFullscreen_costText}}" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </StackPanel>
                 <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
                   <TextBlock Text="{l:Localize {x:Static res:StringsKeys.overlay_style}}" VerticalAlignment="Center" />
                   <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:ProfileViewModel.OverlayStyles}" SelectedItem="{Binding OverlayStyle}" MinWidth="200" />

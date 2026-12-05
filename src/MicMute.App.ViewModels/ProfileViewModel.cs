@@ -410,6 +410,11 @@ public sealed partial class ProfileViewModel : ObservableObject
 
     public bool OverlayLightTheme => Config.Overlay.Theme == OverlayTheme.Light;
 
+    /// <inheritdoc cref="ISettingsHost.OverlayOverFullscreenIsOptional"/>
+    public bool OverlayOverFullscreenIsOptional => _host.OverlayOverFullscreenIsOptional;
+
+    public bool OverlayOverFullscreen { get => Config.Overlay.OverFullscreen; set => Set(Config.Overlay.OverFullscreen, value, v => Config.Overlay.OverFullscreen = v); }
+
     public double OverlaySize { get => Config.Overlay.Size; set => Set(Config.Overlay.Size, (int)Math.Round(value), v => Config.Overlay.Size = v); }
 
     public bool OverlayCustomIcons

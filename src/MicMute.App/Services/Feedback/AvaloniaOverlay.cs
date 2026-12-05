@@ -21,6 +21,8 @@ internal sealed class AvaloniaOverlay : IOverlayService
 
     public string? UnsupportedReason => null;
 
+    public bool OverFullscreenIsOptional => false;
+
     public event Action? PositionsChanged;
 
     private OverlayWindow Window

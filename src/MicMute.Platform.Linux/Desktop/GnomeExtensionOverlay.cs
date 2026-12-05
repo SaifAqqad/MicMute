@@ -29,6 +29,12 @@ public sealed class GnomeExtensionOverlay : IOverlayService
 
     public string? UnsupportedReason => IsSupported ? null : Localizer.Current.Get(StringsKeys.overlay_gnomeNeedsExtension);
 
+    /// <summary>
+    /// The extension keeps GNOME from handing a fullscreen game straight to the display while the
+    /// overlay is up (or the overlay wouldn't be drawn), which costs the game some performance.
+    /// </summary>
+    public bool OverFullscreenIsOptional => true;
+
     public event Action? PositionsChanged;
 
     public void Show(OverlayConfig config, MicState state, string? customMuteIcon, string? customUnmuteIcon)
@@ -88,6 +94,7 @@ public sealed class GnomeExtensionOverlay : IOverlayService
         var shown = _visible && (!_locked || config.ShowWhen == OverlayShowWhen.Always
             || (config.ShowWhen == OverlayShowWhen.Muted) == (_state == MicState.Muted));
         var position = config.Positions.FirstOrDefault() ?? new ScreenPosition { X = 0.96, Y = 0.05 };
+        GnomeShellExtension.SetOverlayOverFullscreen(config.OverFullscreen);
         GnomeShellExtension.SetOverlay(
             shown ? (_state == MicState.Muted ? "muted" : "unmuted") : "hidden",
             _active && config.ActivityIndicator.Enabled && _state == MicState.Online,

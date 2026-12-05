@@ -79,6 +79,16 @@ public sealed class ConfigStoreTests : IDisposable
     }
 
     [Fact]
+    public void OverlayStaysOverFullscreenGamesUnlessTurnedOff()
+    {
+        var before = ConfigStore.Deserialize("""{ "Profiles": [ { "Name": "Default", "Overlay": { "Enabled": true } } ] }""");
+        var off = ConfigStore.Deserialize("""{ "Profiles": [ { "Name": "Default", "Overlay": { "OverFullscreen": false } } ] }""");
+
+        Assert.True(before.Profiles[0].Overlay.OverFullscreen);
+        Assert.False(off.Profiles[0].Overlay.OverFullscreen);
+    }
+
+    [Fact]
     public void PreservesUnknownProperties()
     {
         var json = """{ "SchemaVersion": 2, "Profiles": [ { "Name": "A", "FutureThing": 5 } ], "SomethingNew": true }""";

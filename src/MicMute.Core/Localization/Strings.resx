@@ -476,6 +476,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>Choose icons…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>Show over fullscreen games</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>Keep the indicator on top while a game fills the screen.</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>Might cost some performance</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>Your desktop usually sends a fullscreen game straight to the display (direct scanout). With the indicator on top, it has to compose each frame first, which might lower the frame rate slightly or add a little input lag.</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>Voice activity dot</value>
   </data>

@@ -471,6 +471,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>Scegli icone…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>Mostra sopra i giochi a schermo intero</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>Mantieni l'indicatore in primo piano mentre un gioco occupa lo schermo.</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>Può costare un po' di prestazioni</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>Di solito il desktop invia un gioco a schermo intero direttamente allo schermo (direct scanout). Con l'indicatore sopra deve prima comporre ogni fotogramma, il che può ridurre leggermente il frame rate o aggiungere un po' di latenza.</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>Punto di attività vocale</value>
   </data>

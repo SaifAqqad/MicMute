@@ -471,6 +471,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>Выбрать значки…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>Показывать поверх полноэкранных игр</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>Индикатор остаётся сверху, пока игра занимает весь экран.</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>Может немного снизить производительность</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>Обычно рабочий стол передаёт полноэкранную игру прямо на дисплей (прямой вывод). Когда индикатор поверх, ему приходится сначала собирать каждый кадр, что может немного снизить частоту кадров или добавить небольшую задержку ввода.</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>Индикатор голоса</value>
   </data>

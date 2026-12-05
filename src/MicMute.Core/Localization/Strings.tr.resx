@@ -471,6 +471,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>Simge seç…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>Tam ekran oyunların üzerinde göster</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>Bir oyun ekranı kaplarken göstergeyi en üstte tutar.</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>Performanstan biraz götürebilir</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>Masaüstü normalde tam ekran bir oyunu doğrudan ekrana gönderir (doğrudan tarama). Gösterge üstteyken her kareyi önce birleştirmesi gerekir; bu da kare hızını biraz düşürebilir veya giriş gecikmesini biraz artırabilir.</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>Ses etkinliği noktası</value>
   </data>

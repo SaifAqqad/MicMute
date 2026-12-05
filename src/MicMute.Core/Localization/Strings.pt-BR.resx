@@ -471,6 +471,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>Escolher ícones…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>Mostrar sobre jogos em tela cheia</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>Mantém o indicador no topo enquanto um jogo ocupa a tela.</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>Pode custar um pouco de desempenho</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>Normalmente a área de trabalho envia um jogo em tela cheia direto para a tela (direct scanout). Com o indicador por cima, ela precisa compor cada quadro antes, o que pode reduzir um pouco a taxa de quadros ou adicionar um pouco de atraso de entrada.</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>Ponto de atividade de voz</value>
   </data>

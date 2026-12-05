@@ -471,6 +471,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>اختيار الأيقونات…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>العرض فوق الألعاب بملء الشاشة</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>يبقى المؤشر في الأعلى أثناء تشغيل لعبة بملء الشاشة.</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>قد يقلل الأداء قليلًا</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>يرسل سطح المكتب عادةً اللعبة بملء الشاشة إلى الشاشة مباشرةً (المسح المباشر). ومع وجود المؤشر فوقها عليه أن يركّب كل إطار أولًا، مما قد يخفض معدل الإطارات قليلًا أو يضيف تأخيرًا بسيطًا في الاستجابة.</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>نقطة نشاط الصوت</value>
   </data>

@@ -471,6 +471,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>Symbole auswählen…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>Über Vollbild-Spielen anzeigen</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>Die Anzeige bleibt sichtbar, während ein Spiel den Bildschirm füllt.</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>Kann etwas Leistung kosten</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>Normalerweise schickt der Desktop ein Vollbild-Spiel direkt an den Bildschirm (Direct Scanout). Mit der Anzeige darüber muss er jedes Bild erst zusammensetzen. Das kann die Bildrate leicht senken oder etwas Eingabeverzögerung hinzufügen.</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>Sprachaktivitätspunkt</value>
   </data>

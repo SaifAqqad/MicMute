@@ -471,6 +471,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>아이콘 선택…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>전체 화면 게임 위에 표시</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>게임이 화면을 가득 채우는 동안에도 표시기를 맨 위에 유지합니다.</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>성능이 약간 떨어질 수 있습니다</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>데스크톱은 보통 전체 화면 게임을 디스플레이로 바로 보냅니다(다이렉트 스캔아웃). 표시기가 위에 있으면 매 프레임을 먼저 합성해야 해서 프레임 속도가 조금 낮아지거나 입력 지연이 약간 늘어날 수 있습니다.</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>음성 활동 점</value>
   </data>

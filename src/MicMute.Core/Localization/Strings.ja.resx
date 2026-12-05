@@ -471,6 +471,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>アイコンを選択…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>全画面ゲームの上に表示</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>ゲームが画面全体に表示されている間もフローティング表示を最前面に保ちます。</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>性能が少し下がる場合があります</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>通常、デスクトップは全画面ゲームを直接ディスプレイに送ります (ダイレクトスキャンアウト)。フローティング表示を重ねると毎フレームを先に合成する必要があり、フレームレートがわずかに下がったり、入力遅延が少し増えたりすることがあります。</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>音声アクティビティの点</value>
   </data>

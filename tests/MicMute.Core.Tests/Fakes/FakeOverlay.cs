@@ -11,6 +11,8 @@ public sealed class FakeOverlay : IOverlayService
 
     public string? UnsupportedReason => null;
 
+    public bool OverFullscreenIsOptional => false;
+
     public event Action? PositionsChanged;
 
     public void Show(OverlayConfig config, MicState state, string? customMuteIcon, string? customUnmuteIcon) => Calls.Add("show");

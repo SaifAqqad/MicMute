@@ -39,6 +39,9 @@ const SHELL_IFACE = `
       <arg type="s" name="muteIcon" direction="in"/>
       <arg type="s" name="unmuteIcon" direction="in"/>
     </method>
+    <method name="SetOverlayOverFullscreen">
+      <arg type="b" name="overFullscreen" direction="in"/>
+    </method>
     <signal name="OverlayMoved">
       <arg type="d" name="x"/>
       <arg type="d" name="y"/>
@@ -81,10 +84,15 @@ class Overlay {
         this._key = null;
         this._actor.add_child(this._icon);
         this._actor.add_child(this._dot);
+        // Fullscreen is followed here rather than with trackFullscreen: the shell would make the
+        // overlay visible again on every change, even while MicMute has it hidden.
         Main.layoutManager.addTopChrome(this._actor, {trackFullscreen: false});
+        this._shown = false;
+        this._overFullscreen = true;
         this._locked = true;
         this._grab = null;
         this._inhibiting = false;
+        global.display.connectObject('in-fullscreen-changed', () => this._sync(), this);
         this._actor.connectObject(
             'button-press-event', (_a, event) => this._startDrag(event),
             'motion-event', (_a, event) => this._drag(event),
@@ -122,9 +130,9 @@ class Overlay {
 
     update(state, active, size, light, x, y, locked, muteIcon, unmuteIcon) {
         if (state === 'hidden') {
-            this._actor.visible = false;
+            this._shown = false;
             this._key = null;
-            this._inhibitUnredirect(false);
+            this._sync();
             return;
         }
         this._locked = locked;
@@ -167,8 +175,22 @@ class Overlay {
         const monitor = Main.layoutManager.primaryMonitor;
         if (!this._grab)
             this._actor.set_position(Math.round(monitor.x + x * monitor.width), Math.round(monitor.y + y * monitor.height));
-        this._actor.visible = true;
-        this._inhibitUnredirect(true);
+        this._shown = true;
+        this._sync();
+    }
+
+    // Off: the overlay steps aside while a fullscreen window covers its monitor, and the game
+    // keeps going straight to the display.
+    setOverFullscreen(overFullscreen) {
+        this._overFullscreen = overFullscreen;
+        this._sync();
+    }
+
+    _sync() {
+        const fullscreen = global.display.get_monitor_in_fullscreen(Main.layoutManager.primaryIndex);
+        const visible = this._shown && (this._overFullscreen || !fullscreen);
+        this._actor.visible = visible;
+        this._inhibitUnredirect(visible && this._overFullscreen);
     }
 
     // Keeps fullscreen windows composited while the overlay is up, so it stays on top of them.
@@ -182,6 +204,7 @@ class Overlay {
 
     destroy() {
         this._inhibitUnredirect(false);
+        global.display.disconnectObject(this);
         this._grab?.dismiss();
         this._grab = null;
         this._actor.disconnectObject(this);
@@ -288,6 +311,10 @@ export default class MicMuteExtension extends Extension {
 
     SetOverlay(state, active, size, light, x, y, locked, muteIcon, unmuteIcon) {
         this._overlay?.update(state, active, size, light, x, y, locked, muteIcon, unmuteIcon);
+    }
+
+    SetOverlayOverFullscreen(overFullscreen) {
+        this._overlay?.setOverFullscreen(overFullscreen);
     }
 
     // ---- Focus and window reporting

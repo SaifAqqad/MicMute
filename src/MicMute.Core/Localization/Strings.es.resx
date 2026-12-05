@@ -471,6 +471,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>Elegir iconos…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>Mostrar sobre juegos a pantalla completa</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>Mantén el indicador encima mientras un juego ocupa la pantalla.</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>Puede costar algo de rendimiento</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>Normalmente el escritorio envía un juego a pantalla completa directamente a la pantalla (escaneo directo). Con el indicador encima, tiene que componer antes cada fotograma, lo que puede bajar un poco la tasa de fotogramas o añadir algo de retraso de entrada.</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>Punto de actividad de voz</value>
   </data>

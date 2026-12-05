@@ -202,6 +202,13 @@
   <Style Selector="Border.banner.warning">
     <Setter Property="Background" Value="{DynamicResource MM.WarningBg}" />
   </Style>
+  <!-- Profile ▸ Overlay: the cost of staying over fullscreen games, under the switch. -->
+  <Style Selector="Border.fullscreenNote">
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="Margin" Value="0,0,0,8" />
+    <Setter Property="Background" Value="{DynamicResource MM.WarningBg}" />
+  </Style>
   <Style Selector="Border.iconBubble">
     <Setter Property="Width" Value="36" />
     <Setter Property="Height" Value="36" />

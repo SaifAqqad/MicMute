@@ -19,6 +19,12 @@ public sealed class OverlayConfig
 
     public ActivityIndicatorConfig ActivityIndicator { get; set; } = new();
 
+    /// <summary>
+    /// Stay on top of fullscreen games where that costs them performance (GNOME: the game can't be
+    /// handed straight to the display). Off hides the overlay while a game is fullscreen.
+    /// </summary>
+    public bool OverFullscreen { get; set; } = true;
+
     /// <summary>Positions per display, most recently used first.</summary>
     public List<ScreenPosition> Positions { get; set; } = [];
 }

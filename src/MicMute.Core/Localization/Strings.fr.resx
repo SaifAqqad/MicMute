@@ -471,6 +471,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>Choisir les icônes…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>Afficher par-dessus les jeux en plein écran</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>Garde l'indicateur au premier plan pendant qu'un jeu occupe l'écran.</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>Peut coûter un peu de performances</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>Le bureau envoie normalement un jeu en plein écran directement à l'écran (direct scanout). Avec l'indicateur par-dessus, il doit d'abord composer chaque image, ce qui peut réduire légèrement la fréquence d'images ou ajouter un peu de latence.</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>Point d'activité vocale</value>
   </data>

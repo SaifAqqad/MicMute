@@ -540,6 +540,9 @@
                   }
                 }
               },
+              "OverFullscreen": {
+                "type": "boolean"
+              },
               "Positions": {
                 "type": "array",
                 "items": {

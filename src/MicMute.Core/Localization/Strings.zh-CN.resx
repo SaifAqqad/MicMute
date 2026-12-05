@@ -473,6 +473,18 @@
   <data name="overlay.chooseIcons" xml:space="preserve">
     <value>选择图标…</value>
   </data>
+  <data name="overlay.overFullscreen" xml:space="preserve">
+    <value>在全屏游戏上方显示</value>
+  </data>
+  <data name="overlay.overFullscreen.desc" xml:space="preserve">
+    <value>游戏占满屏幕时，指示器仍保持在最上方。</value>
+  </data>
+  <data name="overlay.overFullscreen.costTitle" xml:space="preserve">
+    <value>可能会占用一些性能</value>
+  </data>
+  <data name="overlay.overFullscreen.costText" xml:space="preserve">
+    <value>桌面通常会把全屏游戏直接送到显示器（直接扫描输出）。指示器显示在上方时，它必须先合成每一帧，这可能会让帧率略有下降，或增加少许输入延迟。</value>
+  </data>
   <data name="overlay.activityDot" xml:space="preserve">
     <value>语音活动圆点</value>
   </data>

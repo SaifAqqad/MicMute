@@ -148,6 +148,8 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
 
     public string? OverlayUnavailableReason => host.Services.Overlay?.UnsupportedReason;
 
+    public bool OverlayOverFullscreenIsOptional => host.Services.Overlay?.OverFullscreenIsOptional ?? false;
+
     // SetEnabled returns null on success, so "?." + "??" would report every success as unsupported.
     public string? SetAutostart(bool enabled, bool elevated) =>
         host.Services.Autostart is { } autostart

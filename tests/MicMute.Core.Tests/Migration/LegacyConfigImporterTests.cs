@@ -135,6 +135,7 @@ public sealed class LegacyConfigImporterTests : IDisposable
         Assert.Equal(OverlayTheme.Light, gaming.Overlay.Theme);        // "1"
         Assert.Equal(64, gaming.Overlay.Size);                         // "64"
         Assert.True(gaming.Overlay.UseCustomIcons);
+        Assert.True(gaming.Overlay.OverFullscreen);                    // not in 1.x: stays on top, as it did
         Assert.False(gaming.Overlay.ActivityIndicator.Enabled);
         Assert.Equal(35, gaming.Overlay.ActivityIndicator.Threshold);
         Assert.Equal(2, gaming.Overlay.Positions.Count);

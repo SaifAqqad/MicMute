@@ -19,6 +19,9 @@ public static partial class GnomeShellExtension
     public const string Interface = "io.github.SaifAqqad.MicMute.Shell";
 
     private static volatile bool Available;
+
+    /// <summary>The last value sent, null after the extension (re)appears: a new one starts on top.</summary>
+    private static bool? SentOverFullscreen;
     private static IDisposable? NameWatch;
 
     public static bool IsAvailable => Available;
@@ -54,6 +57,7 @@ public static partial class GnomeShellExtension
             }
 
             Available = available;
+            SentOverFullscreen = null;
             AvailabilityChanged?.Invoke();
         }).ConfigureAwait(false);
         await Bus.WatchSignalAsync(ServiceName, ObjectPath, Interface, "OverlayMoved", m =>
@@ -84,6 +88,21 @@ public static partial class GnomeShellExtension
             w.WriteString(muteIcon ?? string.Empty);
             w.WriteString(unmuteIcon ?? string.Empty);
         });
+
+    /// <summary>
+    /// Whether the overlay stays above fullscreen games. A separate call so extensions from before it
+    /// existed keep working (they reject it and stay on top). Only sent when it changes.
+    /// </summary>
+    public static void SetOverlayOverFullscreen(bool overFullscreen)
+    {
+        if (SentOverFullscreen == overFullscreen)
+        {
+            return;
+        }
+
+        SentOverFullscreen = overFullscreen;
+        Call("SetOverlayOverFullscreen", "b", (ref MessageWriter w) => w.WriteBool(overFullscreen));
+    }
 
     /// <summary>Asks GNOME to enable the extension (after it was installed from extensions.gnome.org).</summary>
     public static Task<bool> EnableAsync() =>
