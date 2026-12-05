@@ -51,5 +51,25 @@ internal sealed class AvaloniaOverlay : IOverlayService
 
     public void ToggleLock() => Dispatcher.UIThread.Post(() => _window?.ToggleLock());
 
+    public void BringToFront()
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return; // macOS and X11 keep it above fullscreen apps by window level / override-redirect
+        }
+
+        Dispatcher.UIThread.Post(Raise);
+        // Some games make themselves topmost a moment after they activate, landing above us again.
+        DispatcherTimer.RunOnce(Raise, TimeSpan.FromMilliseconds(750));
+    }
+
+    private void Raise()
+    {
+        if (_window is { IsVisible: true } window)
+        {
+            WindowTweaks.RaiseTopmost(window);
+        }
+    }
+
     public void Dispose() => Dispatcher.UIThread.Post(() => _window?.Close());
 }

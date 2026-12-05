@@ -27,6 +27,12 @@ public interface IOverlayService : IDisposable
 
     void ToggleLock();
 
+    /// <summary>
+    /// Another app came to the front: put the overlay back above it, in case that app keeps itself
+    /// on top too (as some borderless fullscreen games do).
+    /// </summary>
+    void BringToFront();
+
     /// <summary>The user dragged the overlay (positions list updated in the config object).</summary>
     event Action? PositionsChanged;
 }

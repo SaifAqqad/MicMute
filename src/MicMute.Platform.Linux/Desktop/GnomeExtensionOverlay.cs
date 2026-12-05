@@ -84,6 +84,11 @@ public sealed class GnomeExtensionOverlay : IOverlayService
         Push();
     }
 
+    /// <summary>The shell draws the overlay above every window already.</summary>
+    public void BringToFront()
+    {
+    }
+
     private void Push()
     {
         if (_config is not { } config)

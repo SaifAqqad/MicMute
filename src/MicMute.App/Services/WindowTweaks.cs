@@ -47,6 +47,24 @@ internal static partial class WindowTweaks
     }
 
     /// <summary>
+    /// Windows: moves the window to the top of the always-on-top windows. Windows orders those by
+    /// activation, so a game that is topmost itself covers the overlay each time it comes to the front.
+    /// </summary>
+    public static void RaiseTopmost(Window window)
+    {
+        if (!OperatingSystem.IsWindows() || window.TryGetPlatformHandle() is not { } handle)
+        {
+            return;
+        }
+
+        const uint SWP_NOSIZE = 0x1, SWP_NOMOVE = 0x2, SWP_NOACTIVATE = 0x10, SWP_NOOWNERZORDER = 0x200;
+        if (!SetWindowPos(handle.Handle, HwndTopmost, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE | SWP_NOOWNERZORDER))
+        {
+            Log.Debug("Window", $"SetWindowPos failed: {Marshal.GetLastPInvokeError()}");
+        }
+    }
+
+    /// <summary>
     /// X11: makes the window override-redirect, so the window manager never manages or focuses it
     /// (like a tooltip). Showing it can then never take focus from the app the user is in, which
     /// ShowActivated alone doesn't guarantee under Mutter or KWin. Unmanaged windows can't be dragged
@@ -121,6 +139,11 @@ internal static partial class WindowTweaks
 
     [LibraryImport("user32.dll")] private static partial nint GetWindowLongPtrW(nint hwnd, int index);
     [LibraryImport("user32.dll")] private static partial nint SetWindowLongPtrW(nint hwnd, int index, nint value);
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetWindowPos(nint hwnd, nint insertAfter, int x, int y, int width, int height, uint flags);
+
+    private static readonly nint HwndTopmost = -1;
     [LibraryImport("/usr/lib/libobjc.A.dylib", StringMarshalling = StringMarshalling.Utf8)] private static partial nint sel_registerName(string name);
     [LibraryImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")] private static partial void objc_msgSend_bool(nint receiver, nint selector, [MarshalAs(UnmanagedType.U1)] bool value);
     [LibraryImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")] private static partial void objc_msgSend_long(nint receiver, nint selector, long value);

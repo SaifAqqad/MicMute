@@ -31,6 +31,8 @@ public sealed class FakeOverlay : IOverlayService
 
     public void ToggleLock() => Calls.Add("toggle-lock");
 
+    public void BringToFront() => Calls.Add("bring-to-front");
+
     public void Move() => PositionsChanged?.Invoke();
 
     public void Dispose()

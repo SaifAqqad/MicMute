@@ -339,6 +339,21 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void FocusChangesPutTheOverlayBackOnTopOnlyWhileItIsOn()
+    {
+        var config = new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"))] };
+        var service = Start(config);
+        _windows.Focus(new AppInfo("game", 42));
+        Assert.DoesNotContain("bring-to-front", _overlay.Calls);
+
+        var withOverlay = ConfigStore.Deserialize(ConfigStore.Serialize(config));
+        withOverlay.Profiles[0].Overlay.Enabled = true;
+        service.ApplyConfig(withOverlay);
+        _windows.Focus(new AppInfo("game", 42));
+        Assert.Equal("bring-to-front", _overlay.Calls[^1]);
+    }
+
+    [Fact]
     public void SavingSettingsKeepsAHiddenOverlayHidden()
     {
         var profile = Profile("Default", Mic("Headset", "^M"));

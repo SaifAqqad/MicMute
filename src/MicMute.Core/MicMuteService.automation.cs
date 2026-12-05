@@ -16,6 +16,11 @@ public sealed partial class MicMuteService
 {
     private void OnForegroundChanged(AppInfo? app)
     {
+        if (_overlayActive)
+        {
+            _platform.Overlay?.BringToFront();
+        }
+
         if (app is null || ActiveProfile is not { } profile)
         {
             return;
