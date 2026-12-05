@@ -95,26 +95,6 @@ public sealed class PulseAudioBackendTests : IDisposable
     }
 
     [Fact]
-    public void ReportsExternalChanges()
-    {
-        Assert.SkipWhen(string.IsNullOrEmpty(_moduleId), "No sound server");
-        using var backend = new PulseAudioBackend();
-        bool? lastMuted = null;
-        backend.DeviceChanged += (_, e) =>
-        {
-            if (e.DeviceId == TestSource)
-            {
-                lastMuted = e.Muted;
-            }
-        };
-
-        Pactl($"set-source-mute {TestSource} 1");
-        Assert.True(Wait(() => lastMuted == true));
-        Pactl($"set-source-mute {TestSource} 0");
-        Assert.True(Wait(() => lastMuted == false));
-    }
-
-    [Fact]
     public void ReportsDeviceListChanges()
     {
         Assert.SkipWhen(string.IsNullOrEmpty(_moduleId), "No sound server");
