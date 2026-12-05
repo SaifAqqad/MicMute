@@ -1,11 +1,9 @@
 ﻿using MicMute.Core.Commands;
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
+using MicMute.Core.Platform.Feedback;
 using MicMute.Platform.Linux.Audio;
 using MicMute.Platform.Linux.DBus;
-using MicMute.Platform.Linux.Desktop;
-using MicMute.Platform.Linux.Input;
 
 namespace MicMute.Platform.Linux;
 

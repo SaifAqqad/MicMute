@@ -53,6 +53,35 @@ dotnet publish src/MicMute.App -c Release -r linux-x64 -o publish/
 | `gnome-extension/` | The optional GNOME Shell extension |
 | `packaging/` | Linux, macOS and Windows packaging, and the icon generator |
 
+The three platform projects share their folder names, and those match the interfaces in
+`src/MicMute.Core/Platform/` that they implement:
+
+| Folder | What's in it |
+|---|---|
+| `Audio/` | Muting and reading microphones, the input level meter, playing sounds |
+| `Input/` | Reading keys for hotkeys |
+| `Shell/` | Tray icon, notifications, autostart, theme, focused-window tracking, system pop-ups |
+| `Feedback/` (Core only) | On-screen display, overlay, notifications and lighting interfaces |
+| `Native/`, `*/Interop/` | OS API declarations |
+
+### Where to find things
+
+| To change… | Look in |
+|---|---|
+| How muting behaves (toggle, push-to-talk, hybrid, volume lock) | `MicMute.Core/Microphones/MicrophoneController.cs` |
+| What happens on a hotkey, tray click, profile switch or CLI command | `MicMute.Core/MicMuteService.*.cs` (one file per topic) |
+| How a real microphone is muted | `MicMute.Core/Platform/Audio/IAudioBackend.cs`, implemented in `MicMute.Platform.*/Audio/`; Voicemeeter in `MicMute.Integrations.Voicemeeter` |
+| Hotkey matching and parsing | `MicMute.Core/Hotkeys/` (key capture per OS is in `MicMute.Platform.*/Input/`) |
+| The settings window | `MicMute.App/Settings/` (`SettingsWindow`, `Pages/`, `Dialogs/`) for the views, `MicMute.App.ViewModels` for their logic |
+| How the settings window talks to the running app | `MicMute.App/Settings/SettingsHost.*.cs` |
+| MicMute's own on-screen display and overlay | `MicMute.App/Feedback/` (the system pop-ups are in `MicMute.Platform.*/Shell/`, GNOME's in `MicMute.Platform.Linux/Gnome/` and `gnome-extension/`) |
+| Shared controls, converters and styles | `MicMute.App/Controls/`, `Converters/`, `Styles/` |
+| Startup and wiring everything together | `MicMute.App/Hosting/AppHost.*.cs` |
+| Updates | `MicMute.App/Updates/Updater.cs` |
+| Lighting | `MicMute.Integrations.OpenRgb`, `MicMute.Platform.Windows/Lighting/` and `MicMute.AuraHelper` (ASUS Aura) |
+| Settings file and 1.x import | `MicMute.Core/Config/`, `MicMute.Core/Migration/` |
+| Command-line options and `micmute-cli` | `MicMute.Core/Commands/`, `MicMute.Core/Ipc/`, `MicMute.Cli` |
+
 ## Pull requests
 
 * Keep each pull request to one change, with a clear description of what it does for users.

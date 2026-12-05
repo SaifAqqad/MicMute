@@ -1,4 +1,4 @@
-﻿using MicMute.Core.Platform;
+﻿using MicMute.Core.Platform.Audio;
 
 namespace MicMute.Core.Tests.Fakes;
 

@@ -2,6 +2,9 @@
 using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Platform;
+using MicMute.Core.Platform.Audio;
+using MicMute.Core.Platform.Feedback;
+using MicMute.Core.Platform.Shell;
 using MicMute.Core.Runtime;
 using MicMute.Core.Tests.Fakes;
 

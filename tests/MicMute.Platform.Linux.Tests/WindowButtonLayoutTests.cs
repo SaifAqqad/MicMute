@@ -1,4 +1,4 @@
-﻿using MicMute.Platform.Linux.Desktop;
+﻿using MicMute.Platform.Linux.Shell;
 
 namespace MicMute.Platform.Linux.Tests;
 

@@ -1,5 +1,7 @@
 ﻿using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
+using MicMute.Core.Platform.Audio;
+using MicMute.Core.Platform.Feedback;
+using MicMute.Core.Platform.Shell;
 using MicMute.Core.Resources;
 using MicMute.Platform.Windows.Native;
 using System.Runtime.InteropServices;

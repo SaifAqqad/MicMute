@@ -2,10 +2,7 @@
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Migration;
-using MicMute.Core.Platform;
-using MicMute.Platform.Windows.Audio;
 using MicMute.Platform.Windows.Input;
-using MicMute.Platform.Windows.Shell;
 using Microsoft.Win32;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;

@@ -1,0 +1,73 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:RentADeveloper.ResXLocalization.Avalonia;assembly=ResXLocalization.Avalonia"
+             xmlns:res="using:MicMute.Core.Localization"
+             xmlns:vm="using:MicMute.App.ViewModels"
+             xmlns:c="using:MicMute.App.Controls"
+             x:Class="MicMute.App.Settings.Pages.GeneralPage"
+             x:DataType="vm:SettingsViewModel">
+  <StackPanel>
+    <TextBlock Classes="title" Text="{l:Localize {x:Static res:StringsKeys.nav_appSettings}}" />
+    <TextBlock Classes="caption" FontSize="13" Margin="0,4,0,0" Text="{l:Localize {x:Static res:StringsKeys.general_subtitle}}" />
+
+    <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.general_startup}}" />
+    <c:SettingCard Icon="{StaticResource Icon.Rocket}" Header="{l:Localize {x:Static res:StringsKeys.general_launchAtLogin}}" Description="{l:Localize {x:Static res:StringsKeys.general_launchAtLogin_desc}}">
+      <ToggleSwitch IsChecked="{Binding StartOnBoot}" />
+    </c:SettingCard>
+    <c:SettingCard Header="{l:Localize {x:Static res:StringsKeys.general_runAsAdmin}}" IsVisible="{Binding SupportsElevatedAutostart}"
+                   Description="{l:Localize {x:Static res:StringsKeys.general_runAsAdmin_desc}}">
+      <ToggleSwitch IsChecked="{Binding StartElevated}" IsEnabled="{Binding StartOnBoot}" />
+    </c:SettingCard>
+    <Border Classes="banner warning" IsVisible="{Binding AutostartError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+      <TextBlock Text="{Binding AutostartError}" TextWrapping="Wrap" />
+    </Border>
+    <c:SettingCard Icon="{StaticResource Icon.MicOff}" Header="{l:Localize {x:Static res:StringsKeys.general_startMuted}}" Description="{l:Localize {x:Static res:StringsKeys.general_startMuted_desc}}">
+      <ToggleSwitch IsChecked="{Binding MuteOnStartup}" />
+    </c:SettingCard>
+
+    <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.general_behavior}}" />
+    <c:SettingCard Icon="{StaticResource Icon.Bell}" Header="{l:Localize {x:Static res:StringsKeys.general_profileOsd}}" Description="{l:Localize {x:Static res:StringsKeys.general_profileOsd_desc}}">
+      <ToggleSwitch IsChecked="{Binding SwitchProfileOsd}" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Shield}" Header="{l:Localize {x:Static res:StringsKeys.general_lockState}}"
+                   Description="{l:Localize {x:Static res:StringsKeys.general_lockState_desc}}">
+      <ToggleSwitch IsChecked="{Binding ForceMicrophoneState}" />
+    </c:SettingCard>
+    <c:SettingCard Header="{l:Localize {x:Static res:StringsKeys.general_warnAdmin}}" IsVisible="{Binding IsWindows}"
+                   Description="{l:Localize {x:Static res:StringsKeys.general_warnAdmin_desc}}">
+      <ToggleSwitch IsChecked="{Binding NotifyForAdminApps}" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Keyboard}" Header="{l:Localize {x:Static res:StringsKeys.general_hotkeyMethod}}" IsVisible="{Binding IsLinux}"
+                   Description="{Binding LinuxBackend.Description}">
+      <ComboBox ItemsSource="{x:Static vm:SettingsViewModel.LinuxBackends}" SelectedItem="{Binding LinuxBackend}" MinWidth="200" />
+    </c:SettingCard>
+
+    <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.general_appearance}}" />
+    <c:SettingCard Icon="{StaticResource Icon.Translate}" Header="{l:Localize {x:Static res:StringsKeys.general_language}}" Description="{l:Localize {x:Static res:StringsKeys.general_language_desc}}">
+      <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" MinWidth="200" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Palette}" Header="{l:Localize {x:Static res:StringsKeys.general_theme}}" Description="{l:Localize {x:Static res:StringsKeys.general_theme_desc}}">
+      <ComboBox ItemsSource="{x:Static vm:SettingsViewModel.Themes}" SelectedItem="{Binding Theme}" MinWidth="200" />
+    </c:SettingCard>
+
+    <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.general_integrations}}" />
+    <c:SettingCard Icon="{StaticResource Icon.Mixer}" Header="Voicemeeter" IsVisible="{Binding IsWindows}"
+                   Description="{l:Localize {x:Static res:StringsKeys.general_voicemeeter_desc}}">
+      <ToggleSwitch IsChecked="{Binding VoicemeeterEnabled}" />
+    </c:SettingCard>
+    <c:SettingCard Header="{l:Localize {x:Static res:StringsKeys.general_voicemeeterInAll}}" IsVisible="{Binding IsWindows}">
+      <ToggleSwitch IsChecked="{Binding VoicemeeterInAll}" IsEnabled="{Binding VoicemeeterEnabled}" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Palette}" Header="{l:Localize {x:Static res:StringsKeys.general_openRgbAddress}}" Description="{l:Localize {x:Static res:StringsKeys.general_openRgbAddress_desc}}">
+      <TextBox Text="{Binding OpenRgbHost}" Width="180" />
+    </c:SettingCard>
+
+    <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.general_updatesAndFiles}}" />
+    <c:SettingCard Icon="{StaticResource Icon.Rocket}" Header="{l:Localize {x:Static res:StringsKeys.general_autoUpdates}}" Description="{l:Localize {x:Static res:StringsKeys.general_autoUpdates_desc}}">
+      <ToggleSwitch IsChecked="{Binding CheckForUpdates}" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Code}" Header="{l:Localize {x:Static res:StringsKeys.general_settingsFile}}" Description="{Binding ConfigPath}">
+      <Button Content="{l:Localize {x:Static res:StringsKeys.general_openFile}}" Command="{Binding OpenConfigFileCommand}" />
+    </c:SettingCard>
+  </StackPanel>
+</UserControl>

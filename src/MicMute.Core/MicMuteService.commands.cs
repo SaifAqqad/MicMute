@@ -2,7 +2,7 @@
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Microphones;
-using MicMute.Core.Platform;
+using MicMute.Core.Platform.Feedback;
 using MicMute.Core.Runtime;
 using System.Globalization;
 using System.Text;

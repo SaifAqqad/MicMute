@@ -1,6 +1,5 @@
 ﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
-using MicMute.Core.Platform;
 using MicMute.Platform.Linux.Input.Native;
 using System.Diagnostics;
 using System.Runtime.InteropServices;

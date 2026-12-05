@@ -1,0 +1,45 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:RentADeveloper.ResXLocalization.Avalonia;assembly=ResXLocalization.Avalonia"
+             xmlns:res="using:MicMute.Core.Localization"
+             xmlns:vm="using:MicMute.App.ViewModels"
+             xmlns:c="using:MicMute.App.Controls"
+             x:Class="MicMute.App.Settings.Pages.AboutPage"
+             x:DataType="vm:SettingsViewModel">
+  <StackPanel>
+    <Border Classes="card" Padding="28,24">
+      <StackPanel Orientation="Horizontal" Spacing="20">
+        <Image Source="avares://MicMute/Assets/micmute.png" Width="72" Height="72" />
+        <StackPanel VerticalAlignment="Center" Spacing="4">
+          <TextBlock Text="MicMute" FontSize="28" FontWeight="SemiBold" />
+          <TextBlock Classes="caption" FontSize="13">
+            <Run>
+              <Run.Text>
+                <l:Localize Key="{x:Static res:StringsKeys.app_version}"><l:Argument Value="{Binding Version}" /></l:Localize>
+              </Run.Text>
+            </Run><Run Text=" · " /><Run Text="{Binding PlatformName}" />
+          </TextBlock>
+          <TextBlock Classes="caption" FontSize="13" Text="{l:Localize {x:Static res:StringsKeys.about_tagline}}" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <c:SettingCard Icon="{StaticResource Icon.Rocket}" Header="{l:Localize {x:Static res:StringsKeys.about_updates}}" Description="{Binding UpdateStatus}">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="{l:Localize {x:Static res:StringsKeys.about_checkForUpdates}}" Command="{Binding CheckUpdatesCommand}" />
+        <Button Classes="accent" Content="{l:Localize {x:Static res:StringsKeys.about_installAndRestart}}" Command="{Binding InstallUpdateCommand}"
+                IsVisible="{Binding CanInstallUpdate}" />
+      </StackPanel>
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Info}" Header="{l:Localize {x:Static res:StringsKeys.about_help}}">
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <Button Content="{l:Localize {x:Static res:StringsKeys.general_viewLogs}}" Command="{Binding OpenLogsCommand}" />
+        <Button Content="{l:Localize {x:Static res:StringsKeys.common_open}}" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/SaifAqqad/MicMute#readme" />
+      </StackPanel>
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Code}" Header="{l:Localize {x:Static res:StringsKeys.about_source}}" Description="{l:Localize {x:Static res:StringsKeys.about_license}}">
+      <Button Content="GitHub" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/SaifAqqad/MicMute" />
+    </c:SettingCard>
+    <TextBlock Classes="caption" Margin="4,18,0,0"
+               Text="{l:Localize {x:Static res:StringsKeys.about_credits}}" />
+  </StackPanel>
+</UserControl>

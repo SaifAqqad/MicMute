@@ -1,5 +1,5 @@
 ﻿using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
+using MicMute.Core.Platform.Feedback;
 using MicMute.Core.Resources;
 using MicMute.Platform.MacOS.Native;
 using System.Diagnostics;

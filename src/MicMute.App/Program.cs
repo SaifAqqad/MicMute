@@ -1,6 +1,6 @@
 ﻿using Avalonia;
 using Avalonia.Media;
-using MicMute.App.Services;
+using MicMute.App.Hosting;
 using MicMute.Platform.Windows.Shell;
 using System.Runtime.Versioning;
 using Velopack;

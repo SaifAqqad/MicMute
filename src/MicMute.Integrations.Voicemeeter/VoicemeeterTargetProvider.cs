@@ -2,7 +2,6 @@
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Microphones;
-using MicMute.Core.Platform;
 using Microsoft.Win32;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;

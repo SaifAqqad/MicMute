@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MicMute.Core.Localization;
-using MicMute.Core.Platform;
+using MicMute.Core.Platform.Audio;
 using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.ViewModels;

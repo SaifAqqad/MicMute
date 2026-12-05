@@ -3,6 +3,7 @@ using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform;
+using MicMute.Core.Platform.Feedback;
 using MicMute.Platform.Windows.Audio;
 using MicMute.Platform.Windows.Input;
 using MicMute.Platform.Windows.Native;

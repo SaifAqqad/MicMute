@@ -1,5 +1,5 @@
 ﻿using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
+using MicMute.Core.Platform.Audio;
 using MicMute.Platform.Windows.Audio.Interop;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;

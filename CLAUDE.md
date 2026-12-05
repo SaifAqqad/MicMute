@@ -25,12 +25,12 @@ Check UI changes by rendering previews and looking at the PNGs. Check AOT/trim s
 
 | Project | Role |
 |---|---|
-| `src/MicMute.Core` | Platform-free runtime: config + 1.x migration, hotkey parser/engine, microphone controllers, actions, IPC, `MicMuteService`. All platform access goes through interfaces in `Platform/`. |
-| `src/MicMute.Platform.{Windows,Linux,MacOS}` | Platform implementations (audio, input, tray, OSD, window tracking, autostart…). Each assembly is marked `[SupportedOSPlatform]`. |
+| `src/MicMute.Core` | Platform-free runtime: config + 1.x migration, hotkey parser/engine, microphone controllers, actions, IPC, `MicMuteService` (root, one partial per topic). All platform access goes through interfaces in `Platform/{Audio,Input,Feedback,Shell}/`. |
+| `src/MicMute.Platform.{Windows,Linux,MacOS}` | Platform implementations, in the same folders as the Core interfaces: `Audio/` (mute backend, level meter, sound player), `Input/`, `Shell/` (tray, notifications, autostart, theme, window tracking, system OSD), `Native/`. Plus Windows `Lighting/`, Linux `DBus/` and `Gnome/`. Each assembly is marked `[SupportedOSPlatform]`. |
 | `src/MicMute.Integrations.{Voicemeeter,OpenRgb}` | Microphone targets and lighting integrations. |
 | `src/MicMute.AuraHelper` | Out-of-process ASUS Aura Sync COM host (Windows). |
 | `src/MicMute.App.ViewModels` | Settings view models. No Avalonia dependency; talks to the app through `ISettingsHost`. |
-| `src/MicMute.App` | Avalonia app and composition root (`Services/AppHost*.cs`), views, OSD/overlay windows, `Updater` (Velopack). |
+| `src/MicMute.App` | Avalonia app. `Hosting/` composition root (`AppEntry`, `AppHost.*`); `Settings/` settings window, `Pages/`, `Dialogs/` and `SettingsHost.*` (the `ISettingsHost` bridge); `Feedback/` own OSD/overlay windows; `Updates/` Velopack updater; shared `Controls/`, `Converters/`, `Styles/`, `Animations/`. |
 | `src/MicMute.Cli` | `micmute-cli` shim that forwards commands to the running app. |
 | `tests/MicMute.Core.Tests` | Core tests with fakes in `Fakes/`; 1.x config fixtures in `TestData/v1`. |
 | `tests/MicMute.Platform.Linux.Tests` | Linux-only; PulseAudio tests skip without a sound server. |

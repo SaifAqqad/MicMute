@@ -1,6 +1,6 @@
 ﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Localization;
-using MicMute.Core.Platform;
+using MicMute.Core.Platform.Shell;
 using MicMute.Core.Resources;
 using MicMute.Platform.MacOS.Native;
 using RentADeveloper.ResXLocalization;

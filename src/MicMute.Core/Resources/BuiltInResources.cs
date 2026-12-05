@@ -1,4 +1,4 @@
-﻿using MicMute.Core.Platform;
+﻿using MicMute.Core.Platform.Audio;
 using System.Reflection;
 
 namespace MicMute.Core.Resources;

@@ -1,7 +1,8 @@
 ﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Localization;
-using MicMute.Core.Platform;
+using MicMute.Core.Platform.Input;
+using MicMute.Core.Platform.Shell;
 using MicMute.Platform.Linux.Input.Native;
 using RentADeveloper.ResXLocalization;
 using System.Diagnostics;

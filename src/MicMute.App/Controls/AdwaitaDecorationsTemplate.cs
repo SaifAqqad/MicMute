@@ -9,7 +9,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
-using MicMute.Platform.Linux.Desktop;
+using MicMute.Platform.Linux.Shell;
 using System.Runtime.Versioning;
 using Path = Avalonia.Controls.Shapes.Path;
 

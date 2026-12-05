@@ -1,7 +1,6 @@
 ﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Localization;
-using MicMute.Core.Platform;
 using RentADeveloper.ResXLocalization;
 using System.Diagnostics;
 using System.Runtime.InteropServices;

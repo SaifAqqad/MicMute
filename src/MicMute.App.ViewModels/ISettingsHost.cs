@@ -1,7 +1,7 @@
 ﻿using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Migration;
-using MicMute.Core.Platform;
+using MicMute.Core.Platform.Audio;
 
 namespace MicMute.App.ViewModels;
 

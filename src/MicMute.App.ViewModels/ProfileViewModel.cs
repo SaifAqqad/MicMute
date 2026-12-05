@@ -2,7 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using MicMute.Core.Config;
 using MicMute.Core.Localization;
-using MicMute.Core.Platform;
+using MicMute.Core.Platform.Audio;
 using RentADeveloper.ResXLocalization;
 using System.Collections.ObjectModel;
 

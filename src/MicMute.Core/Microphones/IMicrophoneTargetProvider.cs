@@ -1,6 +1,5 @@
 ﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
 
 namespace MicMute.Core.Microphones;
 

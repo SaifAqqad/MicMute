@@ -1,0 +1,86 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:RentADeveloper.ResXLocalization.Avalonia;assembly=ResXLocalization.Avalonia"
+             xmlns:res="using:MicMute.Core.Localization"
+             xmlns:vm="using:MicMute.App.ViewModels"
+             xmlns:c="using:MicMute.App.Controls"
+             x:Class="MicMute.App.Settings.Dialogs.SoundsDialog"
+             x:DataType="vm:ProfileViewModel"
+             IsVisible="{Binding SoundsDialogOpen}">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.caption.custom">
+      <Setter Property="Foreground" Value="{DynamicResource MM.AccentText}" />
+    </Style>
+  </UserControl.Styles>
+  <Panel Classes="dialogHost" Classes.open="{Binding SoundsDialogOpen}" PointerPressed="OnBackdropPressed">
+    <Border Classes="sheet" Width="560" Padding="24,22" PointerPressed="OnSheetPressed">
+      <StackPanel Spacing="16">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Border Classes="iconBubble" Margin="0,0,14,0" VerticalAlignment="Top">
+            <PathIcon Data="{StaticResource Icon.Music}" />
+          </Border>
+          <StackPanel Grid.Column="1" Spacing="3">
+            <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sounds_title}}" FontSize="19" FontWeight="SemiBold" />
+            <TextBlock Classes="caption" FontSize="13"
+                       Text="{l:Localize {x:Static res:StringsKeys.sounds_desc}}" />
+          </StackPanel>
+          <Button Grid.Column="2" Classes="subtle icon" Command="{Binding CloseSoundsCommand}" ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.common_close}}" VerticalAlignment="Top">
+            <PathIcon Data="{StaticResource Icon.Close}" Width="14" Height="14" />
+          </Button>
+        </Grid>
+
+        <c:SettingCard Icon="{StaticResource Icon.Volume}" Header="{l:Localize {x:Static res:StringsKeys.sounds_use}}" Description="{l:Localize {x:Static res:StringsKeys.sounds_use_desc}}" Margin="0,4,0,0">
+          <ToggleSwitch IsChecked="{Binding UseCustomSounds}" />
+        </c:SettingCard>
+
+        <ItemsControl ItemsSource="{Binding SoundSlots}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:SoundSlotViewModel">
+              <Border Classes="card" Padding="14,12">
+                <StackPanel Spacing="8">
+                  <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Button Classes="icon" CornerRadius="99" Command="{Binding PlayCommand}" ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.sounds_play}}" Margin="0,0,14,0">
+                      <PathIcon Data="{StaticResource Icon.Play}" Width="14" Height="14" />
+                    </Button>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2" ToolTip.Tip="{Binding Description}">
+                      <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="Medium" />
+                      <StackPanel Orientation="Horizontal" Spacing="5">
+                        <PathIcon Data="{StaticResource Icon.Music}" Width="11" Height="11" IsVisible="{Binding IsCustom}"
+                                  Foreground="{DynamicResource MM.AccentText}" />
+                        <TextBlock Classes="caption" Text="{Binding Source}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" MaxWidth="240"
+                                   Classes.custom="{Binding IsCustom}" />
+                      </StackPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                      <Button Classes="subtle icon danger" Command="{Binding ResetCommand}" IsVisible="{Binding IsCustom}" ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.sounds_useBuiltIn}}">
+                        <PathIcon Data="{StaticResource Icon.Undo}" Width="15" Height="15" />
+                      </Button>
+                      <Button Command="{Binding ImportCommand}" MinWidth="104">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                          <PathIcon Data="{StaticResource Icon.Upload}" Width="14" Height="14" />
+                          <TextBlock Text="{Binding ImportText}" />
+                        </StackPanel>
+                      </Button>
+                    </StackPanel>
+                  </Grid>
+                  <TextBlock Classes="caption" Foreground="{StaticResource MM.Muted}" Text="{Binding Error}"
+                             IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Grid ColumnDefinitions="*,Auto">
+          <Button Classes="subtle" Command="{Binding OpenSoundsFolderCommand}" HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <PathIcon Data="{StaticResource Icon.Folder}" Width="15" Height="15" />
+              <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sounds_openFolder}}" />
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="1" Classes="accent" Content="{l:Localize {x:Static res:StringsKeys.common_done}}" MinWidth="96" Command="{Binding CloseSoundsCommand}" />
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Panel>
+</UserControl>

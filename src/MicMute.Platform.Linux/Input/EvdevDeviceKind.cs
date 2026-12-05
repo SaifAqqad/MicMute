@@ -1,6 +1,5 @@
 ﻿using MicMute.Core.Diagnostics;
 using MicMute.Core.Hotkeys;
-using MicMute.Core.Platform;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;

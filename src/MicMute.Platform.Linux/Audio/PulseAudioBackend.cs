@@ -1,5 +1,5 @@
 ﻿using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
+using MicMute.Core.Platform.Audio;
 using MicMute.Platform.Linux.Audio.Native;
 using System.Runtime.InteropServices;
 using static MicMute.Platform.Linux.Audio.PulseNative;

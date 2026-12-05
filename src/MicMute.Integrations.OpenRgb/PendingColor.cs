@@ -1,5 +1,4 @@
 ﻿using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform;
 using System.Buffers.Binary;
 using System.Net.Sockets;
 using System.Text;
