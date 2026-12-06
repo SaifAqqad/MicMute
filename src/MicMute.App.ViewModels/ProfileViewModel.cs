@@ -202,7 +202,16 @@ public sealed partial class ProfileViewModel : ObservableObject
     public string OutputDevice
     {
         get => Config.Sound.Device ?? SystemDefaultOutput;
-        set => Set(Config.Sound.Device, value == SystemDefaultOutput ? null : value, v => Config.Sound.Device = v);
+        set
+        {
+            // The list control clears its selection (null) while its items are swapped; that isn't a choice.
+            if (value is null)
+            {
+                return;
+            }
+
+            Set(Config.Sound.Device, value == SystemDefaultOutput ? null : value, v => Config.Sound.Device = v);
+        }
     }
 
     internal string? SoundDevice => Config.Sound.Device;
@@ -219,7 +228,12 @@ public sealed partial class ProfileViewModel : ObservableObject
         get => SoundStyles.First(s => s.Value == Config.Sound.Style);
         set
         {
-            Set(Config.Sound.Style, value?.Value ?? Core.Config.SoundStyle.MatchHotkey, v => Config.Sound.Style = v);
+            if (value is null)
+            {
+                return;
+            }
+
+            Set(Config.Sound.Style, value.Value, v => Config.Sound.Style = v);
             OnPropertyChanged(nameof(SoundStyleText));
         }
     }
@@ -337,7 +351,12 @@ public sealed partial class ProfileViewModel : ObservableObject
         get => OsdStyles.First(s => s.Value == OsdUsesSystem);
         set
         {
-            Set(Config.Osd.UseSystemOsd, value?.Value ?? true, v => Config.Osd.UseSystemOsd = v);
+            if (value is null)
+            {
+                return;
+            }
+
+            Set(Config.Osd.UseSystemOsd, value.Value, v => Config.Osd.UseSystemOsd = v);
             OnPropertyChanged(nameof(OsdCanMove));
             OnPropertyChanged(nameof(OsdStyleText));
         }
@@ -389,7 +408,15 @@ public sealed partial class ProfileViewModel : ObservableObject
     public Choice<OverlayShowWhen> OverlayShowWhen
     {
         get => OverlayShowOptions.First(o => o.Value == Config.Overlay.ShowWhen);
-        set => Set(Config.Overlay.ShowWhen, value?.Value ?? Core.Config.OverlayShowWhen.Always, v => Config.Overlay.ShowWhen = v);
+        set
+        {
+            if (value is null)
+            {
+                return;
+            }
+
+            Set(Config.Overlay.ShowWhen, value.Value, v => Config.Overlay.ShowWhen = v);
+        }
     }
 
     public static IReadOnlyList<Choice<OverlayTheme>> OverlayStyles =>
@@ -403,7 +430,12 @@ public sealed partial class ProfileViewModel : ObservableObject
         get => OverlayStyles.First(s => s.Value == Config.Overlay.Theme);
         set
         {
-            Set(Config.Overlay.Theme, value?.Value ?? OverlayTheme.Dark, v => Config.Overlay.Theme = v);
+            if (value is null)
+            {
+                return;
+            }
+
+            Set(Config.Overlay.Theme, value.Value, v => Config.Overlay.Theme = v);
             OnPropertyChanged(nameof(OverlayLightTheme));
         }
     }
@@ -485,10 +517,22 @@ public sealed partial class ProfileViewModel : ObservableObject
         }
     }
 
-    public double AfkAmount
+    /// <summary>
+    /// The idle time in <see cref="AfkUnit"/>s. Nullable because the number box holds null while it is
+    /// empty; that leaves the stored time alone, and the page puts the value back when the box loses focus.
+    /// </summary>
+    public decimal? AfkAmount
     {
-        get => Math.Round((Config.AfkTimeoutMs > 0 ? Config.AfkTimeoutMs : 5 * 60_000) / (double)_afkUnitMs, 1);
-        set => Set(Config.AfkTimeoutMs, (long)Math.Round(Math.Max(1000, value * _afkUnitMs)), v => Config.AfkTimeoutMs = v);
+        get => Math.Round((Config.AfkTimeoutMs > 0 ? Config.AfkTimeoutMs : 5 * 60_000) / (decimal)_afkUnitMs, 1);
+        set
+        {
+            if (value is not { } amount)
+            {
+                return;
+            }
+
+            Set(Config.AfkTimeoutMs, (long)Math.Round(Math.Max(1000, amount * _afkUnitMs)), v => Config.AfkTimeoutMs = v);
+        }
     }
 
     public bool LinkedAppsForegroundOnly { get => Config.LinkedAppsForegroundOnly; set => Set(Config.LinkedAppsForegroundOnly, value, v => Config.LinkedAppsForegroundOnly = v); }

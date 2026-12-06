@@ -11,7 +11,7 @@
     <!-- Header -->
     <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
       <StackPanel Spacing="6">
-        <TextBox Classes="heading" Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+        <TextBox Classes="heading" Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" LostFocus="OnEditLostFocus"
                  MinWidth="200" HorizontalAlignment="Left" ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.profile_rename}}" />
         <StackPanel Orientation="Horizontal" Spacing="8">
           <Border CornerRadius="99" Padding="10,3" Background="{StaticResource MM.LiveSoft}" IsVisible="{Binding IsActive}">
@@ -333,7 +333,7 @@
                   <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.behavior_idleTime_desc}}" TextWrapping="Wrap" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="16,0,0,0">
-                  <NumericUpDown Value="{Binding AfkAmount}" Minimum="1" Maximum="3600" Increment="1" FormatString="0.#" Width="130" />
+                  <NumericUpDown Value="{Binding AfkAmount}" LostFocus="OnEditLostFocus" Minimum="1" Maximum="3600" Increment="1" FormatString="0.#" Width="130" />
                   <ComboBox ItemsSource="{x:Static vm:ProfileViewModel.AfkUnits}" SelectedItem="{Binding AfkUnit}" MinWidth="120" />
                 </StackPanel>
               </Grid>
