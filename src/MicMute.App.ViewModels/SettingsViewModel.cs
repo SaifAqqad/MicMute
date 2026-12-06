@@ -293,7 +293,15 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     public Choice<ThemePreference> Theme
     {
         get => Themes.First(t => t.Value == _config.Theme);
-        set => Set(_config.Theme, value?.Value ?? ThemePreference.System, v => _config.Theme = v);
+        set
+        {
+            if (value is null)
+            {
+                return;
+            }
+
+            Set(_config.Theme, value.Value, v => _config.Theme = v);
+        }
     }
 
     public bool MuteOnStartup { get => _config.MuteOnStartup; set => Set(_config.MuteOnStartup, value, v => _config.MuteOnStartup = v); }
@@ -324,7 +332,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     public Choice<LinuxHotkeyBackend> LinuxBackend
     {
         get => LinuxBackends.First(b => b.Value == _config.Hotkeys.LinuxBackend);
-        set => Set(_config.Hotkeys.LinuxBackend, value?.Value ?? LinuxHotkeyBackend.Auto, v => _config.Hotkeys.LinuxBackend = v);
+        set
+        {
+            // The list control clears its selection (null) while its items are swapped; that isn't a choice.
+            if (value is null)
+            {
+                return;
+            }
+
+            Set(_config.Hotkeys.LinuxBackend, value.Value, v => _config.Hotkeys.LinuxBackend = v);
+        }
     }
 
     public bool StartOnBoot

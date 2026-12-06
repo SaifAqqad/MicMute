@@ -45,11 +45,31 @@ public sealed partial class MicrophoneViewModel : ObservableObject
         new(HotkeyMode.Separate, Localizer.Current.Get(StringsKeys.mic_mode_separate), Localizer.Current.Get(StringsKeys.mic_mode_separate_desc)),
     ];
 
-    [ObservableProperty]
-    public partial DeviceOption SelectedDevice { get; set; }
+    // Both ignore null: the list controls clear their selection while their items are swapped, and
+    // Title / IsSeparate read these without null checks.
+    public DeviceOption SelectedDevice
+    {
+        get;
+        set
+        {
+            if (value is not null && SetProperty(ref field, value))
+            {
+                OnSelectedDeviceChanged(value);
+            }
+        }
+    }
 
-    [ObservableProperty]
-    public partial Choice<HotkeyMode> Mode { get; set; }
+    public Choice<HotkeyMode> Mode
+    {
+        get;
+        set
+        {
+            if (value is not null && SetProperty(ref field, value))
+            {
+                OnModeChanged(value);
+            }
+        }
+    }
 
     public HotkeyViewModel MuteHotkey { get; }
 
@@ -83,24 +103,27 @@ public sealed partial class MicrophoneViewModel : ObservableObject
 
     public string HybridDescription => Localizer.Current.Get(Mode.Value == HotkeyMode.PushToMute ? StringsKeys.mic_tapToToggle_pushToMute : StringsKeys.mic_tapToToggle_pushToTalk);
 
-    partial void OnSelectedDeviceChanged(DeviceOption value)
+    private void OnSelectedDeviceChanged(DeviceOption value)
     {
-        if (value is null)
-            return;
         Config.Device = value.Selector;
         OnPropertyChanged(nameof(Title));
         _changed();
     }
 
-    partial void OnModeChanged(Choice<HotkeyMode> value)
+    private void OnModeChanged(Choice<HotkeyMode> value)
     {
-        if (value is null)
-            return;
         Config.Mode = value.Value;
         if (value.Value != HotkeyMode.Separate)
+        {
             Config.UnmuteHotkey = null;
+        }
+
+        // Null while the constructor sets the first mode.
         if (MuteHotkey is not null)
+        {
             MuteHotkey.Label = MuteLabel;
+        }
+
         OnPropertyChanged(nameof(IsSeparate));
         OnPropertyChanged(nameof(IsPushMode));
         OnPropertyChanged(nameof(MuteLabel));
