@@ -63,7 +63,7 @@
                   <c:SettingCard Icon="{StaticResource Icon.Tune}" Header="{l:Localize {x:Static res:StringsKeys.mic_mode}}" Description="{Binding Mode.Description}">
                     <ComboBox ItemsSource="{x:Static vm:MicrophoneViewModel.Modes}" SelectedItem="{Binding Mode}" MinWidth="230" />
                   </c:SettingCard>
-                  <c:SettingCard Icon="{StaticResource Icon.Timer}" Header="{l:Localize {x:Static res:StringsKeys.mic_holdAction}}"
+                  <c:SettingCard Icon="{StaticResource Icon.TapHold}" Header="{l:Localize {x:Static res:StringsKeys.mic_holdAction}}"
                                  Description="{Binding HoldAction.Description}" IsVisible="{Binding IsAuto}">
                     <ComboBox ItemsSource="{x:Static vm:MicrophoneViewModel.HoldActions}" SelectedItem="{Binding HoldAction}" MinWidth="230" />
                   </c:SettingCard>
