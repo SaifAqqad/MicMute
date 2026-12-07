@@ -13,6 +13,6 @@ public sealed class ControllerOptions
 
     public int? VolumeLock { get; init; }
 
-    /// <summary>Hybrid PTT: presses shorter than this toggle (v1: 200 ms).</summary>
-    public int HybridThresholdMs { get; init; } = 200;
+    /// <summary>Auto mode: presses shorter than this toggle (v1 hybrid PTT: 200 ms).</summary>
+    public int TapThresholdMs { get; init; } = 200;
 }

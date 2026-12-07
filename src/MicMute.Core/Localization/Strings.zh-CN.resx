@@ -221,20 +221,32 @@
   <data name="mic.mode.pushToMute.desc" xml:space="preserve">
     <value>按住快捷键前保持开启。</value>
   </data>
+  <data name="mic.mode.auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="mic.mode.auto.desc" xml:space="preserve">
+    <value>轻按一下即静音或取消静音并保持；按住则只在松开前生效。</value>
+  </data>
   <data name="mic.mode.separate" xml:space="preserve">
     <value>分别静音和取消静音</value>
   </data>
   <data name="mic.mode.separate.desc" xml:space="preserve">
     <value>一个快捷键静音，另一个取消静音。</value>
   </data>
-  <data name="mic.tapToToggle" xml:space="preserve">
-    <value>轻按切换</value>
+  <data name="mic.holdAction" xml:space="preserve">
+    <value>按住时</value>
   </data>
-  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
-    <value>轻按一下在静音和开启之间切换；按住则作为按键说话。</value>
+  <data name="mic.holdAction.unmute" xml:space="preserve">
+    <value>取消静音</value>
   </data>
-  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
-    <value>轻按一下在开启和静音之间切换；按住则作为按键静音。</value>
+  <data name="mic.holdAction.unmute.desc" xml:space="preserve">
+    <value>初始为静音。按住快捷键即可说话，松开后重新静音；轻按一下则保持开启，直到下次轻按。</value>
+  </data>
+  <data name="mic.holdAction.mute" xml:space="preserve">
+    <value>静音</value>
+  </data>
+  <data name="mic.holdAction.mute.desc" xml:space="preserve">
+    <value>初始为开启。按住快捷键即可静音，松开后重新开启；轻按一下则保持静音，直到下次轻按。</value>
   </data>
   <data name="mic.stayLive" xml:space="preserve">
     <value>松开后保持开启</value>

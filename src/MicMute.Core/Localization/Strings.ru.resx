@@ -219,20 +219,32 @@
   <data name="mic.mode.pushToMute.desc" xml:space="preserve">
     <value>Включён, пока вы не удерживаете клавишу.</value>
   </data>
+  <data name="mic.mode.auto" xml:space="preserve">
+    <value>Авто</value>
+  </data>
+  <data name="mic.mode.auto.desc" xml:space="preserve">
+    <value>Короткое нажатие выключает или включает микрофон, и он остаётся в этом состоянии. Удержание действует, только пока вы держите клавишу.</value>
+  </data>
   <data name="mic.mode.separate" xml:space="preserve">
     <value>Отдельно выключение и включение</value>
   </data>
   <data name="mic.mode.separate.desc" xml:space="preserve">
     <value>Одна клавиша выключает, другая включает.</value>
   </data>
-  <data name="mic.tapToToggle" xml:space="preserve">
-    <value>Переключение касанием</value>
+  <data name="mic.holdAction" xml:space="preserve">
+    <value>При удержании</value>
   </data>
-  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
-    <value>Короткое нажатие переключает между выключенным и включённым; удержание работает как «нажми и говори».</value>
+  <data name="mic.holdAction.unmute" xml:space="preserve">
+    <value>Включить</value>
   </data>
-  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
-    <value>Короткое нажатие переключает между включённым и выключенным; удержание работает как «нажми и молчи».</value>
+  <data name="mic.holdAction.unmute.desc" xml:space="preserve">
+    <value>Сначала выключен. Удерживайте клавишу, чтобы говорить, — после отпускания микрофон снова выключится. Короткое нажатие оставляет его включённым до следующего нажатия.</value>
+  </data>
+  <data name="mic.holdAction.mute" xml:space="preserve">
+    <value>Выключить</value>
+  </data>
+  <data name="mic.holdAction.mute.desc" xml:space="preserve">
+    <value>Сначала включён. Удерживайте клавишу, чтобы выключить микрофон, — после отпускания он снова включится. Короткое нажатие оставляет его выключенным до следующего нажатия.</value>
   </data>
   <data name="mic.stayLive" xml:space="preserve">
     <value>Оставаться включённым после отпускания</value>

@@ -17,4 +17,10 @@ public enum HotkeyMode
 
     /// <summary>Muted while held (v1 type 3, "Inverted").</summary>
     PushToMute,
+
+    /// <summary>
+    /// A short press toggles; holding does <see cref="MicrophoneConfig.HoldAction"/> until released
+    /// (v1 "HybridPTT").
+    /// </summary>
+    Auto,
 }

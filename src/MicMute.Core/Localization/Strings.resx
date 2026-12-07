@@ -224,20 +224,32 @@
   <data name="mic.mode.pushToMute.desc" xml:space="preserve">
     <value>Live until you hold the hotkey.</value>
   </data>
+  <data name="mic.mode.auto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="mic.mode.auto.desc" xml:space="preserve">
+    <value>A quick tap mutes or unmutes and stays that way. Holding the hotkey only lasts until you let go.</value>
+  </data>
   <data name="mic.mode.separate" xml:space="preserve">
     <value>Separate mute and unmute</value>
   </data>
   <data name="mic.mode.separate.desc" xml:space="preserve">
     <value>One hotkey mutes, another unmutes.</value>
   </data>
-  <data name="mic.tapToToggle" xml:space="preserve">
-    <value>Tap to toggle</value>
+  <data name="mic.holdAction" xml:space="preserve">
+    <value>When held</value>
   </data>
-  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
-    <value>A quick tap switches between muted and live; holding works as push-to-talk.</value>
+  <data name="mic.holdAction.unmute" xml:space="preserve">
+    <value>Unmute</value>
   </data>
-  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
-    <value>A quick tap switches between live and muted; holding works as push-to-mute.</value>
+  <data name="mic.holdAction.unmute.desc" xml:space="preserve">
+    <value>Starts muted. Hold the hotkey to talk and it mutes again when you let go; tap it to stay live until the next tap.</value>
+  </data>
+  <data name="mic.holdAction.mute" xml:space="preserve">
+    <value>Mute</value>
+  </data>
+  <data name="mic.holdAction.mute.desc" xml:space="preserve">
+    <value>Starts live. Hold the hotkey to mute and it goes live again when you let go; tap it to stay muted until the next tap.</value>
   </data>
   <data name="mic.stayLive" xml:space="preserve">
     <value>Stay live after releasing</value>

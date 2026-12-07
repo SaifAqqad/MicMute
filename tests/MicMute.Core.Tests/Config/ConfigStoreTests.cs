@@ -32,8 +32,8 @@ public sealed class ConfigStoreTests : IDisposable
             new MicrophoneConfig
             {
                 Device = DeviceSelector.Named("Headset Microphone (Razer Barracuda X)", "{0.0.1.00000000}.{abc}"),
-                Mode = HotkeyMode.PushToTalk,
-                Hybrid = true,
+                Mode = HotkeyMode.Auto,
+                HoldAction = HoldAction.Mute,
                 MuteHotkey = new HotkeyDefinition { Keys = [Key.ShiftRight], Wildcard = true, Legacy = "*RShift" },
             },
             new MicrophoneConfig
@@ -62,12 +62,23 @@ public sealed class ConfigStoreTests : IDisposable
 
         Assert.Equal(json, ConfigStore.Serialize(back));
         Assert.Contains("\"Type\": \"Powershell\"", json);
-        Assert.Contains("\"Mode\": \"PushToTalk\"", json);
+        Assert.Contains("\"Mode\": \"Auto\"", json);
+        Assert.Contains("\"HoldAction\": \"Mute\"", json);
+        Assert.DoesNotContain("Hybrid", json);
         Assert.Contains("\"ShiftRight\"", json);
         Assert.IsType<ShellActionConfig>(back.Profiles[0].Actions[2]);
         Assert.Equal(LinuxHotkeyBackend.Portal, back.Hotkeys.LinuxBackend);
         Assert.Contains("\"Style\": \"PushToTalk\"", json);
         Assert.Equal(SoundStyle.PushToTalk, back.Profiles[0].Sound.Style);
+    }
+
+    [Fact]
+    public void NewMicrophonesUseAutoAndHoldToTalk()
+    {
+        var mic = AppConfig.CreateDefault().Profiles[0].Microphones[0];
+
+        Assert.Equal(HotkeyMode.Auto, mic.Mode);
+        Assert.Equal(HoldAction.Unmute, mic.HoldAction);
     }
 
     [Fact]

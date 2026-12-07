@@ -55,6 +55,11 @@ public sealed class ProfileConfig
             Microphones.Add(new MicrophoneConfig());
         }
 
+        foreach (var microphone in Microphones)
+        {
+            microphone.Normalize();
+        }
+
         if (VolumeLock is <= 0)
         {
             VolumeLock = null;

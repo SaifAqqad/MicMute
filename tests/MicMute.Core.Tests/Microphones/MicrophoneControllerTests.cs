@@ -16,9 +16,15 @@ public class MicrophoneControllerTests
     private readonly ManualDispatcher _dispatcher = new();
     private readonly List<MicStateChange> _changes = [];
 
-    private MicrophoneController Create(HotkeyMode mode, bool hybrid = false, bool force = false, int? volumeLock = null, DeviceSelector? device = null)
+    private MicrophoneController Create(HotkeyMode mode, HoldAction hold = HoldAction.Unmute, bool force = false, int? volumeLock = null, DeviceSelector? device = null, bool hotkey = true)
     {
-        var config = new MicrophoneConfig { Device = device ?? DeviceSelector.Named("Headset Microphone"), Mode = mode, Hybrid = hybrid };
+        var config = new MicrophoneConfig
+        {
+            Device = device ?? DeviceSelector.Named("Headset Microphone"),
+            Mode = mode,
+            HoldAction = hold,
+            MuteHotkey = hotkey ? new HotkeyDefinition { Keys = [Key.ShiftRight] } : null,
+        };
         var target = config.Device.Kind == DeviceKind.All
             ? (IMicrophoneTarget)new AllDevicesTarget(_audio)
             : new AudioDeviceTarget(_audio, config.Device);
@@ -103,9 +109,9 @@ public class MicrophoneControllerTests
     }
 
     [Fact]
-    public void HybridShortPressToggles()
+    public void AutoShortPressToggles()
     {
-        var mic = Create(HotkeyMode.PushToTalk, hybrid: true);
+        var mic = Create(HotkeyMode.Auto);
 
         mic.OnHotkey(HotkeyRole.Mute, HotkeyEventKind.Pressed, 1000);
         mic.OnHotkey(HotkeyRole.Mute, HotkeyEventKind.Released, 1150); // < 200 ms
@@ -121,14 +127,42 @@ public class MicrophoneControllerTests
     }
 
     [Fact]
-    public void HybridLongPressActsAsPushToTalk()
+    public void AutoLongPressActsAsPushToTalk()
     {
-        var mic = Create(HotkeyMode.PushToTalk, hybrid: true);
+        var mic = Create(HotkeyMode.Auto);
 
         mic.OnHotkey(HotkeyRole.Mute, HotkeyEventKind.Pressed, 1000);
         Assert.Equal(MicState.Online, mic.State);
         mic.OnHotkey(HotkeyRole.Mute, HotkeyEventKind.Released, 1600);
         _dispatcher.Advance(100);
+        Assert.Equal(MicState.Muted, mic.State);
+    }
+
+    [Fact]
+    public void AutoWithoutAHotkeyKeepsTheCurrentStateUntilOneIsSet()
+    {
+        var mic = Create(HotkeyMode.Auto, hotkey: false);
+
+        Assert.False(_audio.IsMuted("headset"));
+        Assert.Equal(MicState.Online, mic.State);
+    }
+
+    [Fact]
+    public void AutoHoldingToMuteStartsLiveAndMutesOnlyWhileHeld()
+    {
+        var mic = Create(HotkeyMode.Auto, HoldAction.Mute);
+        Assert.False(_audio.IsMuted("headset"));
+
+        mic.OnHotkey(HotkeyRole.Mute, HotkeyEventKind.Pressed, 1000);
+        Assert.Equal(MicState.Muted, mic.State);
+        mic.OnHotkey(HotkeyRole.Mute, HotkeyEventKind.Released, 1600);
+        _dispatcher.Advance(100);
+        Assert.Equal(MicState.Online, mic.State);
+
+        // A tap mutes and stays muted.
+        mic.OnHotkey(HotkeyRole.Mute, HotkeyEventKind.Pressed, 3000);
+        mic.OnHotkey(HotkeyRole.Mute, HotkeyEventKind.Released, 3100);
+        _dispatcher.Advance(1000);
         Assert.Equal(MicState.Muted, mic.State);
     }
 

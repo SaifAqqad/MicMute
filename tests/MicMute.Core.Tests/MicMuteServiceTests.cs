@@ -389,7 +389,7 @@ public sealed class MicMuteServiceTests : IDisposable
     [InlineData(true)]
     public void AllMicrophonesFollowOtherAppsUnlessTheMuteStateIsLocked(bool locked)
     {
-        var mic = new MicrophoneConfig { Device = DeviceSelector.All, MuteHotkey = Hk("^M") };
+        var mic = new MicrophoneConfig { Device = DeviceSelector.All, Mode = HotkeyMode.Toggle, MuteHotkey = Hk("^M") };
         var service = Start(new AppConfig { ForceMicrophoneState = locked, Profiles = [Profile("Default", mic)] });
 
         _audio.External("headset", muted: true);
@@ -398,6 +398,22 @@ public sealed class MicMuteServiceTests : IDisposable
         Assert.Equal(!locked, _audio.IsMuted("headset"));
         Assert.Equal(!locked, _audio.IsMuted("webcam"));
         Assert.Equal(locked ? MicState.Online : MicState.Muted, service.Controllers[0].State);
+    }
+
+    [Fact]
+    public void AFreshConfigStaysLiveUntilTheAutoHotkeyIsSet()
+    {
+        var config = AppConfig.CreateDefault();
+        config.Profiles[0].Microphones[0].Device = DeviceSelector.Named("Headset");
+        var service = Start(config);
+        Assert.False(_audio.IsMuted("headset"));
+
+        var saved = ConfigStore.Deserialize(ConfigStore.Serialize(config));
+        saved.Profiles[0].Microphones[0].MuteHotkey = Hk("*RShift");
+        service.ApplyConfig(saved);
+
+        Assert.True(_audio.IsMuted("headset"));
+        Assert.Equal(MicState.Muted, service.Controllers[0].State);
     }
 
     [Theory]

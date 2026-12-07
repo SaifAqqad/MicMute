@@ -219,20 +219,32 @@
   <data name="mic.mode.pushToMute.desc" xml:space="preserve">
     <value>Aktiv, bis du das Tastenkürzel gedrückt hältst.</value>
   </data>
+  <data name="mic.mode.auto" xml:space="preserve">
+    <value>Automatisch</value>
+  </data>
+  <data name="mic.mode.auto.desc" xml:space="preserve">
+    <value>Kurzes Antippen schaltet stumm oder aktiv und bleibt so. Gedrückthalten wirkt nur, bis du loslässt.</value>
+  </data>
   <data name="mic.mode.separate" xml:space="preserve">
     <value>Getrennt stumm und aktiv</value>
   </data>
   <data name="mic.mode.separate.desc" xml:space="preserve">
     <value>Ein Tastenkürzel schaltet stumm, ein anderes aktiviert.</value>
   </data>
-  <data name="mic.tapToToggle" xml:space="preserve">
-    <value>Antippen zum Umschalten</value>
+  <data name="mic.holdAction" xml:space="preserve">
+    <value>Beim Gedrückthalten</value>
   </data>
-  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
-    <value>Kurzes Antippen wechselt zwischen stumm und aktiv; Gedrückthalten wirkt als Push-to-Talk.</value>
+  <data name="mic.holdAction.unmute" xml:space="preserve">
+    <value>Aktivieren</value>
   </data>
-  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
-    <value>Kurzes Antippen wechselt zwischen aktiv und stumm; Gedrückthalten wirkt als Push-to-Mute.</value>
+  <data name="mic.holdAction.unmute.desc" xml:space="preserve">
+    <value>Startet stumm. Halte das Tastenkürzel gedrückt, um zu sprechen; beim Loslassen ist es wieder stumm. Tippe es an, um bis zum nächsten Antippen aktiv zu bleiben.</value>
+  </data>
+  <data name="mic.holdAction.mute" xml:space="preserve">
+    <value>Stummschalten</value>
+  </data>
+  <data name="mic.holdAction.mute.desc" xml:space="preserve">
+    <value>Startet aktiv. Halte das Tastenkürzel gedrückt, um stummzuschalten; beim Loslassen ist es wieder aktiv. Tippe es an, um bis zum nächsten Antippen stumm zu bleiben.</value>
   </data>
   <data name="mic.stayLive" xml:space="preserve">
     <value>Nach dem Loslassen aktiv bleiben</value>

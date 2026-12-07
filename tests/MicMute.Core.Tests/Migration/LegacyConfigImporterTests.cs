@@ -51,8 +51,8 @@ public sealed class LegacyConfigImporterTests : IDisposable
         var headset = gaming.Microphones[0];
         Assert.Equal(DeviceKind.Named, headset.Device.Kind);
         Assert.Equal("Headset Microphone (Razer Barracuda X)", headset.Device.Name);
-        Assert.Equal(HotkeyMode.PushToTalk, headset.Mode);
-        Assert.True(headset.Hybrid);
+        Assert.Equal(HotkeyMode.Auto, headset.Mode);          // PushToTalk + HybridPTT
+        Assert.Equal(HoldAction.Unmute, headset.HoldAction);
         Assert.Equal([Key.ShiftRight], headset.MuteHotkey!.Keys);
         Assert.True(headset.MuteHotkey.Passthrough);
         Assert.True(headset.MuteHotkey.Wildcard);

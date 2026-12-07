@@ -159,7 +159,7 @@ public static class CommandLineParser
         Commands (sent to the running instance; started in the background if needed):
           toggle | mute | unmute       [--mic <selector>]... [--quiet]
           ptt press | release          [--mic <selector>] [--mode ptt|ptm] [--no-delay] [--timeout <ms>]
-          ptt hybrid press | release   [--mic <selector>]
+          ptt auto press | release     [--mic <selector>]
           profile <name> | next | previous | default | list [--json]
           devices [--json]             List capture devices
           status [--json] [--watch]    Exit code: 0 unmuted, 1 muted, 2 unavailable, 3 not running

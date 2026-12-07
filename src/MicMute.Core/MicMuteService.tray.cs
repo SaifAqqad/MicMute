@@ -39,7 +39,7 @@ public sealed partial class MicMuteService
         tray.Update(new TrayState(single?.State, BuildTooltip(single), BuildTrayMenu(), ClickToggles: canToggle));
     }
 
-    private static bool CanToggle(MicrophoneController controller) => !controller.IsPushMode || controller.IsHybrid;
+    private static bool CanToggle(MicrophoneController controller) => !controller.IsPushMode || controller.IsAuto;
 
     private string BuildTooltip(MicrophoneController? single)
     {

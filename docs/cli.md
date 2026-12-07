@@ -15,7 +15,7 @@ background first (add `--no-start` to skip that).
 ```bash
 micmute toggle | mute | unmute [--mic <selector>]... [--quiet]
 micmute ptt press | release [--mic <selector>] [--mode ptt|ptm] [--no-delay] [--timeout <ms>]
-micmute ptt hybrid press | release [--mic <selector>]
+micmute ptt auto press | release [--mic <selector>]
 micmute profile <name> | next | previous | default | list [--json]
 micmute devices [--json]
 micmute status [--json] [--watch]
@@ -33,6 +33,10 @@ micmute reload | quit
 `ptt press` and `ptt release` give you real hold-to-talk from any tool that can run one command on key
 down and another on key up. `--timeout <ms>` releases on its own if the release never arrives, and
 `--no-delay` skips the profile's *Stay live after releasing* delay.
+
+`ptt auto press` and `ptt auto release` work like a hotkey in *Auto* mode: a quick tap mutes or
+unmutes, and holding does the microphone's *When held* action until the release. (`ptt hybrid` still
+works as an older name for it.)
 
 ### Status
 

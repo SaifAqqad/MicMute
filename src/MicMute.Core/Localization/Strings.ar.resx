@@ -219,20 +219,32 @@
   <data name="mic.mode.pushToMute.desc" xml:space="preserve">
     <value>مفتوح حتى تضغط مع الاستمرار على الاختصار.</value>
   </data>
+  <data name="mic.mode.auto" xml:space="preserve">
+    <value>تلقائي</value>
+  </data>
+  <data name="mic.mode.auto.desc" xml:space="preserve">
+    <value>نقرة سريعة تكتم أو تلغي الكتم وتبقى كذلك. أما الضغط المستمر فيدوم حتى تُفلت الاختصار.</value>
+  </data>
   <data name="mic.mode.separate" xml:space="preserve">
     <value>كتم وإلغاء كتم منفصلان</value>
   </data>
   <data name="mic.mode.separate.desc" xml:space="preserve">
     <value>اختصار يكتم، وآخر يلغي الكتم.</value>
   </data>
-  <data name="mic.tapToToggle" xml:space="preserve">
-    <value>نقرة للتبديل</value>
+  <data name="mic.holdAction" xml:space="preserve">
+    <value>عند الضغط المستمر</value>
   </data>
-  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
-    <value>نقرة سريعة تبدّل بين الكتم والفتح؛ والضغط المستمر يعمل كاضغط للتحدث.</value>
+  <data name="mic.holdAction.unmute" xml:space="preserve">
+    <value>إلغاء الكتم</value>
   </data>
-  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
-    <value>نقرة سريعة تبدّل بين الفتح والكتم؛ والضغط المستمر يعمل كاضغط للكتم.</value>
+  <data name="mic.holdAction.unmute.desc" xml:space="preserve">
+    <value>يبدأ مكتومًا. اضغط مع الاستمرار على الاختصار للتحدث، ويُكتم مجددًا عند إفلاته؛ وانقره ليبقى مفتوحًا حتى النقرة التالية.</value>
+  </data>
+  <data name="mic.holdAction.mute" xml:space="preserve">
+    <value>كتم</value>
+  </data>
+  <data name="mic.holdAction.mute.desc" xml:space="preserve">
+    <value>يبدأ مفتوحًا. اضغط مع الاستمرار على الاختصار للكتم، ويُفتح مجددًا عند إفلاته؛ وانقره ليبقى مكتومًا حتى النقرة التالية.</value>
   </data>
   <data name="mic.stayLive" xml:space="preserve">
     <value>البقاء مفتوحًا بعد الإفلات</value>

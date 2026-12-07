@@ -219,20 +219,32 @@
   <data name="mic.mode.pushToMute.desc" xml:space="preserve">
     <value>Kısayolu basılı tutana kadar açık.</value>
   </data>
+  <data name="mic.mode.auto" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="mic.mode.auto.desc" xml:space="preserve">
+    <value>Kısa bir dokunuş sessize alır ya da açar ve öyle kalır. Basılı tutmak yalnızca bırakana kadar sürer.</value>
+  </data>
   <data name="mic.mode.separate" xml:space="preserve">
     <value>Ayrı sessize alma ve açma</value>
   </data>
   <data name="mic.mode.separate.desc" xml:space="preserve">
     <value>Bir kısayol sessize alır, diğeri açar.</value>
   </data>
-  <data name="mic.tapToToggle" xml:space="preserve">
-    <value>Dokunarak değiştir</value>
+  <data name="mic.holdAction" xml:space="preserve">
+    <value>Basılı tutunca</value>
   </data>
-  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
-    <value>Kısa bir dokunuş sessiz ile açık arasında geçiş yapar; basılı tutmak bas konuş gibi çalışır.</value>
+  <data name="mic.holdAction.unmute" xml:space="preserve">
+    <value>Aç</value>
   </data>
-  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
-    <value>Kısa bir dokunuş açık ile sessiz arasında geçiş yapar; basılı tutmak bas sustur gibi çalışır.</value>
+  <data name="mic.holdAction.unmute.desc" xml:space="preserve">
+    <value>Sessiz başlar. Konuşmak için kısayolu basılı tutun; bıraktığınızda yeniden sessize alınır. Kısa bir dokunuş bir sonraki dokunuşa kadar açık tutar.</value>
+  </data>
+  <data name="mic.holdAction.mute" xml:space="preserve">
+    <value>Sessize al</value>
+  </data>
+  <data name="mic.holdAction.mute.desc" xml:space="preserve">
+    <value>Açık başlar. Sessize almak için kısayolu basılı tutun; bıraktığınızda yeniden açılır. Kısa bir dokunuş bir sonraki dokunuşa kadar sessiz tutar.</value>
   </data>
   <data name="mic.stayLive" xml:space="preserve">
     <value>Bıraktıktan sonra açık kal</value>

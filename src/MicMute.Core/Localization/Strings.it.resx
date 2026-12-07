@@ -219,20 +219,32 @@
   <data name="mic.mode.pushToMute.desc" xml:space="preserve">
     <value>Attivo finché non tieni premuta la scorciatoia.</value>
   </data>
+  <data name="mic.mode.auto" xml:space="preserve">
+    <value>Automatica</value>
+  </data>
+  <data name="mic.mode.auto.desc" xml:space="preserve">
+    <value>Un tocco rapido disattiva o riattiva e resta così. Tenendo premuto dura solo finché non rilasci.</value>
+  </data>
   <data name="mic.mode.separate" xml:space="preserve">
     <value>Disattiva e riattiva separati</value>
   </data>
   <data name="mic.mode.separate.desc" xml:space="preserve">
     <value>Una scorciatoia disattiva, un'altra riattiva.</value>
   </data>
-  <data name="mic.tapToToggle" xml:space="preserve">
-    <value>Tocco per alternare</value>
+  <data name="mic.holdAction" xml:space="preserve">
+    <value>Tenendo premuto</value>
   </data>
-  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
-    <value>Un tocco rapido alterna tra disattivato e attivo; tenendo premuto funziona come premi per parlare.</value>
+  <data name="mic.holdAction.unmute" xml:space="preserve">
+    <value>Riattiva</value>
   </data>
-  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
-    <value>Un tocco rapido alterna tra attivo e disattivato; tenendo premuto funziona come premi per silenziare.</value>
+  <data name="mic.holdAction.unmute.desc" xml:space="preserve">
+    <value>Parte disattivato. Tieni premuta la scorciatoia per parlare: si disattiva di nuovo quando la rilasci. Un tocco lo lascia attivo fino al tocco successivo.</value>
+  </data>
+  <data name="mic.holdAction.mute" xml:space="preserve">
+    <value>Disattiva</value>
+  </data>
+  <data name="mic.holdAction.mute.desc" xml:space="preserve">
+    <value>Parte attivo. Tieni premuta la scorciatoia per silenziare: torna attivo quando la rilasci. Un tocco lo lascia disattivato fino al tocco successivo.</value>
   </data>
   <data name="mic.stayLive" xml:space="preserve">
     <value>Resta attivo dopo il rilascio</value>

@@ -27,6 +27,7 @@ public sealed partial class MicrophoneViewModel : ObservableObject
 
         SelectedDevice = Devices.First(d => d.Selector.Equals(config.Device));
         Mode = Modes.First(m => m.Value == config.Mode);
+        HoldAction = HoldActions.First(a => a.Value == config.HoldAction);
         MuteHotkey = new HotkeyViewModel(host, MuteLabel, config.MuteHotkey, hk => { Config.MuteHotkey = hk; _changed(); });
         UnmuteHotkey = new HotkeyViewModel(host, Localizer.Current.Get(StringsKeys.hotkey_label_unmute), config.UnmuteHotkey, hk => { Config.UnmuteHotkey = hk; _changed(); });
     }
@@ -42,10 +43,18 @@ public sealed partial class MicrophoneViewModel : ObservableObject
         new(HotkeyMode.Toggle, Localizer.Current.Get(StringsKeys.mic_mode_toggle), Localizer.Current.Get(StringsKeys.mic_mode_toggle_desc)),
         new(HotkeyMode.PushToTalk, Localizer.Current.Get(StringsKeys.mic_mode_pushToTalk), Localizer.Current.Get(StringsKeys.mic_mode_pushToTalk_desc)),
         new(HotkeyMode.PushToMute, Localizer.Current.Get(StringsKeys.mic_mode_pushToMute), Localizer.Current.Get(StringsKeys.mic_mode_pushToMute_desc)),
+        new(HotkeyMode.Auto, Localizer.Current.Get(StringsKeys.mic_mode_auto), Localizer.Current.Get(StringsKeys.mic_mode_auto_desc)),
         new(HotkeyMode.Separate, Localizer.Current.Get(StringsKeys.mic_mode_separate), Localizer.Current.Get(StringsKeys.mic_mode_separate_desc)),
     ];
 
-    // Both ignore null: the list controls clear their selection while their items are swapped, and
+    /// <summary>Auto mode's "When held" choices; each description spells out the whole behavior.</summary>
+    public static IReadOnlyList<Choice<HoldAction>> HoldActions =>
+    [
+        new(Core.Config.HoldAction.Unmute, Localizer.Current.Get(StringsKeys.mic_holdAction_unmute), Localizer.Current.Get(StringsKeys.mic_holdAction_unmute_desc)),
+        new(Core.Config.HoldAction.Mute, Localizer.Current.Get(StringsKeys.mic_holdAction_mute), Localizer.Current.Get(StringsKeys.mic_holdAction_mute_desc)),
+    ];
+
+    // These ignore null: the list controls clear their selection while their items are swapped, and
     // Title / IsSeparate read these without null checks.
     public DeviceOption SelectedDevice
     {
@@ -71,13 +80,28 @@ public sealed partial class MicrophoneViewModel : ObservableObject
         }
     }
 
+    public Choice<HoldAction> HoldAction
+    {
+        get;
+        set
+        {
+            if (value is not null && SetProperty(ref field, value))
+            {
+                Config.HoldAction = value.Value;
+                _changed();
+            }
+        }
+    }
+
     public HotkeyViewModel MuteHotkey { get; }
 
     public HotkeyViewModel UnmuteHotkey { get; }
 
     public bool IsSeparate => Mode.Value == HotkeyMode.Separate;
 
-    public bool IsPushMode => Mode.Value is HotkeyMode.PushToTalk or HotkeyMode.PushToMute;
+    public bool IsPushMode => Mode.Value is HotkeyMode.PushToTalk or HotkeyMode.PushToMute or HotkeyMode.Auto;
+
+    public bool IsAuto => Mode.Value == HotkeyMode.Auto;
 
     public string MuteLabel => Mode.Value switch
     {
@@ -87,21 +111,7 @@ public sealed partial class MicrophoneViewModel : ObservableObject
         _ => Localizer.Current.Get(StringsKeys.hotkey_label_toggle),
     };
 
-    public bool Hybrid
-    {
-        get => Config.Hybrid;
-        set
-        {
-            if (SetProperty(Config.Hybrid, value, Config, (c, v) => c.Hybrid = v))
-            {
-                _changed();
-            }
-        }
-    }
-
     public string Title => SelectedDevice.DisplayName;
-
-    public string HybridDescription => Localizer.Current.Get(Mode.Value == HotkeyMode.PushToMute ? StringsKeys.mic_tapToToggle_pushToMute : StringsKeys.mic_tapToToggle_pushToTalk);
 
     private void OnSelectedDeviceChanged(DeviceOption value)
     {
@@ -127,7 +137,7 @@ public sealed partial class MicrophoneViewModel : ObservableObject
         OnPropertyChanged(nameof(IsSeparate));
         OnPropertyChanged(nameof(IsPushMode));
         OnPropertyChanged(nameof(MuteLabel));
-        OnPropertyChanged(nameof(HybridDescription));
+        OnPropertyChanged(nameof(IsAuto));
         _changed();
     }
 }

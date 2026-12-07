@@ -219,20 +219,32 @@
   <data name="mic.mode.pushToMute.desc" xml:space="preserve">
     <value>ホットキーを押している間だけミュートになります。</value>
   </data>
+  <data name="mic.mode.auto" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="mic.mode.auto.desc" xml:space="preserve">
+    <value>短く押すとミュートとオンを切り替え、そのまま保ちます。長押しは離すまでの間だけ有効です。</value>
+  </data>
   <data name="mic.mode.separate" xml:space="preserve">
     <value>ミュートと解除を別々に</value>
   </data>
   <data name="mic.mode.separate.desc" xml:space="preserve">
     <value>一方のホットキーでミュート、もう一方で解除します。</value>
   </data>
-  <data name="mic.tapToToggle" xml:space="preserve">
-    <value>タップで切り替え</value>
+  <data name="mic.holdAction" xml:space="preserve">
+    <value>長押ししたとき</value>
   </data>
-  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
-    <value>短く押すとミュートとオンを切り替え、長押しするとプッシュトゥトークとして動作します。</value>
+  <data name="mic.holdAction.unmute" xml:space="preserve">
+    <value>ミュート解除</value>
   </data>
-  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
-    <value>短く押すとオンとミュートを切り替え、長押しするとプッシュトゥミュートとして動作します。</value>
+  <data name="mic.holdAction.unmute.desc" xml:space="preserve">
+    <value>最初はミュートです。ホットキーを長押ししている間は話せて、離すとミュートに戻ります。短く押すと次に押すまでオンのままです。</value>
+  </data>
+  <data name="mic.holdAction.mute" xml:space="preserve">
+    <value>ミュート</value>
+  </data>
+  <data name="mic.holdAction.mute.desc" xml:space="preserve">
+    <value>最初はオンです。ホットキーを長押ししている間はミュートになり、離すとオンに戻ります。短く押すと次に押すまでミュートのままです。</value>
   </data>
   <data name="mic.stayLive" xml:space="preserve">
     <value>離した後もしばらくオン</value>

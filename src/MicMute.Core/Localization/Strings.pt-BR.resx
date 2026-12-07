@@ -219,20 +219,32 @@
   <data name="mic.mode.pushToMute.desc" xml:space="preserve">
     <value>Ativo até você segurar o atalho.</value>
   </data>
+  <data name="mic.mode.auto" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="mic.mode.auto.desc" xml:space="preserve">
+    <value>Um toque rápido silencia ou ativa e fica assim. Segurar o atalho só vale até você soltar.</value>
+  </data>
   <data name="mic.mode.separate" xml:space="preserve">
     <value>Silenciar e ativar separados</value>
   </data>
   <data name="mic.mode.separate.desc" xml:space="preserve">
     <value>Um atalho silencia e outro ativa.</value>
   </data>
-  <data name="mic.tapToToggle" xml:space="preserve">
-    <value>Toque para alternar</value>
+  <data name="mic.holdAction" xml:space="preserve">
+    <value>Ao segurar</value>
   </data>
-  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
-    <value>Um toque rápido alterna entre mudo e ativo; segurar funciona como pressionar para falar.</value>
+  <data name="mic.holdAction.unmute" xml:space="preserve">
+    <value>Ativar</value>
   </data>
-  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
-    <value>Um toque rápido alterna entre ativo e mudo; segurar funciona como pressionar para silenciar.</value>
+  <data name="mic.holdAction.unmute.desc" xml:space="preserve">
+    <value>Começa mudo. Segure o atalho para falar e ele volta ao mudo quando você soltar; toque para ficar ativo até o próximo toque.</value>
+  </data>
+  <data name="mic.holdAction.mute" xml:space="preserve">
+    <value>Silenciar</value>
+  </data>
+  <data name="mic.holdAction.mute.desc" xml:space="preserve">
+    <value>Começa ativo. Segure o atalho para silenciar e ele volta a ficar ativo quando você soltar; toque para ficar mudo até o próximo toque.</value>
   </data>
   <data name="mic.stayLive" xml:space="preserve">
     <value>Continuar ativo ao soltar</value>

@@ -68,11 +68,12 @@ public sealed partial class MicMuteService
 
     private CommandResponse PttCommand(CommandRequest request)
     {
-        var hybrid = string.Equals(request.Word(1), "hybrid", StringComparison.OrdinalIgnoreCase);
-        var phase = (hybrid ? request.Word(2) : request.Word(1))?.ToLowerInvariant();
+        // "hybrid" is the earlier name of "auto"; scripts may still use it.
+        var auto = request.Word(1)?.ToLowerInvariant() is "auto" or "hybrid";
+        var phase = (auto ? request.Word(2) : request.Word(1))?.ToLowerInvariant();
         if (phase is not ("press" or "release"))
         {
-            return CommandResponse.Fail("Usage: micmute ptt [hybrid] press|release [--mic <selector>]", UsageError);
+            return CommandResponse.Fail("Usage: micmute ptt [auto] press|release [--mic <selector>]", UsageError);
         }
 
         var (controllers, error) = ResolveMics(request);
@@ -92,7 +93,7 @@ public sealed partial class MicMuteService
                 timer.Dispose();
             }
 
-            if (controller.IsPushMode && (!hybrid || controller.IsHybrid))
+            if (controller.IsPushMode && (!auto || controller.IsAuto))
             {
                 if (phase == "press")
                 {
@@ -107,9 +108,9 @@ public sealed partial class MicMuteService
                     controller.PushReleased(now, Feedback(request));
                 }
             }
-            else if (hybrid)
+            else if (auto)
             {
-                // Toggle-mode microphone driven like a hybrid key.
+                // Toggle-mode microphone driven like an Auto key.
                 if (phase == "press")
                 {
                     controller.Toggle(true, Feedback(request));

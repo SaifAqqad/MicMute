@@ -219,20 +219,32 @@
   <data name="mic.mode.pushToMute.desc" xml:space="preserve">
     <value>단축키를 누르고 있는 동안에만 음소거됩니다.</value>
   </data>
+  <data name="mic.mode.auto" xml:space="preserve">
+    <value>자동</value>
+  </data>
+  <data name="mic.mode.auto.desc" xml:space="preserve">
+    <value>짧게 누르면 음소거 또는 해제되고 그 상태가 유지됩니다. 길게 누르면 손을 뗄 때까지만 적용됩니다.</value>
+  </data>
   <data name="mic.mode.separate" xml:space="preserve">
     <value>음소거와 해제 따로</value>
   </data>
   <data name="mic.mode.separate.desc" xml:space="preserve">
     <value>한 단축키로 음소거하고, 다른 단축키로 해제합니다.</value>
   </data>
-  <data name="mic.tapToToggle" xml:space="preserve">
-    <value>탭하여 전환</value>
+  <data name="mic.holdAction" xml:space="preserve">
+    <value>길게 누를 때</value>
   </data>
-  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
-    <value>짧게 누르면 음소거와 켜짐이 전환되고, 길게 누르면 눌러서 말하기로 동작합니다.</value>
+  <data name="mic.holdAction.unmute" xml:space="preserve">
+    <value>음소거 해제</value>
   </data>
-  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
-    <value>짧게 누르면 켜짐과 음소거가 전환되고, 길게 누르면 눌러서 음소거로 동작합니다.</value>
+  <data name="mic.holdAction.unmute.desc" xml:space="preserve">
+    <value>처음에는 음소거 상태입니다. 단축키를 길게 누르는 동안 말할 수 있고, 손을 떼면 다시 음소거됩니다. 짧게 누르면 다음에 누를 때까지 켜진 상태로 유지됩니다.</value>
+  </data>
+  <data name="mic.holdAction.mute" xml:space="preserve">
+    <value>음소거</value>
+  </data>
+  <data name="mic.holdAction.mute.desc" xml:space="preserve">
+    <value>처음에는 켜진 상태입니다. 단축키를 길게 누르는 동안 음소거되고, 손을 떼면 다시 켜집니다. 짧게 누르면 다음에 누를 때까지 음소거 상태로 유지됩니다.</value>
   </data>
   <data name="mic.stayLive" xml:space="preserve">
     <value>뗀 후에도 잠시 켜두기</value>

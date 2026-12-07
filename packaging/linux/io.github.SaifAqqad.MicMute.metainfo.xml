@@ -9,7 +9,7 @@
   <description>
     <p>Super simple microphone control with all the tweaks you could ever want.</p>
     <ul>
-      <li>Toggle, push-to-talk, push-to-mute and hybrid hotkeys, including single modifiers like Right Shift and mouse buttons</li>
+      <li>Toggle, push-to-talk, push-to-mute and auto (tap to toggle, hold to talk) hotkeys, including single modifiers like Right Shift and mouse buttons</li>
       <li>Profiles that switch automatically with your apps and games</li>
       <li>Sound feedback, on-screen display and an always-on-top overlay with a voice activity indicator</li>
       <li>Away-from-keyboard auto-mute, volume lock and forced microphone state</li>

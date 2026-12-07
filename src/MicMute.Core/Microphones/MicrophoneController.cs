@@ -9,7 +9,7 @@ using RentADeveloper.ResXLocalization;
 namespace MicMute.Core.Microphones;
 
 /// <summary>
-/// Mute logic for one configured microphone: toggle, separate, push-to-talk/mute, hybrid,
+/// Mute logic for one configured microphone: toggle, separate, push-to-talk/mute, auto,
 /// force state, volume lock and unavailable-device recovery. All methods run on the core dispatcher.
 /// </summary>
 public sealed class MicrophoneController : IDisposable
@@ -19,7 +19,7 @@ public sealed class MicrophoneController : IDisposable
     private readonly IDispatcher _dispatcher;
     private IDisposable? _pendingRelease;
     private long _pressedAt;
-    private bool _hybridHolding;
+    private bool _autoHolding;
     private bool _enabled;
 
     public MicrophoneController(MicrophoneConfig config, IMicrophoneTarget target, ControllerOptions options, IDispatcher dispatcher)
@@ -42,10 +42,10 @@ public sealed class MicrophoneController : IDisposable
 
     public bool IsPushMode => Config.IsPushMode;
 
-    public bool IsHybrid => Config.IsPushMode && Config.Hybrid;
+    public bool IsAuto => Config.Mode == HotkeyMode.Auto;
 
-    /// <summary>The state while a push-to-talk key is not held (PTT: muted, PTM: unmuted).</summary>
-    public bool IdleMuted => Config.Mode != HotkeyMode.PushToMute;
+    /// <summary>The state while the hotkey is not held (PTT: muted, PTM: unmuted; Auto by its hold action).</summary>
+    public bool IdleMuted => !Config.MutesWhileHeld;
 
     public string ShortName => _target.ShortName;
 
@@ -84,7 +84,11 @@ public sealed class MicrophoneController : IDisposable
 
     public event Action<MicrophoneController, MicStateChange>? StateChanged;
 
-    /// <summary>Reads the current state, puts push-mode mics in their idle state and applies the volume lock.</summary>
+    /// <summary>
+    /// Reads the current state, puts push-mode mics in their idle state and applies the volume lock.
+    /// Auto waits for a hotkey: a fresh install defaults to it, and muting a microphone the user has
+    /// no key to unmute yet would only confuse them.
+    /// </summary>
     public void Enable(bool muteOnStartup)
     {
         _enabled = true;
@@ -93,7 +97,7 @@ public sealed class MicrophoneController : IDisposable
             _target.SetVolume(volume);
         }
 
-        if (IsPushMode)
+        if (IsPushMode && (!IsAuto || Config.HasHotkeys))
         {
             Apply(IdleMuted, hotkeyTriggered: false, feedback: false, notifyIfUnchanged: true);
         }
@@ -185,28 +189,28 @@ public sealed class MicrophoneController : IDisposable
         _pendingRelease = null;
         _pressedAt = timestampMs;
 
-        if (!IsHybrid)
+        if (!IsAuto)
         {
             Apply(!IdleMuted, true, feedback, notifyIfUnchanged: false);
             return;
         }
 
-        // Hybrid: toggle now; if that returned to idle, we're done. Otherwise decide on release.
+        // Auto: toggle now; if that returned to idle, we're done. Otherwise decide on release.
         Toggle(true, feedback);
-        _hybridHolding = State != MicState.Unavailable && (State == MicState.Muted) != IdleMuted;
+        _autoHolding = State != MicState.Unavailable && (State == MicState.Muted) != IdleMuted;
     }
 
     public void PushReleased(long timestampMs, bool feedback = true)
     {
-        if (IsHybrid)
+        if (IsAuto)
         {
-            if (!_hybridHolding)
+            if (!_autoHolding)
             {
                 return;
             }
 
-            _hybridHolding = false;
-            if (timestampMs - _pressedAt < Options.HybridThresholdMs)
+            _autoHolding = false;
+            if (timestampMs - _pressedAt < Options.TapThresholdMs)
             {
                 return; // short press: stays toggled
             }

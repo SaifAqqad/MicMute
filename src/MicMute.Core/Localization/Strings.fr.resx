@@ -219,20 +219,32 @@
   <data name="mic.mode.pushToMute.desc" xml:space="preserve">
     <value>Actif tant que vous ne maintenez pas le raccourci.</value>
   </data>
+  <data name="mic.mode.auto" xml:space="preserve">
+    <value>Automatique</value>
+  </data>
+  <data name="mic.mode.auto.desc" xml:space="preserve">
+    <value>Un appui bref coupe ou réactive et reste ainsi. Un appui maintenu ne dure que jusqu'à ce que vous relâchiez.</value>
+  </data>
   <data name="mic.mode.separate" xml:space="preserve">
     <value>Couper et réactiver séparément</value>
   </data>
   <data name="mic.mode.separate.desc" xml:space="preserve">
     <value>Un raccourci coupe, un autre réactive.</value>
   </data>
-  <data name="mic.tapToToggle" xml:space="preserve">
-    <value>Appui bref pour basculer</value>
+  <data name="mic.holdAction" xml:space="preserve">
+    <value>En maintenant</value>
   </data>
-  <data name="mic.tapToToggle.pushToTalk" xml:space="preserve">
-    <value>Un appui bref bascule entre coupé et actif ; un appui maintenu fonctionne en appuyer pour parler.</value>
+  <data name="mic.holdAction.unmute" xml:space="preserve">
+    <value>Réactiver</value>
   </data>
-  <data name="mic.tapToToggle.pushToMute" xml:space="preserve">
-    <value>Un appui bref bascule entre actif et coupé ; un appui maintenu fonctionne en appuyer pour couper.</value>
+  <data name="mic.holdAction.unmute.desc" xml:space="preserve">
+    <value>Démarre coupé. Maintenez le raccourci pour parler ; il se coupe de nouveau quand vous relâchez. Un appui bref le laisse actif jusqu'au prochain appui.</value>
+  </data>
+  <data name="mic.holdAction.mute" xml:space="preserve">
+    <value>Couper</value>
+  </data>
+  <data name="mic.holdAction.mute.desc" xml:space="preserve">
+    <value>Démarre actif. Maintenez le raccourci pour couper ; il redevient actif quand vous relâchez. Un appui bref le laisse coupé jusqu'au prochain appui.</value>
   </data>
   <data name="mic.stayLive" xml:space="preserve">
     <value>Rester actif après relâchement</value>

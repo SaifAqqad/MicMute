@@ -29,7 +29,7 @@
 ## Features
 
 **Hotkeys that work your way**
-- Toggle, separate mute and unmute keys, push-to-talk, push-to-mute, or tap to toggle and hold to talk
+- Toggle, separate mute and unmute keys, push-to-talk, push-to-mute, or Auto: tap to toggle, hold to talk (or to mute)
 - Any key combination, including a single modifier like **Right Shift**, left/right-specific modifiers and mouse buttons
 
 **Always know if you're live**

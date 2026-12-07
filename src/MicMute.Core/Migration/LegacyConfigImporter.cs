@@ -229,7 +229,11 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
             : inverted ? HotkeyMode.PushToMute
             : pushToTalk ? HotkeyMode.PushToTalk
             : HotkeyMode.Toggle;
-        mic.Hybrid = mic.IsPushMode && (obj.GetBool("HybridPTT") ?? false);
+        if (mic.IsPushMode && (obj.GetBool("HybridPTT") ?? false))
+        {
+            mic.HoldAction = mic.Mode == HotkeyMode.PushToMute ? HoldAction.Mute : HoldAction.Unmute;
+            mic.Mode = HotkeyMode.Auto;
+        }
 
         mic.MuteHotkey = ImportHotkey(muteText, report, profile, mic.Device.DisplayName);
         if (mic.Mode == HotkeyMode.Separate)

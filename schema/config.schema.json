@@ -81,7 +81,14 @@
                     "Separate",
                     "Toggle",
                     "PushToTalk",
-                    "PushToMute"
+                    "PushToMute",
+                    "Auto"
+                  ]
+                },
+                "HoldAction": {
+                  "enum": [
+                    "Unmute",
+                    "Mute"
                   ]
                 },
                 "Hybrid": {

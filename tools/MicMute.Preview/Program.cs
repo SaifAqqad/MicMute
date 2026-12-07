@@ -164,8 +164,8 @@ static AppConfig SampleConfig()
     p.Microphones[0] = new MicrophoneConfig
     {
         Device = DeviceSelector.Named("Headset Microphone (Razer Barracuda X)"),
-        Mode = HotkeyMode.PushToTalk,
-        Hybrid = true,
+        Mode = HotkeyMode.Auto,
+        HoldAction = HoldAction.Unmute,
         MuteHotkey = AhkHotkeyParser.Parse("~*RShift"),
     };
     p.Sound.Enabled = true;

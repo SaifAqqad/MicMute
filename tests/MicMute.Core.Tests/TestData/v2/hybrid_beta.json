@@ -1,0 +1,35 @@
+﻿{
+  "SchemaVersion": 2,
+  "DefaultProfile": "Default",
+  "Profiles": [
+    {
+      "Name": "Default",
+      "Microphones": [
+        {
+          "Device": { "Kind": "Named", "Name": "Headset Microphone" },
+          "Mode": "PushToTalk",
+          "Hybrid": true,
+          "MuteHotkey": { "Keys": [ "ShiftRight" ] }
+        },
+        {
+          "Device": { "Kind": "Named", "Name": "Webcam Microphone" },
+          "Mode": "PushToMute",
+          "Hybrid": true,
+          "MuteHotkey": { "Keys": [ "F13" ] }
+        },
+        {
+          "Device": { "Kind": "Named", "Name": "USB Microphone" },
+          "Mode": "PushToTalk",
+          "Hybrid": false,
+          "MuteHotkey": { "Keys": [ "F14" ] }
+        },
+        {
+          "Device": { "Kind": "Default" },
+          "Mode": "Toggle",
+          "Hybrid": true,
+          "MuteHotkey": { "Keys": [ "F15" ] }
+        }
+      ]
+    }
+  ]
+}
