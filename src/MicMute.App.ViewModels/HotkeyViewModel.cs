@@ -15,6 +15,7 @@ public sealed partial class HotkeyViewModel : ObservableObject
     private readonly Action<HotkeyDefinition?> _apply;
     private readonly List<Key> _recorded = [];
     private IDisposable? _recording;
+    private int _session;
     private CancellationTokenSource? _countdown;
 
     public HotkeyViewModel(ISettingsHost host, string label, HotkeyDefinition? hotkey, Action<HotkeyDefinition?> apply)
@@ -126,24 +127,30 @@ public sealed partial class HotkeyViewModel : ObservableObject
         OnPropertyChanged(nameof(Placeholder));
         SecondsLeft = RecordSeconds;
 
+        // Keys arrive from two sources (the global listener and the window), so a late copy of the
+        // key that ended this recording mustn't act on the next one.
+        var session = ++_session;
         _recording = _host.StartRecording((key, down) =>
         {
-            if (!down || !HotkeyRecorder.IsRecordable(key))
+            if (session != _session || !IsRecording || !down || !HotkeyRecorder.IsRecordable(key))
             {
                 return;
             }
 
-            if (key is Key.Enter or Key.Escape && _recorded.Count > 0)
+            // Enter and Esc always control recording, so they never end up in the hotkey.
+            if (key is Key.Enter or Key.NumpadEnter or Key.Escape)
             {
-                StopRecording(commit: key == Key.Enter);
+                StopRecording(commit: key != Key.Escape);
                 return;
             }
+
             if (_recorded.Contains(key) || _recorded.Count >= 5)
             {
                 return;
             }
 
             _recorded.Add(key);
+            SecondsLeft = RecordSeconds; // count from the last key, leaving time for Enter or Esc
             Keycaps.Add(KeyInfo.DisplayName(NeutralModifiers ? KeyInfo.ToNeutral(key) : key, _host.KeyStyle));
         });
 

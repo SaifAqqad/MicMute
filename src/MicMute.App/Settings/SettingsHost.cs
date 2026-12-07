@@ -114,7 +114,7 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
         {
             host.Engine.Recording = false;
             host.Engine.RawInput -= OnRaw;
-            SettingsWindow.RecordingHandler = null;
+            SettingsWindow.EndRecording();
         });
     }
 

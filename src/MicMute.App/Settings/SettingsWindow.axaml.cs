@@ -95,10 +95,30 @@ public partial class SettingsWindow : Window
     /// </summary>
     internal static Action<Key, bool>? RecordingHandler { get; set; }
 
+    /// <summary>
+    /// The global listener often sees a key before the window does, so the Enter that ended a
+    /// recording can still reach the window afterwards and press the focused Record button again.
+    /// Key presses are ignored for this long after recording ends.
+    /// </summary>
+    private const int AfterRecordingMs = 400;
+
+    private static long IgnoreKeysUntil;
+
+    internal static void EndRecording()
+    {
+        RecordingHandler = null;
+        IgnoreKeysUntil = Environment.TickCount64 + AfterRecordingMs;
+    }
+
     private static void OnKey(object? sender, KeyEventArgs e)
     {
         if (RecordingHandler is not { } handler)
         {
+            if (Environment.TickCount64 < IgnoreKeysUntil)
+            {
+                e.Handled = true;
+            }
+
             return;
         }
         // Avalonia's PhysicalKey names follow the same W3C codes as MicMute's Key enum.
