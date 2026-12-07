@@ -104,6 +104,13 @@
     </ResourceDictionary>
   </Styles.Resources>
 
+  <!-- Center button content, so a MinWidth (which keeps "Record" and "Stop (5 s)" the same size)
+       pads both sides evenly. Comes first: later class styles (nav, tile, status) set their own. -->
+  <Style Selector="Button">
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
   <!-- Typography -->
   <Style Selector="TextBlock.title">
     <Setter Property="FontSize" Value="26" />
