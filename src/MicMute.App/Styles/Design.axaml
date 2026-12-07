@@ -398,11 +398,21 @@
   <Style Selector="ListBox.profiles">
     <Setter Property="Background" Value="Transparent" />
   </Style>
+  <!-- Pressing shrinks the item a little, like the Fluent buttons below it (App settings, About). -->
   <Style Selector="ListBox.profiles ListBoxItem">
     <Setter Property="CornerRadius" Value="{StaticResource MM.RadiusSmall}" />
     <Setter Property="Padding" Value="12,9" />
     <Setter Property="Margin" Value="0,1" />
     <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="RenderTransform" Value="none" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.075" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="ListBox.profiles ListBoxItem:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.98)" />
   </Style>
   <Style Selector="ListBox.profiles ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource MM.Selection}" />
