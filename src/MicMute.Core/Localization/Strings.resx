@@ -251,11 +251,14 @@
   <data name="mic.holdAction.mute.desc" xml:space="preserve">
     <value>Starts live. Hold the hotkey to mute and it goes live again when you let go; tap it to stay muted until the next tap.</value>
   </data>
-  <data name="mic.stayLive" xml:space="preserve">
-    <value>Stay live after releasing</value>
+  <data name="mic.releaseDelay" xml:space="preserve">
+    <value>Delay after releasing</value>
   </data>
-  <data name="mic.stayLive.desc" xml:space="preserve">
-    <value>Keeps the microphone open briefly after you let go of a push-to-talk key, so your last word isn't cut off.</value>
+  <data name="mic.releaseDelay.live.desc" xml:space="preserve">
+    <value>Keeps the microphone live a moment after you let go of the hotkey, so your last word isn't cut off.</value>
+  </data>
+  <data name="mic.releaseDelay.muted.desc" xml:space="preserve">
+    <value>Keeps the microphone muted a moment after you let go of the hotkey.</value>
   </data>
   <data name="mic.add" xml:space="preserve">
     <value>Add another microphone</value>

@@ -248,11 +248,14 @@
   <data name="mic.holdAction.mute.desc" xml:space="preserve">
     <value>初始为开启。按住快捷键即可静音，松开后重新开启；轻按一下则保持静音，直到下次轻按。</value>
   </data>
-  <data name="mic.stayLive" xml:space="preserve">
-    <value>松开后保持开启</value>
+  <data name="mic.releaseDelay" xml:space="preserve">
+    <value>松开后延迟</value>
   </data>
-  <data name="mic.stayLive.desc" xml:space="preserve">
-    <value>松开按键说话键后让麦克风再开启片刻，避免最后一个字被截断。</value>
+  <data name="mic.releaseDelay.live.desc" xml:space="preserve">
+    <value>松开快捷键后让麦克风再保持开启片刻，避免最后一个字被截断。</value>
+  </data>
+  <data name="mic.releaseDelay.muted.desc" xml:space="preserve">
+    <value>松开快捷键后让麦克风再保持静音片刻。</value>
   </data>
   <data name="mic.add" xml:space="preserve">
     <value>添加另一个麦克风</value>

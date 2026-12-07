@@ -117,7 +117,7 @@ public sealed class LegacyConfigImporterTests : IDisposable
         var gaming = Import("full_1.3.5.json").Config.Profiles[0];
 
         Assert.Equal(300_000, gaming.AfkTimeoutMs);    // 5 = legacy minutes
-        Assert.Equal(250, gaming.PttDelayMs);
+        Assert.All(gaming.Microphones, m => Assert.Equal(250, m.ReleaseDelayMs));
         Assert.Equal(80, gaming.VolumeLock);
         Assert.True(gaming.Sound.Enabled);
         Assert.True(gaming.Sound.UseCustomSounds);     // inherited from the root "UseCustomSounds"
@@ -183,7 +183,7 @@ public sealed class LegacyConfigImporterTests : IDisposable
         Assert.Equal([Key.Control, Key.KeyF], firefox.Microphones[0].MuteHotkey!.Keys);
         Assert.Equal(HotkeyMode.Toggle, firefox.Microphones[0].Mode);
         Assert.Equal("VoiceMeeter Output (VB-Audio VoiceMeeter VAIO)", firefox.Microphones[1].Device.Name);
-        Assert.Equal(50, firefox.PttDelayMs);
+        Assert.Equal(50, firefox.Microphones[0].ReleaseDelayMs);
         Assert.Equal("firefox.exe", firefox.LinkedApps[0].Match);
         Assert.Contains(report.Notes, n => n.Message.Contains("UpdateWithSystem"));
     }

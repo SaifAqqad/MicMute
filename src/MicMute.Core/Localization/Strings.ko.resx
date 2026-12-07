@@ -246,11 +246,14 @@
   <data name="mic.holdAction.mute.desc" xml:space="preserve">
     <value>처음에는 켜진 상태입니다. 단축키를 길게 누르는 동안 음소거되고, 손을 떼면 다시 켜집니다. 짧게 누르면 다음에 누를 때까지 음소거 상태로 유지됩니다.</value>
   </data>
-  <data name="mic.stayLive" xml:space="preserve">
-    <value>뗀 후에도 잠시 켜두기</value>
+  <data name="mic.releaseDelay" xml:space="preserve">
+    <value>놓은 후 지연</value>
   </data>
-  <data name="mic.stayLive.desc" xml:space="preserve">
-    <value>눌러서 말하기 키를 뗀 뒤에도 잠시 마이크를 켜 두어 마지막 말이 잘리지 않게 합니다.</value>
+  <data name="mic.releaseDelay.live.desc" xml:space="preserve">
+    <value>단축키를 놓은 뒤에도 잠시 마이크를 켜 두어 마지막 말이 잘리지 않게 합니다.</value>
+  </data>
+  <data name="mic.releaseDelay.muted.desc" xml:space="preserve">
+    <value>단축키를 놓은 뒤에도 잠시 마이크를 음소거 상태로 둡니다.</value>
   </data>
   <data name="mic.add" xml:space="preserve">
     <value>마이크 추가</value>

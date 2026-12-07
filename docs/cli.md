@@ -32,7 +32,7 @@ micmute reload | quit
 
 `ptt press` and `ptt release` give you real hold-to-talk from any tool that can run one command on key
 down and another on key up. `--timeout <ms>` releases on its own if the release never arrives, and
-`--no-delay` skips the profile's *Stay live after releasing* delay.
+`--no-delay` skips the microphone's *Delay after releasing*.
 
 `ptt auto press` and `ptt auto release` work like a hotkey in *Auto* mode: a quick tap mutes or
 unmutes, and holding does the microphone's *When held* action until the release. (`ptt hybrid` still

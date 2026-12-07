@@ -246,11 +246,14 @@
   <data name="mic.holdAction.mute.desc" xml:space="preserve">
     <value>Startet aktiv. Halte das Tastenkürzel gedrückt, um stummzuschalten; beim Loslassen ist es wieder aktiv. Tippe es an, um bis zum nächsten Antippen stumm zu bleiben.</value>
   </data>
-  <data name="mic.stayLive" xml:space="preserve">
-    <value>Nach dem Loslassen aktiv bleiben</value>
+  <data name="mic.releaseDelay" xml:space="preserve">
+    <value>Verzögerung nach dem Loslassen</value>
   </data>
-  <data name="mic.stayLive.desc" xml:space="preserve">
-    <value>Hält das Mikrofon kurz offen, nachdem du die Push-to-Talk-Taste loslässt, damit dein letztes Wort nicht abgeschnitten wird.</value>
+  <data name="mic.releaseDelay.live.desc" xml:space="preserve">
+    <value>Hält das Mikrofon nach dem Loslassen des Tastenkürzels kurz aktiv, damit dein letztes Wort nicht abgeschnitten wird.</value>
+  </data>
+  <data name="mic.releaseDelay.muted.desc" xml:space="preserve">
+    <value>Hält das Mikrofon nach dem Loslassen des Tastenkürzels kurz stumm.</value>
   </data>
   <data name="mic.add" xml:space="preserve">
     <value>Weiteres Mikrofon hinzufügen</value>

@@ -28,7 +28,7 @@ public class MicrophoneControllerTests
         var target = config.Device.Kind == DeviceKind.All
             ? (IMicrophoneTarget)new AllDevicesTarget(_audio)
             : new AudioDeviceTarget(_audio, config.Device);
-        var controller = new MicrophoneController(config, target, new ControllerOptions { PttDelayMs = 100, ForceState = force, VolumeLock = volumeLock }, _dispatcher);
+        var controller = new MicrophoneController(config, target, new ControllerOptions { ReleaseDelayMs = 100, ForceState = force, VolumeLock = volumeLock }, _dispatcher);
         controller.StateChanged += (_, change) => _changes.Add(change);
         controller.Enable(muteOnStartup: false);
         _changes.Clear();

@@ -246,11 +246,14 @@
   <data name="mic.holdAction.mute.desc" xml:space="preserve">
     <value>Açık başlar. Sessize almak için kısayolu basılı tutun; bıraktığınızda yeniden açılır. Kısa bir dokunuş bir sonraki dokunuşa kadar sessiz tutar.</value>
   </data>
-  <data name="mic.stayLive" xml:space="preserve">
-    <value>Bıraktıktan sonra açık kal</value>
+  <data name="mic.releaseDelay" xml:space="preserve">
+    <value>Bıraktıktan sonra gecikme</value>
   </data>
-  <data name="mic.stayLive.desc" xml:space="preserve">
-    <value>Bas konuş tuşunu bıraktıktan sonra mikrofonu kısa bir süre açık tutar, böylece son kelimeniz kesilmez.</value>
+  <data name="mic.releaseDelay.live.desc" xml:space="preserve">
+    <value>Kısayolu bıraktıktan sonra mikrofonu bir an daha açık tutar, böylece son sözünüz kesilmez.</value>
+  </data>
+  <data name="mic.releaseDelay.muted.desc" xml:space="preserve">
+    <value>Kısayolu bıraktıktan sonra mikrofonu bir an daha sessiz tutar.</value>
   </data>
   <data name="mic.add" xml:space="preserve">
     <value>Başka bir mikrofon ekle</value>

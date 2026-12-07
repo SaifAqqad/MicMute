@@ -187,7 +187,12 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
             profile.AfkTimeoutMs = Math.Max(0, afk);
         }
 
-        profile.PttDelayMs = obj.GetInt("PTTDelay") ?? 100;
+        // 1.x had one delay per profile; 2.0 keeps one per microphone.
+        var releaseDelay = obj.GetInt("PTTDelay") ?? 100;
+        foreach (var microphone in profile.Microphones)
+        {
+            microphone.ReleaseDelayMs = releaseDelay;
+        }
 
         var linkedApp = obj.GetString("LinkedApp");
         if (!string.IsNullOrWhiteSpace(linkedApp))

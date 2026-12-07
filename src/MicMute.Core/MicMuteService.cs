@@ -232,7 +232,7 @@ public sealed partial class MicMuteService : IDisposable
 
             var options = new ControllerOptions
             {
-                PttDelayMs = profile.PttDelayMs,
+                ReleaseDelayMs = micConfig.ReleaseDelayMs,
                 ForceState = Config.ForceMicrophoneState,
                 VolumeLock = profile.VolumeLock,
             };

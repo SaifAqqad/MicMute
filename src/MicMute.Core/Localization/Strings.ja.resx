@@ -246,11 +246,14 @@
   <data name="mic.holdAction.mute.desc" xml:space="preserve">
     <value>最初はオンです。ホットキーを長押ししている間はミュートになり、離すとオンに戻ります。短く押すと次に押すまでミュートのままです。</value>
   </data>
-  <data name="mic.stayLive" xml:space="preserve">
-    <value>離した後もしばらくオン</value>
+  <data name="mic.releaseDelay" xml:space="preserve">
+    <value>離した後の遅延</value>
   </data>
-  <data name="mic.stayLive.desc" xml:space="preserve">
-    <value>プッシュトゥトークのキーを離した後も少しの間マイクをオンにして、最後の言葉が切れないようにします。</value>
+  <data name="mic.releaseDelay.live.desc" xml:space="preserve">
+    <value>ホットキーを離した後も少しの間マイクをオンのままにし、最後の言葉が切れないようにします。</value>
+  </data>
+  <data name="mic.releaseDelay.muted.desc" xml:space="preserve">
+    <value>ホットキーを離した後も少しの間マイクをミュートのままにします。</value>
   </data>
   <data name="mic.add" xml:space="preserve">
     <value>マイクを追加</value>

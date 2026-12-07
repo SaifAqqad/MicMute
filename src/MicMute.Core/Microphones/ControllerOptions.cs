@@ -7,7 +7,7 @@ namespace MicMute.Core.Microphones;
 
 public sealed class ControllerOptions
 {
-    public int PttDelayMs { get; init; } = 100;
+    public int ReleaseDelayMs { get; init; } = 100;
 
     public bool ForceState { get; set; }
 

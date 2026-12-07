@@ -246,11 +246,14 @@
   <data name="mic.holdAction.mute.desc" xml:space="preserve">
     <value>Empieza activo. Mantén pulsado el atajo para silenciar y se activa de nuevo al soltarlo; tócalo para quedarte silenciado hasta el siguiente toque.</value>
   </data>
-  <data name="mic.stayLive" xml:space="preserve">
-    <value>Seguir activo al soltar</value>
+  <data name="mic.releaseDelay" xml:space="preserve">
+    <value>Retraso al soltar</value>
   </data>
-  <data name="mic.stayLive.desc" xml:space="preserve">
-    <value>Mantiene el micrófono abierto un momento después de soltar la tecla de pulsar para hablar, para que no se corte tu última palabra.</value>
+  <data name="mic.releaseDelay.live.desc" xml:space="preserve">
+    <value>Mantiene el micrófono activo un momento después de soltar el atajo, para que no se corte tu última palabra.</value>
+  </data>
+  <data name="mic.releaseDelay.muted.desc" xml:space="preserve">
+    <value>Mantiene el micrófono silenciado un momento después de soltar el atajo.</value>
   </data>
   <data name="mic.add" xml:space="preserve">
     <value>Añadir otro micrófono</value>

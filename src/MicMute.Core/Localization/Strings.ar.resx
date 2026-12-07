@@ -246,11 +246,14 @@
   <data name="mic.holdAction.mute.desc" xml:space="preserve">
     <value>يبدأ مفتوحًا. اضغط مع الاستمرار على الاختصار للكتم، ويُفتح مجددًا عند إفلاته؛ وانقره ليبقى مكتومًا حتى النقرة التالية.</value>
   </data>
-  <data name="mic.stayLive" xml:space="preserve">
-    <value>البقاء مفتوحًا بعد الإفلات</value>
+  <data name="mic.releaseDelay" xml:space="preserve">
+    <value>تأخير بعد الإفلات</value>
   </data>
-  <data name="mic.stayLive.desc" xml:space="preserve">
-    <value>يبقي الميكروفون مفتوحًا لحظة بعد إفلات مفتاح اضغط للتحدث، حتى لا تُقطع كلمتك الأخيرة.</value>
+  <data name="mic.releaseDelay.live.desc" xml:space="preserve">
+    <value>يُبقي الميكروفون مفتوحًا لحظة بعد إفلات الاختصار، حتى لا تُقطع كلمتك الأخيرة.</value>
+  </data>
+  <data name="mic.releaseDelay.muted.desc" xml:space="preserve">
+    <value>يُبقي الميكروفون مكتومًا لحظة بعد إفلات الاختصار.</value>
   </data>
   <data name="mic.add" xml:space="preserve">
     <value>إضافة ميكروفون آخر</value>

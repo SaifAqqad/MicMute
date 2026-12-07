@@ -91,6 +91,13 @@
                     "Mute"
                   ]
                 },
+                "ReleaseDelayMs": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ],
+                  "pattern": "^-?(?:0|[1-9]\\d*)$"
+                },
                 "Hybrid": {
                   "type": "boolean"
                 },
@@ -590,7 +597,8 @@
           "PttDelayMs": {
             "type": [
               "string",
-              "integer"
+              "integer",
+              "null"
             ],
             "pattern": "^-?(?:0|[1-9]\\d*)$"
           },

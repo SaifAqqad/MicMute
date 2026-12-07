@@ -226,9 +226,9 @@ public sealed class MicrophoneController : IDisposable
         }
 
         _pendingRelease?.Dispose();
-        if (Options.PttDelayMs > 0)
+        if (Options.ReleaseDelayMs > 0)
         {
-            _pendingRelease = _dispatcher.Schedule(TimeSpan.FromMilliseconds(Options.PttDelayMs), Release);
+            _pendingRelease = _dispatcher.Schedule(TimeSpan.FromMilliseconds(Options.ReleaseDelayMs), Release);
         }
         else
         {

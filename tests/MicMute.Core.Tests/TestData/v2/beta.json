@@ -4,6 +4,7 @@
   "Profiles": [
     {
       "Name": "Default",
+      "PttDelayMs": 250,
       "Microphones": [
         {
           "Device": { "Kind": "Named", "Name": "Headset Microphone" },
@@ -28,6 +29,16 @@
           "Mode": "Toggle",
           "Hybrid": true,
           "MuteHotkey": { "Keys": [ "F15" ] }
+        }
+      ]
+    },
+    {
+      "Name": "Calls",
+      "Microphones": [
+        {
+          "Device": { "Kind": "Default" },
+          "Mode": "PushToTalk",
+          "MuteHotkey": { "Keys": [ "F16" ] }
         }
       ]
     }

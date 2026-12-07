@@ -246,11 +246,14 @@
   <data name="mic.holdAction.mute.desc" xml:space="preserve">
     <value>Сначала включён. Удерживайте клавишу, чтобы выключить микрофон, — после отпускания он снова включится. Короткое нажатие оставляет его выключенным до следующего нажатия.</value>
   </data>
-  <data name="mic.stayLive" xml:space="preserve">
-    <value>Оставаться включённым после отпускания</value>
+  <data name="mic.releaseDelay" xml:space="preserve">
+    <value>Задержка после отпускания</value>
   </data>
-  <data name="mic.stayLive.desc" xml:space="preserve">
-    <value>Ненадолго оставляет микрофон включённым после того, как вы отпустили клавишу «нажми и говори», чтобы последнее слово не обрезалось.</value>
+  <data name="mic.releaseDelay.live.desc" xml:space="preserve">
+    <value>Микрофон остаётся включённым ещё мгновение после отпускания клавиши, чтобы не обрезать последнее слово.</value>
+  </data>
+  <data name="mic.releaseDelay.muted.desc" xml:space="preserve">
+    <value>Микрофон остаётся выключенным ещё мгновение после отпускания клавиши.</value>
   </data>
   <data name="mic.add" xml:space="preserve">
     <value>Добавить ещё микрофон</value>

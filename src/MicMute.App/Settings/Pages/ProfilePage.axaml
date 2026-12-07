@@ -67,6 +67,17 @@
                                  Description="{Binding HoldAction.Description}" IsVisible="{Binding IsAuto}">
                     <ComboBox ItemsSource="{x:Static vm:MicrophoneViewModel.HoldActions}" SelectedItem="{Binding HoldAction}" MinWidth="230" />
                   </c:SettingCard>
+                  <c:SettingCard Icon="{StaticResource Icon.Timer}" Header="{l:Localize {x:Static res:StringsKeys.mic_releaseDelay}}"
+                                 Description="{Binding ReleaseDelayDescription}" IsVisible="{Binding IsPushMode}">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                      <Slider Minimum="0" Maximum="1000" SmallChange="10" LargeChange="50" Value="{Binding ReleaseDelay}" Width="200" />
+                      <TextBlock VerticalAlignment="Center" MinWidth="58">
+                        <TextBlock.Text>
+                          <l:Localize Key="{x:Static res:StringsKeys.units_ms}"><l:Argument Value="{Binding ReleaseDelay}" /></l:Localize>
+                        </TextBlock.Text>
+                      </TextBlock>
+                    </StackPanel>
+                  </c:SettingCard>
                   <c:HotkeyBox DataContext="{Binding MuteHotkey}" />
                   <Panel IsVisible="{Binding IsSeparate}">
                     <c:HotkeyBox DataContext="{Binding UnmuteHotkey}" />
@@ -75,18 +86,6 @@
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
-
-          <c:SettingCard Icon="{StaticResource Icon.Timer}" Header="{l:Localize {x:Static res:StringsKeys.mic_stayLive}}" IsVisible="{Binding HasPushMode}" Margin="0,0,0,18"
-                         Description="{l:Localize {x:Static res:StringsKeys.mic_stayLive_desc}}">
-            <StackPanel Orientation="Horizontal" Spacing="12">
-              <Slider Minimum="0" Maximum="1000" SmallChange="10" LargeChange="50" Value="{Binding PttDelay}" Width="200" />
-              <TextBlock VerticalAlignment="Center" MinWidth="58">
-                <TextBlock.Text>
-                  <l:Localize Key="{x:Static res:StringsKeys.units_ms}"><l:Argument Value="{Binding PttDelay}" /></l:Localize>
-                </TextBlock.Text>
-              </TextBlock>
-            </StackPanel>
-          </c:SettingCard>
 
           <Button Command="{Binding AddMicrophoneCommand}" HorizontalAlignment="Left">
             <StackPanel Orientation="Horizontal" Spacing="8">

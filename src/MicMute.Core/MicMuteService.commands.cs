@@ -125,7 +125,7 @@ public sealed partial class MicMuteService
                 }
                 else
                 {
-                    var delay = noDelay ? 0 : ActiveProfile?.PttDelayMs ?? 0;
+                    var delay = noDelay ? 0 : controller.Options.ReleaseDelayMs;
                     var target = controller;
                     var feedback = Feedback(request);
                     if (delay == 0)
@@ -452,7 +452,7 @@ public sealed partial class MicMuteService
         }
 
         var config = new MicrophoneConfig { Device = DeviceSelector.Named(device.Name, device.Id), Mode = HotkeyMode.Toggle };
-        var controller = new MicrophoneController(config, new AudioDeviceTarget(_platform.Audio, config.Device), new ControllerOptions { PttDelayMs = ActiveProfile?.PttDelayMs ?? 100 }, _dispatcher);
+        var controller = new MicrophoneController(config, new AudioDeviceTarget(_platform.Audio, config.Device), new ControllerOptions { ReleaseDelayMs = config.ReleaseDelayMs }, _dispatcher);
         controller.Enable(muteOnStartup: false);
         _temporary[selector] = controller;
         _profileResources.Add(new DisposableAction(() =>

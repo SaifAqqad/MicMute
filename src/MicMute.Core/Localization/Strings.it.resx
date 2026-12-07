@@ -246,11 +246,14 @@
   <data name="mic.holdAction.mute.desc" xml:space="preserve">
     <value>Parte attivo. Tieni premuta la scorciatoia per silenziare: torna attivo quando la rilasci. Un tocco lo lascia disattivato fino al tocco successivo.</value>
   </data>
-  <data name="mic.stayLive" xml:space="preserve">
-    <value>Resta attivo dopo il rilascio</value>
+  <data name="mic.releaseDelay" xml:space="preserve">
+    <value>Ritardo dopo il rilascio</value>
   </data>
-  <data name="mic.stayLive.desc" xml:space="preserve">
-    <value>Tiene il microfono aperto per un attimo dopo il rilascio del tasto premi per parlare, così l'ultima parola non viene tagliata.</value>
+  <data name="mic.releaseDelay.live.desc" xml:space="preserve">
+    <value>Mantiene il microfono attivo per un attimo dopo aver rilasciato la scorciatoia, così l'ultima parola non viene tagliata.</value>
+  </data>
+  <data name="mic.releaseDelay.muted.desc" xml:space="preserve">
+    <value>Mantiene il microfono disattivato per un attimo dopo aver rilasciato la scorciatoia.</value>
   </data>
   <data name="mic.add" xml:space="preserve">
     <value>Aggiungi un altro microfono</value>

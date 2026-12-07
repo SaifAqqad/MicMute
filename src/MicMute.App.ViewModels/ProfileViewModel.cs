@@ -77,9 +77,6 @@ public sealed partial class ProfileViewModel : ObservableObject
 
     public bool HasMultipleMicrophones => Microphones.Count > 1;
 
-    /// <summary>True when a microphone uses push-to-talk or push-to-mute (shows the release delay).</summary>
-    public bool HasPushMode => Microphones.Any(m => m.IsPushMode);
-
     public bool HasActions => Actions.Count > 0;
 
     /// <summary>Aura Sync needs ASUS's Windows-only SDK.</summary>
@@ -109,7 +106,6 @@ public sealed partial class ProfileViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(HasMultipleMicrophones));
         OnPropertyChanged(nameof(OverlayAvailable));
-        OnPropertyChanged(nameof(HasPushMode));
         _changed();
     }
 
@@ -466,8 +462,6 @@ public sealed partial class ProfileViewModel : ObservableObject
     public double ActivityThreshold { get => Config.Overlay.ActivityIndicator.Threshold; set => Set(Config.Overlay.ActivityIndicator.Threshold, (int)Math.Round(value), v => Config.Overlay.ActivityIndicator.Threshold = v); }
 
     // ---- Automation
-
-    public double PttDelay { get => Config.PttDelayMs; set => Set(Config.PttDelayMs, (int)Math.Round(value), v => Config.PttDelayMs = v); }
 
     public bool VolumeLockEnabled
     {

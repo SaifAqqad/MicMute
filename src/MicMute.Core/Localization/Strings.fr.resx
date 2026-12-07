@@ -246,11 +246,14 @@
   <data name="mic.holdAction.mute.desc" xml:space="preserve">
     <value>Démarre actif. Maintenez le raccourci pour couper ; il redevient actif quand vous relâchez. Un appui bref le laisse coupé jusqu'au prochain appui.</value>
   </data>
-  <data name="mic.stayLive" xml:space="preserve">
-    <value>Rester actif après relâchement</value>
+  <data name="mic.releaseDelay" xml:space="preserve">
+    <value>Délai après relâchement</value>
   </data>
-  <data name="mic.stayLive.desc" xml:space="preserve">
-    <value>Garde le micro ouvert un court instant après avoir relâché la touche d'appuyer pour parler, pour ne pas couper votre dernier mot.</value>
+  <data name="mic.releaseDelay.live.desc" xml:space="preserve">
+    <value>Garde le micro actif un instant après avoir relâché le raccourci, pour ne pas couper votre dernier mot.</value>
+  </data>
+  <data name="mic.releaseDelay.muted.desc" xml:space="preserve">
+    <value>Garde le micro coupé un instant après avoir relâché le raccourci.</value>
   </data>
   <data name="mic.add" xml:space="preserve">
     <value>Ajouter un autre micro</value>

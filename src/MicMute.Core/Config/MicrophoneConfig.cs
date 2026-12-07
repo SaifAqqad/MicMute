@@ -14,6 +14,12 @@ public sealed class MicrophoneConfig
     public HoldAction HoldAction { get; set; } = HoldAction.Unmute;
 
     /// <summary>
+    /// Push-to-talk/mute and Auto: how long the held state lasts after the hotkey is released, so the
+    /// last word isn't cut off.
+    /// </summary>
+    public int ReleaseDelayMs { get; set; } = 100;
+
+    /// <summary>
     /// Read only to upgrade earlier 2.0 configs, which stored Auto as push-to-talk/mute plus this flag.
     /// <see cref="Normalize"/> converts it and clears it, so it's never written back.
     /// </summary>
@@ -38,7 +44,7 @@ public sealed class MicrophoneConfig
     [JsonIgnore]
     public bool HasHotkeys => MuteHotkey is { IsEmpty: false } || UnmuteHotkey is { IsEmpty: false };
 
-    /// <summary>Turns the older "push-to-talk/mute + Hybrid" shape into Auto with the matching hold action.</summary>
+    /// <summary>Turns the older "push-to-talk/mute + Hybrid" shape into Auto with the matching hold action and clamps values.</summary>
     public void Normalize()
     {
         if (Hybrid && Mode is HotkeyMode.PushToTalk or HotkeyMode.PushToMute)
@@ -48,5 +54,6 @@ public sealed class MicrophoneConfig
         }
 
         Hybrid = false;
+        ReleaseDelayMs = Math.Clamp(ReleaseDelayMs, 0, 5000);
     }
 }

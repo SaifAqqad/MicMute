@@ -88,10 +88,26 @@ public sealed partial class MicrophoneViewModel : ObservableObject
             if (value is not null && SetProperty(ref field, value))
             {
                 Config.HoldAction = value.Value;
+                OnPropertyChanged(nameof(ReleaseDelayDescription));
                 _changed();
             }
         }
     }
+
+    public double ReleaseDelay
+    {
+        get => Config.ReleaseDelayMs;
+        set
+        {
+            if (SetProperty(Config.ReleaseDelayMs, (int)Math.Round(value), Config, (c, v) => c.ReleaseDelayMs = v))
+            {
+                _changed();
+            }
+        }
+    }
+
+    /// <summary>What the delay keeps: the microphone live (holding unmutes) or muted (holding mutes).</summary>
+    public string ReleaseDelayDescription => Localizer.Current.Get(Config.MutesWhileHeld ? StringsKeys.mic_releaseDelay_muted_desc : StringsKeys.mic_releaseDelay_live_desc);
 
     public HotkeyViewModel MuteHotkey { get; }
 
@@ -138,6 +154,7 @@ public sealed partial class MicrophoneViewModel : ObservableObject
         OnPropertyChanged(nameof(IsPushMode));
         OnPropertyChanged(nameof(MuteLabel));
         OnPropertyChanged(nameof(IsAuto));
+        OnPropertyChanged(nameof(ReleaseDelayDescription));
         _changed();
     }
 }

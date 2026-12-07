@@ -24,8 +24,12 @@ public sealed class ProfileConfig
     /// <summary>Mute after this many milliseconds without physical input; 0 = off.</summary>
     public long AfkTimeoutMs { get; set; }
 
-    /// <summary>Delay between releasing a push-to-talk key and the audio cutting off.</summary>
-    public int PttDelayMs { get; set; } = 100;
+    /// <summary>
+    /// Read only to upgrade earlier configs, which had one release delay per profile. <see cref="Normalize"/>
+    /// copies it to every microphone (<see cref="MicrophoneConfig.ReleaseDelayMs"/>) and clears it.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? PttDelayMs { get; set; }
 
     /// <summary>Switch to this profile while one of these apps is running/visible.</summary>
     public List<AppMatcher> LinkedApps { get; set; } = [];
@@ -57,8 +61,15 @@ public sealed class ProfileConfig
 
         foreach (var microphone in Microphones)
         {
+            if (PttDelayMs is { } delay)
+            {
+                microphone.ReleaseDelayMs = delay;
+            }
+
             microphone.Normalize();
         }
+
+        PttDelayMs = null;
 
         if (VolumeLock is <= 0)
         {
@@ -70,7 +81,6 @@ public sealed class ProfileConfig
             VolumeLock = 100;
         }
 
-        PttDelayMs = Math.Clamp(PttDelayMs, 0, 5000);
         AfkTimeoutMs = Math.Max(0, AfkTimeoutMs);
         Overlay.Size = Math.Clamp(Overlay.Size, 16, 512);
         Overlay.ActivityIndicator.Threshold = Math.Clamp(Overlay.ActivityIndicator.Threshold, 0, 100);
