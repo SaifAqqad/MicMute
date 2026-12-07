@@ -636,9 +636,6 @@
   <data name="actions.runWith" xml:space="preserve">
     <value>Запускать через</value>
   </data>
-  <data name="actions.runWith.placeholder" xml:space="preserve">
-    <value>sh, bash, zsh, fish или cmd</value>
-  </data>
   <data name="actions.script" xml:space="preserve">
     <value>Скрипт</value>
   </data>
@@ -654,17 +651,11 @@
   <data name="actions.program.tile" xml:space="preserve">
     <value>Запуск приложения или команды с аргументами.</value>
   </data>
-  <data name="actions.shell.title" xml:space="preserve">
-    <value>Скрипт оболочки</value>
+  <data name="actions.script.title" xml:space="preserve">
+    <value>Скрипт</value>
   </data>
-  <data name="actions.shell.tile" xml:space="preserve">
-    <value>Несколько строк на sh, bash или cmd.</value>
-  </data>
-  <data name="actions.powershell.title" xml:space="preserve">
-    <value>Скрипт PowerShell</value>
-  </data>
-  <data name="actions.powershell.tile" xml:space="preserve">
-    <value>Выполняется в PowerShell (pwsh).</value>
+  <data name="actions.script.tile" xml:space="preserve">
+    <value>Несколько строк для {0} или другой оболочки.</value>
   </data>
   <data name="actions.openRgb.title" xml:space="preserve">
     <value>Подсветка OpenRGB</value>

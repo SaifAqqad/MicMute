@@ -20,15 +20,54 @@ public class ActionRunnerTests
         Assert.Equal("false", (MutedContext with { HotkeyTriggered = false }).Environment["MICMUTE_HOTKEY_TRIGGERED"]);
     }
 
-    [Fact]
-    public void PowershellUsesEncodedCommandLikeV1()
+    [Theory]
+    [InlineData("powershell")]
+    [InlineData("pwsh")]
+    [InlineData("PowerShell.exe")]
+    public void PowershellUsesEncodedCommandLikeV1(string shell)
     {
-        var command = ActionRunner.BuildCommand(new PowershellActionConfig { Script = "Write-Host '${microphone.state}'" }, MutedContext)!.Value;
+        var command = ActionRunner.BuildCommand(new ShellActionConfig { Shell = shell, Script = "Write-Host '${microphone.state}'" }, MutedContext)!.Value;
 
         var encoded = command.Args[^1];
         Assert.Equal("-EncodedCommand", command.Args[^2]);
         Assert.Equal("& {\r\nWrite-Host 'Muted'\r\n}", Encoding.Unicode.GetString(Convert.FromBase64String(encoded)));
         Assert.Contains("-NoProfile", command.Args);
+        Assert.Null(command.StdIn);
+    }
+
+    [Fact]
+    public void PowershellIsWindowsPowershellOnWindowsAndPwshElsewhere()
+    {
+        string File(string shell) => ActionRunner.BuildCommand(new ShellActionConfig { Shell = shell, Script = "exit" }, MutedContext)!.Value.File;
+
+        Assert.Equal("pwsh", File("pwsh"));
+        if (OperatingSystem.IsWindows())
+        {
+            Assert.EndsWith(@"WindowsPowerShell\v1.0\powershell.exe", File("powershell"), StringComparison.OrdinalIgnoreCase);
+        }
+        else
+        {
+            Assert.Equal("pwsh", File("powershell"));
+        }
+
+        Assert.Equal("/opt/microsoft/powershell/7/pwsh", File("/opt/microsoft/powershell/7/pwsh"));
+    }
+
+    [Fact]
+    public void AnEmptyShellIsCmdOnWindowsAndShElsewhere()
+    {
+        var command = ActionRunner.BuildCommand(new ShellActionConfig { Script = "echo hi" }, MutedContext)!.Value;
+
+        Assert.Equal(OperatingSystem.IsWindows() ? "cmd.exe" : "sh", command.File);
+    }
+
+    [Fact]
+    public void OldPowershellActionsStillRun()
+    {
+        var command = ActionRunner.BuildCommand(new PowershellActionConfig { Script = "Write-Host hi", Edition = PowershellEdition.Pwsh }, MutedContext)!.Value;
+
+        Assert.Equal("pwsh", command.File);
+        Assert.Equal("-EncodedCommand", command.Args[^2]);
     }
 
     [Fact]

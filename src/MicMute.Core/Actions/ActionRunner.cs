@@ -125,16 +125,23 @@ public sealed class ActionRunner : IDisposable
 
                 return (program.Program, CommandLine.Split(argsText), null, null);
 
-            case PowershellActionConfig ps when !string.IsNullOrWhiteSpace(ps.Script):
-                var script = "& {\r\n" + context.Substitute(ps.Script) + "\r\n}";
-                var encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(script));
-                var exe = ResolvePowershell(ps.Edition);
-                return (exe, ["-NoProfile", "-NonInteractive", .. OperatingSystem.IsWindows() ? (string[])["-WindowStyle", "Hidden"] : [], "-EncodedCommand", encoded], null, null);
+            // Only in a config that skipped ProfileConfig.Normalize.
+            case PowershellActionConfig ps:
+                return BuildCommand(ps.ToShellAction(), context);
 
             case ShellActionConfig shell when !string.IsNullOrWhiteSpace(shell.Script):
                 var body = context.Substitute(shell.Script);
-                var name = string.IsNullOrWhiteSpace(shell.Shell) ? (OperatingSystem.IsWindows() ? "cmd" : "sh") : shell.Shell.Trim();
-                if (name.Equals("cmd", StringComparison.OrdinalIgnoreCase))
+                var name = shell.EffectiveShell;
+                var shellName = Path.GetFileNameWithoutExtension(name);
+                if (shellName.Equals("powershell", StringComparison.OrdinalIgnoreCase) || shellName.Equals("pwsh", StringComparison.OrdinalIgnoreCase))
+                {
+                    // Encoded like v1, so any script text survives the command line.
+                    var encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes("& {\r\n" + body + "\r\n}"));
+                    var exe = ResolvePowershell(shellName, name);
+                    return (exe, ["-NoProfile", "-NonInteractive", .. OperatingSystem.IsWindows() ? (string[])["-WindowStyle", "Hidden"] : [], "-EncodedCommand", encoded], null, null);
+                }
+
+                if (shellName.Equals("cmd", StringComparison.OrdinalIgnoreCase))
                 {
                     return ("cmd.exe", [], "/d /q /c " + body.ReplaceLineEndings(" & "), null);
                 }
@@ -146,14 +153,25 @@ public sealed class ActionRunner : IDisposable
         }
     }
 
-    private static string ResolvePowershell(PowershellEdition edition)
+    /// <summary>
+    /// "powershell" is Windows PowerShell 5.1 from System32 (so a PATH entry can't stand in for it), and
+    /// pwsh elsewhere, which has no powershell command. A path is used as given.
+    /// </summary>
+    private static string ResolvePowershell(string program, string name)
     {
-        if (OperatingSystem.IsWindows() && edition != PowershellEdition.Pwsh)
+        if (name.IndexOfAny(['/', '\\']) >= 0)
         {
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "WindowsPowerShell", "v1.0", "powershell.exe");
+            return name;
         }
 
-        return "pwsh";
+        if (program.Equals("pwsh", StringComparison.OrdinalIgnoreCase))
+        {
+            return "pwsh";
+        }
+
+        return OperatingSystem.IsWindows()
+            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "WindowsPowerShell", "v1.0", "powershell.exe")
+            : "pwsh";
     }
 
     public void Dispose()

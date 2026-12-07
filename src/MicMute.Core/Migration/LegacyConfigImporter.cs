@@ -319,10 +319,10 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
                         report.Add(MigrationNoteKind.Info, p, "PowerShell actions need PowerShell 7 (pwsh) on this platform.");
                     }
 
-                    return new PowershellActionConfig { Script = script };
+                    return new ShellActionConfig { Shell = "powershell", Script = script };
                 }
                 report.Add(MigrationNoteKind.Warning, p, "A PowerShell action's script couldn't be decoded; it was kept as-is.");
-                return new PowershellActionConfig { Script = encoded };
+                return new ShellActionConfig { Shell = "powershell", Script = encoded };
 
             case "AURASYNC":
                 if (profile.Actions.Any(a => a is AuraSyncActionConfig))

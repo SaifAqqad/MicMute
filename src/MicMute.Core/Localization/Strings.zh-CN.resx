@@ -638,9 +638,6 @@
   <data name="actions.runWith" xml:space="preserve">
     <value>运行方式</value>
   </data>
-  <data name="actions.runWith.placeholder" xml:space="preserve">
-    <value>sh、bash、zsh、fish 或 cmd</value>
-  </data>
   <data name="actions.script" xml:space="preserve">
     <value>脚本</value>
   </data>
@@ -656,17 +653,11 @@
   <data name="actions.program.tile" xml:space="preserve">
     <value>带参数启动应用或命令。</value>
   </data>
-  <data name="actions.shell.title" xml:space="preserve">
-    <value>Shell 脚本</value>
+  <data name="actions.script.title" xml:space="preserve">
+    <value>脚本</value>
   </data>
-  <data name="actions.shell.tile" xml:space="preserve">
-    <value>几行 sh、bash 或 cmd。</value>
-  </data>
-  <data name="actions.powershell.title" xml:space="preserve">
-    <value>PowerShell 脚本</value>
-  </data>
-  <data name="actions.powershell.tile" xml:space="preserve">
-    <value>使用 PowerShell（pwsh）运行。</value>
+  <data name="actions.script.tile" xml:space="preserve">
+    <value>用 {0} 或其他 Shell 运行的几行脚本。</value>
   </data>
   <data name="actions.openRgb.title" xml:space="preserve">
     <value>OpenRGB 灯光</value>

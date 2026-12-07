@@ -40,6 +40,12 @@
           "Mode": "PushToTalk",
           "MuteHotkey": { "Keys": [ "F16" ] }
         }
+      ],
+      "Actions": [
+        { "Type": "Powershell", "Script": "Write-Host 'auto'" },
+        { "Type": "Powershell", "Script": "Write-Host 'windows'", "Edition": "WindowsPowershell" },
+        { "Type": "Powershell", "Script": "Write-Host 'seven'", "Edition": "Pwsh", "Enabled": false },
+        { "Type": "Shell", "Shell": "bash", "Script": "echo hi" }
       ]
     }
   ]

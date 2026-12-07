@@ -82,6 +82,9 @@ public sealed partial class ProfileViewModel : ObservableObject
     /// <summary>Aura Sync needs ASUS's Windows-only SDK.</summary>
     public bool IsWindows => _host.IsWindows;
 
+    /// <summary>What a new script runs with, named on its "Add an action" tile.</summary>
+    public string DefaultScriptShell => _host.IsWindows ? "PowerShell" : "sh";
+
     public bool OverlayAvailable => Microphones.Count == 1;
 
     /// <summary>Why the desktop can't show the overlay (GNOME without the MicMute extension), or null.</summary>
@@ -136,10 +139,9 @@ public sealed partial class ProfileViewModel : ObservableObject
         ActionConfig config = type switch
         {
             "Program" => new ProgramActionConfig(),
-            "Powershell" => new PowershellActionConfig { Script = DefaultPowershell },
             "AuraSync" => new AuraSyncActionConfig { MuteColor = "#DC3545", UnmuteColor = "#007BFF" },
             "OpenRGB" => new OpenRgbActionConfig(),
-            _ => new ShellActionConfig { Shell = _host.IsWindows ? "cmd" : "sh", Script = _host.IsWindows ? DefaultCmd : DefaultShell },
+            _ => new ShellActionConfig { Shell = _host.IsWindows ? "powershell" : "sh", Script = _host.IsWindows ? DefaultPowershell : DefaultShell },
         };
         Config.Actions.Add(config);
         var action = CreateAction(config);

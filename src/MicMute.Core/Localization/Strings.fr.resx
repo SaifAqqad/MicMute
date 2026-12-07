@@ -636,9 +636,6 @@
   <data name="actions.runWith" xml:space="preserve">
     <value>Exécuter avec</value>
   </data>
-  <data name="actions.runWith.placeholder" xml:space="preserve">
-    <value>sh, bash, zsh, fish ou cmd</value>
-  </data>
   <data name="actions.script" xml:space="preserve">
     <value>Script</value>
   </data>
@@ -654,17 +651,11 @@
   <data name="actions.program.tile" xml:space="preserve">
     <value>Démarrer une app ou une commande avec des arguments.</value>
   </data>
-  <data name="actions.shell.title" xml:space="preserve">
-    <value>Script shell</value>
+  <data name="actions.script.title" xml:space="preserve">
+    <value>Script</value>
   </data>
-  <data name="actions.shell.tile" xml:space="preserve">
-    <value>Quelques lignes de sh, bash ou cmd.</value>
-  </data>
-  <data name="actions.powershell.title" xml:space="preserve">
-    <value>Script PowerShell</value>
-  </data>
-  <data name="actions.powershell.tile" xml:space="preserve">
-    <value>S'exécute avec PowerShell (pwsh).</value>
+  <data name="actions.script.tile" xml:space="preserve">
+    <value>Quelques lignes pour {0} ou un autre shell.</value>
   </data>
   <data name="actions.openRgb.title" xml:space="preserve">
     <value>Éclairage OpenRGB</value>

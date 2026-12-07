@@ -636,9 +636,6 @@
   <data name="actions.runWith" xml:space="preserve">
     <value>実行環境</value>
   </data>
-  <data name="actions.runWith.placeholder" xml:space="preserve">
-    <value>sh、bash、zsh、fish、cmd</value>
-  </data>
   <data name="actions.script" xml:space="preserve">
     <value>スクリプト</value>
   </data>
@@ -654,17 +651,11 @@
   <data name="actions.program.tile" xml:space="preserve">
     <value>アプリやコマンドを引数付きで起動します。</value>
   </data>
-  <data name="actions.shell.title" xml:space="preserve">
-    <value>シェルスクリプト</value>
+  <data name="actions.script.title" xml:space="preserve">
+    <value>スクリプト</value>
   </data>
-  <data name="actions.shell.tile" xml:space="preserve">
-    <value>sh、bash、cmd の数行のスクリプト。</value>
-  </data>
-  <data name="actions.powershell.title" xml:space="preserve">
-    <value>PowerShell スクリプト</value>
-  </data>
-  <data name="actions.powershell.tile" xml:space="preserve">
-    <value>PowerShell（pwsh）で実行します。</value>
+  <data name="actions.script.tile" xml:space="preserve">
+    <value>{0} などのシェルで実行する数行のスクリプト。</value>
   </data>
   <data name="actions.openRgb.title" xml:space="preserve">
     <value>OpenRGB ライティング</value>

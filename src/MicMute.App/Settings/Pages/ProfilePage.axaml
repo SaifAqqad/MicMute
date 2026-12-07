@@ -520,9 +520,10 @@
                         <TextBox Text="{Binding Args}" PlaceholderText="{l:Localize {x:Static res:StringsKeys.actions_arguments_placeholder}}" />
                       </StackPanel>
 
-                      <StackPanel IsVisible="{Binding HasShell}">
+                      <StackPanel IsVisible="{Binding IsScript}">
                         <TextBlock Classes="label" Text="{l:Localize {x:Static res:StringsKeys.actions_runWith}}" />
-                        <TextBox Text="{Binding Shell}" PlaceholderText="{l:Localize {x:Static res:StringsKeys.actions_runWith_placeholder}}" Width="220" HorizontalAlignment="Left" />
+                        <ComboBox IsEditable="True" ItemsSource="{Binding Shells}" Text="{Binding Shell, Mode=TwoWay}" PlaceholderText="{Binding DefaultShell}"
+                                  Width="220" HorizontalAlignment="Left" />
                       </StackPanel>
                       <StackPanel IsVisible="{Binding IsScript}">
                         <TextBlock Classes="label" Text="{l:Localize {x:Static res:StringsKeys.actions_script}}" />
@@ -569,15 +570,12 @@
             <Button Classes="tile" Command="{Binding AddActionCommand}" CommandParameter="Shell">
               <StackPanel Spacing="8">
                 <Border Classes="iconBubble" HorizontalAlignment="Left"><PathIcon Data="{StaticResource Icon.Console}" /></Border>
-                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.actions_shell_title}}" FontWeight="SemiBold" />
-                <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.actions_shell_tile}}" />
-              </StackPanel>
-            </Button>
-            <Button Classes="tile" Command="{Binding AddActionCommand}" CommandParameter="Powershell">
-              <StackPanel Spacing="8">
-                <Border Classes="iconBubble" HorizontalAlignment="Left"><PathIcon Data="{StaticResource Icon.Console}" /></Border>
-                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.actions_powershell_title}}" FontWeight="SemiBold" />
-                <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.actions_powershell_tile}}" />
+                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.actions_script_title}}" FontWeight="SemiBold" />
+                <TextBlock Classes="caption">
+                  <TextBlock.Text>
+                    <l:Localize Key="{x:Static res:StringsKeys.actions_script_tile}"><l:Argument Value="{Binding DefaultScriptShell}" /></l:Localize>
+                  </TextBlock.Text>
+                </TextBlock>
               </StackPanel>
             </Button>
             <Button Classes="tile" Command="{Binding AddActionCommand}" CommandParameter="OpenRGB">

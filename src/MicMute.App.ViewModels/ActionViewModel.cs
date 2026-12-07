@@ -7,7 +7,7 @@ using System.Collections.ObjectModel;
 
 namespace MicMute.App.ViewModels;
 
-/// <summary>A microphone action (Program / PowerShell / Shell / Aura Sync / OpenRGB).</summary>
+/// <summary>A microphone action (Program / Script / Aura Sync / OpenRGB).</summary>
 public sealed partial class ActionViewModel(ActionConfig config, ISettingsHost host, Action changed, Action<ActionViewModel> remove) : ObservableObject
 {
     public ActionConfig Config { get; } = config;
@@ -45,8 +45,7 @@ public sealed partial class ActionViewModel(ActionConfig config, ISettingsHost h
     public string Kind => Config switch
     {
         ProgramActionConfig => Localizer.Current.Get(StringsKeys.actions_program_title),
-        PowershellActionConfig => Localizer.Current.Get(StringsKeys.actions_powershell_title),
-        ShellActionConfig => Localizer.Current.Get(StringsKeys.actions_shell_title),
+        ShellActionConfig => Localizer.Current.Get(StringsKeys.actions_script_title),
         AuraSyncActionConfig => Localizer.Current.Get(StringsKeys.actions_aura_kind),
         OpenRgbActionConfig => Localizer.Current.Get(StringsKeys.actions_openRgb_title),
         _ => Config.Type,
@@ -55,19 +54,16 @@ public sealed partial class ActionViewModel(ActionConfig config, ISettingsHost h
     public string Summary => Config switch
     {
         ProgramActionConfig p => string.IsNullOrWhiteSpace(p.Program) ? Localizer.Current.Get(StringsKeys.actions_noProgram) : Path.GetFileName(p.Program) + (p.Args.Length > 0 ? " " + p.Args : string.Empty),
-        PowershellActionConfig ps => FirstLine(ps.Script),
-        ShellActionConfig sh => $"{(string.IsNullOrEmpty(sh.Shell) ? "sh" : sh.Shell)} · {FirstLine(sh.Script)}",
+        ShellActionConfig sh => $"{sh.EffectiveShell} · {FirstLine(sh.Script)}",
         AuraSyncActionConfig or OpenRgbActionConfig => Localizer.Current.Get(StringsKeys.actions_lightingSummary),
         _ => string.Empty,
     };
 
     public bool IsProgram => Config is ProgramActionConfig;
 
-    public bool IsScript => Config is PowershellActionConfig or ShellActionConfig;
+    public bool IsScript => Config is ShellActionConfig;
 
     public bool IsLighting => Config is AuraSyncActionConfig or OpenRgbActionConfig;
-
-    public bool HasShell => Config is ShellActionConfig;
 
     public bool Enabled
     {
@@ -95,26 +91,39 @@ public sealed partial class ActionViewModel(ActionConfig config, ISettingsHost h
 
     public string Script
     {
-        get => Config switch { PowershellActionConfig p => p.Script, ShellActionConfig s => s.Script, _ => string.Empty };
-        set
-        {
-            if (Config is PowershellActionConfig p)
-            {
-                p.Script = value;
-            }
-            else if (Config is ShellActionConfig s)
-            {
-                s.Script = value;
-            }
-
-            Changed();
-        }
+        get => (Config as ShellActionConfig)?.Script ?? string.Empty;
+        set => Update<ShellActionConfig>(c => c.Script = value);
     }
 
+    private static readonly string[] WindowsShells = ["powershell", "pwsh", "cmd", "bash"];
+    private static readonly string[] UnixShells = ["sh", "bash", "zsh", "fish", "pwsh"];
+
+    /// <summary>
+    /// The shells offered under "Run with"; any other program can be typed in. The same list every
+    /// time: every edit re-reads all properties, and a new list would reset the selection, which
+    /// writes the shell again.
+    /// </summary>
+    public IReadOnlyList<string> Shells => host.IsWindows ? WindowsShells : UnixShells;
+
+    /// <summary>What an empty "Run with" runs, shown as its placeholder.</summary>
+    public string DefaultShell => host.IsWindows ? "cmd" : "sh";
+
+    /// <summary>
+    /// Switching shells swaps in the new one's starter script while the old starter script is still
+    /// untouched.
+    /// </summary>
     public string Shell
     {
         get => (Config as ShellActionConfig)?.Shell ?? string.Empty;
-        set => Update<ShellActionConfig>(c => c.Shell = value);
+        set => Update<ShellActionConfig>(c =>
+        {
+            var untouched = string.IsNullOrWhiteSpace(c.Script) || Same(c.Script, StarterScript(c.EffectiveShell));
+            c.Shell = value ?? string.Empty;
+            if (untouched)
+            {
+                c.Script = StarterScript(c.EffectiveShell);
+            }
+        });
     }
 
     public string MuteColor
@@ -168,6 +177,17 @@ public sealed partial class ActionViewModel(ActionConfig config, ISettingsHost h
         OnPropertyChanged(string.Empty);
         changed();
     }
+
+    /// <summary>The script a new action starts with for this shell.</summary>
+    public static string StarterScript(string shell) => Path.GetFileNameWithoutExtension(shell.Trim()).ToLowerInvariant() switch
+    {
+        "powershell" or "pwsh" => ProfileViewModel.DefaultPowershell,
+        "cmd" => ProfileViewModel.DefaultCmd,
+        _ => ProfileViewModel.DefaultShell,
+    };
+
+    // The script box may have changed the line endings.
+    private static bool Same(string a, string b) => a.ReplaceLineEndings("\n").Trim() == b.ReplaceLineEndings("\n").Trim();
 
     private static string FirstLine(string text)
     {

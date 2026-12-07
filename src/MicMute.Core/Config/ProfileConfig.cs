@@ -71,6 +71,14 @@ public sealed class ProfileConfig
 
         PttDelayMs = null;
 
+        for (var i = 0; i < Actions.Count; i++)
+        {
+            if (Actions[i] is PowershellActionConfig powershell)
+            {
+                Actions[i] = powershell.ToShellAction();
+            }
+        }
+
         if (VolumeLock is <= 0)
         {
             VolumeLock = null;

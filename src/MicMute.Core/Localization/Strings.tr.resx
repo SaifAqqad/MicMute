@@ -636,9 +636,6 @@
   <data name="actions.runWith" xml:space="preserve">
     <value>Çalıştıran</value>
   </data>
-  <data name="actions.runWith.placeholder" xml:space="preserve">
-    <value>sh, bash, zsh, fish veya cmd</value>
-  </data>
   <data name="actions.script" xml:space="preserve">
     <value>Betik</value>
   </data>
@@ -654,17 +651,11 @@
   <data name="actions.program.tile" xml:space="preserve">
     <value>Bir uygulamayı veya komutu bağımsız değişkenlerle başlatır.</value>
   </data>
-  <data name="actions.shell.title" xml:space="preserve">
-    <value>Kabuk betiği</value>
+  <data name="actions.script.title" xml:space="preserve">
+    <value>Betik</value>
   </data>
-  <data name="actions.shell.tile" xml:space="preserve">
-    <value>Birkaç satır sh, bash veya cmd.</value>
-  </data>
-  <data name="actions.powershell.title" xml:space="preserve">
-    <value>PowerShell betiği</value>
-  </data>
-  <data name="actions.powershell.tile" xml:space="preserve">
-    <value>PowerShell (pwsh) ile çalışır.</value>
+  <data name="actions.script.tile" xml:space="preserve">
+    <value>{0} ya da başka bir kabukla çalışan birkaç satır.</value>
   </data>
   <data name="actions.openRgb.title" xml:space="preserve">
     <value>OpenRGB aydınlatması</value>

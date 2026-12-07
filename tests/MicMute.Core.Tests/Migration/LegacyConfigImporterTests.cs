@@ -94,7 +94,8 @@ public sealed class LegacyConfigImporterTests : IDisposable
         var actions = config.Profiles[0].Actions;
 
         Assert.Equal(3, actions.Count);
-        var ps = Assert.IsType<PowershellActionConfig>(actions[0]);
+        var ps = Assert.IsType<ShellActionConfig>(actions[0]);
+        Assert.Equal("powershell", ps.Shell);
         Assert.Contains("ünïcødé", ps.Script);
         Assert.Contains("${microphone.state}", ps.Script);
         Assert.StartsWith("$microphone = @{", ps.Script);

@@ -47,7 +47,7 @@ public sealed class ConfigStoreTests : IDisposable
         profile.Actions =
         [
             new ProgramActionConfig { Program = "notify-send", Args = "${microphone.state}" },
-            new PowershellActionConfig { Script = "Write-Host 'hi'" },
+            new ShellActionConfig { Shell = "pwsh", Script = "Write-Host 'hi'" },
             new ShellActionConfig { Shell = "bash", Script = "echo $MICMUTE_MIC_STATE" },
             new AuraSyncActionConfig { MuteColor = "#FF0000", UnmuteColor = "#00FF00" },
             new OpenRgbActionConfig { DeviceFilter = "Keyboard" },
@@ -61,7 +61,7 @@ public sealed class ConfigStoreTests : IDisposable
         var back = ConfigStore.Deserialize(json);
 
         Assert.Equal(json, ConfigStore.Serialize(back));
-        Assert.Contains("\"Type\": \"Powershell\"", json);
+        Assert.Contains("\"Shell\": \"pwsh\"", json);
         Assert.Contains("\"Mode\": \"Auto\"", json);
         Assert.Contains("\"HoldAction\": \"Mute\"", json);
         Assert.DoesNotContain("Hybrid", json);

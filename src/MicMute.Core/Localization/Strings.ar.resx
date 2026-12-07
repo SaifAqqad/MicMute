@@ -636,9 +636,6 @@
   <data name="actions.runWith" xml:space="preserve">
     <value>التشغيل باستخدام</value>
   </data>
-  <data name="actions.runWith.placeholder" xml:space="preserve">
-    <value>sh أو bash أو zsh أو fish أو cmd</value>
-  </data>
   <data name="actions.script" xml:space="preserve">
     <value>النص البرمجي</value>
   </data>
@@ -654,17 +651,11 @@
   <data name="actions.program.tile" xml:space="preserve">
     <value>شغّل تطبيقًا أو أمرًا مع وسائط.</value>
   </data>
-  <data name="actions.shell.title" xml:space="preserve">
-    <value>نص Shell برمجي</value>
+  <data name="actions.script.title" xml:space="preserve">
+    <value>نص برمجي</value>
   </data>
-  <data name="actions.shell.tile" xml:space="preserve">
-    <value>بضعة أسطر من sh أو bash أو cmd.</value>
-  </data>
-  <data name="actions.powershell.title" xml:space="preserve">
-    <value>نص PowerShell برمجي</value>
-  </data>
-  <data name="actions.powershell.tile" xml:space="preserve">
-    <value>يعمل باستخدام PowerShell ‏(pwsh).</value>
+  <data name="actions.script.tile" xml:space="preserve">
+    <value>بضعة أسطر تُشغَّل بـ {0} أو بأي Shell آخر.</value>
   </data>
   <data name="actions.openRgb.title" xml:space="preserve">
     <value>إضاءة OpenRGB</value>

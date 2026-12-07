@@ -636,9 +636,6 @@
   <data name="actions.runWith" xml:space="preserve">
     <value>실행 방식</value>
   </data>
-  <data name="actions.runWith.placeholder" xml:space="preserve">
-    <value>sh, bash, zsh, fish 또는 cmd</value>
-  </data>
   <data name="actions.script" xml:space="preserve">
     <value>스크립트</value>
   </data>
@@ -654,17 +651,11 @@
   <data name="actions.program.tile" xml:space="preserve">
     <value>앱이나 명령을 인수와 함께 시작합니다.</value>
   </data>
-  <data name="actions.shell.title" xml:space="preserve">
-    <value>셸 스크립트</value>
+  <data name="actions.script.title" xml:space="preserve">
+    <value>스크립트</value>
   </data>
-  <data name="actions.shell.tile" xml:space="preserve">
-    <value>sh, bash 또는 cmd 몇 줄.</value>
-  </data>
-  <data name="actions.powershell.title" xml:space="preserve">
-    <value>PowerShell 스크립트</value>
-  </data>
-  <data name="actions.powershell.tile" xml:space="preserve">
-    <value>PowerShell(pwsh)로 실행합니다.</value>
+  <data name="actions.script.tile" xml:space="preserve">
+    <value>{0} 또는 다른 셸로 실행하는 몇 줄.</value>
   </data>
   <data name="actions.openRgb.title" xml:space="preserve">
     <value>OpenRGB 조명</value>
