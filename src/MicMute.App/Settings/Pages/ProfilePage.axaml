@@ -451,20 +451,26 @@
                 </ToggleButton>
                 <StackPanel Spacing="10" Margin="0,8,0,0" IsVisible="{Binding #VariablesToggle.IsChecked}">
                     <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.actions_variables_desc}}" />
-                    <ItemsControl ItemsSource="{x:Static vm:ActionViewModel.Variables}">
+                    <ItemsControl ItemsSource="{x:Static vm:ActionViewModel.Variables}" Grid.IsSharedSizeScope="True">
                       <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:ActionVariable">
-                          <Grid ColumnDefinitions="260,*" Margin="0,0,0,6">
+                          <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="Auto" SharedSizeGroup="Placeholder" />
+                              <ColumnDefinition Width="Auto" SharedSizeGroup="Environment" />
+                              <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
                             <Border Classes="code">
                               <SelectableTextBlock Text="{Binding Name}" />
                             </Border>
-                            <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Meaning}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                            <Border Grid.Column="1" Classes="code" Margin="8,0,0,0">
+                              <SelectableTextBlock Text="{Binding EnvironmentName}" />
+                            </Border>
+                            <TextBlock Grid.Column="2" Classes="caption" Text="{Binding Meaning}" VerticalAlignment="Center" Margin="12,0,0,0" />
                           </Grid>
                         </DataTemplate>
                       </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <TextBlock Classes="caption"
-                               Text="{l:Localize {x:Static res:StringsKeys.actions_variables_env}}" />
                   </StackPanel>
               </StackPanel>
             </Grid>

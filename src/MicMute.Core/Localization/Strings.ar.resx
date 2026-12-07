@@ -598,10 +598,7 @@
     <value>المتغيرات المتاحة</value>
   </data>
   <data name="actions.variables.desc" xml:space="preserve">
-    <value>في وسائط البرنامج والنصوص البرمجية، تُستبدل هذه بالقيم الحالية:</value>
-  </data>
-  <data name="actions.variables.env" xml:space="preserve">
-    <value>تحصل النصوص البرمجية عليها أيضًا كمتغيرات بيئة: MICMUTE_MIC_NAME وMICMUTE_MIC_STATE وMICMUTE_MIC_ISMUTED وMICMUTE_HOTKEY_TRIGGERED.</value>
+    <value>في وسائط البرنامج والنصوص البرمجية، يُستبدل كل عنصر نائب بقيمته الحالية. وتحصل النصوص البرمجية على القيمة أيضًا كمتغير البيئة المجاور له:</value>
   </data>
   <data name="actions.variable.name" xml:space="preserve">
     <value>الاسم المختصر للميكروفون</value>

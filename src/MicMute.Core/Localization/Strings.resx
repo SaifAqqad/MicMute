@@ -603,10 +603,7 @@
     <value>Variables you can use</value>
   </data>
   <data name="actions.variables.desc" xml:space="preserve">
-    <value>In program arguments and scripts, these are replaced with the current values:</value>
-  </data>
-  <data name="actions.variables.env" xml:space="preserve">
-    <value>Scripts also get them as environment variables: MICMUTE_MIC_NAME, MICMUTE_MIC_STATE, MICMUTE_MIC_ISMUTED and MICMUTE_HOTKEY_TRIGGERED.</value>
+    <value>In program arguments and scripts, each placeholder is replaced with its current value. Scripts also get the value as the environment variable beside it:</value>
   </data>
   <data name="actions.variable.name" xml:space="preserve">
     <value>The microphone's short name</value>

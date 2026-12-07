@@ -598,10 +598,7 @@
     <value>使える変数</value>
   </data>
   <data name="actions.variables.desc" xml:space="preserve">
-    <value>プログラムの引数やスクリプト内では、次の値に置き換えられます：</value>
-  </data>
-  <data name="actions.variables.env" xml:space="preserve">
-    <value>スクリプトには環境変数としても渡されます：MICMUTE_MIC_NAME、MICMUTE_MIC_STATE、MICMUTE_MIC_ISMUTED、MICMUTE_HOTKEY_TRIGGERED。</value>
+    <value>プログラムの引数やスクリプト内では、各プレースホルダーが現在の値に置き換えられます。スクリプトには、その隣の環境変数としても値が渡されます：</value>
   </data>
   <data name="actions.variable.name" xml:space="preserve">
     <value>マイクの短い名前</value>

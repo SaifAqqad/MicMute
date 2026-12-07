@@ -365,7 +365,9 @@
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
+  <!-- Code reads left to right in every language; otherwise Arabic moves the "$" of ${…} to the end. -->
   <Style Selector="Border.code > SelectableTextBlock">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
     <Setter Property="FontFamily" Value="Cascadia Code,JetBrains Mono,Menlo,Consolas,DejaVu Sans Mono,monospace" />
     <Setter Property="FontSize" Value="12" />
   </Style>

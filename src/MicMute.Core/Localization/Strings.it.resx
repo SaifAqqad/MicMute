@@ -598,10 +598,7 @@
     <value>Variabili disponibili</value>
   </data>
   <data name="actions.variables.desc" xml:space="preserve">
-    <value>Negli argomenti dei programmi e negli script, queste vengono sostituite con i valori attuali:</value>
-  </data>
-  <data name="actions.variables.env" xml:space="preserve">
-    <value>Gli script le ricevono anche come variabili d'ambiente: MICMUTE_MIC_NAME, MICMUTE_MIC_STATE, MICMUTE_MIC_ISMUTED e MICMUTE_HOTKEY_TRIGGERED.</value>
+    <value>Negli argomenti dei programmi e negli script, ogni segnaposto viene sostituito con il suo valore attuale. Gli script ricevono il valore anche come la variabile d'ambiente accanto:</value>
   </data>
   <data name="actions.variable.name" xml:space="preserve">
     <value>Il nome breve del microfono</value>

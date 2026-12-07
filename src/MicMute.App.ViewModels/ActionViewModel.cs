@@ -14,11 +14,11 @@ public sealed partial class ActionViewModel(ActionConfig config, ISettingsHost h
 
     public static IReadOnlyList<ActionVariable> Variables =>
     [
-        new("${microphone.name}", Localizer.Current.Get(StringsKeys.actions_variable_name)),
-        new("${microphone.fullName}", Localizer.Current.Get(StringsKeys.actions_variable_fullName)),
-        new("${microphone.state}", Localizer.Current.Get(StringsKeys.actions_variable_state)),
-        new("${microphone.isMuted}", Localizer.Current.Get(StringsKeys.actions_variable_isMuted)),
-        new("${microphone.hotkeyTriggered}", Localizer.Current.Get(StringsKeys.actions_variable_hotkeyTriggered)),
+        new("${microphone.name}", "MICMUTE_MIC_NAME", Localizer.Current.Get(StringsKeys.actions_variable_name)),
+        new("${microphone.fullName}", "MICMUTE_MIC_FULLNAME", Localizer.Current.Get(StringsKeys.actions_variable_fullName)),
+        new("${microphone.state}", "MICMUTE_MIC_STATE", Localizer.Current.Get(StringsKeys.actions_variable_state)),
+        new("${microphone.isMuted}", "MICMUTE_MIC_ISMUTED", Localizer.Current.Get(StringsKeys.actions_variable_isMuted)),
+        new("${microphone.hotkeyTriggered}", "MICMUTE_HOTKEY_TRIGGERED", Localizer.Current.Get(StringsKeys.actions_variable_hotkeyTriggered)),
     ];
 
     /// <summary>Collapsed cards show only the summary line.</summary>

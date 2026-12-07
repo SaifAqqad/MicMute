@@ -598,10 +598,7 @@
     <value>사용할 수 있는 변수</value>
   </data>
   <data name="actions.variables.desc" xml:space="preserve">
-    <value>프로그램 인수와 스크립트에서 다음 값으로 바뀝니다:</value>
-  </data>
-  <data name="actions.variables.env" xml:space="preserve">
-    <value>스크립트에는 환경 변수로도 전달됩니다: MICMUTE_MIC_NAME, MICMUTE_MIC_STATE, MICMUTE_MIC_ISMUTED, MICMUTE_HOTKEY_TRIGGERED.</value>
+    <value>프로그램 인수와 스크립트에서 각 자리 표시자는 현재 값으로 바뀝니다. 스크립트에는 옆에 있는 환경 변수로도 값이 전달됩니다:</value>
   </data>
   <data name="actions.variable.name" xml:space="preserve">
     <value>마이크의 짧은 이름</value>

@@ -598,10 +598,7 @@
     <value>Variables disponibles</value>
   </data>
   <data name="actions.variables.desc" xml:space="preserve">
-    <value>En los argumentos de programas y en los scripts, estas se sustituyen por los valores actuales:</value>
-  </data>
-  <data name="actions.variables.env" xml:space="preserve">
-    <value>Los scripts también las reciben como variables de entorno: MICMUTE_MIC_NAME, MICMUTE_MIC_STATE, MICMUTE_MIC_ISMUTED y MICMUTE_HOTKEY_TRIGGERED.</value>
+    <value>En los argumentos de programas y en los scripts, cada marcador se sustituye por su valor actual. Los scripts también reciben el valor como la variable de entorno que aparece a su lado:</value>
   </data>
   <data name="actions.variable.name" xml:space="preserve">
     <value>El nombre corto del micrófono</value>

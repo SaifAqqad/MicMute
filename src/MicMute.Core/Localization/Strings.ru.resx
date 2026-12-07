@@ -598,10 +598,7 @@
     <value>Доступные переменные</value>
   </data>
   <data name="actions.variables.desc" xml:space="preserve">
-    <value>В аргументах программ и скриптах они заменяются текущими значениями:</value>
-  </data>
-  <data name="actions.variables.env" xml:space="preserve">
-    <value>Скрипты также получают их как переменные окружения: MICMUTE_MIC_NAME, MICMUTE_MIC_STATE, MICMUTE_MIC_ISMUTED и MICMUTE_HOTKEY_TRIGGERED.</value>
+    <value>В аргументах программ и скриптах каждый заполнитель заменяется текущим значением. Скрипты также получают значение в переменной окружения, указанной рядом:</value>
   </data>
   <data name="actions.variable.name" xml:space="preserve">
     <value>Короткое имя микрофона</value>

@@ -598,10 +598,7 @@
     <value>Variables disponibles</value>
   </data>
   <data name="actions.variables.desc" xml:space="preserve">
-    <value>Dans les arguments de programme et les scripts, elles sont remplacées par les valeurs actuelles :</value>
-  </data>
-  <data name="actions.variables.env" xml:space="preserve">
-    <value>Les scripts les reçoivent aussi comme variables d'environnement : MICMUTE_MIC_NAME, MICMUTE_MIC_STATE, MICMUTE_MIC_ISMUTED et MICMUTE_HOTKEY_TRIGGERED.</value>
+    <value>Dans les arguments de programme et les scripts, chaque espace réservé est remplacé par sa valeur actuelle. Les scripts reçoivent aussi la valeur dans la variable d'environnement indiquée à côté :</value>
   </data>
   <data name="actions.variable.name" xml:space="preserve">
     <value>Le nom court du micro</value>

@@ -600,10 +600,7 @@
     <value>可用变量</value>
   </data>
   <data name="actions.variables.desc" xml:space="preserve">
-    <value>在程序参数和脚本中，这些变量会被替换为当前值：</value>
-  </data>
-  <data name="actions.variables.env" xml:space="preserve">
-    <value>脚本还会以环境变量的形式获得它们：MICMUTE_MIC_NAME、MICMUTE_MIC_STATE、MICMUTE_MIC_ISMUTED 和 MICMUTE_HOTKEY_TRIGGERED。</value>
+    <value>在程序参数和脚本中，每个占位符都会被替换为当前值。脚本还会通过旁边的环境变量获得该值：</value>
   </data>
   <data name="actions.variable.name" xml:space="preserve">
     <value>麦克风的简称</value>
