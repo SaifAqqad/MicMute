@@ -12,8 +12,9 @@
         Width="1080" Height="760" MinWidth="820" MinHeight="560"
         WindowStartupLocation="CenterScreen"
         Icon="avares://MicMute/Assets/micmute.ico">
-  <!-- The root paints the page rather than the window, so GNOME can make the window's corners see-through. -->
-  <Panel x:Name="Root" Background="{DynamicResource MM.Page}">
+  <!-- The root paints the page rather than the window, so GNOME can make the window's corners see-through.
+       It takes focus (outside the tab order) when empty space is clicked, so the profile name stops editing. -->
+  <Panel x:Name="Root" Background="{DynamicResource MM.Page}" Focusable="True" IsTabStop="False">
     <Grid x:Name="Body" ColumnDefinitions="272,*">
 
       <!-- ============ Sidebar ============ -->
