@@ -57,12 +57,10 @@
 
       <!-- Options -->
       <WrapPanel Orientation="Horizontal">
-        <CheckBox IsChecked="{Binding Passthrough}" Margin="0,0,24,0"
-                  ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.hotkey_passthrough_tip}}" Content="{l:Localize {x:Static res:StringsKeys.hotkey_passthrough}}" />
+        <CheckBox IsChecked="{Binding BlockKeys}" Margin="0,0,24,0"
+                  ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.hotkey_block_tip}}" Content="{l:Localize {x:Static res:StringsKeys.hotkey_block}}" />
         <CheckBox IsChecked="{Binding Wildcard}" Margin="0,0,24,0"
                   ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.hotkey_wildcard_tip}}" Content="{l:Localize {x:Static res:StringsKeys.hotkey_wildcard}}" />
-        <CheckBox IsChecked="{Binding NeutralModifiers}" Margin="0,0,24,0"
-                  ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.hotkey_neutral_tip}}" Content="{l:Localize {x:Static res:StringsKeys.hotkey_neutral}}" />
       </WrapPanel>
 
       <Border Classes="banner warning" Margin="0" IsVisible="{Binding Warning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">

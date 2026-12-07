@@ -288,23 +288,17 @@
   <data name="hotkey.notSet" xml:space="preserve">
     <value>Non impostata</value>
   </data>
-  <data name="hotkey.passthrough" xml:space="preserve">
-    <value>Le altre app vedono i tasti</value>
+  <data name="hotkey.block" xml:space="preserve">
+    <value>Blocca i tasti per le altre app</value>
   </data>
-  <data name="hotkey.passthrough.tip" xml:space="preserve">
-    <value>Se disattivato, MicMute blocca i tasti così le altre app non reagiscono.</value>
+  <data name="hotkey.block.tip" xml:space="preserve">
+    <value>Solo MicMute riceve i tasti, così non fanno nulla nelle altre app.</value>
   </data>
   <data name="hotkey.wildcard" xml:space="preserve">
-    <value>Funziona con altri modificatori premuti</value>
+    <value>Funziona con Ctrl/Alt/Maiusc premuti</value>
   </data>
   <data name="hotkey.wildcard.tip" xml:space="preserve">
-    <value>Funziona anche mentre sono premuti altri modificatori (Ctrl, Alt, Maiusc…).</value>
-  </data>
-  <data name="hotkey.neutral" xml:space="preserve">
-    <value>Modificatori sinistro e destro uguali</value>
-  </data>
-  <data name="hotkey.neutral.tip" xml:space="preserve">
-    <value>Ctrl sinistro e Ctrl destro contano come lo stesso tasto. Impostalo prima di registrare.</value>
+    <value>Si attiva anche mentre tieni premuti altri modificatori, come Maiusc per correre in un gioco.</value>
   </data>
   <data name="hotkey.legacy" xml:space="preserve">
     <value>Impossibile importare questa scorciatoia da MicMute 1.x: {0}. Registrala di nuovo.</value>
@@ -325,7 +319,7 @@
     <value>Questo metodo non supporta scorciatoie con i pulsanti del mouse.</value>
   </data>
   <data name="hotkey.unsupported.blocking" xml:space="preserve">
-    <value>Bloccare i tasti richiede accesso aggiuntivo con questo metodo; la scorciatoia lascerà passare i tasti.</value>
+    <value>Questo metodo delle scorciatoie non può bloccare i tasti senza accesso aggiuntivo, quindi le altre app li riceveranno comunque.</value>
   </data>
   <data name="sound.section" xml:space="preserve">
     <value>Suono</value>

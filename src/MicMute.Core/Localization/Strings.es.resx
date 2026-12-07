@@ -288,23 +288,17 @@
   <data name="hotkey.notSet" xml:space="preserve">
     <value>Sin asignar</value>
   </data>
-  <data name="hotkey.passthrough" xml:space="preserve">
-    <value>Las otras apps ven las teclas</value>
+  <data name="hotkey.block" xml:space="preserve">
+    <value>Bloquear las teclas en otras apps</value>
   </data>
-  <data name="hotkey.passthrough.tip" xml:space="preserve">
-    <value>Si está desactivado, MicMute bloquea las teclas para que otras apps no reaccionen.</value>
+  <data name="hotkey.block.tip" xml:space="preserve">
+    <value>Solo MicMute recibe las teclas, así no hacen nada en otras apps.</value>
   </data>
   <data name="hotkey.wildcard" xml:space="preserve">
-    <value>Funciona con modificadores extra pulsados</value>
+    <value>Funcionar con Ctrl/Alt/Mayús pulsado</value>
   </data>
   <data name="hotkey.wildcard.tip" xml:space="preserve">
-    <value>También funciona mientras se mantienen otros modificadores (Ctrl, Alt, Mayús…).</value>
-  </data>
-  <data name="hotkey.neutral" xml:space="preserve">
-    <value>Modificadores izquierdo y derecho iguales</value>
-  </data>
-  <data name="hotkey.neutral.tip" xml:space="preserve">
-    <value>Ctrl izquierdo y Ctrl derecho cuentan como la misma tecla. Ajústalo antes de grabar.</value>
+    <value>Se activa aunque mantengas otras teclas modificadoras, como Mayús para correr en un juego.</value>
   </data>
   <data name="hotkey.legacy" xml:space="preserve">
     <value>No se pudo importar este atajo de MicMute 1.x: {0}. Vuelve a grabarlo.</value>
@@ -325,7 +319,7 @@
     <value>Este método no admite atajos con botones del ratón.</value>
   </data>
   <data name="hotkey.unsupported.blocking" xml:space="preserve">
-    <value>Los atajos que bloquean teclas necesitan acceso adicional con este método; las teclas llegarán igualmente a otras apps.</value>
+    <value>Este método de atajos no puede bloquear teclas sin acceso adicional, así que las otras apps también las recibirán.</value>
   </data>
   <data name="sound.section" xml:space="preserve">
     <value>Sonido</value>

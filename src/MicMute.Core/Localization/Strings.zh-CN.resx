@@ -290,23 +290,17 @@
   <data name="hotkey.notSet" xml:space="preserve">
     <value>未设置</value>
   </data>
-  <data name="hotkey.passthrough" xml:space="preserve">
-    <value>让其他应用也收到按键</value>
+  <data name="hotkey.block" xml:space="preserve">
+    <value>不让其他应用收到按键</value>
   </data>
-  <data name="hotkey.passthrough.tip" xml:space="preserve">
-    <value>关闭时，MicMute 会拦截按键，其他应用不会响应。</value>
+  <data name="hotkey.block.tip" xml:space="preserve">
+    <value>只有 MicMute 收到按键，它们不会在其他应用中触发任何操作。</value>
   </data>
   <data name="hotkey.wildcard" xml:space="preserve">
-    <value>按住其他修饰键时也生效</value>
+    <value>按住 Ctrl/Alt/Shift 时也生效</value>
   </data>
   <data name="hotkey.wildcard.tip" xml:space="preserve">
-    <value>按住其他修饰键（Ctrl、Alt、Shift…）时也能使用。</value>
-  </data>
-  <data name="hotkey.neutral" xml:space="preserve">
-    <value>左右修饰键视为相同</value>
-  </data>
-  <data name="hotkey.neutral.tip" xml:space="preserve">
-    <value>左 Ctrl 和右 Ctrl 视为同一个键。请在录制前设置。</value>
+    <value>按住其他修饰键时也会触发，例如在游戏中按住 Shift 奔跑时。</value>
   </data>
   <data name="hotkey.legacy" xml:space="preserve">
     <value>无法导入 MicMute 1.x 的此快捷键：{0}。请重新录制。</value>
@@ -327,7 +321,7 @@
     <value>此方式不支持鼠标按键快捷键。</value>
   </data>
   <data name="hotkey.unsupported.blocking" xml:space="preserve">
-    <value>此方式需要额外权限才能拦截按键；按键仍会传给其他应用。</value>
+    <value>此快捷键方式没有额外权限时无法拦截按键，因此其他应用仍会收到。</value>
   </data>
   <data name="sound.section" xml:space="preserve">
     <value>声音</value>

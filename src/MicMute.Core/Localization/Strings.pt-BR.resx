@@ -288,23 +288,17 @@
   <data name="hotkey.notSet" xml:space="preserve">
     <value>Não definido</value>
   </data>
-  <data name="hotkey.passthrough" xml:space="preserve">
-    <value>Outros apps também recebem as teclas</value>
+  <data name="hotkey.block" xml:space="preserve">
+    <value>Bloquear as teclas para outros apps</value>
   </data>
-  <data name="hotkey.passthrough.tip" xml:space="preserve">
-    <value>Desligado, o MicMute bloqueia as teclas para que outros apps não reajam a elas.</value>
+  <data name="hotkey.block.tip" xml:space="preserve">
+    <value>Só o MicMute recebe as teclas, então elas não fazem nada em outros apps.</value>
   </data>
   <data name="hotkey.wildcard" xml:space="preserve">
-    <value>Funcionar com outros modificadores pressionados</value>
+    <value>Funcionar com Ctrl/Alt/Shift pressionado</value>
   </data>
   <data name="hotkey.wildcard.tip" xml:space="preserve">
-    <value>Também funciona enquanto outros modificadores (Ctrl, Alt, Shift…) estão pressionados.</value>
-  </data>
-  <data name="hotkey.neutral" xml:space="preserve">
-    <value>Modificadores esquerdo e direito iguais</value>
-  </data>
-  <data name="hotkey.neutral.tip" xml:space="preserve">
-    <value>Ctrl esquerdo e Ctrl direito contam como a mesma tecla. Ajuste antes de gravar.</value>
+    <value>Dispara mesmo segurando outras teclas modificadoras, como Shift para correr num jogo.</value>
   </data>
   <data name="hotkey.legacy" xml:space="preserve">
     <value>Não foi possível importar este atalho do MicMute 1.x: {0}. Grave-o novamente.</value>
@@ -325,7 +319,7 @@
     <value>Este método não aceita atalhos com botões do mouse.</value>
   </data>
   <data name="hotkey.unsupported.blocking" xml:space="preserve">
-    <value>Bloquear as teclas exige acesso extra com este método; as teclas continuarão chegando a outros apps.</value>
+    <value>Este método de atalhos não consegue bloquear teclas sem acesso extra, então outros apps também vão recebê-las.</value>
   </data>
   <data name="sound.section" xml:space="preserve">
     <value>Som</value>

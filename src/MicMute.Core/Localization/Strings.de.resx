@@ -288,23 +288,17 @@
   <data name="hotkey.notSet" xml:space="preserve">
     <value>Nicht festgelegt</value>
   </data>
-  <data name="hotkey.passthrough" xml:space="preserve">
-    <value>Andere Apps sehen die Tasten</value>
+  <data name="hotkey.block" xml:space="preserve">
+    <value>Tasten für andere Apps sperren</value>
   </data>
-  <data name="hotkey.passthrough.tip" xml:space="preserve">
-    <value>Wenn aus, blockiert MicMute die Tasten, damit andere Apps nicht darauf reagieren.</value>
+  <data name="hotkey.block.tip" xml:space="preserve">
+    <value>Nur MicMute bekommt die Tasten, sie lösen in anderen Apps nichts aus.</value>
   </data>
   <data name="hotkey.wildcard" xml:space="preserve">
-    <value>Auch mit zusätzlichen Modifikatoren</value>
+    <value>Auch mit gedrückter Strg/Alt/Umschalt</value>
   </data>
   <data name="hotkey.wildcard.tip" xml:space="preserve">
-    <value>Funktioniert auch, während andere Modifikatoren (Strg, Alt, Umschalt…) gedrückt sind.</value>
-  </data>
-  <data name="hotkey.neutral" xml:space="preserve">
-    <value>Linke und rechte Modifikatoren gleich</value>
-  </data>
-  <data name="hotkey.neutral.tip" xml:space="preserve">
-    <value>Linke und rechte Strg-Taste zählen als dieselbe Taste. Vor dem Aufnehmen einstellen.</value>
+    <value>Löst auch aus, während du andere Modifikatortasten hältst, etwa Umschalt zum Sprinten im Spiel.</value>
   </data>
   <data name="hotkey.legacy" xml:space="preserve">
     <value>Dieses Tastenkürzel aus MicMute 1.x konnte nicht übernommen werden: {0}. Bitte neu aufnehmen.</value>
@@ -325,7 +319,7 @@
     <value>Maustasten-Kürzel werden von dieser Methode nicht unterstützt.</value>
   </data>
   <data name="hotkey.unsupported.blocking" xml:space="preserve">
-    <value>Blockierende Tastenkürzel (Durchreichen aus) brauchen mit dieser Methode zusätzlichen Zugriff; das Kürzel reicht die Tasten durch.</value>
+    <value>Diese Tastenkürzel-Methode kann Tasten ohne zusätzliche Rechte nicht sperren, andere Apps bekommen sie also weiterhin.</value>
   </data>
   <data name="sound.section" xml:space="preserve">
     <value>Ton</value>

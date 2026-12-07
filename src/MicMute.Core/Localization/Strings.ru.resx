@@ -288,23 +288,17 @@
   <data name="hotkey.notSet" xml:space="preserve">
     <value>Не задана</value>
   </data>
-  <data name="hotkey.passthrough" xml:space="preserve">
-    <value>Другие приложения видят клавиши</value>
+  <data name="hotkey.block" xml:space="preserve">
+    <value>Скрывать клавиши от других приложений</value>
   </data>
-  <data name="hotkey.passthrough.tip" xml:space="preserve">
-    <value>Если выключено, MicMute блокирует клавиши, и другие приложения на них не реагируют.</value>
+  <data name="hotkey.block.tip" xml:space="preserve">
+    <value>Клавиши получает только MicMute, и в других приложениях они ничего не делают.</value>
   </data>
   <data name="hotkey.wildcard" xml:space="preserve">
-    <value>Работать с зажатыми модификаторами</value>
+    <value>Работать с зажатыми Ctrl/Alt/Shift</value>
   </data>
   <data name="hotkey.wildcard.tip" xml:space="preserve">
-    <value>Работает и при зажатых других модификаторах (Ctrl, Alt, Shift…).</value>
-  </data>
-  <data name="hotkey.neutral" xml:space="preserve">
-    <value>Левые и правые модификаторы одинаковы</value>
-  </data>
-  <data name="hotkey.neutral.tip" xml:space="preserve">
-    <value>Левый и правый Ctrl считаются одной клавишей. Настройте до записи.</value>
+    <value>Срабатывает, даже когда зажаты другие модификаторы, например Shift для бега в игре.</value>
   </data>
   <data name="hotkey.legacy" xml:space="preserve">
     <value>Эту горячую клавишу из MicMute 1.x не удалось перенести: {0}. Запишите её заново.</value>
@@ -325,7 +319,7 @@
     <value>Этот способ не поддерживает горячие клавиши на кнопках мыши.</value>
   </data>
   <data name="hotkey.unsupported.blocking" xml:space="preserve">
-    <value>Для блокировки клавиш этому способу нужен дополнительный доступ; клавиши будут доходить и до других приложений.</value>
+    <value>Этот способ горячих клавиш не может блокировать клавиши без дополнительного доступа, поэтому другие приложения тоже их получат.</value>
   </data>
   <data name="sound.section" xml:space="preserve">
     <value>Звук</value>

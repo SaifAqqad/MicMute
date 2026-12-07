@@ -288,23 +288,17 @@
   <data name="hotkey.notSet" xml:space="preserve">
     <value>Non défini</value>
   </data>
-  <data name="hotkey.passthrough" xml:space="preserve">
-    <value>Les autres apps voient les touches</value>
+  <data name="hotkey.block" xml:space="preserve">
+    <value>Bloquer les touches pour les autres apps</value>
   </data>
-  <data name="hotkey.passthrough.tip" xml:space="preserve">
-    <value>Si désactivé, MicMute bloque les touches pour que les autres apps n'y réagissent pas.</value>
+  <data name="hotkey.block.tip" xml:space="preserve">
+    <value>Seul MicMute reçoit les touches, elles ne déclenchent rien dans les autres apps.</value>
   </data>
   <data name="hotkey.wildcard" xml:space="preserve">
-    <value>Fonctionne avec d'autres modificateurs</value>
+    <value>Fonctionner avec Ctrl/Alt/Maj enfoncé</value>
   </data>
   <data name="hotkey.wildcard.tip" xml:space="preserve">
-    <value>Fonctionne aussi quand d'autres modificateurs (Ctrl, Alt, Maj…) sont enfoncés.</value>
-  </data>
-  <data name="hotkey.neutral" xml:space="preserve">
-    <value>Modificateurs gauche et droit identiques</value>
-  </data>
-  <data name="hotkey.neutral.tip" xml:space="preserve">
-    <value>Ctrl gauche et Ctrl droit comptent comme la même touche. À régler avant l'enregistrement.</value>
+    <value>Se déclenche même si vous maintenez d'autres touches de modification, comme Maj pour courir dans un jeu.</value>
   </data>
   <data name="hotkey.legacy" xml:space="preserve">
     <value>Ce raccourci de MicMute 1.x n'a pas pu être importé : {0}. Enregistrez-le à nouveau.</value>
@@ -325,7 +319,7 @@
     <value>Cette méthode ne prend pas en charge les raccourcis avec des boutons de souris.</value>
   </data>
   <data name="hotkey.unsupported.blocking" xml:space="preserve">
-    <value>Bloquer les touches demande un accès supplémentaire avec cette méthode ; le raccourci laissera passer les touches.</value>
+    <value>Cette méthode de raccourcis ne peut pas bloquer les touches sans accès supplémentaire ; les autres apps les recevront donc aussi.</value>
   </data>
   <data name="sound.section" xml:space="preserve">
     <value>Son</value>

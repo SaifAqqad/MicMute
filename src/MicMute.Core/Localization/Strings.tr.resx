@@ -288,23 +288,17 @@
   <data name="hotkey.notSet" xml:space="preserve">
     <value>Ayarlanmadı</value>
   </data>
-  <data name="hotkey.passthrough" xml:space="preserve">
-    <value>Diğer uygulamalar tuşları görsün</value>
+  <data name="hotkey.block" xml:space="preserve">
+    <value>Tuşları diğer uygulamalardan engelle</value>
   </data>
-  <data name="hotkey.passthrough.tip" xml:space="preserve">
-    <value>Kapalıyken MicMute tuşları engeller, böylece diğer uygulamalar tepki vermez.</value>
+  <data name="hotkey.block.tip" xml:space="preserve">
+    <value>Tuşları yalnızca MicMute alır, diğer uygulamalarda bir şey yapmazlar.</value>
   </data>
   <data name="hotkey.wildcard" xml:space="preserve">
-    <value>Ek değiştirici tuşlarla da çalışsın</value>
+    <value>Ctrl/Alt/Shift basılıyken de çalış</value>
   </data>
   <data name="hotkey.wildcard.tip" xml:space="preserve">
-    <value>Başka değiştirici tuşlar (Ctrl, Alt, Shift…) basılıyken de çalışır.</value>
-  </data>
-  <data name="hotkey.neutral" xml:space="preserve">
-    <value>Sol ve sağ değiştiriciler aynı</value>
-  </data>
-  <data name="hotkey.neutral.tip" xml:space="preserve">
-    <value>Sol Ctrl ve sağ Ctrl aynı tuş sayılır. Kaydetmeden önce ayarlayın.</value>
+    <value>Başka değiştirici tuşları basılı tutarken de çalışır; örneğin oyunda koşmak için Shift.</value>
   </data>
   <data name="hotkey.legacy" xml:space="preserve">
     <value>MicMute 1.x'ten bu kısayol içe aktarılamadı: {0}. Lütfen yeniden kaydedin.</value>
@@ -325,7 +319,7 @@
     <value>Bu yöntem fare düğmesi kısayollarını desteklemiyor.</value>
   </data>
   <data name="hotkey.unsupported.blocking" xml:space="preserve">
-    <value>Bu yöntemle tuşları engellemek ek erişim gerektirir; tuşlar diğer uygulamalara da ulaşacak.</value>
+    <value>Bu kısayol yöntemi ek erişim olmadan tuşları engelleyemez, bu yüzden diğer uygulamalar da onları alır.</value>
   </data>
   <data name="sound.section" xml:space="preserve">
     <value>Ses</value>

@@ -7,7 +7,9 @@ namespace MicMute.Core.Hotkeys;
 /// Builds a hotkey from the keys pressed while recording, with MicMute 1.x's rules: up to 5 keys;
 /// modifiers first (Ctrl, Alt, Shift, Win); 1 key, 2 keys (a custom combination), 1 modifier + 1 key,
 /// 2 modifiers (+ at most 1 key), or 3–4 modifiers + exactly 1 key. Modifier-only hotkeys are allowed
-/// (e.g. Right Shift alone, or Ctrl + Alt).
+/// (e.g. Right Shift alone, or Ctrl + Alt). A lone modifier keeps its side, since Right Shift is
+/// picked so that Left Shift still works normally; in a combination, modifiers match either side,
+/// like other apps' shortcuts.
 /// </summary>
 public static class HotkeyRecorder
 {
@@ -27,7 +29,7 @@ public static class HotkeyRecorder
             return null;
         }
 
-        var modifiers = unique.Where(KeyInfo.IsModifier).Select(k => options.NeutralModifiers ? KeyInfo.ToNeutral(k) : k).Distinct().OrderBy(KeyInfo.RecorderOrder).ToList();
+        var modifiers = unique.Where(KeyInfo.IsModifier).Select(k => KeepsSides(unique) ? k : KeyInfo.ToNeutral(k)).Distinct().OrderBy(KeyInfo.RecorderOrder).ToList();
         var keys = unique.Where(k => !KeyInfo.IsModifier(k)).ToList();
 
         switch (modifiers.Count)
@@ -56,7 +58,9 @@ public static class HotkeyRecorder
             definition.Keys = [.. modifiers];
             if (modifiers.Count == 1 && KeyInfo.IsNeutralModifier(modifiers[0]))
             {
-                definition.Passthrough = true; // v1 added "~" so a neutral modifier fires on press and keeps working
+                // Both sides of one modifier pressed together. v1 added "~" so a neutral modifier
+                // fires on press and keeps working.
+                definition.Passthrough = true;
             }
 
             definition.Wildcard = options.Wildcard;
@@ -75,7 +79,10 @@ public static class HotkeyRecorder
         return definition;
     }
 
-    /// <summary>Re-applies option toggles to an existing hotkey (passthrough/wildcard/neutral modifiers).</summary>
+    /// <summary>Whether the recorded keys keep their left/right side: only a lone key does.</summary>
+    public static bool KeepsSides(IReadOnlyCollection<Key> pressed) => pressed.Count == 1;
+
+    /// <summary>Re-applies option toggles to an existing hotkey (passthrough/wildcard).</summary>
     public static HotkeyDefinition WithOptions(HotkeyDefinition hotkey, bool passthrough, bool wildcard)
     {
         var clone = hotkey.Clone();

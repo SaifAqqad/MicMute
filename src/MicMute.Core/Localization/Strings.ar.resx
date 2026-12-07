@@ -288,23 +288,17 @@
   <data name="hotkey.notSet" xml:space="preserve">
     <value>غير معيّن</value>
   </data>
-  <data name="hotkey.passthrough" xml:space="preserve">
-    <value>السماح للتطبيقات الأخرى برؤية المفاتيح</value>
+  <data name="hotkey.block" xml:space="preserve">
+    <value>حجب المفاتيح عن التطبيقات الأخرى</value>
   </data>
-  <data name="hotkey.passthrough.tip" xml:space="preserve">
-    <value>عند الإيقاف، يحجب MicMute المفاتيح فلا تستجيب لها التطبيقات الأخرى.</value>
+  <data name="hotkey.block.tip" xml:space="preserve">
+    <value>يستقبل MicMute وحده المفاتيح، فلا تُحدث شيئًا في التطبيقات الأخرى.</value>
   </data>
   <data name="hotkey.wildcard" xml:space="preserve">
-    <value>يعمل مع الضغط على مفاتيح تعديل إضافية</value>
+    <value>يعمل مع الضغط على Ctrl/Alt/Shift</value>
   </data>
   <data name="hotkey.wildcard.tip" xml:space="preserve">
-    <value>يعمل أيضًا أثناء الضغط على مفاتيح تعديل أخرى (Ctrl وAlt وShift…).</value>
-  </data>
-  <data name="hotkey.neutral" xml:space="preserve">
-    <value>مفاتيح التعديل اليسرى واليمنى سواء</value>
-  </data>
-  <data name="hotkey.neutral.tip" xml:space="preserve">
-    <value>يُعدّ Ctrl الأيسر وCtrl الأيمن مفتاحًا واحدًا. اضبط هذا قبل التسجيل.</value>
+    <value>يعمل أيضًا أثناء الضغط على مفاتيح تعديل أخرى، مثل Shift للركض في لعبة.</value>
   </data>
   <data name="hotkey.legacy" xml:space="preserve">
     <value>تعذّر استيراد هذا الاختصار من MicMute 1.x: {0}. سجّله مرة أخرى.</value>
@@ -325,7 +319,7 @@
     <value>طريقة قراءة الاختصارات هذه لا تدعم اختصارات أزرار الفأرة.</value>
   </data>
   <data name="hotkey.unsupported.blocking" xml:space="preserve">
-    <value>حجب المفاتيح (مع إيقاف السماح بمرورها) يحتاج صلاحيات إضافية مع هذه الطريقة؛ سيعمل الاختصار دون حجب.</value>
+    <value>لا تستطيع طريقة الاختصارات هذه حجب المفاتيح دون صلاحيات إضافية، لذا ستستقبلها التطبيقات الأخرى أيضًا.</value>
   </data>
   <data name="sound.section" xml:space="preserve">
     <value>الصوت</value>

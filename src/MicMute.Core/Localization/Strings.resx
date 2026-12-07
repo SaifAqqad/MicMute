@@ -293,23 +293,17 @@
   <data name="hotkey.notSet" xml:space="preserve">
     <value>Not set</value>
   </data>
-  <data name="hotkey.passthrough" xml:space="preserve">
-    <value>Let other apps see the keys</value>
+  <data name="hotkey.block" xml:space="preserve">
+    <value>Block keys from other apps</value>
   </data>
-  <data name="hotkey.passthrough.tip" xml:space="preserve">
-    <value>When off, MicMute blocks the keys so other apps don't react to them.</value>
+  <data name="hotkey.block.tip" xml:space="preserve">
+    <value>Only MicMute gets the keys, so they don't also do something in other apps.</value>
   </data>
   <data name="hotkey.wildcard" xml:space="preserve">
-    <value>Work with extra modifiers held</value>
+    <value>Work with Ctrl/Alt/Shift held</value>
   </data>
   <data name="hotkey.wildcard.tip" xml:space="preserve">
-    <value>Also works while other modifiers (Ctrl, Alt, Shift…) are held down.</value>
-  </data>
-  <data name="hotkey.neutral" xml:space="preserve">
-    <value>Left and right modifiers are the same</value>
-  </data>
-  <data name="hotkey.neutral.tip" xml:space="preserve">
-    <value>Left Ctrl and Right Ctrl count as the same key. Set this before recording.</value>
+    <value>Still triggers while you hold other modifier keys, like Shift to sprint in a game.</value>
   </data>
   <data name="hotkey.legacy" xml:space="preserve">
     <value>This hotkey from MicMute 1.x couldn't be imported: {0}. Record it again.</value>
@@ -330,7 +324,7 @@
     <value>Mouse-button hotkeys aren't supported by this hotkey method.</value>
   </data>
   <data name="hotkey.unsupported.blocking" xml:space="preserve">
-    <value>Blocking hotkeys (passthrough off) need extra access with this hotkey method; it will act as passthrough.</value>
+    <value>This hotkey method can't block keys without extra access, so other apps will still get them.</value>
   </data>
   <data name="sound.section" xml:space="preserve">
     <value>Sound</value>

@@ -24,7 +24,6 @@ public sealed partial class HotkeyViewModel : ObservableObject
         _apply = apply;
         Label = label;
         Hotkey = hotkey;
-        NeutralModifiers = hotkey is null || hotkey.Keys.Any(KeyInfo.IsNeutralModifier) || !hotkey.Keys.Any(KeyInfo.IsModifier);
         Refresh();
     }
 
@@ -47,14 +46,12 @@ public sealed partial class HotkeyViewModel : ObservableObject
     [ObservableProperty]
     public partial string? Error { get; set; }
 
+    /// <summary>The inverse of <see cref="HotkeyDefinition.Passthrough"/>: users notice the blocking, so the box names it.</summary>
     [ObservableProperty]
-    public partial bool Passthrough { get; set; }
+    public partial bool BlockKeys { get; set; } = true;
 
     [ObservableProperty]
     public partial bool Wildcard { get; set; }
-
-    [ObservableProperty]
-    public partial bool NeutralModifiers { get; set; }
 
     public bool HasHotkey => Hotkey is { IsEmpty: false };
 
@@ -76,7 +73,7 @@ public sealed partial class HotkeyViewModel : ObservableObject
                 Keycaps.Add(KeyInfo.DisplayName(key, _host.KeyStyle));
             }
         }
-        Passthrough = Hotkey?.Passthrough ?? false;
+        BlockKeys = !(Hotkey?.Passthrough ?? false);
         Wildcard = Hotkey?.Wildcard ?? false;
         Warning = Hotkey is { IsEmpty: false } h ? _host.ExplainUnsupported(h) : null;
         OnPropertyChanged(nameof(HasHotkey));
@@ -84,7 +81,7 @@ public sealed partial class HotkeyViewModel : ObservableObject
         _suppressApply = false;
     }
 
-    partial void OnPassthroughChanged(bool value) => ApplyOptions();
+    partial void OnBlockKeysChanged(bool value) => ApplyOptions();
 
     partial void OnWildcardChanged(bool value) => ApplyOptions();
 
@@ -95,7 +92,7 @@ public sealed partial class HotkeyViewModel : ObservableObject
             return;
         }
 
-        Set(HotkeyRecorder.WithOptions(hk, Passthrough, Wildcard));
+        Set(HotkeyRecorder.WithOptions(hk, passthrough: !BlockKeys, Wildcard));
     }
 
     private void Set(HotkeyDefinition? hotkey)
@@ -151,7 +148,13 @@ public sealed partial class HotkeyViewModel : ObservableObject
 
             _recorded.Add(key);
             SecondsLeft = RecordSeconds; // count from the last key, leaving time for Enter or Esc
-            Keycaps.Add(KeyInfo.DisplayName(NeutralModifiers ? KeyInfo.ToNeutral(key) : key, _host.KeyStyle));
+
+            // Show sides the way they'll be saved: "Right Shift" alone, "Ctrl" in a combination.
+            Keycaps.Clear();
+            foreach (var pressed in _recorded)
+            {
+                Keycaps.Add(KeyInfo.DisplayName(HotkeyRecorder.KeepsSides(_recorded) ? pressed : KeyInfo.ToNeutral(pressed), _host.KeyStyle));
+            }
         });
 
         _countdown = new CancellationTokenSource();
@@ -193,13 +196,14 @@ public sealed partial class HotkeyViewModel : ObservableObject
             return;
         }
 
-        var hotkey = HotkeyRecorder.TryBuild(_recorded, new RecorderOptions(NeutralModifiers, Passthrough, Wildcard), out var error);
+        var hotkey = HotkeyRecorder.TryBuild(_recorded, new RecorderOptions(!BlockKeys, Wildcard), out var error);
         if (hotkey is null)
         {
             Error = error;
             Refresh();
             return;
         }
+
         Set(hotkey);
     }
 
