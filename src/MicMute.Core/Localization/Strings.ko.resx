@@ -507,6 +507,12 @@
   <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
     <value>GNOME에서는 플로팅 표시기에 GNOME Shell용 MicMute 확장이 필요합니다(설정 ▸ 권한).</value>
   </data>
+  <data name="overlay.limitation.xwayland" xml:space="preserve">
+    <value>데스크톱이 Wayland에서 앱이 창을 항상 위에 두도록 허용하지 않아, 여기서는 플로팅 표시기가 X11 창으로 표시됩니다. 전체 화면 게임 뒤에 가려지거나 다른 화면에 나타날 수 있습니다.</value>
+  </data>
+  <data name="overlay.limitation.noCompositor" xml:space="preserve">
+    <value>컴포지터가 실행 중이지 않아 플로팅 표시기를 투명하게 표시할 수 없고 불투명한 사각형 위에 나타납니다. 데스크톱의 컴포지팅(데스크톱 효과)을 켜면 해결됩니다.</value>
+  </data>
   <data name="icons.summary.builtIn" xml:space="preserve">
     <value>MicMute 아이콘 사용 중</value>
   </data>

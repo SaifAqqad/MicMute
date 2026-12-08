@@ -507,6 +507,12 @@
   <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
     <value>En GNOME, el indicador flotante necesita la extensión de MicMute para GNOME Shell (Ajustes ▸ Permisos).</value>
   </data>
+  <data name="overlay.limitation.xwayland" xml:space="preserve">
+    <value>Tu escritorio no deja que las apps mantengan una ventana encima en Wayland, así que aquí el indicador flotante es una ventana X11. Puede quedar detrás de juegos a pantalla completa o en la pantalla equivocada.</value>
+  </data>
+  <data name="overlay.limitation.noCompositor" xml:space="preserve">
+    <value>No hay ningún compositor en marcha, así que el indicador flotante no puede ser transparente y aparece sobre un cuadrado sólido. Activa la composición (efectos de escritorio) de tu escritorio para arreglarlo.</value>
+  </data>
   <data name="icons.summary.builtIn" xml:space="preserve">
     <value>Se usan los iconos de MicMute</value>
   </data>

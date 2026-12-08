@@ -13,13 +13,16 @@ using MicMute.Core.Platform.Feedback;
 namespace MicMute.App.Feedback;
 
 /// <summary><see cref="IOverlayService"/> on top of <see cref="OverlayWindow"/>; safe to call from any thread.</summary>
-internal sealed class AvaloniaOverlay : IOverlayService
+/// <param name="limitation">Describes how the window falls short on this desktop, if it does.</param>
+internal sealed class AvaloniaOverlay(Func<string?>? limitation = null) : IOverlayService
 {
     private OverlayWindow? _window;
 
     public bool IsSupported => true;
 
     public string? UnsupportedReason => null;
+
+    public string? Limitation => limitation?.Invoke();
 
     public bool OverFullscreenIsOptional => false;
 

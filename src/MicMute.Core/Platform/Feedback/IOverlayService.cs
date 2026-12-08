@@ -11,6 +11,12 @@ public interface IOverlayService : IDisposable
     string? UnsupportedReason { get; }
 
     /// <summary>
+    /// How the overlay falls short on this desktop although it works (an X11 window on Wayland, no
+    /// compositor to make it see-through), for the settings to say so; null when it works fully.
+    /// </summary>
+    string? Limitation { get; }
+
+    /// <summary>
     /// Staying above fullscreen games slows them down here, so <see cref="OverlayConfig.OverFullscreen"/>
     /// applies. False where the overlay sits on top of them at no cost.
     /// </summary>

@@ -512,6 +512,12 @@
   <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
     <value>On GNOME, the overlay needs the MicMute GNOME Shell extension (Settings ▸ Permissions).</value>
   </data>
+  <data name="overlay.limitation.xwayland" xml:space="preserve">
+    <value>Your desktop doesn't let apps keep a window on top on Wayland, so the overlay is an X11 window here. It can end up behind fullscreen games or on the wrong screen.</value>
+  </data>
+  <data name="overlay.limitation.noCompositor" xml:space="preserve">
+    <value>No compositor is running, so the overlay can't be see-through and shows on a solid square. Turn on your desktop's compositing (desktop effects) to fix it.</value>
+  </data>
   <data name="icons.summary.builtIn" xml:space="preserve">
     <value>Using MicMute's icons</value>
   </data>

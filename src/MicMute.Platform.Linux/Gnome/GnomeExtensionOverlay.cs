@@ -30,6 +30,8 @@ public sealed class GnomeExtensionOverlay : IOverlayService
 
     public string? UnsupportedReason => IsSupported ? null : Localizer.Current.Get(StringsKeys.overlay_gnomeNeedsExtension);
 
+    public string? Limitation => null;
+
     /// <summary>
     /// The extension keeps GNOME from handing a fullscreen game straight to the display while the
     /// overlay is up (or the overlay wouldn't be drawn), which costs the game some performance.

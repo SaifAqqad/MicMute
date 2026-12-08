@@ -10,6 +10,7 @@ using MicMute.Platform.Linux.DBus;
 using MicMute.Platform.Linux.Gnome;
 using MicMute.Platform.Linux.Input;
 using MicMute.Platform.Linux.Shell;
+using MicMute.Platform.Linux.Wayland;
 
 namespace MicMute.Platform.Linux;
 
@@ -44,9 +45,7 @@ public static class LinuxPlatform
         var notifications = new FreedesktopNotifications();
         var input = await CreateInputAsync(config.Hotkeys.LinuxBackend).ConfigureAwait(false);
 
-        IOverlayService? overlay = LinuxSession.Desktop == LinuxDesktop.Gnome && LinuxSession.IsWayland
-            ? new GnomeExtensionOverlay()
-            : options.X11Overlay;
+        var overlay = CreateOverlay(options);
 
         var services = new PlatformServices
         {
@@ -65,6 +64,27 @@ public static class LinuxPlatform
         };
 
         return new LinuxPlatformResult { Services = services, DBus = dbus, Audio = audio };
+    }
+
+    /// <summary>
+    /// GNOME on Wayland draws the overlay in its extension; other Wayland compositors get a layer-shell
+    /// surface where they offer one; X11, and Wayland without the layer shell, an X11 window.
+    /// </summary>
+    private static IOverlayService? CreateOverlay(LinuxPlatformOptions options)
+    {
+        if (!LinuxSession.IsWayland)
+        {
+            return options.X11Overlay;
+        }
+
+        if (LinuxSession.Desktop == LinuxDesktop.Gnome)
+        {
+            return new GnomeExtensionOverlay();
+        }
+
+        return options.LayerShellOverlay is { } create && WaylandOverlaySurface.TryCreate() is { } surface
+            ? create(surface)
+            : options.X11Overlay;
     }
 
     /// <summary>The input backend for the configured hotkey method (Auto picks per session).</summary>

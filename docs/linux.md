@@ -16,6 +16,20 @@ Wayland doesn't let apps watch the keyboard, so MicMute offers a few ways to get
 | **X11** | X11 sessions only, no permissions. The keys also reach other apps. |
 | **Off** | MicMute listens for no keys. Bind `micmute` commands in your desktop's keyboard settings instead (below). |
 
+## Overlay
+
+How the always-on-top overlay is drawn depends on the session:
+
+| Session | Overlay |
+|---|---|
+| **X11** | A window kept above the others. It needs a compositor to be see-through. |
+| **Wayland: KDE Plasma, niri, Hyprland, Sway, COSMIC, labwc, Wayfire, …** | A layer-shell surface: it stays on top and lets clicks through, on the display it was dragged to. With **Show over fullscreen games** off, it goes below fullscreen windows instead. |
+| **Wayland: GNOME** | Drawn by the [GNOME extension](#gnome-extension). |
+| **Other Wayland compositors** | An X11 window through XWayland. It can end up behind fullscreen games or on the wrong screen; the settings say so. |
+
+To move it, unlock it with **Ctrl+Alt+F10** (or `micmute overlay unlock`), drag it, and lock it
+again. Dropping it on another display moves it there.
+
 ## GNOME extension
 
 GNOME on Wayland doesn't let apps draw always-on-top windows, show the system OSD or see which window is

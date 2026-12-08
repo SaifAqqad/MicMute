@@ -58,6 +58,9 @@ public interface ISettingsHost
     /// <summary>Why the overlay can't be shown on this desktop right now (GNOME without the extension), or null.</summary>
     string? OverlayUnavailableReason { get; }
 
+    /// <summary>How the overlay falls short on this desktop although it works (an X11 window on Wayland), or null.</summary>
+    string? OverlayLimitation { get; }
+
     /// <summary>Staying above fullscreen games costs them performance here (GNOME), so it's the user's choice.</summary>
     bool OverlayOverFullscreenIsOptional { get; }
 

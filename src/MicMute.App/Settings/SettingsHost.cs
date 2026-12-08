@@ -149,6 +149,8 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
 
     public string? OverlayUnavailableReason => host.Services.Overlay?.UnsupportedReason;
 
+    public string? OverlayLimitation => host.Services.Overlay is { IsSupported: true } overlay ? overlay.Limitation : null;
+
     public bool OverlayOverFullscreenIsOptional => host.Services.Overlay?.OverFullscreenIsOptional ?? false;
 
     // SetEnabled returns null on success, so "?." + "??" would report every success as unsupported.

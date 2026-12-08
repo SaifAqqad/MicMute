@@ -12,6 +12,8 @@ public sealed class FakeOverlay : IOverlayService
 
     public string? UnsupportedReason => null;
 
+    public string? Limitation => null;
+
     public bool OverFullscreenIsOptional => false;
 
     public event Action? PositionsChanged;

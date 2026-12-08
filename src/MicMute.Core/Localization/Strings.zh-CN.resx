@@ -509,6 +509,12 @@
   <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
     <value>在 GNOME 上，悬浮指示器需要 MicMute 的 GNOME Shell 扩展（设置 ▸ 权限）。</value>
   </data>
+  <data name="overlay.limitation.xwayland" xml:space="preserve">
+    <value>你的桌面在 Wayland 上不允许应用让窗口保持置顶，所以这里的悬浮指示器是一个 X11 窗口。它可能会被全屏游戏挡住，或出现在错误的屏幕上。</value>
+  </data>
+  <data name="overlay.limitation.noCompositor" xml:space="preserve">
+    <value>没有运行合成器，所以悬浮指示器无法透明，会显示在一个不透明的方块上。打开桌面的合成功能（桌面特效）即可解决。</value>
+  </data>
   <data name="icons.summary.builtIn" xml:space="preserve">
     <value>正在使用 MicMute 的图标</value>
   </data>

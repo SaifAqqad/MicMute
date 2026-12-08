@@ -507,6 +507,12 @@
   <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
     <value>GNOME では、フローティング表示に GNOME Shell 用の MicMute 拡張機能が必要です（設定 ▸ 権限）。</value>
   </data>
+  <data name="overlay.limitation.xwayland" xml:space="preserve">
+    <value>お使いのデスクトップは Wayland 上でアプリがウィンドウを最前面に保つことを許可していないため、ここではフローティング表示は X11 ウィンドウになります。全画面ゲームの背後に隠れたり、別の画面に表示されたりすることがあります。</value>
+  </data>
+  <data name="overlay.limitation.noCompositor" xml:space="preserve">
+    <value>コンポジターが動作していないため、フローティング表示を透過できず、不透明な四角形の上に表示されます。デスクトップのコンポジット (デスクトップ効果) を有効にすると解決します。</value>
+  </data>
   <data name="icons.summary.builtIn" xml:space="preserve">
     <value>MicMute のアイコンを使用中</value>
   </data>

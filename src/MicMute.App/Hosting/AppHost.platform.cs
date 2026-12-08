@@ -5,6 +5,7 @@ using MicMute.Core.Platform;
 using MicMute.Integrations.OpenRgb;
 using MicMute.Integrations.Voicemeeter;
 using MicMute.Platform.Linux;
+using MicMute.Platform.Linux.Shell;
 using MicMute.Platform.MacOS;
 using MicMute.Platform.Windows;
 using MicMute.Platform.Windows.Lighting;
@@ -44,7 +45,8 @@ internal sealed partial class AppHost
             Execute = request => _dispatcher.Invoke(() => _service.Execute(request)),
             Status = () => _dispatcher.Invoke(() => _service.GetStatus()),
             CustomOsd = new AvaloniaOsd(),
-            X11Overlay = new AvaloniaOverlay(),
+            X11Overlay = new AvaloniaOverlay(X11OverlaySupport.Limitation),
+            LayerShellOverlay = surface => new LayerShellOverlay(surface),
         });
         _notifyDBus = linux.DBus.NotifyStatus;
         return linux.Services;

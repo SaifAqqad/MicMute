@@ -507,6 +507,12 @@
   <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
     <value>В GNOME для плавающего индикатора нужно расширение MicMute для GNOME Shell (Настройки ▸ Разрешения).</value>
   </data>
+  <data name="overlay.limitation.xwayland" xml:space="preserve">
+    <value>Ваш рабочий стол не позволяет приложениям держать окно поверх других в Wayland, поэтому здесь плавающий индикатор — окно X11. Он может оказаться под полноэкранными играми или на другом экране.</value>
+  </data>
+  <data name="overlay.limitation.noCompositor" xml:space="preserve">
+    <value>Композитор не запущен, поэтому плавающий индикатор не может быть прозрачным и отображается на сплошном квадрате. Включите композитинг (эффекты рабочего стола), чтобы это исправить.</value>
+  </data>
   <data name="icons.summary.builtIn" xml:space="preserve">
     <value>Значки MicMute</value>
   </data>

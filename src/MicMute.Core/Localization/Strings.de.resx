@@ -507,6 +507,12 @@
   <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
     <value>Unter GNOME braucht die schwebende Anzeige die MicMute-Erweiterung für GNOME Shell (Einstellungen ▸ Berechtigungen).</value>
   </data>
+  <data name="overlay.limitation.xwayland" xml:space="preserve">
+    <value>Dein Desktop lässt Apps unter Wayland kein Fenster im Vordergrund halten, daher ist die schwebende Anzeige hier ein X11-Fenster. Sie kann hinter Vollbild-Spielen oder auf dem falschen Bildschirm landen.</value>
+  </data>
+  <data name="overlay.limitation.noCompositor" xml:space="preserve">
+    <value>Es läuft kein Compositor, daher kann die schwebende Anzeige nicht durchsichtig sein und erscheint auf einem undurchsichtigen Quadrat. Schalte das Compositing (Desktop-Effekte) deines Desktops ein, um das zu beheben.</value>
+  </data>
   <data name="icons.summary.builtIn" xml:space="preserve">
     <value>Symbole von MicMute</value>
   </data>

@@ -507,6 +507,12 @@
   <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
     <value>GNOME'da yüzen gösterge için GNOME Shell MicMute uzantısı gerekir (Ayarlar ▸ İzinler).</value>
   </data>
+  <data name="overlay.limitation.xwayland" xml:space="preserve">
+    <value>Masaüstünüz Wayland'de uygulamaların bir pencereyi üstte tutmasına izin vermiyor, bu yüzden yüzen gösterge burada bir X11 penceresi. Tam ekran oyunların arkasında ya da yanlış ekranda kalabilir.</value>
+  </data>
+  <data name="overlay.limitation.noCompositor" xml:space="preserve">
+    <value>Çalışan bir birleştirici (compositor) yok, bu yüzden yüzen gösterge saydam olamıyor ve düz bir karenin üzerinde görünüyor. Düzeltmek için masaüstünüzün birleştirme özelliğini (masaüstü efektleri) açın.</value>
+  </data>
   <data name="icons.summary.builtIn" xml:space="preserve">
     <value>MicMute simgeleri kullanılıyor</value>
   </data>

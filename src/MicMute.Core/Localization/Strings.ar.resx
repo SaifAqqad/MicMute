@@ -507,6 +507,12 @@
   <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
     <value>في GNOME، يحتاج المؤشر العائم إلى إضافة MicMute لـ GNOME Shell (الإعدادات ◂ الأذونات).</value>
   </data>
+  <data name="overlay.limitation.xwayland" xml:space="preserve">
+    <value>لا يسمح سطح المكتب لديك للتطبيقات بإبقاء نافذة في المقدمة على Wayland، لذا يعمل المؤشر العائم هنا كنافذة X11. قد يختفي خلف الألعاب بملء الشاشة أو يظهر على الشاشة الخطأ.</value>
+  </data>
+  <data name="overlay.limitation.noCompositor" xml:space="preserve">
+    <value>لا يعمل مُركِّب نوافذ، لذا لا يمكن أن يكون المؤشر العائم شفافًا ويظهر على مربع مصمت. شغّل التركيب (تأثيرات سطح المكتب) في سطح المكتب لإصلاح ذلك.</value>
+  </data>
   <data name="icons.summary.builtIn" xml:space="preserve">
     <value>تُستخدم أيقونات MicMute</value>
   </data>

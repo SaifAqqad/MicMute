@@ -76,7 +76,9 @@ internal sealed partial class SettingsHost
     {
         var overlay = host.Services.Overlay;
         return overlay is { IsSupported: true }
-            ? new PermissionItem("overlay", Localizer.Current.Get(StringsKeys.permissions_overlay), Localizer.Current.Get(StringsKeys.permissions_overlay_ok), PermissionStatus.Ok)
+            ? overlay.Limitation is { } limitation
+                ? new PermissionItem("overlay", Localizer.Current.Get(StringsKeys.permissions_overlay), limitation, PermissionStatus.Info)
+                : new PermissionItem("overlay", Localizer.Current.Get(StringsKeys.permissions_overlay), Localizer.Current.Get(StringsKeys.permissions_overlay_ok), PermissionStatus.Ok)
             : new PermissionItem("overlay", Localizer.Current.Get(StringsKeys.permissions_overlay), overlay?.UnsupportedReason ?? Localizer.Current.Get(StringsKeys.permissions_overlay_unavailable), PermissionStatus.Info);
     }
 

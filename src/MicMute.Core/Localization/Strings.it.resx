@@ -507,6 +507,12 @@
   <data name="overlay.gnomeNeedsExtension" xml:space="preserve">
     <value>Su GNOME, l'indicatore mobile richiede l'estensione MicMute per GNOME Shell (Impostazioni ▸ Autorizzazioni).</value>
   </data>
+  <data name="overlay.limitation.xwayland" xml:space="preserve">
+    <value>Il tuo desktop non permette alle app di tenere una finestra in primo piano su Wayland, quindi qui l'indicatore mobile è una finestra X11. Può finire dietro i giochi a schermo intero o sullo schermo sbagliato.</value>
+  </data>
+  <data name="overlay.limitation.noCompositor" xml:space="preserve">
+    <value>Nessun compositor è attivo, quindi l'indicatore mobile non può essere trasparente e appare su un quadrato pieno. Attiva il compositing (effetti del desktop) del tuo desktop per risolvere.</value>
+  </data>
   <data name="icons.summary.builtIn" xml:space="preserve">
     <value>Icone di MicMute in uso</value>
   </data>
