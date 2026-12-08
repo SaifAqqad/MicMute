@@ -60,7 +60,8 @@ public sealed partial class MicMuteService
 
     private void RunActions(MicrophoneController controller, bool hotkeyTriggered)
     {
-        if (ActiveProfile is not { Actions.Count: > 0 } profile || controller.State == MicState.Unavailable)
+        // Runs for a profile without actions too, so lighting from the previous profile is let go.
+        if (ActiveProfile is not { } profile || controller.State == MicState.Unavailable)
         {
             return;
         }

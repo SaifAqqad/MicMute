@@ -1,4 +1,4 @@
-<Solution>
+﻿<Solution>
   <Folder Name="/src/">
     <Project Path="src/MicMute.App/MicMute.App.csproj" />
     <Project Path="src/MicMute.App.ViewModels/MicMute.App.ViewModels.csproj" />
@@ -13,6 +13,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MicMute.Core.Tests/MicMute.Core.Tests.csproj" />
+    <Project Path="tests/MicMute.Integrations.Tests/MicMute.Integrations.Tests.csproj" />
     <Project Path="tests/MicMute.Platform.Linux.Tests/MicMute.Platform.Linux.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">

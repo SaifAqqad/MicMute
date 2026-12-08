@@ -1,7 +1,10 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <RootNamespace>MicMute.Integrations.OpenRgb</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MicMute.Integrations.Tests" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../MicMute.Core/MicMute.Core.csproj" />
   </ItemGroup>

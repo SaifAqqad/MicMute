@@ -13,9 +13,16 @@ internal sealed class FakeLighting(string kind) : ILightingService
 
     public bool IsPaused { get; set; }
 
+    /// <summary>The colors of every request, in the order they arrived.</summary>
     public List<string> Colors { get; } = [];
 
-    public void SetColor(string hexColor, string? deviceFilter = null) => Colors.Add(hexColor);
+    public List<IReadOnlyList<LightingRequest>> Sets { get; } = [];
+
+    public void SetColors(IReadOnlyList<LightingRequest> requests)
+    {
+        Sets.Add(requests);
+        Colors.AddRange(requests.Select(r => r.Color));
+    }
 
     public void Reset()
     {

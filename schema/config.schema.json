@@ -415,6 +415,29 @@
                     "UnmuteColor": {
                       "type": "string"
                     },
+                    "Devices": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Name": {
+                            "type": "string"
+                          },
+                          "Zones": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
                     "DeviceFilter": {
                       "type": [
                         "string",

@@ -29,6 +29,9 @@ public sealed class ActionRunner : IDisposable
 
     public void Run(IEnumerable<ActionConfig> actions, ActionContext context)
     {
+        // Every OpenRGB color of the profile goes over in one set: the service keeps reapplying that
+        // set when devices come back, and a later set replaces it, so an action that's gone stops.
+        var openRgb = new List<LightingRequest>();
         foreach (var action in actions)
         {
             if (!action.Enabled)
@@ -36,11 +39,14 @@ public sealed class ActionRunner : IDisposable
                 continue;
             }
 
-            // Lighting is latest-wins inside the service, so it doesn't need a queue.
-            if (action is AuraSyncActionConfig or OpenRgbActionConfig)
+            switch (action)
             {
-                RunLighting(action, context);
-                continue;
+                case OpenRgbActionConfig rgb:
+                    openRgb.Add(rgb.ToRequest(context.IsMuted));
+                    continue;
+                case AuraSyncActionConfig aura:
+                    RunAura(aura, context, openRgb);
+                    continue;
             }
 
             lock (_lock)
@@ -49,33 +55,33 @@ public sealed class ActionRunner : IDisposable
                 _queues[action] = previous.ContinueWith(_ => RunProcessAsync(action, context), _cts.Token, TaskContinuationOptions.None, TaskScheduler.Default).Unwrap();
             }
         }
+
+        // Lighting is latest-wins inside the service, so it doesn't need a queue.
+        if (_lighting("OpenRGB") is { IsPaused: false } service)
+        {
+            service.SetColors(openRgb);
+        }
     }
 
-    private void RunLighting(ActionConfig action, ActionContext context)
+    private void RunAura(AuraSyncActionConfig aura, ActionContext context, List<LightingRequest> openRgb)
     {
-        switch (action)
+        var color = context.IsMuted ? aura.MuteColor : aura.UnmuteColor;
+
+        // Aura SDK on Windows; OpenRGB elsewhere or when Armoury Crate isn't installed.
+        if (_lighting("AuraSync") is { IsAvailable: true } service)
         {
-            case AuraSyncActionConfig aura:
-                // Aura SDK on Windows; OpenRGB elsewhere or when Armoury Crate isn't installed.
-                var service = _lighting("AuraSync") is { IsAvailable: true } a ? a : _lighting("OpenRGB");
-                if (service is not { IsAvailable: true })
-                {
-                    Log.Debug(Source, "Aura Sync action skipped: neither the Aura SDK nor an OpenRGB server is available");
-                    return;
-                }
-                if (!service.IsPaused)
-                {
-                    service.SetColor(context.IsMuted ? aura.MuteColor : aura.UnmuteColor);
-                }
-
-                break;
-            case OpenRgbActionConfig openRgb:
-                if (_lighting("OpenRGB") is { IsAvailable: true, IsPaused: false } rgb)
-                {
-                    rgb.SetColor(context.IsMuted ? openRgb.MuteColor : openRgb.UnmuteColor, openRgb.DeviceFilter);
-                }
-
-                break;
+            if (!service.IsPaused)
+            {
+                service.SetColors([new LightingRequest(color)]);
+            }
+        }
+        else if (_lighting("OpenRGB") is null)
+        {
+            Log.Debug(Source, "Aura Sync action skipped: neither the Aura SDK nor OpenRGB is available");
+        }
+        else
+        {
+            openRgb.Add(new LightingRequest(color));
         }
     }
 

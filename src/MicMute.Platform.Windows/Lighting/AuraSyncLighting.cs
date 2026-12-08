@@ -52,7 +52,16 @@ public sealed class AuraSyncLighting : ILightingService
         }
     }
 
-    public void SetColor(string hexColor, string? deviceFilter = null)
+    /// <summary>Aura colors every device the same, so the last request's color wins.</summary>
+    public void SetColors(IReadOnlyList<LightingRequest> requests)
+    {
+        if (requests.Count > 0)
+        {
+            SetColor(requests[^1].Color);
+        }
+    }
+
+    private void SetColor(string hexColor)
     {
         _lastColor = hexColor;
         if (!_paused)

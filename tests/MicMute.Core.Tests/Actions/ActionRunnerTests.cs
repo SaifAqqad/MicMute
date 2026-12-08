@@ -1,6 +1,7 @@
 ﻿using MicMute.Core.Actions;
 using MicMute.Core.Config;
 using MicMute.Core.Platform.Audio;
+using MicMute.Core.Platform.Feedback;
 using MicMute.Core.Tests.Fakes;
 using System.Text;
 
@@ -133,5 +134,46 @@ public class ActionRunnerTests
         runner.Run([new AuraSyncActionConfig { MuteColor = "#FF0000", UnmuteColor = "#00FF00" }], MutedContext);
 
         Assert.Equal(["#FF0000"], openRgb.Colors);
+    }
+
+    [Fact]
+    public void SendsEveryOpenRgbActionAsOneSet()
+    {
+        var openRgb = new FakeLighting("OpenRGB");
+        using var runner = new ActionRunner(new RecordingLauncher(), kind => kind == "OpenRGB" ? openRgb : null);
+
+        runner.Run(
+        [
+            new OpenRgbActionConfig { MuteColor = "#FF0000" },
+            new OpenRgbActionConfig { MuteColor = "#0000FF", Devices = [new() { Name = "Keyboard", Zones = ["Logo"] }] },
+            new OpenRgbActionConfig { MuteColor = "#00FF00", Enabled = false },
+        ], MutedContext);
+
+        var set = Assert.Single(openRgb.Sets);
+        Assert.Equal(["#FF0000", "#0000FF"], set.Select(r => r.Color));
+        Assert.Equal("Keyboard", Assert.Single(set[1].Devices!).Name);
+        Assert.Equal(["Logo"], set[1].Devices![0].Zones!);
+    }
+
+    [Fact]
+    public void ARunWithoutOpenRgbActionsLetsTheColorsGo()
+    {
+        var openRgb = new FakeLighting("OpenRGB");
+        using var runner = new ActionRunner(new RecordingLauncher(), kind => kind == "OpenRGB" ? openRgb : null);
+
+        runner.Run([], MutedContext);
+
+        Assert.Empty(Assert.Single(openRgb.Sets));
+    }
+
+    [Fact]
+    public void PausedLightingGetsNothing()
+    {
+        var openRgb = new FakeLighting("OpenRGB") { IsPaused = true };
+        using var runner = new ActionRunner(new RecordingLauncher(), kind => kind == "OpenRGB" ? openRgb : null);
+
+        runner.Run([new OpenRgbActionConfig()], MutedContext);
+
+        Assert.Empty(openRgb.Sets);
     }
 }

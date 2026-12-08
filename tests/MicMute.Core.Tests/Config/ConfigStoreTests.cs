@@ -51,6 +51,7 @@ public sealed class ConfigStoreTests : IDisposable
             new ShellActionConfig { Shell = "bash", Script = "echo $MICMUTE_MIC_STATE" },
             new AuraSyncActionConfig { MuteColor = "#FF0000", UnmuteColor = "#00FF00" },
             new OpenRgbActionConfig { DeviceFilter = "Keyboard" },
+            new OpenRgbActionConfig { Devices = [new() { Name = "Corsair K70 RGB", Zones = ["Logo"] }, new() { Name = "Logitech G502" }] },
         ];
         profile.Overlay.Positions = [new ScreenPosition { DisplayId = "edid:DEL-1234-ABC", X = 0.96, Y = 0.05 }];
         profile.LinkedApps = [new AppMatcher("firefox.exe")];
@@ -70,6 +71,10 @@ public sealed class ConfigStoreTests : IDisposable
         Assert.Equal(LinuxHotkeyBackend.Portal, back.Hotkeys.LinuxBackend);
         Assert.Contains("\"Style\": \"PushToTalk\"", json);
         Assert.Equal(SoundStyle.PushToTalk, back.Profiles[0].Sound.Style);
+        var rgb = Assert.IsType<OpenRgbActionConfig>(back.Profiles[0].Actions[5]);
+        Assert.Equal(["Logo"], rgb.Devices![0].Zones);
+        Assert.Null(rgb.Devices[1].Zones);
+        Assert.Null(((OpenRgbActionConfig)back.Profiles[0].Actions[4]).Devices);
     }
 
     [Fact]
