@@ -2,6 +2,7 @@
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform.Audio;
+using MicMute.Core.Platform.Feedback;
 
 namespace MicMute.App.ViewModels;
 
@@ -64,6 +65,9 @@ public interface ISettingsHost
     string? SetAutostart(bool enabled, bool elevated);
 
     IReadOnlyList<PermissionItem> GetPermissions();
+
+    /// <summary>The devices OpenRGB can color, or null when OpenRGB can't be reached.</summary>
+    Task<IReadOnlyList<LightingDevice>?> GetLightingDevicesAsync();
 
     /// <returns>
     /// A hotkey method to switch to now that it's allowed, or null. The settings window applies it

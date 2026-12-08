@@ -4,6 +4,7 @@ using MicMute.Core.Hotkeys;
 using MicMute.Core.Localization;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform.Audio;
+using MicMute.Core.Platform.Feedback;
 using MicMute.Core.Runtime;
 using RentADeveloper.ResXLocalization;
 
@@ -50,6 +51,13 @@ internal sealed class PreviewHost : ISettingsHost
         new("tray", "Tray icon", "Your panel shows MicMute's tray icon.", PermissionStatus.Ok),
         new("openrgb", "OpenRGB", "Start OpenRGB with its SDK server enabled to use RGB lighting actions.", PermissionStatus.Info, "Get OpenRGB"),
     ];
+    public Task<IReadOnlyList<LightingDevice>?> GetLightingDevicesAsync() => Task.FromResult<IReadOnlyList<LightingDevice>?>(
+    [
+        new("Corsair K70 RGB PRO", LightingDeviceKind.Keyboard, ["Keyboard", "Logo", "Media keys"]),
+        new("Logitech G502 HERO", LightingDeviceKind.Mouse, ["Logo", "DPI indicator"]),
+        new("ASUS ROG STRIX B550-F", LightingDeviceKind.Component, ["Aura Mainboard", "Aura Addressable 1"]),
+        new("Razer Barracuda X", LightingDeviceKind.Headset, ["Earcups"]),
+    ]);
     public Task<LinuxHotkeyBackend?> RunPermissionActionAsync(string id) => Task.FromResult<LinuxHotkeyBackend?>(null);
     public void OpenConfigFile() { }
     public void OpenUrl(string url) { }

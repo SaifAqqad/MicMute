@@ -663,6 +663,45 @@
   <data name="actions.openRgb.tile" xml:space="preserve">
     <value>Цвет RGB-устройств по состоянию микрофона.</value>
   </data>
+  <data name="actions.customColor" xml:space="preserve">
+    <value>Свой цвет</value>
+  </data>
+  <data name="actions.openRgb.devices" xml:space="preserve">
+    <value>Устройства</value>
+  </data>
+  <data name="actions.openRgb.allDevices" xml:space="preserve">
+    <value>Все устройства</value>
+  </data>
+  <data name="actions.openRgb.allDevices.desc" xml:space="preserve">
+    <value>Включая устройства, подключённые позже.</value>
+  </data>
+  <data name="actions.openRgb.found" xml:space="preserve">
+    <value>Найдено OpenRGB: {0}</value>
+  </data>
+  <data name="actions.openRgb.searching" xml:space="preserve">
+    <value>Поиск устройств…</value>
+  </data>
+  <data name="actions.openRgb.unreachable" xml:space="preserve">
+    <value>Не удаётся подключиться к OpenRGB. Запустите его с включённым SDK-сервером и обновите.</value>
+  </data>
+  <data name="actions.openRgb.noDevices" xml:space="preserve">
+    <value>OpenRGB не нашёл ни одного устройства.</value>
+  </data>
+  <data name="actions.openRgb.notConnected" xml:space="preserve">
+    <value>Не подключено</value>
+  </data>
+  <data name="actions.openRgb.zones" xml:space="preserve">
+    <value>Зон: {0}</value>
+  </data>
+  <data name="actions.openRgb.someZones" xml:space="preserve">
+    <value>Зон: {0} из {1}</value>
+  </data>
+  <data name="actions.openRgb.noneSelected" xml:space="preserve">
+    <value>Устройства не выбраны</value>
+  </data>
+  <data name="actions.openRgb.replug" xml:space="preserve">
+    <value>Отключённые устройства снова получают свой цвет, когда их подключают обратно.</value>
+  </data>
   <data name="actions.aura.title" xml:space="preserve">
     <value>ASUS Aura Sync</value>
   </data>

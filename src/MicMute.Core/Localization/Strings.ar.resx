@@ -663,6 +663,45 @@
   <data name="actions.openRgb.tile" xml:space="preserve">
     <value>لوّن أجهزة RGB حسب حالة الميكروفون.</value>
   </data>
+  <data name="actions.customColor" xml:space="preserve">
+    <value>لون مخصص</value>
+  </data>
+  <data name="actions.openRgb.devices" xml:space="preserve">
+    <value>الأجهزة</value>
+  </data>
+  <data name="actions.openRgb.allDevices" xml:space="preserve">
+    <value>كل الأجهزة</value>
+  </data>
+  <data name="actions.openRgb.allDevices.desc" xml:space="preserve">
+    <value>يشمل الأجهزة التي توصلها لاحقًا.</value>
+  </data>
+  <data name="actions.openRgb.found" xml:space="preserve">
+    <value>وجدها OpenRGB: {0}</value>
+  </data>
+  <data name="actions.openRgb.searching" xml:space="preserve">
+    <value>جارٍ البحث عن الأجهزة…</value>
+  </data>
+  <data name="actions.openRgb.unreachable" xml:space="preserve">
+    <value>تعذّر الوصول إلى OpenRGB. شغّله مع تفعيل خادم SDK، ثم حدّث.</value>
+  </data>
+  <data name="actions.openRgb.noDevices" xml:space="preserve">
+    <value>لم يعثر OpenRGB على أي أجهزة.</value>
+  </data>
+  <data name="actions.openRgb.notConnected" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="actions.openRgb.zones" xml:space="preserve">
+    <value>{0} مناطق</value>
+  </data>
+  <data name="actions.openRgb.someZones" xml:space="preserve">
+    <value>{0} من {1} مناطق</value>
+  </data>
+  <data name="actions.openRgb.noneSelected" xml:space="preserve">
+    <value>لم تُختر أي أجهزة</value>
+  </data>
+  <data name="actions.openRgb.replug" xml:space="preserve">
+    <value>تستعيد الأجهزة المفصولة لونها عند توصيلها مجددًا.</value>
+  </data>
   <data name="actions.aura.title" xml:space="preserve">
     <value>ASUS Aura Sync</value>
   </data>

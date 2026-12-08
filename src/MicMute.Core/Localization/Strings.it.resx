@@ -663,6 +663,45 @@
   <data name="actions.openRgb.tile" xml:space="preserve">
     <value>Colora i tuoi dispositivi RGB in base allo stato del microfono.</value>
   </data>
+  <data name="actions.customColor" xml:space="preserve">
+    <value>Colore personalizzato</value>
+  </data>
+  <data name="actions.openRgb.devices" xml:space="preserve">
+    <value>Dispositivi</value>
+  </data>
+  <data name="actions.openRgb.allDevices" xml:space="preserve">
+    <value>Tutti i dispositivi</value>
+  </data>
+  <data name="actions.openRgb.allDevices.desc" xml:space="preserve">
+    <value>Inclusi quelli che colleghi in seguito.</value>
+  </data>
+  <data name="actions.openRgb.found" xml:space="preserve">
+    <value>Trovati da OpenRGB: {0}</value>
+  </data>
+  <data name="actions.openRgb.searching" xml:space="preserve">
+    <value>Ricerca dei dispositivi…</value>
+  </data>
+  <data name="actions.openRgb.unreachable" xml:space="preserve">
+    <value>Impossibile raggiungere OpenRGB. Avvialo con il server SDK attivo, poi aggiorna.</value>
+  </data>
+  <data name="actions.openRgb.noDevices" xml:space="preserve">
+    <value>OpenRGB non ha trovato alcun dispositivo.</value>
+  </data>
+  <data name="actions.openRgb.notConnected" xml:space="preserve">
+    <value>Non connesso</value>
+  </data>
+  <data name="actions.openRgb.zones" xml:space="preserve">
+    <value>{0} zone</value>
+  </data>
+  <data name="actions.openRgb.someZones" xml:space="preserve">
+    <value>{0} di {1} zone</value>
+  </data>
+  <data name="actions.openRgb.noneSelected" xml:space="preserve">
+    <value>Nessun dispositivo scelto</value>
+  </data>
+  <data name="actions.openRgb.replug" xml:space="preserve">
+    <value>I dispositivi scollegati riprendono il loro colore quando vengono ricollegati.</value>
+  </data>
   <data name="actions.aura.title" xml:space="preserve">
     <value>ASUS Aura Sync</value>
   </data>

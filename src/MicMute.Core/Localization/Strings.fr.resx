@@ -663,6 +663,45 @@
   <data name="actions.openRgb.tile" xml:space="preserve">
     <value>Colorez vos appareils RVB selon l'état du micro.</value>
   </data>
+  <data name="actions.customColor" xml:space="preserve">
+    <value>Couleur personnalisée</value>
+  </data>
+  <data name="actions.openRgb.devices" xml:space="preserve">
+    <value>Appareils</value>
+  </data>
+  <data name="actions.openRgb.allDevices" xml:space="preserve">
+    <value>Tous les appareils</value>
+  </data>
+  <data name="actions.openRgb.allDevices.desc" xml:space="preserve">
+    <value>Y compris ceux que vous branchez plus tard.</value>
+  </data>
+  <data name="actions.openRgb.found" xml:space="preserve">
+    <value>Trouvés par OpenRGB : {0}</value>
+  </data>
+  <data name="actions.openRgb.searching" xml:space="preserve">
+    <value>Recherche des appareils…</value>
+  </data>
+  <data name="actions.openRgb.unreachable" xml:space="preserve">
+    <value>Impossible de joindre OpenRGB. Lancez-le avec son serveur SDK activé, puis actualisez.</value>
+  </data>
+  <data name="actions.openRgb.noDevices" xml:space="preserve">
+    <value>OpenRGB n’a trouvé aucun appareil.</value>
+  </data>
+  <data name="actions.openRgb.notConnected" xml:space="preserve">
+    <value>Non connecté</value>
+  </data>
+  <data name="actions.openRgb.zones" xml:space="preserve">
+    <value>{0} zones</value>
+  </data>
+  <data name="actions.openRgb.someZones" xml:space="preserve">
+    <value>{0} zones sur {1}</value>
+  </data>
+  <data name="actions.openRgb.noneSelected" xml:space="preserve">
+    <value>Aucun appareil choisi</value>
+  </data>
+  <data name="actions.openRgb.replug" xml:space="preserve">
+    <value>Les appareils débranchés retrouvent leur couleur dès qu’ils sont rebranchés.</value>
+  </data>
   <data name="actions.aura.title" xml:space="preserve">
     <value>ASUS Aura Sync</value>
   </data>

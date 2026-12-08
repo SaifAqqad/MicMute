@@ -665,6 +665,45 @@
   <data name="actions.openRgb.tile" xml:space="preserve">
     <value>按麦克风状态为 RGB 设备着色。</value>
   </data>
+  <data name="actions.customColor" xml:space="preserve">
+    <value>自定义颜色</value>
+  </data>
+  <data name="actions.openRgb.devices" xml:space="preserve">
+    <value>设备</value>
+  </data>
+  <data name="actions.openRgb.allDevices" xml:space="preserve">
+    <value>所有设备</value>
+  </data>
+  <data name="actions.openRgb.allDevices.desc" xml:space="preserve">
+    <value>包括以后连接的设备。</value>
+  </data>
+  <data name="actions.openRgb.found" xml:space="preserve">
+    <value>OpenRGB 找到的设备：{0}</value>
+  </data>
+  <data name="actions.openRgb.searching" xml:space="preserve">
+    <value>正在查找设备…</value>
+  </data>
+  <data name="actions.openRgb.unreachable" xml:space="preserve">
+    <value>无法连接 OpenRGB。请在开启 SDK 服务器的情况下启动它，然后刷新。</value>
+  </data>
+  <data name="actions.openRgb.noDevices" xml:space="preserve">
+    <value>OpenRGB 没有找到任何设备。</value>
+  </data>
+  <data name="actions.openRgb.notConnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="actions.openRgb.zones" xml:space="preserve">
+    <value>{0} 个区域</value>
+  </data>
+  <data name="actions.openRgb.someZones" xml:space="preserve">
+    <value>{1} 个区域中的 {0} 个</value>
+  </data>
+  <data name="actions.openRgb.noneSelected" xml:space="preserve">
+    <value>未选择设备</value>
+  </data>
+  <data name="actions.openRgb.replug" xml:space="preserve">
+    <value>拔下的设备重新插上后会恢复颜色。</value>
+  </data>
   <data name="actions.aura.title" xml:space="preserve">
     <value>ASUS Aura Sync</value>
   </data>

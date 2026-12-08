@@ -58,9 +58,10 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
             vm.SelectedProfile.OpenIconsCommand.Execute(null);
         }
 
-        if (name == "actions")
+        // The short page shows the script editor, the tall one the OpenRGB device picker.
+        if (name is "actions" or "actions-full")
         {
-            vm.SelectedProfile.Actions[0].IsExpanded = true;
+            vm.SelectedProfile.Actions[name == "actions" ? 0 : 1].IsExpanded = true;
         }
 
         if (page == SettingsPage.About)
@@ -174,7 +175,10 @@ static AppConfig SampleConfig()
     p.AfkTimeoutMs = 90_000;
     p.LinkedApps = [new AppMatcher("discord")];
     p.AutoExitApps = [new AppMatcher("VALORANT-Win64-Shipping.exe")];
-    p.Actions = [new ShellActionConfig { Shell = "bash", Script = "notify-send \"Mic $MICMUTE_MIC_STATE\"" }, new OpenRgbActionConfig()];
+    p.Actions = [new ShellActionConfig { Shell = "bash", Script = "notify-send \"Mic $MICMUTE_MIC_STATE\"" }, new OpenRgbActionConfig
+    {
+        Devices = [new() { Name = "Corsair K70 RGB PRO", Zones = ["Keyboard", "Logo"] }, new() { Name = "Logitech G502 HERO" }, new() { Name = "SteelSeries QcK Prism" }],
+    }];
     var gaming = ProfileConfig.CreateDefault("Gaming");
     gaming.Microphones[0].MuteHotkey = AhkHotkeyParser.Parse("<^>!m");
     config.Profiles.Add(gaming);

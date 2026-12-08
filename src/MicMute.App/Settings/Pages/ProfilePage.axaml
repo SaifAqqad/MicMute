@@ -530,15 +530,132 @@
                         <TextBox Classes="code" Text="{Binding Script}" MinHeight="150" />
                       </StackPanel>
 
-                      <StackPanel Orientation="Horizontal" Spacing="24" IsVisible="{Binding IsLighting}">
-                        <StackPanel>
-                          <TextBlock Classes="label" Text="{l:Localize {x:Static res:StringsKeys.actions_whenMuted}}" />
-                          <ColorPicker Color="{Binding MuteColor, Converter={x:Static conv:HexColorConverter.Instance}}" />
+                      <!-- Lighting: a row of colors per microphone state -->
+                      <Border Classes="tray" IsVisible="{Binding IsLighting}">
+                        <StackPanel Grid.IsSharedSizeScope="True">
+                          <Grid Margin="14,10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="StateLabel" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="0,0,16,0">
+                              <Border Classes="stateBadge muted"><PathIcon Data="{StaticResource Icon.MicOff}" /></Border>
+                              <TextBlock Text="{l:Localize {x:Static res:StringsKeys.actions_whenMuted}}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <WrapPanel Grid.Column="1" VerticalAlignment="Center">
+                              <ItemsControl ItemsSource="{Binding MuteSwatches}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                  <DataTemplate x:DataType="vm:ColorSwatch">
+                                    <Button Classes="swatch" Classes.selected="{Binding IsSelected}" Command="{Binding Pick}" ToolTip.Tip="{Binding Name}">
+                                      <Ellipse Fill="{Binding Hex, Converter={x:Static conv:HexColorConverter.Instance}}" />
+                                    </Button>
+                                  </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                              </ItemsControl>
+                              <ColorPicker Classes="custom" Color="{Binding MuteColor, Converter={x:Static conv:HexColorConverter.Instance}}"
+                                           ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.actions_customColor}}" />
+                            </WrapPanel>
+                            <TextBlock Grid.Column="2" Classes="hex" Text="{Binding MuteColor}" />
+                          </Grid>
+                          <Border Classes="trayDivider" />
+                          <Grid Margin="14,10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="StateLabel" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="0,0,16,0">
+                              <Border Classes="stateBadge live"><PathIcon Data="{StaticResource Icon.Mic}" /></Border>
+                              <TextBlock Text="{l:Localize {x:Static res:StringsKeys.actions_whenLive}}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <WrapPanel Grid.Column="1" VerticalAlignment="Center">
+                              <ItemsControl ItemsSource="{Binding UnmuteSwatches}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                  <DataTemplate x:DataType="vm:ColorSwatch">
+                                    <Button Classes="swatch" Classes.selected="{Binding IsSelected}" Command="{Binding Pick}" ToolTip.Tip="{Binding Name}">
+                                      <Ellipse Fill="{Binding Hex, Converter={x:Static conv:HexColorConverter.Instance}}" />
+                                    </Button>
+                                  </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                              </ItemsControl>
+                              <ColorPicker Classes="custom" Color="{Binding UnmuteColor, Converter={x:Static conv:HexColorConverter.Instance}}"
+                                           ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.actions_customColor}}" />
+                            </WrapPanel>
+                            <TextBlock Grid.Column="2" Classes="hex" Text="{Binding UnmuteColor}" />
+                          </Grid>
                         </StackPanel>
-                        <StackPanel>
-                          <TextBlock Classes="label" Text="{l:Localize {x:Static res:StringsKeys.actions_whenLive}}" />
-                          <ColorPicker Color="{Binding UnmuteColor, Converter={x:Static conv:HexColorConverter.Instance}}" />
-                        </StackPanel>
+                      </Border>
+
+                      <!-- OpenRGB: which devices and zones -->
+                      <StackPanel IsVisible="{Binding IsOpenRgb}" Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <TextBlock Classes="label" Text="{l:Localize {x:Static res:StringsKeys.actions_openRgb_devices}}" VerticalAlignment="Bottom" Margin="0,0,0,2" />
+                          <Button Grid.Column="1" Classes="subtle" Command="{Binding OpenRgb.RefreshCommand}" IsEnabled="{Binding !OpenRgb.IsLoading}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                              <PathIcon Data="{StaticResource Icon.Refresh}" Width="14" Height="14" />
+                              <TextBlock Text="{l:Localize {x:Static res:StringsKeys.common_refresh}}" />
+                            </StackPanel>
+                          </Button>
+                        </Grid>
+                        <Border Classes="tray">
+                          <StackPanel>
+                            <Grid ColumnDefinitions="*,Auto" Margin="14,12">
+                              <StackPanel Spacing="1" VerticalAlignment="Center">
+                                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.actions_openRgb_allDevices}}" FontWeight="SemiBold" />
+                                <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.actions_openRgb_allDevices_desc}}" />
+                              </StackPanel>
+                              <ToggleSwitch Grid.Column="1" IsChecked="{Binding OpenRgb.AllDevices}" VerticalAlignment="Center" />
+                            </Grid>
+
+                            <Border Classes="trayRow" IsVisible="{Binding OpenRgb.IsLoading}">
+                              <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Ellipse Classes="pulse" Width="8" Height="8" Fill="{StaticResource MM.Accent}" VerticalAlignment="Center" />
+                                <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.actions_openRgb_searching}}" />
+                              </StackPanel>
+                            </Border>
+                            <Border Classes="trayRow" IsVisible="{Binding OpenRgb.IsUnreachable}">
+                              <Grid ColumnDefinitions="Auto,*">
+                                <PathIcon Data="{StaticResource Icon.Warning}" Width="16" Height="16" Foreground="{StaticResource MM.Warning}" VerticalAlignment="Top" Margin="0,1,10,0" />
+                                <TextBlock Grid.Column="1" Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.actions_openRgb_unreachable}}" />
+                              </Grid>
+                            </Border>
+                            <Border Classes="trayRow" IsVisible="{Binding OpenRgb.ShowEmpty}">
+                              <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.actions_openRgb_noDevices}}" />
+                            </Border>
+                            <Border Classes="trayRow" IsVisible="{Binding OpenRgb.ShowFound}">
+                              <TextBlock Classes="caption" Text="{Binding OpenRgb.FoundSummary}" />
+                            </Border>
+
+                            <ItemsControl ItemsSource="{Binding OpenRgb.Devices}" IsVisible="{Binding OpenRgb.ShowList}">
+                              <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OpenRgbDeviceViewModel">
+                                  <Border Classes="trayRow device" Classes.missing="{Binding !IsConnected}">
+                                    <StackPanel Spacing="8">
+                                      <Grid ColumnDefinitions="*,Auto">
+                                        <CheckBox IsChecked="{Binding IsSelected}">
+                                          <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <Border Classes="deviceIcon"><PathIcon Data="{Binding Kind, Converter={x:Static conv:LightingKindIconConverter.Instance}}" /></Border>
+                                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                          </StackPanel>
+                                        </CheckBox>
+                                        <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Detail}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                                      </Grid>
+                                      <ItemsControl ItemsSource="{Binding Zones}" IsVisible="{Binding ShowZones}" Margin="68,0,0,0">
+                                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                          <DataTemplate x:DataType="vm:OpenRgbZoneViewModel">
+                                            <ToggleButton Classes="zone" IsChecked="{Binding IsSelected}">
+                                              <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <PathIcon Classes="zoneCheck" Data="{StaticResource Icon.Check}" />
+                                                <TextBlock Text="{Binding Name}" />
+                                              </StackPanel>
+                                            </ToggleButton>
+                                          </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                      </ItemsControl>
+                                    </StackPanel>
+                                  </Border>
+                                </DataTemplate>
+                              </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                          </StackPanel>
+                        </Border>
+                        <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.actions_openRgb_replug}}" Margin="2,2,0,0" />
                       </StackPanel>
 
                       <Grid ColumnDefinitions="Auto,*,Auto">

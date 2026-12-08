@@ -663,6 +663,45 @@
   <data name="actions.openRgb.tile" xml:space="preserve">
     <value>マイクの状態に合わせて RGB デバイスの色を変えます。</value>
   </data>
+  <data name="actions.customColor" xml:space="preserve">
+    <value>カスタムカラー</value>
+  </data>
+  <data name="actions.openRgb.devices" xml:space="preserve">
+    <value>デバイス</value>
+  </data>
+  <data name="actions.openRgb.allDevices" xml:space="preserve">
+    <value>すべてのデバイス</value>
+  </data>
+  <data name="actions.openRgb.allDevices.desc" xml:space="preserve">
+    <value>後から接続したデバイスも含みます。</value>
+  </data>
+  <data name="actions.openRgb.found" xml:space="preserve">
+    <value>OpenRGB が検出: {0}</value>
+  </data>
+  <data name="actions.openRgb.searching" xml:space="preserve">
+    <value>デバイスを検索しています…</value>
+  </data>
+  <data name="actions.openRgb.unreachable" xml:space="preserve">
+    <value>OpenRGB に接続できません。SDK サーバーを有効にして起動してから、更新してください。</value>
+  </data>
+  <data name="actions.openRgb.noDevices" xml:space="preserve">
+    <value>OpenRGB はデバイスを検出していません。</value>
+  </data>
+  <data name="actions.openRgb.notConnected" xml:space="preserve">
+    <value>未接続</value>
+  </data>
+  <data name="actions.openRgb.zones" xml:space="preserve">
+    <value>{0} ゾーン</value>
+  </data>
+  <data name="actions.openRgb.someZones" xml:space="preserve">
+    <value>{1} ゾーン中 {0}</value>
+  </data>
+  <data name="actions.openRgb.noneSelected" xml:space="preserve">
+    <value>デバイスが選択されていません</value>
+  </data>
+  <data name="actions.openRgb.replug" xml:space="preserve">
+    <value>取り外したデバイスは、再接続すると色が戻ります。</value>
+  </data>
   <data name="actions.aura.title" xml:space="preserve">
     <value>ASUS Aura Sync</value>
   </data>

@@ -663,6 +663,45 @@
   <data name="actions.openRgb.tile" xml:space="preserve">
     <value>마이크 상태에 따라 RGB 장치 색을 바꿉니다.</value>
   </data>
+  <data name="actions.customColor" xml:space="preserve">
+    <value>사용자 지정 색</value>
+  </data>
+  <data name="actions.openRgb.devices" xml:space="preserve">
+    <value>장치</value>
+  </data>
+  <data name="actions.openRgb.allDevices" xml:space="preserve">
+    <value>모든 장치</value>
+  </data>
+  <data name="actions.openRgb.allDevices.desc" xml:space="preserve">
+    <value>나중에 연결하는 장치도 포함합니다.</value>
+  </data>
+  <data name="actions.openRgb.found" xml:space="preserve">
+    <value>OpenRGB가 찾은 장치: {0}</value>
+  </data>
+  <data name="actions.openRgb.searching" xml:space="preserve">
+    <value>장치를 찾는 중…</value>
+  </data>
+  <data name="actions.openRgb.unreachable" xml:space="preserve">
+    <value>OpenRGB에 연결할 수 없습니다. SDK 서버를 켠 상태로 실행한 뒤 새로 고치세요.</value>
+  </data>
+  <data name="actions.openRgb.noDevices" xml:space="preserve">
+    <value>OpenRGB가 찾은 장치가 없습니다.</value>
+  </data>
+  <data name="actions.openRgb.notConnected" xml:space="preserve">
+    <value>연결 안 됨</value>
+  </data>
+  <data name="actions.openRgb.zones" xml:space="preserve">
+    <value>영역 {0}개</value>
+  </data>
+  <data name="actions.openRgb.someZones" xml:space="preserve">
+    <value>영역 {1}개 중 {0}개</value>
+  </data>
+  <data name="actions.openRgb.noneSelected" xml:space="preserve">
+    <value>선택한 장치 없음</value>
+  </data>
+  <data name="actions.openRgb.replug" xml:space="preserve">
+    <value>분리한 장치는 다시 연결하면 색이 돌아옵니다.</value>
+  </data>
   <data name="actions.aura.title" xml:space="preserve">
     <value>ASUS Aura Sync</value>
   </data>
