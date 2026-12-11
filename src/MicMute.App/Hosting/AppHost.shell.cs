@@ -18,6 +18,13 @@ internal sealed partial class AppHost : IAppShell
 
     public void ShowSettings(string? page = null) => Dispatcher.UIThread.Post(() =>
     {
+        // Mid-setup (a second launch, or the tray), the setup stays: it ends in the settings anyway.
+        if (_setup is not null)
+        {
+            _setup.Activate();
+            return;
+        }
+
         _settings ??= CreateSettingsWindow();
         if (page is not null && _settings.DataContext is SettingsViewModel model && Enum.TryParse<SettingsPage>(page, ignoreCase: true, out var target))
         {
@@ -29,6 +36,7 @@ internal sealed partial class AppHost : IAppShell
 
     private SettingsWindow CreateSettingsWindow(Action<SettingsWindow, SettingsViewModel>? beforeShow = null)
     {
+        WaitForCore();
         var model = new SettingsViewModel(new SettingsHost(this), _service.Config);
         var window = new SettingsWindow { DataContext = model };
         window.Closed += (_, _) =>

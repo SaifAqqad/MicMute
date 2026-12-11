@@ -1344,4 +1344,124 @@
   <data name="notify.adminApp" xml:space="preserve">
     <value>Eine als Administrator laufende App ist im Vordergrund. Starte MicMute als Administrator, damit Tastenkürzel darin funktionieren (Einstellungen ▸ App-Einstellungen ▸ Als Administrator ausführen).</value>
   </data>
+  <data name="setup.title" xml:space="preserve">
+    <value>MicMute einrichten</value>
+  </data>
+  <data name="setup.next" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="setup.back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="setup.skip" xml:space="preserve">
+    <value>Einrichtung überspringen</value>
+  </data>
+  <data name="setup.getStarted" xml:space="preserve">
+    <value>Los geht's</value>
+  </data>
+  <data name="setup.step.welcome" xml:space="preserve">
+    <value>Willkommen</value>
+  </data>
+  <data name="setup.step.permissions" xml:space="preserve">
+    <value>Zugriff</value>
+  </data>
+  <data name="setup.step.microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="setup.step.hotkey" xml:space="preserve">
+    <value>Tastenkürzel</value>
+  </data>
+  <data name="setup.step.feedback" xml:space="preserve">
+    <value>Rückmeldung</value>
+  </data>
+  <data name="setup.step.startup" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="setup.step.done" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="setup.welcome.title" xml:space="preserve">
+    <value>Willkommen bei MicMute</value>
+  </data>
+  <data name="setup.welcome.subtitle" xml:space="preserve">
+    <value>Richten wir das Wichtigste ein. Das dauert nur eine Minute.</value>
+  </data>
+  <data name="setup.permissions.title" xml:space="preserve">
+    <value>MicMute Zugriff geben</value>
+  </data>
+  <data name="setup.microphone.title" xml:space="preserve">
+    <value>Wähle dein Mikrofon</value>
+  </data>
+  <data name="setup.microphone.unmute" xml:space="preserve">
+    <value>Stumm aus</value>
+  </data>
+  <data name="setup.hotkey.title" xml:space="preserve">
+    <value>Wähle dein Tastenkürzel</value>
+  </data>
+  <data name="setup.hotkey.recommended" xml:space="preserve">
+    <value>Empfohlen</value>
+  </data>
+  <data name="setup.hotkey.try" xml:space="preserve">
+    <value>Drück dein Tastenkürzel, um es auszuprobieren.</value>
+  </data>
+  <data name="setup.feedback.title" xml:space="preserve">
+    <value>Wissen, wann du stumm bist</value>
+  </data>
+  <data name="setup.feedback.play" xml:space="preserve">
+    <value>Probe abspielen</value>
+  </data>
+  <data name="setup.startup.title" xml:space="preserve">
+    <value>Letzte Feinheiten</value>
+  </data>
+  <data name="setup.done.title" xml:space="preserve">
+    <value>Alles bereit</value>
+  </data>
+  <data name="setup.done.subtitle" xml:space="preserve">
+    <value>MicMute läuft im Infobereich weiter.</value>
+  </data>
+  <data name="setup.done.hotkey" xml:space="preserve">
+    <value>Tastenkürzel</value>
+  </data>
+  <data name="setup.done.openSettings" xml:space="preserve">
+    <value>Alle Einstellungen öffnen</value>
+  </data>
+  <data name="setup.rerun" xml:space="preserve">
+    <value>Einrichtungsassistent</value>
+  </data>
+  <data name="setup.rerun.desc" xml:space="preserve">
+    <value>Geh die Grundlagen noch einmal durch: Mikrofon, Tastenkürzel, Rückmeldung und Start.</value>
+  </data>
+  <data name="setup.rerun.button" xml:space="preserve">
+    <value>Einrichtung starten</value>
+  </data>
+  <data name="setup.hotkey.auto" xml:space="preserve">
+    <value>Tippen zum Umschalten, halten zum Sprechen.</value>
+  </data>
+  <data name="setup.permissions.subtitle" xml:space="preserve">
+    <value>Damit dein Tastenkürzel in jeder App funktioniert.</value>
+  </data>
+  <data name="setup.microphone.subtitle" xml:space="preserve">
+    <value>Sag etwas, um zu prüfen, ob es das richtige ist.</value>
+  </data>
+  <data name="setup.hotkey.subtitle" xml:space="preserve">
+    <value>Wähle, wie es funktioniert, und nimm dann deine Tasten auf.</value>
+  </data>
+  <data name="setup.feedback.subtitle" xml:space="preserve">
+    <value>Beliebig viele oder keins.</value>
+  </data>
+  <data name="setup.startup.subtitle" xml:space="preserve">
+    <value>Fast geschafft.</value>
+  </data>
+  <data name="setup.feedback.sound.desc" xml:space="preserve">
+    <value>Ein kurzer Ton bei jeder Änderung.</value>
+  </data>
+  <data name="setup.feedback.osd.desc" xml:space="preserve">
+    <value>Ein kurzes Pop-up bei jeder Änderung.</value>
+  </data>
+  <data name="setup.feedback.overlay.desc" xml:space="preserve">
+    <value>Ein kleines Symbol, immer im Vordergrund.</value>
+  </data>
+  <data name="setup.done.more" xml:space="preserve">
+    <value>Profile, automatisches Stummschalten, Aktionen und mehr findest du in den Einstellungen.</value>
+  </data>
 </root>

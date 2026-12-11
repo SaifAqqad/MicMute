@@ -377,6 +377,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void OpenLogs() => _host.OpenLogs();
 
+    /// <summary>The host closes this window (which saves it) and opens the setup.</summary>
+    [RelayCommand]
+    private void RunSetup() => _host.ShowSetup();
+
     [RelayCommand]
     private void OpenUrl(string url) => _host.OpenUrl(url);
 

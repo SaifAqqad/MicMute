@@ -1,0 +1,330 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:RentADeveloper.ResXLocalization.Avalonia;assembly=ResXLocalization.Avalonia"
+        xmlns:res="using:MicMute.Core.Localization"
+        xmlns:vm="using:MicMute.App.ViewModels"
+        xmlns:c="using:MicMute.App.Controls"
+        xmlns:conv="using:MicMute.App.Converters"
+        x:Class="MicMute.App.Setup.SetupWindow"
+        x:DataType="vm:SetupViewModel"
+        Title="{l:Localize {x:Static res:StringsKeys.setup_title}}"
+        Width="960" Height="700" MinWidth="780" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Icon="avares://MicMute/Assets/micmute.ico">
+  <Panel x:Name="Root" Background="{DynamicResource MM.Page}" Focusable="True" IsTabStop="False">
+    <Grid x:Name="Body" ColumnDefinitions="248,*">
+
+      <!-- ============ Steps ============ -->
+      <Border Background="{DynamicResource MM.Sidebar}" BorderBrush="{DynamicResource MM.CardStroke}" BorderThickness="0,0,1,0">
+        <DockPanel x:Name="SidebarPanel" Margin="14,18,14,14">
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="0,0,0,26">
+            <Border Classes="brandIcon">
+              <Image Source="avares://MicMute/Assets/micmute.png" Width="48" Height="48" />
+            </Border>
+            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="5">
+              <TextBlock Text="MicMute" FontSize="19" FontWeight="SemiBold" />
+              <Border Classes="versionPill">
+                <TextBlock>
+                  <TextBlock.Text>
+                    <l:Localize Key="{x:Static res:StringsKeys.app_version}"><l:Argument Value="{Binding Settings.Version}" /></l:Localize>
+                  </TextBlock.Text>
+                </TextBlock>
+              </Border>
+            </StackPanel>
+          </Grid>
+
+          <ItemsControl ItemsSource="{Binding Steps}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SetupStepItem">
+                <Button Classes="step" Classes.current="{Binding IsCurrent}" Classes.done="{Binding IsDone}" IsEnabled="{Binding IsReachable}"
+                        Command="{Binding $parent[ItemsControl].((vm:SetupViewModel)DataContext).GoToCommand}" CommandParameter="{Binding}">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Border Classes="stepDot">
+                      <Panel>
+                        <TextBlock Text="{Binding Number}" IsVisible="{Binding !IsDone}" />
+                        <PathIcon Data="{StaticResource Icon.Tick}" IsVisible="{Binding IsDone}" />
+                      </Panel>
+                    </Border>
+                    <TextBlock Grid.Column="1" Classes="stepTitle" Text="{Binding Title}" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </DockPanel>
+      </Border>
+
+      <!-- ============ Page ============ -->
+      <DockPanel x:Name="ContentPanel" Grid.Column="1">
+        <Border DockPanel.Dock="Bottom" Classes="setupFooter">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <Button Classes="subtle" Content="{l:Localize {x:Static res:StringsKeys.setup_back}}" Command="{Binding BackCommand}" IsVisible="{Binding CanGoBack}" />
+            <Button Classes="subtle" Content="{l:Localize {x:Static res:StringsKeys.setup_skip}}" Command="{Binding FinishCommand}" IsVisible="{Binding IsWelcomeStep}" />
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+              <Button Classes="subtle" Content="{l:Localize {x:Static res:StringsKeys.setup_skip}}" Command="{Binding FinishCommand}">
+                <Button.IsVisible>
+                  <MultiBinding Converter="{x:Static BoolConverters.And}">
+                    <Binding Path="!IsWelcomeStep" />
+                    <Binding Path="!IsDoneStep" />
+                  </MultiBinding>
+                </Button.IsVisible>
+              </Button>
+              <Button Classes="accent" Content="{Binding NextText}" Command="{Binding NextCommand}" IsVisible="{Binding !IsDoneStep}" IsDefault="False" />
+              <Button Content="{l:Localize {x:Static res:StringsKeys.setup_done_openSettings}}" Command="{Binding OpenSettingsCommand}" IsVisible="{Binding IsDoneStep}" />
+              <Button Classes="accent" Content="{l:Localize {x:Static res:StringsKeys.common_done}}" Command="{Binding FinishCommand}" IsVisible="{Binding IsDoneStep}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <ScrollViewer x:Name="ContentScroller" HorizontalScrollBarVisibility="Disabled">
+          <Panel x:Name="Pages" MaxWidth="680" Margin="40,28,40,28">
+
+            <!-- ============ Welcome ============ -->
+            <StackPanel x:Name="WelcomePage" IsVisible="{Binding IsWelcomeStep}" Margin="0,16,0,0">
+              <Border Classes="heroIcon">
+                <Image Source="avares://MicMute/Assets/micmute.png" Width="84" Height="84" />
+              </Border>
+              <TextBlock Classes="hero" Margin="0,28,0,0" Text="{l:Localize {x:Static res:StringsKeys.setup_welcome_title}}" />
+              <TextBlock Classes="lead" Margin="0,8,0,28" Text="{l:Localize {x:Static res:StringsKeys.setup_welcome_subtitle}}" />
+
+              <c:SettingCard Icon="{StaticResource Icon.Translate}" Header="{l:Localize {x:Static res:StringsKeys.general_language}}">
+                <ComboBox ItemsSource="{Binding Settings.Languages}" SelectedItem="{Binding Settings.Language}" MinWidth="200" />
+              </c:SettingCard>
+              <c:SettingCard Icon="{StaticResource Icon.Palette}" Header="{l:Localize {x:Static res:StringsKeys.general_theme}}">
+                <ComboBox ItemsSource="{x:Static vm:SettingsViewModel.Themes}" SelectedItem="{Binding Settings.Theme}" MinWidth="200" />
+              </c:SettingCard>
+            </StackPanel>
+
+            <!-- ============ Access ============ -->
+            <StackPanel x:Name="PermissionsPage" IsVisible="{Binding IsPermissionsStep}">
+              <TextBlock Classes="title" Text="{l:Localize {x:Static res:StringsKeys.setup_permissions_title}}" TextWrapping="Wrap" />
+              <TextBlock Classes="lead" Margin="0,4,0,20" Text="{l:Localize {x:Static res:StringsKeys.setup_permissions_subtitle}}" />
+              <ItemsControl ItemsSource="{Binding Permissions}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:PermissionItem">
+                    <c:PermissionRow Command="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunPermissionActionCommand}"
+                                     SecondaryCommand="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunSecondaryPermissionActionCommand}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+
+            <!-- ============ Microphone ============ -->
+            <StackPanel x:Name="MicrophonePage" IsVisible="{Binding IsMicrophoneStep}">
+              <TextBlock Classes="title" Text="{l:Localize {x:Static res:StringsKeys.setup_microphone_title}}" TextWrapping="Wrap" />
+              <TextBlock Classes="lead" Margin="0,4,0,20" Text="{l:Localize {x:Static res:StringsKeys.setup_microphone_subtitle}}" />
+              <c:SettingCard Icon="{StaticResource Icon.Mic}" Header="{l:Localize {x:Static res:StringsKeys.mic_device}}">
+                <ComboBox ItemsSource="{Binding Microphone.Devices}" SelectedItem="{Binding Microphone.SelectedDevice}" MinWidth="240" MaxWidth="300" />
+              </c:SettingCard>
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                  <Grid ColumnDefinitions="Auto,*" MinHeight="26">
+                    <PathIcon Data="{StaticResource Icon.Volume}" Width="20" Height="20" Margin="0,0,16,0" VerticalAlignment="Center" />
+                    <ProgressBar Grid.Column="1" Classes="meter" Minimum="0" Maximum="100" Value="{Binding Level.Level}" VerticalAlignment="Center" />
+                  </Grid>
+                  <Grid ColumnDefinitions="*,Auto" Margin="36,0,0,0" IsVisible="{Binding Level.IsMutedSilence}">
+                    <TextBlock Classes="caption" VerticalAlignment="Center" Text="{l:Localize {x:Static res:StringsKeys.common_levelMuted}}" />
+                    <Button Grid.Column="1" Margin="12,0,0,0" Command="{Binding Settings.ToggleMicrophoneCommand}">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="{StaticResource Icon.Mic}" Width="14" Height="14" />
+                        <TextBlock Text="{l:Localize {x:Static res:StringsKeys.setup_microphone_unmute}}" />
+                      </StackPanel>
+                    </Button>
+                  </Grid>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <!-- ============ Hotkey ============ -->
+            <StackPanel x:Name="HotkeyPage" IsVisible="{Binding IsHotkeyStep}">
+              <TextBlock Classes="title" Text="{l:Localize {x:Static res:StringsKeys.setup_hotkey_title}}" TextWrapping="Wrap" />
+              <TextBlock Classes="lead" Margin="0,4,0,20" Text="{l:Localize {x:Static res:StringsKeys.setup_hotkey_subtitle}}" />
+              <ListBox Classes="modes" ItemsSource="{Binding ModeOptions}" SelectedItem="{Binding SelectedMode}">
+                <ListBox.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <UniformGrid Columns="2" />
+                  </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="vm:SetupModeOption">
+                    <Grid ColumnDefinitions="Auto,*">
+                      <Border Classes="iconBubble" VerticalAlignment="Top">
+                        <PathIcon Data="{Binding Mode, Converter={x:Static conv:HotkeyModeIconConverter.Instance}}" />
+                      </Border>
+                      <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="3">
+                        <WrapPanel>
+                          <TextBlock Text="{Binding Label}" FontSize="14" FontWeight="SemiBold" Margin="0,0,8,2" VerticalAlignment="Center" />
+                          <Border Classes="badge" IsVisible="{Binding IsRecommended}" Margin="0,0,0,2">
+                            <TextBlock Text="{l:Localize {x:Static res:StringsKeys.setup_hotkey_recommended}}" />
+                          </Border>
+                        </WrapPanel>
+                        <TextBlock Classes="caption" Text="{Binding Description}" />
+                      </StackPanel>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <c:HotkeyBox DataContext="{Binding Microphone.MuteHotkey}" IsCompact="True" />
+              <Grid ColumnDefinitions="Auto,*" Margin="2,6,0,0" IsVisible="{Binding Microphone.MuteHotkey.HasHotkey}">
+                <Border Classes="statusPill" Classes.muted="{Binding Settings.IsMuted}">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Panel>
+                      <PathIcon Data="{StaticResource Icon.Mic}" IsVisible="{Binding !Settings.IsMuted}" />
+                      <PathIcon Data="{StaticResource Icon.MicOff}" IsVisible="{Binding Settings.IsMuted}" />
+                    </Panel>
+                    <TextBlock Text="{Binding Settings.MicStateText}" />
+                  </StackPanel>
+                </Border>
+                <TextBlock Grid.Column="1" Classes="caption" FontSize="13" Margin="14,0,0,0" VerticalAlignment="Center" Text="{l:Localize {x:Static res:StringsKeys.setup_hotkey_try}}" />
+              </Grid>
+            </StackPanel>
+
+            <!-- ============ Feedback ============ -->
+            <StackPanel x:Name="FeedbackPage" IsVisible="{Binding IsFeedbackStep}">
+              <TextBlock Classes="title" Text="{l:Localize {x:Static res:StringsKeys.setup_feedback_title}}" TextWrapping="Wrap" />
+              <TextBlock Classes="lead" Margin="0,4,0,20" Text="{l:Localize {x:Static res:StringsKeys.setup_feedback_subtitle}}" />
+              <UniformGrid Columns="3" Margin="-5,0,-5,8">
+                <ToggleButton Classes="choice" IsChecked="{Binding Profile.SoundEnabled}">
+                  <StackPanel Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <Border Classes="iconBubble" HorizontalAlignment="Left"><PathIcon Data="{StaticResource Icon.Volume}" /></Border>
+                      <Panel Grid.Column="1" VerticalAlignment="Top">
+                        <Ellipse Classes="tick" />
+                        <PathIcon Classes="tick" Data="{StaticResource Icon.Check}" />
+                      </Panel>
+                    </Grid>
+                    <TextBlock Text="{l:Localize {x:Static res:StringsKeys.sound_effects}}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.setup_feedback_sound_desc}}" />
+                  </StackPanel>
+                </ToggleButton>
+                <ToggleButton Classes="choice" IsChecked="{Binding Profile.OsdEnabled}">
+                  <StackPanel Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <Border Classes="iconBubble" HorizontalAlignment="Left"><PathIcon Data="{StaticResource Icon.Bell}" /></Border>
+                      <Panel Grid.Column="1" VerticalAlignment="Top">
+                        <Ellipse Classes="tick" />
+                        <PathIcon Classes="tick" Data="{StaticResource Icon.Check}" />
+                      </Panel>
+                    </Grid>
+                    <TextBlock Text="{l:Localize {x:Static res:StringsKeys.osd_show}}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.setup_feedback_osd_desc}}" />
+                  </StackPanel>
+                </ToggleButton>
+                <ToggleButton Classes="choice" IsChecked="{Binding Profile.OverlayEnabled}" IsEnabled="{Binding Profile.OverlayAvailable}">
+                  <StackPanel Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <Border Classes="iconBubble" HorizontalAlignment="Left"><PathIcon Data="{StaticResource Icon.Monitor}" /></Border>
+                      <Panel Grid.Column="1" VerticalAlignment="Top">
+                        <Ellipse Classes="tick" />
+                        <PathIcon Classes="tick" Data="{StaticResource Icon.Check}" />
+                      </Panel>
+                    </Grid>
+                    <TextBlock Text="{l:Localize {x:Static res:StringsKeys.overlay_enable}}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.setup_feedback_overlay_desc}}" />
+                  </StackPanel>
+                </ToggleButton>
+              </UniformGrid>
+              <Button HorizontalAlignment="Left" Command="{Binding PlaySoundCommand}" IsVisible="{Binding Profile.SoundEnabled}" Margin="0,0,0,12">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <PathIcon Data="{StaticResource Icon.Play}" Width="14" Height="14" />
+                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.setup_feedback_play}}" />
+                </StackPanel>
+              </Button>
+              <Border Classes="banner warning">
+                <Border.IsVisible>
+                  <MultiBinding Converter="{x:Static BoolConverters.And}">
+                    <Binding Path="Profile.OverlayEnabled" />
+                    <Binding Path="Profile.OverlayWarning" Converter="{x:Static StringConverters.IsNotNullOrEmpty}" />
+                  </MultiBinding>
+                </Border.IsVisible>
+                <Grid ColumnDefinitions="Auto,*">
+                  <PathIcon Data="{StaticResource Icon.Warning}" Width="16" Height="16" Margin="0,2,10,0" VerticalAlignment="Top" Foreground="{StaticResource MM.Warning}" />
+                  <TextBlock Grid.Column="1" Text="{Binding Profile.OverlayWarning}" TextWrapping="Wrap" FontSize="13" />
+                </Grid>
+              </Border>
+            </StackPanel>
+
+            <!-- ============ Startup ============ -->
+            <StackPanel x:Name="StartupPage" IsVisible="{Binding IsStartupStep}">
+              <TextBlock Classes="title" Text="{l:Localize {x:Static res:StringsKeys.setup_startup_title}}" TextWrapping="Wrap" />
+              <TextBlock Classes="lead" Margin="0,4,0,20" Text="{l:Localize {x:Static res:StringsKeys.setup_startup_subtitle}}" />
+              <c:SettingCard Icon="{StaticResource Icon.Rocket}" Header="{l:Localize {x:Static res:StringsKeys.general_launchAtLogin}}"
+                             Description="{l:Localize {x:Static res:StringsKeys.general_launchAtLogin_desc}}">
+                <ToggleSwitch IsChecked="{Binding Settings.StartOnBoot}" />
+              </c:SettingCard>
+              <Border Classes="banner warning" IsVisible="{Binding Settings.AutostartError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding Settings.AutostartError}" TextWrapping="Wrap" />
+              </Border>
+              <c:SettingCard Icon="{StaticResource Icon.MicOff}" Header="{l:Localize {x:Static res:StringsKeys.general_startMuted}}"
+                             Description="{l:Localize {x:Static res:StringsKeys.general_startMuted_desc}}">
+                <ToggleSwitch IsChecked="{Binding Settings.MuteOnStartup}" />
+              </c:SettingCard>
+              <c:SettingCard Icon="{StaticResource Icon.Refresh}" Header="{l:Localize {x:Static res:StringsKeys.general_autoUpdates}}"
+                             Description="{l:Localize {x:Static res:StringsKeys.general_autoUpdates_desc}}">
+                <ToggleSwitch IsChecked="{Binding Settings.CheckForUpdates}" />
+              </c:SettingCard>
+            </StackPanel>
+
+            <!-- ============ All set ============ -->
+            <StackPanel x:Name="DonePage" IsVisible="{Binding IsDoneStep}" Margin="0,8,0,0">
+              <Border Classes="successIcon">
+                <PathIcon Data="{StaticResource Icon.Check}" />
+              </Border>
+              <TextBlock Classes="hero" Margin="0,24,0,0" Text="{l:Localize {x:Static res:StringsKeys.setup_done_title}}" />
+              <TextBlock Classes="lead" Margin="0,8,0,24" Text="{l:Localize {x:Static res:StringsKeys.setup_done_subtitle}}" />
+
+              <Border Classes="card" Padding="0,4">
+                <StackPanel>
+                  <Grid Classes="summaryRow" ColumnDefinitions="Auto,*,Auto">
+                    <PathIcon Data="{StaticResource Icon.Mic}" />
+                    <TextBlock Grid.Column="1" Text="{l:Localize {x:Static res:StringsKeys.mic_device}}" />
+                    <TextBlock Grid.Column="2" Classes="value" Text="{Binding Microphone.Title}" />
+                  </Grid>
+                  <Border Classes="trayDivider" Margin="18,0" />
+                  <Grid Classes="summaryRow" ColumnDefinitions="Auto,*,Auto">
+                    <PathIcon Data="{Binding Microphone.Mode.Value, Converter={x:Static conv:HotkeyModeIconConverter.Instance}}" />
+                    <TextBlock Grid.Column="1" Text="{l:Localize {x:Static res:StringsKeys.mic_mode}}" />
+                    <TextBlock Grid.Column="2" Classes="value" Text="{Binding Microphone.Mode.Label}" />
+                  </Grid>
+                  <Border Classes="trayDivider" Margin="18,0" />
+                  <Grid Classes="summaryRow" ColumnDefinitions="Auto,*,Auto">
+                    <PathIcon Data="{StaticResource Icon.Keyboard}" />
+                    <TextBlock Grid.Column="1" Text="{l:Localize {x:Static res:StringsKeys.setup_done_hotkey}}" />
+                    <Panel Grid.Column="2" Margin="16,0,0,0">
+                      <ItemsControl ItemsSource="{Binding Microphone.MuteHotkey.Keycaps}" IsVisible="{Binding Microphone.MuteHotkey.HasHotkey}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="6" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="x:String">
+                            <Border Classes="keycap">
+                              <TextBlock Text="{Binding}" />
+                            </Border>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.hotkey_notSet}}" FontSize="13"
+                                 IsVisible="{Binding !Microphone.MuteHotkey.HasHotkey}" />
+                    </Panel>
+                  </Grid>
+                </StackPanel>
+              </Border>
+              <Grid ColumnDefinitions="Auto,*" Margin="2,6,0,0">
+                <PathIcon Data="{StaticResource Icon.Lightbulb}" Width="16" Height="16" Margin="0,0,10,0" Foreground="{DynamicResource MM.AccentText}" />
+                <TextBlock Grid.Column="1" Classes="caption" FontSize="13" VerticalAlignment="Center" Text="{l:Localize {x:Static res:StringsKeys.setup_done_more}}" />
+              </Grid>
+            </StackPanel>
+          </Panel>
+        </ScrollViewer>
+      </DockPanel>
+    </Grid>
+
+    <!-- ============ Title bar (when the window draws its own, see WindowChrome) ============ -->
+    <Border x:Name="TitleBar" VerticalAlignment="Top" Background="Transparent" IsVisible="False" />
+
+    <!-- Outline of a window with rounded corners (GNOME), above everything else. -->
+    <Border x:Name="WindowOutline" BorderThickness="1" BorderBrush="{DynamicResource MM.CardStroke}" IsHitTestVisible="False" IsVisible="False" />
+  </Panel>
+</Window>

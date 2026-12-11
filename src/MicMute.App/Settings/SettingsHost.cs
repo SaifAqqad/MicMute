@@ -194,6 +194,8 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
 
     public void OpenConfigFile() => host.OpenConfigFile();
 
+    public void ShowSetup() => host.ShowSetup();
+
     public void OpenUrl(string url) => AppHost.OpenPath(url);
 
     public void OpenLogs() => host.ShowLogs();

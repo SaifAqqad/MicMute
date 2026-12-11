@@ -1344,4 +1344,124 @@
   <data name="notify.adminApp" xml:space="preserve">
     <value>管理者として実行中のアプリが前面にあります。そのアプリでホットキーを使うには MicMute を管理者として起動してください（設定 ▸ アプリの設定 ▸ 管理者として実行）。</value>
   </data>
+  <data name="setup.title" xml:space="preserve">
+    <value>MicMute のセットアップ</value>
+  </data>
+  <data name="setup.next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="setup.back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="setup.skip" xml:space="preserve">
+    <value>セットアップをスキップ</value>
+  </data>
+  <data name="setup.getStarted" xml:space="preserve">
+    <value>はじめる</value>
+  </data>
+  <data name="setup.step.welcome" xml:space="preserve">
+    <value>ようこそ</value>
+  </data>
+  <data name="setup.step.permissions" xml:space="preserve">
+    <value>アクセス</value>
+  </data>
+  <data name="setup.step.microphone" xml:space="preserve">
+    <value>マイク</value>
+  </data>
+  <data name="setup.step.hotkey" xml:space="preserve">
+    <value>ホットキー</value>
+  </data>
+  <data name="setup.step.feedback" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="setup.step.startup" xml:space="preserve">
+    <value>起動</value>
+  </data>
+  <data name="setup.step.done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="setup.welcome.title" xml:space="preserve">
+    <value>MicMute へようこそ</value>
+  </data>
+  <data name="setup.welcome.subtitle" xml:space="preserve">
+    <value>基本を設定しましょう。1 分で終わります。</value>
+  </data>
+  <data name="setup.permissions.title" xml:space="preserve">
+    <value>MicMute にアクセスを許可</value>
+  </data>
+  <data name="setup.microphone.title" xml:space="preserve">
+    <value>マイクを選ぶ</value>
+  </data>
+  <data name="setup.microphone.unmute" xml:space="preserve">
+    <value>ミュート解除</value>
+  </data>
+  <data name="setup.hotkey.title" xml:space="preserve">
+    <value>ホットキーを決める</value>
+  </data>
+  <data name="setup.hotkey.recommended" xml:space="preserve">
+    <value>おすすめ</value>
+  </data>
+  <data name="setup.hotkey.try" xml:space="preserve">
+    <value>ホットキーを押して試してみましょう。</value>
+  </data>
+  <data name="setup.feedback.title" xml:space="preserve">
+    <value>ミュート中かすぐ分かるように</value>
+  </data>
+  <data name="setup.feedback.play" xml:space="preserve">
+    <value>サンプルを再生</value>
+  </data>
+  <data name="setup.startup.title" xml:space="preserve">
+    <value>仕上げ</value>
+  </data>
+  <data name="setup.done.title" xml:space="preserve">
+    <value>準備ができました</value>
+  </data>
+  <data name="setup.done.subtitle" xml:space="preserve">
+    <value>MicMute はトレイで動き続けます。</value>
+  </data>
+  <data name="setup.done.hotkey" xml:space="preserve">
+    <value>ホットキー</value>
+  </data>
+  <data name="setup.done.openSettings" xml:space="preserve">
+    <value>すべての設定を開く</value>
+  </data>
+  <data name="setup.rerun" xml:space="preserve">
+    <value>セットアップ アシスタント</value>
+  </data>
+  <data name="setup.rerun.desc" xml:space="preserve">
+    <value>マイク、ホットキー、通知、起動の基本設定をもう一度行います。</value>
+  </data>
+  <data name="setup.rerun.button" xml:space="preserve">
+    <value>セットアップを開始</value>
+  </data>
+  <data name="setup.hotkey.auto" xml:space="preserve">
+    <value>タップで切り替え、長押しで話す。</value>
+  </data>
+  <data name="setup.permissions.subtitle" xml:space="preserve">
+    <value>どのアプリでもホットキーが使えるように。</value>
+  </data>
+  <data name="setup.microphone.subtitle" xml:space="preserve">
+    <value>何か話して、正しいマイクか確かめましょう。</value>
+  </data>
+  <data name="setup.hotkey.subtitle" xml:space="preserve">
+    <value>動作を選んでから、キーを記録します。</value>
+  </data>
+  <data name="setup.feedback.subtitle" xml:space="preserve">
+    <value>いくつでも、なしでも構いません。</value>
+  </data>
+  <data name="setup.startup.subtitle" xml:space="preserve">
+    <value>あと少しです。</value>
+  </data>
+  <data name="setup.feedback.sound.desc" xml:space="preserve">
+    <value>切り替わるたびに短い音。</value>
+  </data>
+  <data name="setup.feedback.osd.desc" xml:space="preserve">
+    <value>切り替わるたびに短いポップアップ。</value>
+  </data>
+  <data name="setup.feedback.overlay.desc" xml:space="preserve">
+    <value>常に最前面の小さなアイコン。</value>
+  </data>
+  <data name="setup.done.more" xml:space="preserve">
+    <value>プロファイル、自動ミュート、アクションなどは設定画面にあります。</value>
+  </data>
 </root>

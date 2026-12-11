@@ -83,6 +83,9 @@ public interface ISettingsHost
 
     void OpenConfigFile();
 
+    /// <summary>Opens the first-run setup again, in place of the settings window.</summary>
+    void ShowSetup();
+
     void OpenUrl(string url);
 
     void OpenLogs();

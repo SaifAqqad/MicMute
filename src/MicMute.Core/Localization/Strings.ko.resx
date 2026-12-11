@@ -1344,4 +1344,124 @@
   <data name="notify.adminApp" xml:space="preserve">
     <value>관리자 권한으로 실행 중인 앱이 앞에 있습니다. 그 앱에서 단축키를 쓰려면 MicMute를 관리자 권한으로 시작하세요(설정 ▸ 앱 설정 ▸ 관리자 권한으로 실행).</value>
   </data>
+  <data name="setup.title" xml:space="preserve">
+    <value>MicMute 설정 도우미</value>
+  </data>
+  <data name="setup.next" xml:space="preserve">
+    <value>계속</value>
+  </data>
+  <data name="setup.back" xml:space="preserve">
+    <value>뒤로</value>
+  </data>
+  <data name="setup.skip" xml:space="preserve">
+    <value>설정 건너뛰기</value>
+  </data>
+  <data name="setup.getStarted" xml:space="preserve">
+    <value>시작하기</value>
+  </data>
+  <data name="setup.step.welcome" xml:space="preserve">
+    <value>환영합니다</value>
+  </data>
+  <data name="setup.step.permissions" xml:space="preserve">
+    <value>접근 권한</value>
+  </data>
+  <data name="setup.step.microphone" xml:space="preserve">
+    <value>마이크</value>
+  </data>
+  <data name="setup.step.hotkey" xml:space="preserve">
+    <value>단축키</value>
+  </data>
+  <data name="setup.step.feedback" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="setup.step.startup" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="setup.step.done" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="setup.welcome.title" xml:space="preserve">
+    <value>MicMute에 오신 것을 환영합니다</value>
+  </data>
+  <data name="setup.welcome.subtitle" xml:space="preserve">
+    <value>기본 설정을 해 볼까요? 1분이면 끝납니다.</value>
+  </data>
+  <data name="setup.permissions.title" xml:space="preserve">
+    <value>MicMute에 접근 권한 주기</value>
+  </data>
+  <data name="setup.microphone.title" xml:space="preserve">
+    <value>마이크 선택</value>
+  </data>
+  <data name="setup.microphone.unmute" xml:space="preserve">
+    <value>음소거 해제</value>
+  </data>
+  <data name="setup.hotkey.title" xml:space="preserve">
+    <value>단축키 정하기</value>
+  </data>
+  <data name="setup.hotkey.recommended" xml:space="preserve">
+    <value>추천</value>
+  </data>
+  <data name="setup.hotkey.try" xml:space="preserve">
+    <value>단축키를 눌러 확인해 보세요.</value>
+  </data>
+  <data name="setup.feedback.title" xml:space="preserve">
+    <value>음소거 상태를 바로 알기</value>
+  </data>
+  <data name="setup.feedback.play" xml:space="preserve">
+    <value>샘플 재생</value>
+  </data>
+  <data name="setup.startup.title" xml:space="preserve">
+    <value>마무리</value>
+  </data>
+  <data name="setup.done.title" xml:space="preserve">
+    <value>모두 준비되었습니다</value>
+  </data>
+  <data name="setup.done.subtitle" xml:space="preserve">
+    <value>MicMute는 트레이에서 계속 실행됩니다.</value>
+  </data>
+  <data name="setup.done.hotkey" xml:space="preserve">
+    <value>단축키</value>
+  </data>
+  <data name="setup.done.openSettings" xml:space="preserve">
+    <value>전체 설정 열기</value>
+  </data>
+  <data name="setup.rerun" xml:space="preserve">
+    <value>설정 도우미</value>
+  </data>
+  <data name="setup.rerun.desc" xml:space="preserve">
+    <value>마이크, 단축키, 알림, 시작 등 기본 설정을 다시 진행합니다.</value>
+  </data>
+  <data name="setup.rerun.button" xml:space="preserve">
+    <value>설정 시작</value>
+  </data>
+  <data name="setup.hotkey.auto" xml:space="preserve">
+    <value>탭하면 전환, 누르고 있으면 말하기.</value>
+  </data>
+  <data name="setup.permissions.subtitle" xml:space="preserve">
+    <value>어떤 앱에서든 단축키가 작동하도록.</value>
+  </data>
+  <data name="setup.microphone.subtitle" xml:space="preserve">
+    <value>말을 해서 맞는 마이크인지 확인하세요.</value>
+  </data>
+  <data name="setup.hotkey.subtitle" xml:space="preserve">
+    <value>작동 방식을 고른 다음 키를 녹화하세요.</value>
+  </data>
+  <data name="setup.feedback.subtitle" xml:space="preserve">
+    <value>원하는 만큼, 또는 하나도 고르지 않아도 됩니다.</value>
+  </data>
+  <data name="setup.startup.subtitle" xml:space="preserve">
+    <value>거의 다 됐습니다.</value>
+  </data>
+  <data name="setup.feedback.sound.desc" xml:space="preserve">
+    <value>바뀔 때마다 짧은 소리.</value>
+  </data>
+  <data name="setup.feedback.osd.desc" xml:space="preserve">
+    <value>바뀔 때마다 잠깐 팝업.</value>
+  </data>
+  <data name="setup.feedback.overlay.desc" xml:space="preserve">
+    <value>항상 위에 떠 있는 작은 아이콘.</value>
+  </data>
+  <data name="setup.done.more" xml:space="preserve">
+    <value>프로필, 자동 음소거, 동작 등은 전체 설정에 있습니다.</value>
+  </data>
 </root>

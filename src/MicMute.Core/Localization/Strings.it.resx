@@ -1344,4 +1344,124 @@
   <data name="notify.adminApp" xml:space="preserve">
     <value>Un'app eseguita come amministratore è in primo piano. Avvia MicMute come amministratore perché le scorciatoie funzionino al suo interno (Impostazioni ▸ Impostazioni app ▸ Esegui come amministratore).</value>
   </data>
+  <data name="setup.title" xml:space="preserve">
+    <value>Configurazione di MicMute</value>
+  </data>
+  <data name="setup.next" xml:space="preserve">
+    <value>Continua</value>
+  </data>
+  <data name="setup.back" xml:space="preserve">
+    <value>Indietro</value>
+  </data>
+  <data name="setup.skip" xml:space="preserve">
+    <value>Salta configurazione</value>
+  </data>
+  <data name="setup.getStarted" xml:space="preserve">
+    <value>Iniziamo</value>
+  </data>
+  <data name="setup.step.welcome" xml:space="preserve">
+    <value>Benvenuto</value>
+  </data>
+  <data name="setup.step.permissions" xml:space="preserve">
+    <value>Accesso</value>
+  </data>
+  <data name="setup.step.microphone" xml:space="preserve">
+    <value>Microfono</value>
+  </data>
+  <data name="setup.step.hotkey" xml:space="preserve">
+    <value>Scorciatoia</value>
+  </data>
+  <data name="setup.step.feedback" xml:space="preserve">
+    <value>Avvisi</value>
+  </data>
+  <data name="setup.step.startup" xml:space="preserve">
+    <value>Avvio</value>
+  </data>
+  <data name="setup.step.done" xml:space="preserve">
+    <value>Tutto pronto</value>
+  </data>
+  <data name="setup.welcome.title" xml:space="preserve">
+    <value>Benvenuto in MicMute</value>
+  </data>
+  <data name="setup.welcome.subtitle" xml:space="preserve">
+    <value>Configuriamo le basi. Ci vuole solo un minuto.</value>
+  </data>
+  <data name="setup.permissions.title" xml:space="preserve">
+    <value>Concedi l'accesso a MicMute</value>
+  </data>
+  <data name="setup.microphone.title" xml:space="preserve">
+    <value>Scegli il microfono</value>
+  </data>
+  <data name="setup.microphone.unmute" xml:space="preserve">
+    <value>Riattiva</value>
+  </data>
+  <data name="setup.hotkey.title" xml:space="preserve">
+    <value>Scegli la scorciatoia</value>
+  </data>
+  <data name="setup.hotkey.recommended" xml:space="preserve">
+    <value>Consigliata</value>
+  </data>
+  <data name="setup.hotkey.try" xml:space="preserve">
+    <value>Premi la scorciatoia per provarla.</value>
+  </data>
+  <data name="setup.feedback.title" xml:space="preserve">
+    <value>Sappi quando sei disattivato</value>
+  </data>
+  <data name="setup.feedback.play" xml:space="preserve">
+    <value>Ascolta un esempio</value>
+  </data>
+  <data name="setup.startup.title" xml:space="preserve">
+    <value>Ultimi ritocchi</value>
+  </data>
+  <data name="setup.done.title" xml:space="preserve">
+    <value>Tutto pronto</value>
+  </data>
+  <data name="setup.done.subtitle" xml:space="preserve">
+    <value>MicMute resta attivo nell'area di notifica.</value>
+  </data>
+  <data name="setup.done.hotkey" xml:space="preserve">
+    <value>Scorciatoia</value>
+  </data>
+  <data name="setup.done.openSettings" xml:space="preserve">
+    <value>Apri tutte le impostazioni</value>
+  </data>
+  <data name="setup.rerun" xml:space="preserve">
+    <value>Configurazione guidata</value>
+  </data>
+  <data name="setup.rerun.desc" xml:space="preserve">
+    <value>Ripercorri le basi: microfono, scorciatoia, avvisi e avvio.</value>
+  </data>
+  <data name="setup.rerun.button" xml:space="preserve">
+    <value>Avvia</value>
+  </data>
+  <data name="setup.hotkey.auto" xml:space="preserve">
+    <value>Tocca per alternare, tieni premuto per parlare.</value>
+  </data>
+  <data name="setup.permissions.subtitle" xml:space="preserve">
+    <value>Così la scorciatoia funziona in ogni app.</value>
+  </data>
+  <data name="setup.microphone.subtitle" xml:space="preserve">
+    <value>Di' qualcosa per controllare che sia quello giusto.</value>
+  </data>
+  <data name="setup.hotkey.subtitle" xml:space="preserve">
+    <value>Scegli come funziona, poi registra i tasti.</value>
+  </data>
+  <data name="setup.feedback.subtitle" xml:space="preserve">
+    <value>Quanti ne vuoi, o nessuno.</value>
+  </data>
+  <data name="setup.startup.subtitle" xml:space="preserve">
+    <value>Quasi fatto.</value>
+  </data>
+  <data name="setup.feedback.sound.desc" xml:space="preserve">
+    <value>Un breve suono a ogni cambio.</value>
+  </data>
+  <data name="setup.feedback.osd.desc" xml:space="preserve">
+    <value>Un breve pop-up a ogni cambio.</value>
+  </data>
+  <data name="setup.feedback.overlay.desc" xml:space="preserve">
+    <value>Una piccola icona, sempre in primo piano.</value>
+  </data>
+  <data name="setup.done.more" xml:space="preserve">
+    <value>Profili, disattivazione automatica, azioni e altro sono nelle impostazioni complete.</value>
+  </data>
 </root>

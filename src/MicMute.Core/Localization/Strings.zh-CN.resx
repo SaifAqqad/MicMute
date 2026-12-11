@@ -1346,4 +1346,124 @@
   <data name="notify.adminApp" xml:space="preserve">
     <value>有一个以管理员身份运行的应用处于前台。请以管理员身份启动 MicMute，快捷键才能在其中使用（设置 ▸ 应用设置 ▸ 以管理员身份运行）。</value>
   </data>
+  <data name="setup.title" xml:space="preserve">
+    <value>MicMute 设置向导</value>
+  </data>
+  <data name="setup.next" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="setup.back" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="setup.skip" xml:space="preserve">
+    <value>跳过设置</value>
+  </data>
+  <data name="setup.getStarted" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="setup.step.welcome" xml:space="preserve">
+    <value>欢迎</value>
+  </data>
+  <data name="setup.step.permissions" xml:space="preserve">
+    <value>访问权限</value>
+  </data>
+  <data name="setup.step.microphone" xml:space="preserve">
+    <value>麦克风</value>
+  </data>
+  <data name="setup.step.hotkey" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
+  <data name="setup.step.feedback" xml:space="preserve">
+    <value>提示</value>
+  </data>
+  <data name="setup.step.startup" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="setup.step.done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="setup.welcome.title" xml:space="preserve">
+    <value>欢迎使用 MicMute</value>
+  </data>
+  <data name="setup.welcome.subtitle" xml:space="preserve">
+    <value>我们来完成基本设置，只需一分钟。</value>
+  </data>
+  <data name="setup.permissions.title" xml:space="preserve">
+    <value>授予 MicMute 访问权限</value>
+  </data>
+  <data name="setup.microphone.title" xml:space="preserve">
+    <value>选择麦克风</value>
+  </data>
+  <data name="setup.microphone.unmute" xml:space="preserve">
+    <value>取消静音</value>
+  </data>
+  <data name="setup.hotkey.title" xml:space="preserve">
+    <value>设置快捷键</value>
+  </data>
+  <data name="setup.hotkey.recommended" xml:space="preserve">
+    <value>推荐</value>
+  </data>
+  <data name="setup.hotkey.try" xml:space="preserve">
+    <value>按下快捷键试一试。</value>
+  </data>
+  <data name="setup.feedback.title" xml:space="preserve">
+    <value>随时知道是否已静音</value>
+  </data>
+  <data name="setup.feedback.play" xml:space="preserve">
+    <value>试听</value>
+  </data>
+  <data name="setup.startup.title" xml:space="preserve">
+    <value>最后几步</value>
+  </data>
+  <data name="setup.done.title" xml:space="preserve">
+    <value>一切就绪</value>
+  </data>
+  <data name="setup.done.subtitle" xml:space="preserve">
+    <value>MicMute 会在托盘中持续运行。</value>
+  </data>
+  <data name="setup.done.hotkey" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
+  <data name="setup.done.openSettings" xml:space="preserve">
+    <value>打开完整设置</value>
+  </data>
+  <data name="setup.rerun" xml:space="preserve">
+    <value>设置向导</value>
+  </data>
+  <data name="setup.rerun.desc" xml:space="preserve">
+    <value>重新完成基本设置：麦克风、快捷键、提示和启动。</value>
+  </data>
+  <data name="setup.rerun.button" xml:space="preserve">
+    <value>开始设置</value>
+  </data>
+  <data name="setup.hotkey.auto" xml:space="preserve">
+    <value>轻按切换，按住说话。</value>
+  </data>
+  <data name="setup.permissions.subtitle" xml:space="preserve">
+    <value>让快捷键在所有应用中都能用。</value>
+  </data>
+  <data name="setup.microphone.subtitle" xml:space="preserve">
+    <value>说几句话，确认选对了。</value>
+  </data>
+  <data name="setup.hotkey.subtitle" xml:space="preserve">
+    <value>选择工作方式，再录制按键。</value>
+  </data>
+  <data name="setup.feedback.subtitle" xml:space="preserve">
+    <value>可以多选，也可以不选。</value>
+  </data>
+  <data name="setup.startup.subtitle" xml:space="preserve">
+    <value>马上就好。</value>
+  </data>
+  <data name="setup.feedback.sound.desc" xml:space="preserve">
+    <value>每次变化时播放短提示音。</value>
+  </data>
+  <data name="setup.feedback.osd.desc" xml:space="preserve">
+    <value>每次变化时短暂弹出提示。</value>
+  </data>
+  <data name="setup.feedback.overlay.desc" xml:space="preserve">
+    <value>始终置顶的小图标。</value>
+  </data>
+  <data name="setup.done.more" xml:space="preserve">
+    <value>配置文件、自动静音、动作等更多功能都在完整设置中。</value>
+  </data>
 </root>

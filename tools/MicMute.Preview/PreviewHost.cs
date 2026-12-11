@@ -68,6 +68,7 @@ internal sealed class PreviewHost : ISettingsHost
     ]);
     public Task<PermissionActionResult> RunPermissionActionAsync(string id) => Task.FromResult(PermissionActionResult.None);
     public void OpenConfigFile() { }
+    public void ShowSetup() { }
     public void OpenUrl(string url) { }
     public void OpenLogs() { }
     public void OpenFolder(string path) { }

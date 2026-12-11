@@ -98,10 +98,14 @@ internal sealed partial class AppHost
         WatchConfigFile();
         StartUpdateChecks();
 
-        // First run (or right after the 1.x import) opens the settings, like v1 did.
-        var firstRun = result.Status is ConfigLoadStatus.Created or ConfigLoadStatus.Migrated;
+        // A new config starts the setup, which asks for any permission itself. Right after the 1.x
+        // import the settings open instead, like v1 did: the imported settings are already made.
         var needsPermission = _platform.Input.Status == InputBackendStatus.NeedsPermission;
-        if (!_options.Background && (firstRun || needsPermission))
+        if (!_options.Background && result.Status == ConfigLoadStatus.Created)
+        {
+            ShowSetup();
+        }
+        else if (!_options.Background && (result.Status == ConfigLoadStatus.Migrated || needsPermission))
         {
             ShowSettings(needsPermission ? "permissions" : null);
         }
@@ -224,6 +228,7 @@ internal sealed partial class AppHost
             {
                 _dispatcher.Post(_service.RefreshTray);
                 RebuildSettingsWindow();
+                RebuildSetupWindow();
             }
         });
     }

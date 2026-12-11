@@ -69,5 +69,8 @@
     <c:SettingCard Icon="{StaticResource Icon.Code}" Header="{l:Localize {x:Static res:StringsKeys.general_settingsFile}}" Description="{Binding ConfigPath}">
       <Button Content="{l:Localize {x:Static res:StringsKeys.general_openFile}}" Command="{Binding OpenConfigFileCommand}" />
     </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Lightbulb}" Header="{l:Localize {x:Static res:StringsKeys.setup_rerun}}" Description="{l:Localize {x:Static res:StringsKeys.setup_rerun_desc}}">
+      <Button Content="{l:Localize {x:Static res:StringsKeys.setup_rerun_button}}" Command="{Binding RunSetupCommand}" />
+    </c:SettingCard>
   </StackPanel>
 </UserControl>

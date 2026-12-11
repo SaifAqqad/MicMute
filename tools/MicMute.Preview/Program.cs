@@ -14,6 +14,7 @@ using Avalonia.VisualTree;
 using MicMute.App;
 using MicMute.App.Controls;
 using MicMute.App.Settings;
+using MicMute.App.Setup;
 using MicMute.App.ViewModels;
 using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
@@ -104,6 +105,46 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
         Console.WriteLine(file);
         window.Close();
     }
+
+    if (!readme)
+    {
+        RenderSetup(output, theme);
+    }
+}
+
+// Each page of the first-run setup, as "<theme>-setup-<page>.png".
+static void RenderSetup(string output, ThemeVariant theme)
+{
+    var steps = new SetupViewModel(new PreviewHost(), SetupConfig()).Steps.Select(s => s.Step).ToList();
+    foreach (var step in steps)
+    {
+        var vm = new SetupViewModel(new PreviewHost(), SetupConfig());
+        vm.Resume(step, step);
+        var window = new SetupWindow { DataContext = vm, Width = 960, Height = 700 };
+        window.Show();
+        for (var i = 0; i < 40; i++)
+        {
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        var file = Path.Combine(output, $"{theme}-setup-{step}.png".ToLowerInvariant());
+        window.CaptureRenderedFrame()?.Save(file, PngBitmapEncoderOptions.Default);
+        Console.WriteLine(file);
+        window.Close();
+        vm.Dispose();
+    }
+}
+
+// A new config, part way through the setup: a hotkey recorded, sound and the indicator on.
+static AppConfig SetupConfig()
+{
+    var config = AppConfig.CreateDefault();
+    var profile = config.Profiles[0];
+    profile.Microphones[0].MuteHotkey = AhkHotkeyParser.Parse("^!m");
+    profile.Sound.Enabled = true;
+    profile.Overlay.Enabled = true;
+    return config;
 }
 
 // The window at twice the size (sharp on high-DPI screens), with rounded corners, a faint outline

@@ -1,0 +1,287 @@
+﻿<!-- The first-run setup window: its step list, choice cards and the bits of its pages. -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Step list: a numbered dot per page, the current one in the accent color, finished ones checked. -->
+  <Style Selector="Button.step">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="10,7" />
+    <Setter Property="Margin" Value="0,1" />
+    <Setter Property="CornerRadius" Value="{StaticResource MM.RadiusSmall}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.step /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.step:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.Selection}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+  </Style>
+  <Style Selector="Button.step.current /template/ ContentPresenter#PART_ContentPresenter, Button.step.current:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.AccentSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.AccentText}" />
+  </Style>
+  <Style Selector="Button.step.current TextBlock.stepTitle">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <!-- Pages not reached yet: quiet, and not clickable. -->
+  <Style Selector="Button.step:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.TextSecondary}" />
+  </Style>
+  <Style Selector="Border.stepDot">
+    <Setter Property="Width" Value="26" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="CornerRadius" Value="13" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.InputStroke}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.2" />
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.2" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Border.stepDot TextBlock">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.TextSecondary}" />
+  </Style>
+  <!-- Check marks read the same way in every language; mirrored, they look like chevrons. -->
+  <Style Selector="Border.stepDot PathIcon, PathIcon.tick, Border.successIcon PathIcon">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
+  </Style>
+  <Style Selector="Border.stepDot PathIcon">
+    <Setter Property="Width" Value="14" />
+    <Setter Property="Height" Value="14" />
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+  <Style Selector="Button.step.done Border.stepDot">
+    <Setter Property="Background" Value="{StaticResource MM.Live}" />
+    <Setter Property="BorderBrush" Value="{StaticResource MM.Live}" />
+  </Style>
+  <Style Selector="Button.step.current Border.stepDot">
+    <Setter Property="Background" Value="{StaticResource MM.Accent}" />
+    <Setter Property="BorderBrush" Value="{StaticResource MM.Accent}" />
+  </Style>
+  <Style Selector="Button.step.current Border.stepDot TextBlock">
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+
+  <!-- Page headings -->
+  <Style Selector="TextBlock.hero">
+    <Setter Property="FontSize" Value="30" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+  </Style>
+  <Style Selector="TextBlock.lead">
+    <Setter Property="FontSize" Value="14.5" />
+    <Setter Property="LineHeight" Value="22" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.TextSecondary}" />
+  </Style>
+  <!-- The welcome page's app icon, larger than the sidebar's and with a wider glow. -->
+  <Style Selector="Border.heroIcon">
+    <Setter Property="Width" Value="84" />
+    <Setter Property="Height" Value="84" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="BoxShadow" Value="0 12 32 -6 #80FF572D" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Border.successIcon">
+    <Setter Property="Width" Value="76" />
+    <Setter Property="Height" Value="76" />
+    <Setter Property="CornerRadius" Value="38" />
+    <Setter Property="Background" Value="{StaticResource MM.LiveSoft}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Border.successIcon PathIcon">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Foreground" Value="{StaticResource MM.Live}" />
+  </Style>
+
+  <!-- Footer: a hairline above Back / Continue. -->
+  <Style Selector="Border.setupFooter">
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Padding" Value="30,14" />
+  </Style>
+  <Style Selector="Border.setupFooter Button.accent">
+    <Setter Property="MinWidth" Value="104" />
+  </Style>
+
+  <!-- Hotkey modes: a 2×2 grid of cards; the chosen one is outlined in the accent color. -->
+  <Style Selector="ListBox.modes">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Margin" Value="-5,0,-5,10" />
+  </Style>
+  <Style Selector="ListBox.modes ListBoxItem">
+    <Setter Property="Margin" Value="5" />
+    <Setter Property="Padding" Value="14,13" />
+    <Setter Property="CornerRadius" Value="{StaticResource MM.Radius}" />
+    <Setter Property="Background" Value="{DynamicResource MM.Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="ListBox.modes ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="ListBox.modes ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.CardHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.InputStroke}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+  </Style>
+  <Style Selector="ListBox.modes ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ListBox.modes ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter, ListBox.modes ListBoxItem:selected:focus /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.AccentSoft}" />
+    <Setter Property="BorderBrush" Value="{StaticResource MM.Accent}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+  </Style>
+  <Style Selector="Border.badge">
+    <Setter Property="CornerRadius" Value="99" />
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="Background" Value="{DynamicResource MM.AccentSoft}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.badge > TextBlock">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.AccentText}" />
+  </Style>
+
+  <!-- Feedback choices: tiles that toggle, with a check in the corner while on. -->
+  <Style Selector="ToggleButton.choice">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Setter Property="Margin" Value="5" />
+    <Setter Property="Padding" Value="16,14" />
+    <Setter Property="CornerRadius" Value="{StaticResource MM.Radius}" />
+    <Setter Property="Background" Value="{DynamicResource MM.Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="ToggleButton.choice /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="ToggleButton.choice:pointerover /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.choice:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.CardHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.InputStroke}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+  </Style>
+  <Style Selector="ToggleButton.choice:checked /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.choice:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.choice:checked:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.AccentSoft}" />
+    <Setter Property="BorderBrush" Value="{StaticResource MM.Accent}" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.Text}" />
+  </Style>
+  <Style Selector="ToggleButton.choice:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MM.Card}" />
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+  <Style Selector="ToggleButton.choice Ellipse.tick">
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="Stroke" Value="{DynamicResource MM.InputStroke}" />
+    <Setter Property="StrokeThickness" Value="1.5" />
+  </Style>
+  <Style Selector="ToggleButton.choice PathIcon.tick">
+    <Setter Property="Width" Value="22" />
+    <Setter Property="Height" Value="22" />
+    <Setter Property="Foreground" Value="{StaticResource MM.Accent}" />
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="ToggleButton.choice:checked PathIcon.tick">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="ToggleButton.choice:checked Ellipse.tick">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- The microphone page's level meter. -->
+  <Style Selector="ProgressBar.meter">
+    <Setter Property="Height" Value="10" />
+    <Setter Property="MinHeight" Value="10" />
+    <Setter Property="CornerRadius" Value="99" />
+    <Setter Property="Foreground" Value="{StaticResource MM.Live}" />
+    <Setter Property="Background" Value="{DynamicResource MM.Subtle}" />
+  </Style>
+
+  <!-- Live / muted pill that follows the microphone, for trying the hotkey. -->
+  <Style Selector="Border.statusPill">
+    <Setter Property="CornerRadius" Value="99" />
+    <Setter Property="Padding" Value="12,6" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Background" Value="{StaticResource MM.LiveSofter}" />
+    <Setter Property="BorderBrush" Value="{StaticResource MM.LiveSoft}" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.25" />
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.25" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Border.statusPill.muted">
+    <Setter Property="Background" Value="{StaticResource MM.MutedSofter}" />
+    <Setter Property="BorderBrush" Value="{StaticResource MM.MutedSoft}" />
+  </Style>
+  <Style Selector="Border.statusPill PathIcon">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="Foreground" Value="{StaticResource MM.Live}" />
+  </Style>
+  <Style Selector="Border.statusPill.muted PathIcon">
+    <Setter Property="Foreground" Value="{StaticResource MM.Muted}" />
+  </Style>
+  <Style Selector="Border.statusPill TextBlock">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Summary rows on the last page. -->
+  <Style Selector="Grid.summaryRow">
+    <Setter Property="MinHeight" Value="54" />
+    <Setter Property="Margin" Value="18,0" />
+  </Style>
+  <Style Selector="Grid.summaryRow > :is(Control)">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Grid.summaryRow > PathIcon">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="Margin" Value="0,0,14,0" />
+    <Setter Property="Foreground" Value="{DynamicResource MM.TextSecondary}" />
+  </Style>
+  <Style Selector="Grid.summaryRow > TextBlock.value">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    <Setter Property="Margin" Value="16,0,0,0" />
+    <Setter Property="MaxWidth" Value="320" />
+  </Style>
+</Styles>
