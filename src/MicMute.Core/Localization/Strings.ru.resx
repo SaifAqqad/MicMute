@@ -60,6 +60,9 @@
   <data name="common.dark" xml:space="preserve">
     <value>Тёмная</value>
   </data>
+  <data name="common.levelMuted" xml:space="preserve">
+    <value>Включите микрофон, чтобы увидеть уровень.</value>
+  </data>
   <data name="common.off" xml:space="preserve">
     <value>Выкл.</value>
   </data>

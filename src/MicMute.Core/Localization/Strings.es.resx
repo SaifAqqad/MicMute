@@ -60,6 +60,9 @@
   <data name="common.dark" xml:space="preserve">
     <value>Oscuro</value>
   </data>
+  <data name="common.levelMuted" xml:space="preserve">
+    <value>Activa el micrófono para ver su nivel.</value>
+  </data>
   <data name="common.off" xml:space="preserve">
     <value>Desactivado</value>
   </data>

@@ -35,7 +35,11 @@ public sealed partial class ProfileViewModel : ObservableObject
         ];
         IconSlots = [new(host, this, muted: true), new(host, this, muted: false)];
         _afkUnitMs = config.AfkTimeoutMs > 0 && config.AfkTimeoutMs % 60_000 != 0 ? 1000 : 60_000;
+        MicLevel = new MicLevelMonitor(host, () => [.. Config.Microphones.Select(m => m.Device)]);
     }
+
+    /// <summary>The profile's microphone level, shown under the activity dot's and the idle mute's sound thresholds.</summary>
+    public MicLevelMonitor MicLevel { get; }
 
     private readonly IReadOnlyList<DeviceOption> _devices;
 
@@ -397,7 +401,15 @@ public sealed partial class ProfileViewModel : ObservableObject
         _changed();
     }
 
-    public bool OverlayEnabled { get => Config.Overlay.Enabled; set => Set(Config.Overlay.Enabled, value, v => Config.Overlay.Enabled = v); }
+    public bool OverlayEnabled
+    {
+        get => Config.Overlay.Enabled;
+        set
+        {
+            Set(Config.Overlay.Enabled, value, v => Config.Overlay.Enabled = v);
+            OnPropertyChanged(nameof(ActivityLevelShown));
+        }
+    }
 
     public static IReadOnlyList<Choice<OverlayShowWhen>> OverlayShowOptions =>
     [
@@ -462,7 +474,18 @@ public sealed partial class ProfileViewModel : ObservableObject
         }
     }
 
-    public bool ActivityIndicator { get => Config.Overlay.ActivityIndicator.Enabled; set => Set(Config.Overlay.ActivityIndicator.Enabled, value, v => Config.Overlay.ActivityIndicator.Enabled = v); }
+    public bool ActivityIndicator
+    {
+        get => Config.Overlay.ActivityIndicator.Enabled;
+        set
+        {
+            Set(Config.Overlay.ActivityIndicator.Enabled, value, v => Config.Overlay.ActivityIndicator.Enabled = v);
+            OnPropertyChanged(nameof(ActivityLevelShown));
+        }
+    }
+
+    /// <summary>The activity dot's threshold is on screen, so its level bar listens.</summary>
+    public bool ActivityLevelShown => OverlayEnabled && ActivityIndicator;
 
     public double ActivityThreshold { get => Config.Overlay.ActivityIndicator.Threshold; set => Set(Config.Overlay.ActivityIndicator.Threshold, (int)Math.Round(value), v => Config.Overlay.ActivityIndicator.Threshold = v); }
 
@@ -487,6 +510,7 @@ public sealed partial class ProfileViewModel : ObservableObject
         {
             Set(Config.AfkTimeoutMs, value ? (Config.AfkTimeoutMs > 0 ? Config.AfkTimeoutMs : 5 * 60_000) : 0, v => Config.AfkTimeoutMs = v);
             OnPropertyChanged(nameof(AfkAmount));
+            OnPropertyChanged(nameof(AfkLevelShown));
         }
     }
 
@@ -553,8 +577,12 @@ public sealed partial class ProfileViewModel : ObservableObject
 
             Set(Config.AfkTrigger, value.Value, v => Config.AfkTrigger = v);
             OnPropertyChanged(nameof(AfkListens));
+            OnPropertyChanged(nameof(AfkLevelShown));
         }
     }
+
+    /// <summary>The idle mute's voice threshold is on screen, so its level bar listens.</summary>
+    public bool AfkLevelShown => AfkEnabled && AfkListens;
 
     /// <summary>The idle mute listens to the microphone, so its silence level applies.</summary>
     public bool AfkListens => Config.AfkTrigger != Core.Config.AfkTrigger.NoInput;

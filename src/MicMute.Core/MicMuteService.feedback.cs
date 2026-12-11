@@ -157,6 +157,45 @@ public sealed partial class MicMuteService
         return meter;
     }
 
+    /// <summary>
+    /// Reports the loudest level (0-100) of these microphones until disposed, on the meters' threads:
+    /// the scale the idle mute and the activity dot compare their thresholds with. For the settings,
+    /// which show it next to those thresholds, so it uses its own meters on any profile's devices.
+    /// </summary>
+    public IDisposable WatchLevel(IReadOnlyList<DeviceSelector> devices, Action<int> onLevel)
+    {
+        var targets = new List<IMicrophoneTarget>();
+        var meters = new List<ILevelMeter>();
+        foreach (var device in devices.Distinct())
+        {
+            try
+            {
+                var target = CreateTarget(device);
+                targets.Add(target);
+                if (target.CreateLevelMeter() is { } meter)
+                {
+                    meters.Add(meter);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Debug(Source, $"Can't read the level of '{device.DisplayName}': {ex.Message}");
+            }
+        }
+
+        var combined = new CombinedLevelMeter(meters);
+        combined.LevelChanged += onLevel;
+        return new DisposableAction(() =>
+        {
+            combined.LevelChanged -= onLevel;
+            combined.Dispose();
+            foreach (var target in targets)
+            {
+                target.Dispose();
+            }
+        });
+    }
+
     private void SetupOverlay(ProfileConfig profile)
     {
         if (_platform.Overlay is not { IsSupported: true } overlay || !profile.Overlay.Enabled || _controllers.Count != 1)

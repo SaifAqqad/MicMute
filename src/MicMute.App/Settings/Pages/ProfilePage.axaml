@@ -300,9 +300,13 @@
                   <StackPanel VerticalAlignment="Center" Spacing="2">
                     <TextBlock Text="{l:Localize {x:Static res:StringsKeys.overlay_threshold}}" />
                     <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.overlay_threshold_desc}}" />
+                    <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.common_levelMuted}}" IsVisible="{Binding MicLevel.IsMutedSilence}" TextWrapping="Wrap" />
                   </StackPanel>
                   <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
-                    <Slider Minimum="0" Maximum="100" Value="{Binding ActivityThreshold}" Width="200" />
+                    <StackPanel VerticalAlignment="Center">
+                      <Slider Minimum="0" Maximum="100" Value="{Binding ActivityThreshold}" Width="200" />
+                      <c:LevelBar Width="200" Margin="0,-6,0,4" Monitor="{Binding MicLevel}" Threshold="{Binding ActivityThreshold}" IsActive="{Binding ActivityLevelShown}" />
+                    </StackPanel>
                     <TextBlock VerticalAlignment="Center" MinWidth="48">
                       <TextBlock.Text>
                         <l:Localize Key="{x:Static res:StringsKeys.units_percent}"><l:Argument Value="{Binding ActivityThreshold}" /></l:Localize>
@@ -347,9 +351,13 @@
                 <StackPanel VerticalAlignment="Center" Spacing="2">
                   <TextBlock Text="{l:Localize {x:Static res:StringsKeys.behavior_idleSilence}}" />
                   <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.behavior_idleSilence_desc}}" TextWrapping="Wrap" />
+                  <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.common_levelMuted}}" IsVisible="{Binding MicLevel.IsMutedSilence}" TextWrapping="Wrap" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" Margin="16,0,0,0">
-                  <Slider Minimum="0" Maximum="100" Value="{Binding AfkSilenceThreshold}" Width="200" />
+                  <StackPanel VerticalAlignment="Center">
+                    <Slider Minimum="0" Maximum="100" Value="{Binding AfkSilenceThreshold}" Width="200" />
+                    <c:LevelBar Width="200" Margin="0,-6,0,4" Monitor="{Binding MicLevel}" Threshold="{Binding AfkSilenceThreshold}" IsActive="{Binding AfkLevelShown}" />
+                  </StackPanel>
                   <TextBlock VerticalAlignment="Center" MinWidth="48">
                     <TextBlock.Text>
                       <l:Localize Key="{x:Static res:StringsKeys.units_percent}"><l:Argument Value="{Binding AfkSilenceThreshold}" /></l:Localize>

@@ -60,6 +60,9 @@
   <data name="common.dark" xml:space="preserve">
     <value>داكن</value>
   </data>
+  <data name="common.levelMuted" xml:space="preserve">
+    <value>ألغِ كتم الميكروفون لرؤية مستوى صوته.</value>
+  </data>
   <data name="common.off" xml:space="preserve">
     <value>إيقاف</value>
   </data>

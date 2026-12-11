@@ -139,6 +139,35 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
     public void ToggleMicrophone() =>
         host.CoreDispatcher.Post(() => host.Service.Execute(new Core.Commands.CommandRequest { Words = ["toggle"] }));
 
+    public IDisposable WatchMicrophoneLevel(IReadOnlyList<DeviceSelector> devices, Action<int> onLevel)
+    {
+        // Meters report many times a second from their own threads: only the newest level is passed
+        // on, with at most one post waiting on the UI thread.
+        var latest = 0;
+        var posted = 0;
+        var stopped = false;
+        var watch = host.CoreDispatcher.Invoke(() => host.Service.WatchLevel(devices, level =>
+        {
+            Volatile.Write(ref latest, level);
+            if (Interlocked.Exchange(ref posted, 1) == 0)
+            {
+                Dispatcher.UIThread.Post(() =>
+                {
+                    Volatile.Write(ref posted, 0);
+                    if (!stopped)
+                    {
+                        onLevel(Volatile.Read(ref latest));
+                    }
+                });
+            }
+        }));
+        return new RecordingSubscription(() =>
+        {
+            stopped = true;
+            host.CoreDispatcher.Post(watch.Dispose);
+        });
+    }
+
     public bool AutostartEnabled => host.Services.Autostart?.IsEnabled ?? false;
 
     public bool AutostartElevated => host.Services.Autostart?.IsElevated ?? false;

@@ -268,6 +268,25 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void WatchLevelReportsTheLoudestMicrophoneUntilDisposed()
+    {
+        _audio.WithMeters();
+        var service = Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"))] });
+        var levels = new List<int>();
+
+        var watch = service.WatchLevel([DeviceSelector.Named("Headset"), DeviceSelector.Named("Webcam")], levels.Add);
+        var headset = _audio.Meters!["headset"];
+        _audio.Meters["headset"].Report(10);
+        _audio.Meters["webcam"].Report(40);
+        _audio.Meters["headset"].Report(5);
+        Assert.Equal([10, 40, 40], levels);
+
+        watch.Dispose();
+        Assert.True(headset.Disposed);
+        Assert.True(_audio.Meters["webcam"].Disposed);
+    }
+
+    [Fact]
     public void AfkTimeoutMutesAutoMode()
     {
         var profile = Profile("Default", Mic("Headset", "^M", HotkeyMode.Auto));

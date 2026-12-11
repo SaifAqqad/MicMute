@@ -43,6 +43,13 @@ internal sealed class PreviewHost : ISettingsHost
     public IDisposable StartRecording(Action<Key, bool> onKey) => new DisposableAction(() => { });
     public void Save(AppConfig config) { }
     public void ToggleMicrophone() { }
+
+    /// <summary>A steady level, so the level bars show in the screenshots.</summary>
+    public IDisposable WatchMicrophoneLevel(IReadOnlyList<DeviceSelector> devices, Action<int> onLevel)
+    {
+        onLevel(35);
+        return new Core.Runtime.DisposableAction(() => { });
+    }
     public string? SetAutostart(bool enabled, bool elevated) => null;
     public IReadOnlyList<PermissionItem> GetPermissions() =>
     [

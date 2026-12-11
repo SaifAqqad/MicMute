@@ -46,6 +46,12 @@ public interface ISettingsHost
 
     void ToggleMicrophone();
 
+    /// <summary>
+    /// Reports the loudest level (0-100) of these microphones on the UI thread until disposed, on the
+    /// scale the idle mute and the activity dot use for their thresholds.
+    /// </summary>
+    IDisposable WatchMicrophoneLevel(IReadOnlyList<DeviceSelector> devices, Action<int> onLevel);
+
     bool AutostartEnabled { get; }
 
     bool AutostartElevated { get; }

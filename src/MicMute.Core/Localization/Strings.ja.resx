@@ -60,6 +60,9 @@
   <data name="common.dark" xml:space="preserve">
     <value>ダーク</value>
   </data>
+  <data name="common.levelMuted" xml:space="preserve">
+    <value>レベルを表示するには、マイクのミュートを解除してください。</value>
+  </data>
   <data name="common.off" xml:space="preserve">
     <value>オフ</value>
   </data>

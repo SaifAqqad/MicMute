@@ -60,6 +60,9 @@
   <data name="common.dark" xml:space="preserve">
     <value>Dunkel</value>
   </data>
+  <data name="common.levelMuted" xml:space="preserve">
+    <value>Schalte das Mikrofon ein, um seinen Pegel zu sehen.</value>
+  </data>
   <data name="common.off" xml:space="preserve">
     <value>Aus</value>
   </data>

@@ -60,6 +60,9 @@
   <data name="common.dark" xml:space="preserve">
     <value>어둡게</value>
   </data>
+  <data name="common.levelMuted" xml:space="preserve">
+    <value>레벨을 보려면 마이크 음소거를 해제하세요.</value>
+  </data>
   <data name="common.off" xml:space="preserve">
     <value>끔</value>
   </data>

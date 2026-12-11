@@ -62,6 +62,9 @@
   <data name="common.dark" xml:space="preserve">
     <value>深色</value>
   </data>
+  <data name="common.levelMuted" xml:space="preserve">
+    <value>取消麦克风静音即可查看音量。</value>
+  </data>
   <data name="common.off" xml:space="preserve">
     <value>关闭</value>
   </data>
