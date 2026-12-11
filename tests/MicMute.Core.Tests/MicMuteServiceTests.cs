@@ -268,6 +268,20 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void AfkTimeoutMutesAutoMode()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M", HotkeyMode.Auto));
+        profile.AfkTimeoutMs = 15_000;
+        Start(new AppConfig { Profiles = [profile] });
+        _input.Press(Key.ControlLeft, Key.KeyM); // Auto: a tap toggles, here from muted to live
+        Assert.False(_audio.IsMuted("headset"));
+
+        _idle.Idle = TimeSpan.FromSeconds(16);
+        _dispatcher.Advance(1000);
+        Assert.True(_audio.IsMuted("headset"));
+    }
+
+    [Fact]
     public void AfkCountsTheLastSecondsDownOnTheOverlay()
     {
         var profile = Profile("Default", Mic("Headset", "^M"));

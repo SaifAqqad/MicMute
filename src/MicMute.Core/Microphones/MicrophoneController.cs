@@ -44,6 +44,9 @@ public sealed class MicrophoneController : IDisposable
 
     public bool IsAuto => Config.Mode == HotkeyMode.Auto;
 
+    /// <summary>Auto: the hotkey is held down to talk (or to mute) for now, and its release puts the state back.</summary>
+    public bool IsHolding => _autoHolding;
+
     /// <summary>The state while the hotkey is not held (PTT: muted, PTM: unmuted; Auto by its hold action).</summary>
     public bool IdleMuted => !Config.MutesWhileHeld;
 

@@ -1,5 +1,6 @@
 ﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
+using MicMute.Core.Microphones;
 using MicMute.Core.Platform.Audio;
 
 namespace MicMute.Core;
@@ -37,7 +38,7 @@ public sealed partial class MicMuteService
         _silenceUnknown = false;
         _countdown = null;
 
-        var watched = _controllers.Where(c => !c.IsPushMode).ToList();
+        var watched = _controllers.Where(IdleMutes).ToList();
         if (profile.AfkTimeoutMs <= 0 || watched.Count == 0)
         {
             return;
@@ -99,7 +100,7 @@ public sealed partial class MicMuteService
 
             _wasIdle = false;
             var counting = profile.AfkCountdown && remainingMs <= AfkCountdownSeconds * 1000L
-                && _controllers.Any(c => !c.IsPushMode && c.State == MicState.Online);
+                && _controllers.Any(c => IdleMutes(c) && !c.IsHolding && c.State == MicState.Online);
             SetCountdown(counting ? (int)Math.Ceiling(remainingMs / 1000.0) : null);
             return;
         }
@@ -111,11 +112,17 @@ public sealed partial class MicMuteService
         }
 
         _wasIdle = true;
-        foreach (var controller in _controllers.Where(c => !c.IsPushMode))
+        foreach (var controller in _controllers.Where(c => IdleMutes(c) && !c.IsHolding))
         {
             controller.SetMuted(true);
         }
     }
+
+    /// <summary>
+    /// Microphones that stay as they're left: toggle and separate keys, and Auto, whose taps toggle.
+    /// Push-to-talk and push-to-mute go back to their resting state on release by themselves.
+    /// </summary>
+    private static bool IdleMutes(MicrophoneController controller) => !controller.IsPushMode || controller.IsAuto;
 
     /// <summary>How long the user has been away by the profile's measure; null if that can't be told.</summary>
     private TimeSpan? AwayFor(ProfileConfig profile, long now)
