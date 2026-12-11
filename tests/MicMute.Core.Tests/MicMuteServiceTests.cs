@@ -740,6 +740,7 @@ public sealed class MicMuteServiceTests : IDisposable
         Start(new AppConfig { Profiles = [Profile("A", Mic("Headset", "^M"))] });
 
         Assert.Equal(2, Run("mute", "--mic", "does-not-exist").ExitCode);
+        Assert.Equal(2, Run("mute", "--mic", "vm::").ExitCode);
         Assert.Equal(64, _service!.Execute(new CommandRequest { Words = ["dance"] }).ExitCode);
     }
 

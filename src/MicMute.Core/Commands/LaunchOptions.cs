@@ -23,4 +23,10 @@ public sealed class LaunchOptions
     public bool ShowVersion { get; set; }
 
     public List<string> Ignored { get; } = [];
+
+    /// <summary>
+    /// A word that isn't a command, such as a mistyped one. Starting the app (or opening the running
+    /// one's settings) instead would hide the mistake from a script or keybinding.
+    /// </summary>
+    public string? UnknownCommand { get; set; }
 }

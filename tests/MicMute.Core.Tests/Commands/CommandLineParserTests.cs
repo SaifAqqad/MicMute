@@ -17,6 +17,17 @@ public class CommandLineParserTests
     }
 
     [Fact]
+    public void ReportsAMistypedCommandButNotOtherLaunchArguments()
+    {
+        var options = CommandLineParser.Parse(["--debug", "toogle", "-psn_0_12345"]);
+
+        Assert.Null(options.Command);
+        Assert.Equal("toogle", options.UnknownCommand);
+        Assert.Contains("-psn_0_12345", options.Ignored);
+        Assert.Null(CommandLineParser.Parse(["-psn_0_12345", "/noUI"]).UnknownCommand);
+    }
+
+    [Fact]
     public void ParsesNewLaunchArguments()
     {
         var options = CommandLineParser.Parse(["--profile", "Gaming", "--debug", "--log-file=/tmp/m.log", "--background"]);

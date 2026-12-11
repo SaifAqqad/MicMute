@@ -415,7 +415,7 @@ public sealed partial class MicMuteService
         if (selector.StartsWith("vm:", StringComparison.OrdinalIgnoreCase))
         {
             var parts = selector.Split(':');
-            if (parts.Length == 3)
+            if (parts.Length == 3 && parts[1].Length > 0)
             {
                 var name = $"{char.ToUpperInvariant(parts[1][0])}{parts[1][1..].ToLowerInvariant()}[{parts[2]}]";
                 return _controllers.Where(c => c.Config.Device.Kind == DeviceKind.Voicemeeter && string.Equals(c.Config.Device.Name, name, StringComparison.OrdinalIgnoreCase)).ToList();

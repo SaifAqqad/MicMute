@@ -81,7 +81,15 @@ public static class CommandLineParser
                 continue;
             }
 
-            options.Ignored.Add(arg);
+            // Other dashed words are left alone: macOS passes -psn_… to apps it starts.
+            if (arg.Length > 0 && arg[0] is not ('-' or '/'))
+            {
+                options.UnknownCommand ??= arg;
+            }
+            else
+            {
+                options.Ignored.Add(arg);
+            }
         }
 
         options.Command = command;

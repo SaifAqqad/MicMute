@@ -28,6 +28,12 @@ internal static class AppEntry
             return 0;
         }
 
+        if (options.Command is null && options.UnknownCommand is { } unknown)
+        {
+            Console.Error.WriteLine($"Unknown command '{unknown}'. Run 'micmute --help'.");
+            return 64;
+        }
+
         var paths = AppPaths.Resolve(options.ConfigPath);
 
         if (options.Command is { } command)
