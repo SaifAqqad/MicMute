@@ -85,9 +85,11 @@ class Overlay {
         });
         this._icon = new St.Icon();
         this._dot = new St.Widget({style_class: 'micmute-overlay-activity', opacity: 0});
-        // The idle-mute countdown: a small badge on the bottom edge.
-        this._badgeLabel = new St.Label({x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER});
-        this._badge = new St.Bin({child: this._badgeLabel, visible: false});
+        // The idle-mute countdown: a small badge on the bottom edge, its digits placed over it.
+        this._badge = new St.Widget({visible: false});
+        this._badgeLabel = new St.Label({visible: false});
+        // The label's font can resolve after it is placed (while hidden, say): place it again then.
+        this._badgeLabel.connectObject('style-changed', () => this._placeBadgeLabel(false), this);
         this._key = null;
         this._size = 48;
         this._total = 0;
@@ -95,6 +97,7 @@ class Overlay {
         this._actor.add_child(this._icon);
         this._actor.add_child(this._dot);
         this._actor.add_child(this._badge);
+        this._actor.add_child(this._badgeLabel);
         // Fullscreen is followed here rather than with trackFullscreen: the shell would make the
         // overlay visible again on every change, even while MicMute has it hidden.
         Main.layoutManager.addTopChrome(this._actor, {trackFullscreen: false});
@@ -201,7 +204,7 @@ class Overlay {
 
     _layoutBadge() {
         const seconds = this._countdown;
-        this._badge.visible = seconds > 0;
+        this._badge.visible = this._badgeLabel.visible = seconds > 0;
         if (seconds <= 0 || !this._total)
             return;
         const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
@@ -210,17 +213,37 @@ class Overlay {
         const height = Math.round(font * 1.5);
         const width = seconds >= 10 ? Math.round(height * 1.35) : height;
         const urgent = seconds <= 3;
-        this._badgeLabel.text = `${seconds}`;
         this._badge.style = [
             `border-radius: ${height / 2}px`,
             `background-color: ${urgent ? MUTED_COLOR : COUNTDOWN_COLOR}`,
-            `color: ${urgent ? '#ffffff' : '#1b1b1f'}`,
-            `font-size: ${font}px`,
-            'font-weight: bold',
             'border: 1px solid rgba(0,0,0,0.35)',
         ].join(';');
         this._badge.set_size(width * scale, height * scale);
         this._badge.set_position(this._total - width * scale, this._total - height * scale);
+        this._badgeLabel.text = `${seconds}`;
+        this._badgeLabel.style = [
+            `color: ${urgent ? '#ffffff' : '#1b1b1f'}`,
+            `font-size: ${font}px`,
+            'font-weight: bold',
+        ].join(';');
+        this._placeBadgeLabel();
+    }
+
+    // A line of text keeps room above and below for accents and descenders that digits don't have,
+    // and can be taller than the badge, so centering the line leaves the digits low. Center their
+    // ink on the badge instead.
+    _placeBadgeLabel(ensureStyle = true) {
+        if (!this._badgeLabel.visible)
+            return;
+        if (ensureStyle)
+            this._badgeLabel.ensure_style();
+        // The label's own layout is cut to its last allocation, which may be for fewer digits.
+        const layout = this._badgeLabel.clutter_text.get_layout().copy();
+        layout.set_width(-1);
+        const [ink] = layout.get_pixel_extents();
+        this._badgeLabel.set_position(
+            Math.round(this._badge.x + (this._badge.width - ink.width) / 2 - ink.x),
+            Math.round(this._badge.y + (this._badge.height - ink.height) / 2 - ink.y));
     }
 
     // Off: the overlay steps aside while a fullscreen window covers its monitor, and the game
@@ -257,6 +280,7 @@ class Overlay {
         this._dot = null;
         this._badge.destroy();
         this._badge = null;
+        this._badgeLabel.destroy();
         this._badgeLabel = null;
         this._icon.destroy();
         this._icon = null;
