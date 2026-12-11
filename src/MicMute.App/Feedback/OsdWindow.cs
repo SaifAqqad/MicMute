@@ -119,8 +119,11 @@ internal sealed class OsdWindow : Window
             return;
         }
 
+        // Measured here for the text just set: before the first show the card has never been laid
+        // out, and afterwards its last size belongs to the previous message.
+        _card.Measure(Size.Infinity);
+        var size = _card.DesiredSize; // includes the card's margin, the room its shadow needs
         var area = screen.WorkingArea;
-        var size = _card.DesiredSize.Width > 0 ? new Size(_card.DesiredSize.Width + 28, _card.DesiredSize.Height + 28) : new Size(280, 80);
         var scale = screen.Scaling;
         var width = (int)(size.Width * scale);
         var height = (int)(size.Height * scale);
@@ -130,7 +133,9 @@ internal sealed class OsdWindow : Window
         }
         else
         {
-            Position = new PixelPoint(area.X + ((area.Width - width) / 2), area.Y + (int)(area.Height * 0.88) - (height / 2)); // v1: bottom center
+            // v1: bottom center, raised by the shadow margin so the card sits where it always has.
+            var lift = (int)(_card.Margin.Bottom * scale);
+            Position = new PixelPoint(area.X + ((area.Width - width) / 2), area.Y + (int)(area.Height * 0.88) - (height / 2) - lift);
         }
     }
 
