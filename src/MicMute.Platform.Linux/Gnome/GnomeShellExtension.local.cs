@@ -1,5 +1,7 @@
 ﻿using MicMute.Core.Diagnostics;
+using MicMute.Core.Localization;
 using MicMute.Platform.Linux.Shell;
+using RentADeveloper.ResXLocalization;
 using System.Diagnostics;
 using System.Reflection;
 using System.Text.RegularExpressions;
@@ -31,31 +33,13 @@ public static partial class GnomeShellExtension
 
     private static string UserDirectory => Path.Combine(DataDirectories().First(), "gnome-shell", "extensions", Uuid);
 
-    /// <summary>Copies the bundled extension into the user's extension folder and marks it enabled.</summary>
+    /// <summary>Copies the bundled extension into the user's extension folder and turns it on.</summary>
     /// <returns>True when GNOME Shell turned it on right away; false when it starts at the next login.</returns>
-    public static async Task<bool> InstallLocallyAsync()
+    public static Task<bool> InstallLocallyAsync()
     {
         WriteBundledFiles(UserDirectory);
         Log.Info("Gnome", $"Installed the GNOME Shell extension to {UserDirectory}");
-
-        // Only works when the Shell already knows the extension (a reinstall, or a system copy exists).
-        try
-        {
-            if (await EnableAsync().ConfigureAwait(false))
-            {
-                return true;
-            }
-        }
-        catch (Exception ex)
-        {
-            Log.Debug("Gnome", $"EnableExtension failed: {ex.Message}");
-        }
-
-        // Otherwise list it as enabled, so GNOME Shell starts it when it loads extensions at login.
-        await UpdateExtensionListAsync("enabled-extensions", add: true).ConfigureAwait(false);
-        await UpdateExtensionListAsync("disabled-extensions", add: false).ConfigureAwait(false);
-        IsPendingLogin = true;
-        return false;
+        return TurnOnAsync();
     }
 
     /// <summary>
@@ -152,13 +136,11 @@ public static partial class GnomeShellExtension
     }
 
     /// <summary>Adds or removes the extension in one of org.gnome.shell's extension lists, through the gsettings tool.</summary>
+    /// <exception cref="InvalidOperationException">gsettings couldn't read or change the list.</exception>
     private static async Task UpdateExtensionListAsync(string key, bool add)
     {
-        var current = await RunGSettingsAsync("get", "org.gnome.shell", key).ConfigureAwait(false);
-        if (current is null)
-        {
-            return;
-        }
+        var current = await RunGSettingsAsync("get", "org.gnome.shell", key).ConfigureAwait(false)
+            ?? throw new InvalidOperationException(Localizer.Current.Get(StringsKeys.permissions_gnome_settingsFailed));
 
         var uuids = QuotedString().Matches(current).Select(m => m.Groups[1].Value).ToList();
         if (uuids.Contains(Uuid) == add)
@@ -175,7 +157,10 @@ public static partial class GnomeShellExtension
             uuids.Remove(Uuid);
         }
 
-        await RunGSettingsAsync("set", "org.gnome.shell", key, $"[{string.Join(", ", uuids.Select(u => $"'{u}'"))}]").ConfigureAwait(false);
+        if (await RunGSettingsAsync("set", "org.gnome.shell", key, $"[{string.Join(", ", uuids.Select(u => $"'{u}'"))}]").ConfigureAwait(false) is null)
+        {
+            throw new InvalidOperationException(Localizer.Current.Get(StringsKeys.permissions_gnome_settingsFailed));
+        }
     }
 
     private static async Task<string?> RunGSettingsAsync(params string[] args)

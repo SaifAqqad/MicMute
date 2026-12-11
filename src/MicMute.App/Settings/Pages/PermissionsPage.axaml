@@ -18,7 +18,7 @@
       <ItemsControl.ItemTemplate>
         <DataTemplate x:DataType="vm:PermissionItem">
           <Border Classes="card">
-            <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+            <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto">
               <Panel Width="22" Height="22" Margin="0,0,16,0" VerticalAlignment="Center">
                 <PathIcon Data="{StaticResource Icon.Check}" Foreground="{StaticResource MM.Live}"
                           IsVisible="{Binding Status, Converter={x:Static conv:EnumEquals.Ok}}" />
@@ -45,6 +45,16 @@
               </StackPanel>
               <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Classes="caption" Margin="0,10,0,0" TextWrapping="Wrap"
                          Text="{Binding Details}" IsVisible="{Binding Details, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              <!-- What the row's last action did: GNOME's install and enable calls can fail quietly otherwise. -->
+              <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Classes="caption" Margin="0,10,0,0" TextWrapping="Wrap"
+                         Text="{Binding Feedback}" IsVisible="{Binding Feedback, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                         Classes.error="{Binding FeedbackIsError}" FontWeight="SemiBold">
+                <TextBlock.Styles>
+                  <Style Selector="TextBlock.error">
+                    <Setter Property="Foreground" Value="{StaticResource MM.Muted}" />
+                  </Style>
+                </TextBlock.Styles>
+              </TextBlock>
             </Grid>
           </Border>
         </DataTemplate>

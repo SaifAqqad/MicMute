@@ -1131,6 +1131,42 @@
   <data name="permissions.gnome.installFailed" xml:space="preserve">
     <value>Impossibile installare l'estensione GNOME: {0}</value>
   </data>
+  <data name="permissions.working" xml:space="preserve">
+    <value>Operazione in corso…</value>
+  </data>
+  <data name="permissions.gnome.started" xml:space="preserve">
+    <value>Fatto. L'estensione è attiva.</value>
+  </data>
+  <data name="permissions.gnome.logInAgain" xml:space="preserve">
+    <value>Fatto. Esci e accedi di nuovo per avviarla.</value>
+  </data>
+  <data name="permissions.gnome.installCanceled" xml:space="preserve">
+    <value>Installazione annullata.</value>
+  </data>
+  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
+    <value>Il programma di installazione di GNOME non si è aperto ({0}), quindi è stato aperto extensions.gnome.org nel browser.</value>
+  </data>
+  <data name="permissions.gnome.enableFailed" xml:space="preserve">
+    <value>Impossibile attivare l'estensione GNOME: {0}</value>
+  </data>
+  <data name="permissions.gnome.settingsFailed" xml:space="preserve">
+    <value>Impossibile modificare le impostazioni delle estensioni di GNOME.</value>
+  </data>
+  <data name="permissions.gnome.extensionsOff" xml:space="preserve">
+    <value>Le estensioni sono disattivate in GNOME. Riattivale nell'app Estensioni.</value>
+  </data>
+  <data name="permissions.gnome.outOfDate" xml:space="preserve">
+    <value>Questa versione dell'estensione non supporta la tua versione di GNOME Shell.</value>
+  </data>
+  <data name="permissions.gnome.startFailed" xml:space="preserve">
+    <value>GNOME non è riuscito ad avviare l'estensione: {0}</value>
+  </data>
+  <data name="permissions.gnome.noAnswer" xml:space="preserve">
+    <value>GNOME ha attivato l'estensione, ma non risponde. Prova a uscire e accedere di nuovo.</value>
+  </data>
+  <data name="permissions.gnome.notStarted" xml:space="preserve">
+    <value>L'estensione non si è avviata. Esci e accedi di nuovo, poi controllala nell'app Estensioni.</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>Monitoraggio dell'input</value>
   </data>

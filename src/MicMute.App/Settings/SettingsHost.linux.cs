@@ -70,102 +70,82 @@ internal sealed partial class SettingsHost
     private bool IsDirectInput() => host.Services.Input is EvdevInputBackend;
 
     [SupportedOSPlatform("linux")]
-    private async Task<LinuxHotkeyBackend?> RunLinuxPermissionActionAsync(string id)
+    private static async Task<PermissionActionResult> RunLinuxPermissionActionAsync(string id) => id switch
     {
-        switch (id)
-        {
-            case "evdev":
-            case "input":
-                return await GrantDirectInputAsync() ? LinuxHotkeyBackend.Evdev : null;
-            case "gnome-extension":
-                try
-                {
-                    await GnomeShellExtension.InstallAsync();
-                }
-                catch
-                {
-                    AppHost.OpenPath("https://extensions.gnome.org/");
-                }
+        "evdev" or "input" => await GrantDirectInputAsync(),
+        "gnome-extension" => await InstallGnomeExtensionAsync(),
+        "gnome-extension-local" => await InstallGnomeExtensionLocallyAsync(),
+        "gnome-extension-enable" => await EnableGnomeExtensionAsync(),
+        _ => PermissionActionResult.None,
+    };
 
-                break;
-            case "gnome-extension-local":
-                await InstallGnomeExtensionLocallyAsync();
-                break;
-            case "gnome-extension-enable":
-                await EnableGnomeExtensionAsync();
-                break;
-        }
-
-        return null;
-    }
-
+    /// <summary>Through GNOME's own dialog for extensions.gnome.org; the website when GNOME can't show it.</summary>
     [SupportedOSPlatform("linux")]
-    private async Task InstallGnomeExtensionLocallyAsync()
+    private static async Task<PermissionActionResult> InstallGnomeExtensionAsync()
     {
         try
         {
-            if (await GnomeShellExtension.InstallLocallyAsync())
+            if (!await GnomeShellExtension.InstallAsync())
             {
-                await WaitForGnomeExtensionAsync();
-                return;
+                return PermissionActionResult.Done(Localizer.Current.Get(StringsKeys.permissions_gnome_installCanceled));
             }
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("Gnome", $"GNOME's extension installer failed: {ex.Message}");
+            AppHost.OpenPath("https://extensions.gnome.org/");
+            return PermissionActionResult.Failed(Localizer.Current.Get(StringsKeys.permissions_gnome_openedWebsite, MessageArguments.FromValues(ex.Message)));
+        }
 
-            host.Services.Notifications?.Notify("MicMute", Localizer.Current.Get(StringsKeys.permissions_gnome_pendingLogin));
+        return await GnomeExtensionStartedAsync();
+    }
+
+    [SupportedOSPlatform("linux")]
+    private static async Task<PermissionActionResult> InstallGnomeExtensionLocallyAsync()
+    {
+        try
+        {
+            return await GnomeShellExtension.InstallLocallyAsync()
+                ? await GnomeExtensionStartedAsync()
+                : PermissionActionResult.Done(Localizer.Current.Get(StringsKeys.permissions_gnome_logInAgain));
         }
         catch (Exception ex)
         {
             Log.Warn("Gnome", $"Direct install of the GNOME Shell extension failed: {ex.Message}");
-            host.Services.Notifications?.Notify("MicMute", Localizer.Current.Get(StringsKeys.permissions_gnome_installFailed, MessageArguments.FromValues(ex.Message)));
+            return PermissionActionResult.Failed(Localizer.Current.Get(StringsKeys.permissions_gnome_installFailed, MessageArguments.FromValues(ex.Message)));
         }
     }
 
-    /// <summary>GNOME Shell can only turn on an extension it found at login; otherwise the user has to log in again.</summary>
+    /// <summary>GNOME Shell can only turn on an extension it found at login; otherwise it starts at the next one.</summary>
     [SupportedOSPlatform("linux")]
-    private async Task EnableGnomeExtensionAsync()
+    private static async Task<PermissionActionResult> EnableGnomeExtensionAsync()
     {
-        bool enabled;
         try
         {
-            enabled = await GnomeShellExtension.EnableAsync();
+            return await GnomeShellExtension.TurnOnAsync()
+                ? await GnomeExtensionStartedAsync()
+                : PermissionActionResult.Done(Localizer.Current.Get(StringsKeys.permissions_gnome_logInAgain));
         }
         catch (Exception ex)
         {
-            Log.Debug("Gnome", $"EnableExtension failed: {ex.Message}");
-            enabled = false;
-        }
-
-        if (enabled)
-        {
-            await WaitForGnomeExtensionAsync();
-        }
-        else
-        {
-            host.Services.Notifications?.Notify("MicMute", Localizer.Current.Get(StringsKeys.permissions_gnome_pendingLogin));
+            Log.Warn("Gnome", $"Turning on the GNOME Shell extension failed: {ex.Message}");
+            return PermissionActionResult.Failed(Localizer.Current.Get(StringsKeys.permissions_gnome_enableFailed, MessageArguments.FromValues(ex.Message)));
         }
     }
 
-    /// <summary>The extension claims its bus name a moment after GNOME enables it; wait so the refreshed row shows it running.</summary>
+    /// <summary>GNOME said it turned the extension on; wait for it to answer, so the refreshed row shows it running.</summary>
     [SupportedOSPlatform("linux")]
-    private static async Task WaitForGnomeExtensionAsync()
-    {
-        for (var i = 0; i < 20 && !GnomeShellExtension.IsAvailable; i++)
-        {
-            await Task.Delay(100);
-        }
-    }
+    private static async Task<PermissionActionResult> GnomeExtensionStartedAsync() =>
+        await GnomeShellExtension.WaitUntilRunningAsync() is { } problem
+            ? PermissionActionResult.Failed(problem)
+            : PermissionActionResult.Done(Localizer.Current.Get(StringsKeys.permissions_gnome_started));
 
     [SupportedOSPlatform("linux")]
-    /// <returns>True when access was granted; the caller switches hotkeys to Direct input.</returns>
-    private async Task<bool> GrantDirectInputAsync()
+    private static async Task<PermissionActionResult> GrantDirectInputAsync()
     {
         var error = await DirectInputPermissions.InstallUdevRuleAsync();
-        if (error is not null)
-        {
-            host.Services.Notifications?.Notify("MicMute", error);
-            return false;
-        }
-
-        host.Services.Notifications?.Notify("MicMute", Localizer.Current.Get(StringsKeys.permissions_evdev_granted));
-        return true;
+        return error is not null
+            ? PermissionActionResult.Failed(error)
+            : new PermissionActionResult(Localizer.Current.Get(StringsKeys.permissions_evdev_granted), Backend: LinuxHotkeyBackend.Evdev);
     }
 }

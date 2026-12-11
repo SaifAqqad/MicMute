@@ -1131,6 +1131,42 @@
   <data name="permissions.gnome.installFailed" xml:space="preserve">
     <value>GNOME 拡張機能をインストールできませんでした：{0}</value>
   </data>
+  <data name="permissions.working" xml:space="preserve">
+    <value>処理中…</value>
+  </data>
+  <data name="permissions.gnome.started" xml:space="preserve">
+    <value>完了しました。拡張機能は動作しています。</value>
+  </data>
+  <data name="permissions.gnome.logInAgain" xml:space="preserve">
+    <value>完了しました。ログアウトして再ログインすると起動します。</value>
+  </data>
+  <data name="permissions.gnome.installCanceled" xml:space="preserve">
+    <value>インストールをキャンセルしました。</value>
+  </data>
+  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
+    <value>GNOME のインストーラーを開けなかったため（{0}）、代わりにブラウザーで extensions.gnome.org を開きました。</value>
+  </data>
+  <data name="permissions.gnome.enableFailed" xml:space="preserve">
+    <value>GNOME 拡張機能を有効にできませんでした：{0}</value>
+  </data>
+  <data name="permissions.gnome.settingsFailed" xml:space="preserve">
+    <value>GNOME の拡張機能設定を変更できませんでした。</value>
+  </data>
+  <data name="permissions.gnome.extensionsOff" xml:space="preserve">
+    <value>GNOME で拡張機能がオフになっています。「拡張機能」アプリでオンに戻してください。</value>
+  </data>
+  <data name="permissions.gnome.outOfDate" xml:space="preserve">
+    <value>このバージョンの拡張機能は、お使いの GNOME Shell のバージョンに対応していません。</value>
+  </data>
+  <data name="permissions.gnome.startFailed" xml:space="preserve">
+    <value>GNOME が拡張機能を起動できませんでした：{0}</value>
+  </data>
+  <data name="permissions.gnome.noAnswer" xml:space="preserve">
+    <value>GNOME は拡張機能を有効にしましたが、応答がありません。ログアウトして再ログインしてみてください。</value>
+  </data>
+  <data name="permissions.gnome.notStarted" xml:space="preserve">
+    <value>拡張機能が起動しませんでした。ログアウトして再ログインし、「拡張機能」アプリで確認してください。</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>入力監視</value>
   </data>

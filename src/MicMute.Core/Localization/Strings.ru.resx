@@ -1131,6 +1131,42 @@
   <data name="permissions.gnome.installFailed" xml:space="preserve">
     <value>Не удалось установить расширение GNOME: {0}</value>
   </data>
+  <data name="permissions.working" xml:space="preserve">
+    <value>Выполняется…</value>
+  </data>
+  <data name="permissions.gnome.started" xml:space="preserve">
+    <value>Готово. Расширение работает.</value>
+  </data>
+  <data name="permissions.gnome.logInAgain" xml:space="preserve">
+    <value>Готово. Выйдите из системы и войдите снова, чтобы запустить его.</value>
+  </data>
+  <data name="permissions.gnome.installCanceled" xml:space="preserve">
+    <value>Установка отменена.</value>
+  </data>
+  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
+    <value>Установщик GNOME не открылся ({0}), поэтому вместо него в браузере открыт extensions.gnome.org.</value>
+  </data>
+  <data name="permissions.gnome.enableFailed" xml:space="preserve">
+    <value>Не удалось включить расширение GNOME: {0}</value>
+  </data>
+  <data name="permissions.gnome.settingsFailed" xml:space="preserve">
+    <value>Не удалось изменить настройки расширений GNOME.</value>
+  </data>
+  <data name="permissions.gnome.extensionsOff" xml:space="preserve">
+    <value>Расширения в GNOME отключены. Включите их снова в приложении «Расширения».</value>
+  </data>
+  <data name="permissions.gnome.outOfDate" xml:space="preserve">
+    <value>Эта версия расширения не поддерживает вашу версию GNOME Shell.</value>
+  </data>
+  <data name="permissions.gnome.startFailed" xml:space="preserve">
+    <value>GNOME не смог запустить расширение: {0}</value>
+  </data>
+  <data name="permissions.gnome.noAnswer" xml:space="preserve">
+    <value>GNOME включил расширение, но оно не отвечает. Попробуйте выйти из системы и войти снова.</value>
+  </data>
+  <data name="permissions.gnome.notStarted" xml:space="preserve">
+    <value>Расширение не запустилось. Выйдите из системы и войдите снова, затем проверьте его в приложении «Расширения».</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>Мониторинг ввода</value>
   </data>

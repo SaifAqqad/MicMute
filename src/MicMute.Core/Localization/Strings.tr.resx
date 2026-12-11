@@ -1131,6 +1131,42 @@
   <data name="permissions.gnome.installFailed" xml:space="preserve">
     <value>GNOME uzantısı yüklenemedi: {0}</value>
   </data>
+  <data name="permissions.working" xml:space="preserve">
+    <value>İşleniyor…</value>
+  </data>
+  <data name="permissions.gnome.started" xml:space="preserve">
+    <value>Tamam. Uzantı çalışıyor.</value>
+  </data>
+  <data name="permissions.gnome.logInAgain" xml:space="preserve">
+    <value>Tamam. Başlatmak için oturumu kapatıp yeniden açın.</value>
+  </data>
+  <data name="permissions.gnome.installCanceled" xml:space="preserve">
+    <value>Yükleme iptal edildi.</value>
+  </data>
+  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
+    <value>GNOME yükleyicisi açılmadı ({0}), bu yüzden extensions.gnome.org tarayıcıda açıldı.</value>
+  </data>
+  <data name="permissions.gnome.enableFailed" xml:space="preserve">
+    <value>GNOME uzantısı açılamadı: {0}</value>
+  </data>
+  <data name="permissions.gnome.settingsFailed" xml:space="preserve">
+    <value>GNOME uzantı ayarları değiştirilemedi.</value>
+  </data>
+  <data name="permissions.gnome.extensionsOff" xml:space="preserve">
+    <value>GNOME'da uzantılar kapalı. Uzantılar uygulamasından yeniden açın.</value>
+  </data>
+  <data name="permissions.gnome.outOfDate" xml:space="preserve">
+    <value>Uzantının bu sürümü GNOME Shell sürümünüzü desteklemiyor.</value>
+  </data>
+  <data name="permissions.gnome.startFailed" xml:space="preserve">
+    <value>GNOME uzantıyı başlatamadı: {0}</value>
+  </data>
+  <data name="permissions.gnome.noAnswer" xml:space="preserve">
+    <value>GNOME uzantıyı açtı ama uzantı yanıt vermiyor. Oturumu kapatıp yeniden açmayı deneyin.</value>
+  </data>
+  <data name="permissions.gnome.notStarted" xml:space="preserve">
+    <value>Uzantı başlamadı. Oturumu kapatıp yeniden açın, ardından Uzantılar uygulamasında denetleyin.</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>Giriş İzleme</value>
   </data>

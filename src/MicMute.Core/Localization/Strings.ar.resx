@@ -1131,6 +1131,42 @@
   <data name="permissions.gnome.installFailed" xml:space="preserve">
     <value>تعذّر تثبيت إضافة GNOME: {0}</value>
   </data>
+  <data name="permissions.working" xml:space="preserve">
+    <value>جارٍ التنفيذ…</value>
+  </data>
+  <data name="permissions.gnome.started" xml:space="preserve">
+    <value>تم. الإضافة تعمل.</value>
+  </data>
+  <data name="permissions.gnome.logInAgain" xml:space="preserve">
+    <value>تم. سجّل الخروج ثم الدخول مجددًا لتشغيلها.</value>
+  </data>
+  <data name="permissions.gnome.installCanceled" xml:space="preserve">
+    <value>أُلغي التثبيت.</value>
+  </data>
+  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
+    <value>لم يُفتح مثبّت GNOME ‏({0})، لذا فُتح موقع extensions.gnome.org في المتصفح بدلًا منه.</value>
+  </data>
+  <data name="permissions.gnome.enableFailed" xml:space="preserve">
+    <value>تعذّر تفعيل إضافة GNOME: {0}</value>
+  </data>
+  <data name="permissions.gnome.settingsFailed" xml:space="preserve">
+    <value>تعذّر تغيير إعدادات إضافات GNOME.</value>
+  </data>
+  <data name="permissions.gnome.extensionsOff" xml:space="preserve">
+    <value>الإضافات معطّلة في GNOME. أعد تفعيلها من تطبيق الإضافات.</value>
+  </data>
+  <data name="permissions.gnome.outOfDate" xml:space="preserve">
+    <value>هذا الإصدار من الإضافة لا يدعم إصدار GNOME Shell لديك.</value>
+  </data>
+  <data name="permissions.gnome.startFailed" xml:space="preserve">
+    <value>تعذّر على GNOME تشغيل الإضافة: {0}</value>
+  </data>
+  <data name="permissions.gnome.noAnswer" xml:space="preserve">
+    <value>فعّل GNOME الإضافة لكنها لا تستجيب. جرّب تسجيل الخروج ثم الدخول مجددًا.</value>
+  </data>
+  <data name="permissions.gnome.notStarted" xml:space="preserve">
+    <value>لم تبدأ الإضافة. سجّل الخروج ثم الدخول مجددًا، ثم تحقّق منها في تطبيق الإضافات.</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>مراقبة الإدخال</value>
   </data>

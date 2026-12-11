@@ -59,7 +59,7 @@ internal sealed class PreviewHost : ISettingsHost
         new("ASUS ROG STRIX B550-F", LightingDeviceKind.Component, ["Aura Mainboard", "Aura Addressable 1"]),
         new("Razer Barracuda X", LightingDeviceKind.Headset, ["Earcups"]),
     ]);
-    public Task<LinuxHotkeyBackend?> RunPermissionActionAsync(string id) => Task.FromResult<LinuxHotkeyBackend?>(null);
+    public Task<PermissionActionResult> RunPermissionActionAsync(string id) => Task.FromResult(PermissionActionResult.None);
     public void OpenConfigFile() { }
     public void OpenUrl(string url) { }
     public void OpenLogs() { }

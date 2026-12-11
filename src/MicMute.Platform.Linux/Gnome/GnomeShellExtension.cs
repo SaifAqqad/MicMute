@@ -117,7 +117,11 @@ public static partial class GnomeShellExtension
             (ref MessageWriter w) => w.WriteString(Uuid), m => m.GetBodyReader().ReadBool());
 
     /// <summary>Opens GNOME's own install dialog for the extension from extensions.gnome.org.</summary>
-    public static Task InstallAsync() =>
+    /// <returns>True when the user went through with it; false when they canceled the dialog.</returns>
+    public static async Task<bool> InstallAsync() =>
+        await InstallRemoteAsync().ConfigureAwait(false) == "successful";
+
+    private static Task<string> InstallRemoteAsync() =>
         Bus.CallAsync("org.gnome.Shell.Extensions", "/org/gnome/Shell/Extensions", "org.gnome.Shell.Extensions", "InstallRemoteExtension", "s",
             (ref MessageWriter w) => w.WriteString(Uuid), m => m.GetBodyReader().ReadString());
 

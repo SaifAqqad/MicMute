@@ -1131,6 +1131,42 @@
   <data name="permissions.gnome.installFailed" xml:space="preserve">
     <value>GNOME 확장을 설치하지 못했습니다: {0}</value>
   </data>
+  <data name="permissions.working" xml:space="preserve">
+    <value>처리 중…</value>
+  </data>
+  <data name="permissions.gnome.started" xml:space="preserve">
+    <value>완료되었습니다. 확장이 실행 중입니다.</value>
+  </data>
+  <data name="permissions.gnome.logInAgain" xml:space="preserve">
+    <value>완료되었습니다. 로그아웃 후 다시 로그인하면 시작됩니다.</value>
+  </data>
+  <data name="permissions.gnome.installCanceled" xml:space="preserve">
+    <value>설치가 취소되었습니다.</value>
+  </data>
+  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
+    <value>GNOME 설치 프로그램이 열리지 않아({0}) 대신 브라우저에서 extensions.gnome.org를 열었습니다.</value>
+  </data>
+  <data name="permissions.gnome.enableFailed" xml:space="preserve">
+    <value>GNOME 확장을 켜지 못했습니다: {0}</value>
+  </data>
+  <data name="permissions.gnome.settingsFailed" xml:space="preserve">
+    <value>GNOME 확장 설정을 변경하지 못했습니다.</value>
+  </data>
+  <data name="permissions.gnome.extensionsOff" xml:space="preserve">
+    <value>GNOME에서 확장이 꺼져 있습니다. 확장 앱에서 다시 켜세요.</value>
+  </data>
+  <data name="permissions.gnome.outOfDate" xml:space="preserve">
+    <value>이 버전의 확장은 사용 중인 GNOME Shell 버전을 지원하지 않습니다.</value>
+  </data>
+  <data name="permissions.gnome.startFailed" xml:space="preserve">
+    <value>GNOME이 확장을 시작하지 못했습니다: {0}</value>
+  </data>
+  <data name="permissions.gnome.noAnswer" xml:space="preserve">
+    <value>GNOME이 확장을 켰지만 응답하지 않습니다. 로그아웃 후 다시 로그인해 보세요.</value>
+  </data>
+  <data name="permissions.gnome.notStarted" xml:space="preserve">
+    <value>확장이 시작되지 않았습니다. 로그아웃 후 다시 로그인한 다음 확장 앱에서 확인하세요.</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>입력 모니터링</value>
   </data>

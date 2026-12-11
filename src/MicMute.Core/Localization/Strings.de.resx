@@ -1131,6 +1131,42 @@
   <data name="permissions.gnome.installFailed" xml:space="preserve">
     <value>Die GNOME-Erweiterung konnte nicht installiert werden: {0}</value>
   </data>
+  <data name="permissions.working" xml:space="preserve">
+    <value>Wird ausgeführt…</value>
+  </data>
+  <data name="permissions.gnome.started" xml:space="preserve">
+    <value>Fertig. Die Erweiterung läuft.</value>
+  </data>
+  <data name="permissions.gnome.logInAgain" xml:space="preserve">
+    <value>Fertig. Melde dich ab und wieder an, um sie zu starten.</value>
+  </data>
+  <data name="permissions.gnome.installCanceled" xml:space="preserve">
+    <value>Installation abgebrochen.</value>
+  </data>
+  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
+    <value>Der GNOME-Installer ließ sich nicht öffnen ({0}), deshalb wurde stattdessen extensions.gnome.org im Browser geöffnet.</value>
+  </data>
+  <data name="permissions.gnome.enableFailed" xml:space="preserve">
+    <value>Die GNOME-Erweiterung konnte nicht eingeschaltet werden: {0}</value>
+  </data>
+  <data name="permissions.gnome.settingsFailed" xml:space="preserve">
+    <value>Die Erweiterungseinstellungen von GNOME ließen sich nicht ändern.</value>
+  </data>
+  <data name="permissions.gnome.extensionsOff" xml:space="preserve">
+    <value>Erweiterungen sind in GNOME ausgeschaltet. Schalte sie in der App „Erweiterungen“ wieder ein.</value>
+  </data>
+  <data name="permissions.gnome.outOfDate" xml:space="preserve">
+    <value>Diese Version der Erweiterung unterstützt deine GNOME-Shell-Version nicht.</value>
+  </data>
+  <data name="permissions.gnome.startFailed" xml:space="preserve">
+    <value>GNOME konnte die Erweiterung nicht starten: {0}</value>
+  </data>
+  <data name="permissions.gnome.noAnswer" xml:space="preserve">
+    <value>GNOME hat die Erweiterung eingeschaltet, aber sie antwortet nicht. Melde dich ab und wieder an.</value>
+  </data>
+  <data name="permissions.gnome.notStarted" xml:space="preserve">
+    <value>Die Erweiterung ist nicht gestartet. Melde dich ab und wieder an und sieh in der App „Erweiterungen“ nach.</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>Eingabeüberwachung</value>
   </data>

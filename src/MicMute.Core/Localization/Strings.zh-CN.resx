@@ -1133,6 +1133,42 @@
   <data name="permissions.gnome.installFailed" xml:space="preserve">
     <value>无法安装 GNOME 扩展：{0}</value>
   </data>
+  <data name="permissions.working" xml:space="preserve">
+    <value>正在处理…</value>
+  </data>
+  <data name="permissions.gnome.started" xml:space="preserve">
+    <value>完成。扩展正在运行。</value>
+  </data>
+  <data name="permissions.gnome.logInAgain" xml:space="preserve">
+    <value>完成。注销并重新登录后即会启动。</value>
+  </data>
+  <data name="permissions.gnome.installCanceled" xml:space="preserve">
+    <value>已取消安装。</value>
+  </data>
+  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
+    <value>无法打开 GNOME 安装程序（{0}），已改为在浏览器中打开 extensions.gnome.org。</value>
+  </data>
+  <data name="permissions.gnome.enableFailed" xml:space="preserve">
+    <value>无法启用 GNOME 扩展：{0}</value>
+  </data>
+  <data name="permissions.gnome.settingsFailed" xml:space="preserve">
+    <value>无法更改 GNOME 的扩展设置。</value>
+  </data>
+  <data name="permissions.gnome.extensionsOff" xml:space="preserve">
+    <value>GNOME 中已关闭所有扩展。请在“扩展”应用中重新开启。</value>
+  </data>
+  <data name="permissions.gnome.outOfDate" xml:space="preserve">
+    <value>此版本的扩展不支持你的 GNOME Shell 版本。</value>
+  </data>
+  <data name="permissions.gnome.startFailed" xml:space="preserve">
+    <value>GNOME 无法启动扩展：{0}</value>
+  </data>
+  <data name="permissions.gnome.noAnswer" xml:space="preserve">
+    <value>GNOME 已启用扩展，但它没有响应。请尝试注销并重新登录。</value>
+  </data>
+  <data name="permissions.gnome.notStarted" xml:space="preserve">
+    <value>扩展未启动。请注销并重新登录，然后在“扩展”应用中检查。</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>输入监控</value>
   </data>

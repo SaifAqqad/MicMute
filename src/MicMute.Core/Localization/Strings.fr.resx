@@ -1131,6 +1131,42 @@
   <data name="permissions.gnome.installFailed" xml:space="preserve">
     <value>Impossible d'installer l'extension GNOME : {0}</value>
   </data>
+  <data name="permissions.working" xml:space="preserve">
+    <value>En cours…</value>
+  </data>
+  <data name="permissions.gnome.started" xml:space="preserve">
+    <value>C'est fait. L'extension fonctionne.</value>
+  </data>
+  <data name="permissions.gnome.logInAgain" xml:space="preserve">
+    <value>C'est fait. Fermez puis rouvrez votre session pour la démarrer.</value>
+  </data>
+  <data name="permissions.gnome.installCanceled" xml:space="preserve">
+    <value>Installation annulée.</value>
+  </data>
+  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
+    <value>Le programme d'installation de GNOME ne s'est pas ouvert ({0}) ; extensions.gnome.org s'est ouvert dans votre navigateur à la place.</value>
+  </data>
+  <data name="permissions.gnome.enableFailed" xml:space="preserve">
+    <value>Impossible d'activer l'extension GNOME : {0}</value>
+  </data>
+  <data name="permissions.gnome.settingsFailed" xml:space="preserve">
+    <value>Impossible de modifier les paramètres des extensions de GNOME.</value>
+  </data>
+  <data name="permissions.gnome.extensionsOff" xml:space="preserve">
+    <value>Les extensions sont désactivées dans GNOME. Réactivez-les dans l'application Extensions.</value>
+  </data>
+  <data name="permissions.gnome.outOfDate" xml:space="preserve">
+    <value>Cette version de l'extension ne prend pas en charge votre version de GNOME Shell.</value>
+  </data>
+  <data name="permissions.gnome.startFailed" xml:space="preserve">
+    <value>GNOME n'a pas pu démarrer l'extension : {0}</value>
+  </data>
+  <data name="permissions.gnome.noAnswer" xml:space="preserve">
+    <value>GNOME a activé l'extension, mais elle ne répond pas. Essayez de fermer puis de rouvrir votre session.</value>
+  </data>
+  <data name="permissions.gnome.notStarted" xml:space="preserve">
+    <value>L'extension n'a pas démarré. Fermez puis rouvrez votre session, puis vérifiez-la dans l'application Extensions.</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>Surveillance de l'entrée</value>
   </data>

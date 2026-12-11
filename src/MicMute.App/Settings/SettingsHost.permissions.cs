@@ -32,7 +32,7 @@ internal sealed partial class SettingsHost
         return items;
     }
 
-    public async Task<LinuxHotkeyBackend?> RunPermissionActionAsync(string id)
+    public async Task<PermissionActionResult> RunPermissionActionAsync(string id)
     {
         if (id == "openrgb")
         {
@@ -47,7 +47,7 @@ internal sealed partial class SettingsHost
             RunMacPermissionAction(id);
         }
 
-        return null;
+        return PermissionActionResult.None;
     }
 
     private PermissionItem InputPermission()

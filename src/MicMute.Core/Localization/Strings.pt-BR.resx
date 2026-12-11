@@ -1131,6 +1131,42 @@
   <data name="permissions.gnome.installFailed" xml:space="preserve">
     <value>Não foi possível instalar a extensão do GNOME: {0}</value>
   </data>
+  <data name="permissions.working" xml:space="preserve">
+    <value>Processando…</value>
+  </data>
+  <data name="permissions.gnome.started" xml:space="preserve">
+    <value>Pronto. A extensão está em execução.</value>
+  </data>
+  <data name="permissions.gnome.logInAgain" xml:space="preserve">
+    <value>Pronto. Saia da sessão e entre novamente para iniciá-la.</value>
+  </data>
+  <data name="permissions.gnome.installCanceled" xml:space="preserve">
+    <value>Instalação cancelada.</value>
+  </data>
+  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
+    <value>O instalador do GNOME não abriu ({0}), então o extensions.gnome.org foi aberto no navegador.</value>
+  </data>
+  <data name="permissions.gnome.enableFailed" xml:space="preserve">
+    <value>Não foi possível ativar a extensão do GNOME: {0}</value>
+  </data>
+  <data name="permissions.gnome.settingsFailed" xml:space="preserve">
+    <value>Não foi possível alterar as configurações de extensões do GNOME.</value>
+  </data>
+  <data name="permissions.gnome.extensionsOff" xml:space="preserve">
+    <value>As extensões estão desativadas no GNOME. Ative-as novamente no aplicativo Extensões.</value>
+  </data>
+  <data name="permissions.gnome.outOfDate" xml:space="preserve">
+    <value>Esta versão da extensão não é compatível com a sua versão do GNOME Shell.</value>
+  </data>
+  <data name="permissions.gnome.startFailed" xml:space="preserve">
+    <value>O GNOME não conseguiu iniciar a extensão: {0}</value>
+  </data>
+  <data name="permissions.gnome.noAnswer" xml:space="preserve">
+    <value>O GNOME ativou a extensão, mas ela não está respondendo. Tente sair da sessão e entrar novamente.</value>
+  </data>
+  <data name="permissions.gnome.notStarted" xml:space="preserve">
+    <value>A extensão não foi iniciada. Saia da sessão e entre novamente e depois verifique-a no aplicativo Extensões.</value>
+  </data>
   <data name="permissions.macInput" xml:space="preserve">
     <value>Monitoramento de Entrada</value>
   </data>

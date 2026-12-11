@@ -404,21 +404,41 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     // ---- Permissions
 
     [RelayCommand]
-    private Task RunPermissionAction(PermissionItem item) => RunPermissionActionAsync(item.Id);
+    private Task RunPermissionAction(PermissionItem item) => RunPermissionActionAsync(item, item.Id);
 
     [RelayCommand]
     private Task RunSecondaryPermissionAction(PermissionItem item) =>
-        item.SecondaryActionId is { } id ? RunPermissionActionAsync(id) : Task.CompletedTask;
+        item.SecondaryActionId is { } id ? RunPermissionActionAsync(item, id) : Task.CompletedTask;
 
-    private async Task RunPermissionActionAsync(string id)
+    /// <summary>Runs a row's action and says under that row what came of it.</summary>
+    private async Task RunPermissionActionAsync(PermissionItem item, string id)
     {
-        if (await _host.RunPermissionActionAsync(id) is { } backend)
+        ShowPermissionFeedback(item, Localizer.Current.Get(StringsKeys.permissions_working), isError: false);
+        var result = await _host.RunPermissionActionAsync(id);
+        if (result.Backend is { } backend)
         {
             LinuxBackend = LinuxBackends.First(b => b.Value == backend);
             Flush(); // apply now, so the refreshed list below shows the new method
         }
 
         RefreshPermissions();
+        if (result.Message is { } message)
+        {
+            ShowPermissionFeedback(item, message, result.IsError);
+        }
+    }
+
+    /// <summary>
+    /// Rows are rebuilt on refresh, and an action can change a row's ID (installed → turn on), so the
+    /// row is found by its title first.
+    /// </summary>
+    private void ShowPermissionFeedback(PermissionItem item, string message, bool isError)
+    {
+        var row = Permissions.FirstOrDefault(p => p.Title == item.Title) ?? Permissions.FirstOrDefault(p => p.Id == item.Id);
+        if (row is not null)
+        {
+            Permissions[Permissions.IndexOf(row)] = row with { Feedback = message, FeedbackIsError = isError };
+        }
     }
 
     [RelayCommand]
