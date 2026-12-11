@@ -526,19 +526,46 @@
     <value>تُستخدم أيقونتك الخاصة للفتح</value>
   </data>
   <data name="behavior.away" xml:space="preserve">
-    <value>عندما تكون بعيدًا</value>
+    <value>عند ابتعادك</value>
   </data>
   <data name="behavior.idle" xml:space="preserve">
-    <value>الكتم عند الخمول</value>
+    <value>الكتم التلقائي عند عدم النشاط</value>
   </data>
   <data name="behavior.idle.desc" xml:space="preserve">
-    <value>يكتم الميكروفون إذا لم تستخدم لوحة المفاتيح أو الفأرة لفترة.</value>
+    <value>يكتم الميكروفون بعد فترة من عدم النشاط.</value>
   </data>
   <data name="behavior.idleTime" xml:space="preserve">
-    <value>مدة الخمول</value>
+    <value>الكتم بعد</value>
   </data>
   <data name="behavior.idleTime.desc" xml:space="preserve">
-    <value>المدة دون إدخال من لوحة المفاتيح أو الفأرة التي تُعدّ غيابًا.</value>
+    <value>مدة عدم النشاط قبل الكتم.</value>
+  </data>
+  <data name="behavior.idleTrigger" xml:space="preserve">
+    <value>النشاط المُراقَب</value>
+  </data>
+  <data name="behavior.idleTrigger.desc" xml:space="preserve">
+    <value>يُكتم الميكروفون إذا لم يحدث أيٌّ منه خلال المدة أدناه.</value>
+  </data>
+  <data name="behavior.idleTrigger.input" xml:space="preserve">
+    <value>لوحة المفاتيح والفأرة</value>
+  </data>
+  <data name="behavior.idleTrigger.voice" xml:space="preserve">
+    <value>صوتك</value>
+  </data>
+  <data name="behavior.idleTrigger.both" xml:space="preserve">
+    <value>لوحة المفاتيح والفأرة وصوتك</value>
+  </data>
+  <data name="behavior.idleSilence" xml:space="preserve">
+    <value>أدنى مستوى للصوت</value>
+  </data>
+  <data name="behavior.idleSilence.desc" xml:space="preserve">
+    <value>الأصوات الأخفض من هذا، كضجيج الخلفية، لا تُحسب كلامًا.</value>
+  </data>
+  <data name="behavior.idleCountdown" xml:space="preserve">
+    <value>عرض عدّ تنازلي</value>
+  </data>
+  <data name="behavior.idleCountdown.desc" xml:space="preserve">
+    <value>يعدّ آخر 10 ثوانٍ تنازليًا على المؤشر العائم إن كان مفعّلًا.</value>
   </data>
   <data name="behavior.volumeSection" xml:space="preserve">
     <value>مستوى صوت الميكروفون</value>

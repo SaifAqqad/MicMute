@@ -30,6 +30,12 @@ public interface IOverlayService : IDisposable
 
     void SetActivity(bool active);
 
+    /// <summary>
+    /// Seconds left before the idle mute, shown as a small badge on the overlay; null removes it.
+    /// While it counts, the overlay shows even if it's set to show only while muted.
+    /// </summary>
+    void SetCountdown(int? seconds);
+
     void ToggleVisible();
 
     void ToggleLock();

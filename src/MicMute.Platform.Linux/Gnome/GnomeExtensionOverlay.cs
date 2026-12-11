@@ -17,6 +17,7 @@ public sealed class GnomeExtensionOverlay : IOverlayService
     private bool _active;
     private bool _visible;
     private bool _locked = true;
+    private int? _countdown;
     private string? _muteIcon;
     private string? _unmuteIcon;
 
@@ -47,6 +48,7 @@ public sealed class GnomeExtensionOverlay : IOverlayService
         _muteIcon = customMuteIcon;
         _unmuteIcon = customUnmuteIcon;
         _visible = true;
+        _countdown = null;
         Push();
     }
 
@@ -54,6 +56,12 @@ public sealed class GnomeExtensionOverlay : IOverlayService
     {
         _visible = false;
         _config = null;
+        if (_countdown is not null)
+        {
+            _countdown = null;
+            GnomeShellExtension.SetOverlayCountdown(0);
+        }
+
         GnomeShellExtension.SetOverlay("hidden", false, 0, false, 0, 0, true, null, null);
     }
 
@@ -67,6 +75,18 @@ public sealed class GnomeExtensionOverlay : IOverlayService
     {
         _active = active;
         Push();
+    }
+
+    public void SetCountdown(int? seconds)
+    {
+        var wasCounting = _countdown is not null;
+        _countdown = seconds;
+        if (wasCounting != seconds is not null)
+        {
+            Push(); // the countdown can show an overlay that's set to show only while muted
+        }
+
+        GnomeShellExtension.SetOverlayCountdown(seconds ?? 0);
     }
 
     public void ToggleVisible()
@@ -99,7 +119,7 @@ public sealed class GnomeExtensionOverlay : IOverlayService
             return;
         }
 
-        var shown = _visible && (!_locked || config.ShowWhen == OverlayShowWhen.Always
+        var shown = _visible && (_countdown is not null || !_locked || config.ShowWhen == OverlayShowWhen.Always
             || (config.ShowWhen == OverlayShowWhen.Muted) == (_state == MicState.Muted));
         var position = config.Positions.FirstOrDefault() ?? new ScreenPosition { X = 0.96, Y = 0.05 };
         GnomeShellExtension.SetOverlayOverFullscreen(config.OverFullscreen);

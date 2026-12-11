@@ -96,7 +96,26 @@ public sealed class FakeAudioBackend : IAudioBackend
         return true;
     }
 
-    public ILevelMeter? CreateLevelMeter(string deviceId) => null;
+    /// <summary>Level meters handed out, by device; null until <see cref="Meters"/> is turned on with <see cref="WithMeters"/>.</summary>
+    public Dictionary<string, FakeLevelMeter>? Meters { get; private set; }
+
+    public FakeAudioBackend WithMeters()
+    {
+        Meters = [];
+        return this;
+    }
+
+    public ILevelMeter? CreateLevelMeter(string deviceId)
+    {
+        if (Meters is null)
+        {
+            return null;
+        }
+
+        var meter = new FakeLevelMeter();
+        Meters[deviceId] = meter;
+        return meter;
+    }
 
     public IReadOnlyList<AudioDevice> GetPlaybackDevices() => [];
 

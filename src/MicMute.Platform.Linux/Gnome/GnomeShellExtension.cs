@@ -104,6 +104,13 @@ public static partial class GnomeShellExtension
         Call("SetOverlayOverFullscreen", "b", (ref MessageWriter w) => w.WriteBool(overFullscreen));
     }
 
+    /// <summary>
+    /// Seconds left before the idle mute, drawn on the overlay; 0 removes it. A separate call so
+    /// extensions from before it existed keep working (they reject it and show no countdown).
+    /// </summary>
+    public static void SetOverlayCountdown(int seconds) =>
+        Call("SetOverlayCountdown", "i", (ref MessageWriter w) => w.WriteInt32(seconds));
+
     /// <summary>Asks GNOME to enable the extension (after it was installed from extensions.gnome.org).</summary>
     public static Task<bool> EnableAsync() =>
         Bus.CallAsync("org.gnome.Shell.Extensions", "/org/gnome/Shell/Extensions", "org.gnome.Shell.Extensions", "EnableExtension", "s",

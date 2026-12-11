@@ -42,6 +42,9 @@ const SHELL_IFACE = `
     <method name="SetOverlayOverFullscreen">
       <arg type="b" name="overFullscreen" direction="in"/>
     </method>
+    <method name="SetOverlayCountdown">
+      <arg type="i" name="seconds" direction="in"/>
+    </method>
     <signal name="OverlayMoved">
       <arg type="d" name="x"/>
       <arg type="d" name="y"/>
@@ -52,6 +55,7 @@ const SHELL_IFACE = `
 const MUTED_ICON = 'microphone-sensitivity-muted-symbolic';
 const ONLINE_ICON = 'audio-input-microphone-symbolic';
 const MUTED_COLOR = '#e5484d';
+const COUNTDOWN_COLOR = '#ffb224';
 
 // MicMute's own microphone icons (the ones its window and tray use), shipped with the extension.
 let iconDir = null;
@@ -81,9 +85,16 @@ class Overlay {
         });
         this._icon = new St.Icon();
         this._dot = new St.Widget({style_class: 'micmute-overlay-activity', opacity: 0});
+        // The idle-mute countdown: a small badge on the bottom edge.
+        this._badgeLabel = new St.Label({x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER});
+        this._badge = new St.Bin({child: this._badgeLabel, visible: false});
         this._key = null;
+        this._size = 48;
+        this._total = 0;
+        this._countdown = 0;
         this._actor.add_child(this._icon);
         this._actor.add_child(this._dot);
+        this._actor.add_child(this._badge);
         // Fullscreen is followed here rather than with trackFullscreen: the shell would make the
         // overlay visible again on every change, even while MicMute has it hidden.
         Main.layoutManager.addTopChrome(this._actor, {trackFullscreen: false});
@@ -166,6 +177,9 @@ class Overlay {
             this._dot.set_size(dot, dot);
             this._dot.set_position(total - dot - inset, inset);
             this._dot.style = `border-radius: ${dot / 2}px; background-color: #30a46c; border: ${scale}px solid rgba(0,0,0,0.35);`;
+            this._size = size;
+            this._total = total;
+            this._layoutBadge();
         }
 
         const showDot = active && !muted;
@@ -177,6 +191,36 @@ class Overlay {
             this._actor.set_position(Math.round(monitor.x + x * monitor.width), Math.round(monitor.y + y * monitor.height));
         this._shown = true;
         this._sync();
+    }
+
+    // Seconds left before MicMute's idle mute; 0 removes the badge.
+    setCountdown(seconds) {
+        this._countdown = seconds;
+        this._layoutBadge();
+    }
+
+    _layoutBadge() {
+        const seconds = this._countdown;
+        this._badge.visible = seconds > 0;
+        if (seconds <= 0 || !this._total)
+            return;
+        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        // CSS lengths are in logical pixels (St scales them); actor sizes are in physical ones.
+        const font = Math.max(9, Math.round(this._size * 0.3));
+        const height = Math.round(font * 1.5);
+        const width = seconds >= 10 ? Math.round(height * 1.35) : height;
+        const urgent = seconds <= 3;
+        this._badgeLabel.text = `${seconds}`;
+        this._badge.style = [
+            `border-radius: ${height / 2}px`,
+            `background-color: ${urgent ? MUTED_COLOR : COUNTDOWN_COLOR}`,
+            `color: ${urgent ? '#ffffff' : '#1b1b1f'}`,
+            `font-size: ${font}px`,
+            'font-weight: bold',
+            'border: 1px solid rgba(0,0,0,0.35)',
+        ].join(';');
+        this._badge.set_size(width * scale, height * scale);
+        this._badge.set_position(this._total - width * scale, this._total - height * scale);
     }
 
     // Off: the overlay steps aside while a fullscreen window covers its monitor, and the game
@@ -211,6 +255,9 @@ class Overlay {
         Main.layoutManager.removeChrome(this._actor);
         this._dot.destroy();
         this._dot = null;
+        this._badge.destroy();
+        this._badge = null;
+        this._badgeLabel = null;
         this._icon.destroy();
         this._icon = null;
         this._actor.destroy();
@@ -315,6 +362,10 @@ export default class MicMuteExtension extends Extension {
 
     SetOverlayOverFullscreen(overFullscreen) {
         this._overlay?.setOverFullscreen(overFullscreen);
+    }
+
+    SetOverlayCountdown(seconds) {
+        this._overlay?.setCountdown(seconds);
     }
 
     // ---- Focus and window reporting

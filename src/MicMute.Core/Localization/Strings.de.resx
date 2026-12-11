@@ -529,16 +529,43 @@
     <value>Wenn du weg bist</value>
   </data>
   <data name="behavior.idle" xml:space="preserve">
-    <value>Bei Inaktivität stummschalten</value>
+    <value>Bei Inaktivität automatisch stummschalten</value>
   </data>
   <data name="behavior.idle.desc" xml:space="preserve">
-    <value>Schaltet das Mikrofon stumm, wenn du eine Weile weder Tastatur noch Maus benutzt hast.</value>
+    <value>Schaltet das Mikrofon stumm, wenn du eine Weile inaktiv warst.</value>
   </data>
   <data name="behavior.idleTime" xml:space="preserve">
-    <value>Inaktivitätszeit</value>
+    <value>Stummschalten nach</value>
   </data>
   <data name="behavior.idleTime.desc" xml:space="preserve">
-    <value>Wie lange ohne Tastatur- oder Mauseingabe als abwesend gilt.</value>
+    <value>Wie lange ohne Aktivität, bis stummgeschaltet wird.</value>
+  </data>
+  <data name="behavior.idleTrigger" xml:space="preserve">
+    <value>Beobachtete Aktivität</value>
+  </data>
+  <data name="behavior.idleTrigger.desc" xml:space="preserve">
+    <value>Stummgeschaltet wird, wenn nichts davon für die unten eingestellte Zeit passiert.</value>
+  </data>
+  <data name="behavior.idleTrigger.input" xml:space="preserve">
+    <value>Tastatur und Maus</value>
+  </data>
+  <data name="behavior.idleTrigger.voice" xml:space="preserve">
+    <value>Stimme</value>
+  </data>
+  <data name="behavior.idleTrigger.both" xml:space="preserve">
+    <value>Tastatur, Maus und Stimme</value>
+  </data>
+  <data name="behavior.idleSilence" xml:space="preserve">
+    <value>Minimaler Sprachpegel</value>
+  </data>
+  <data name="behavior.idleSilence.desc" xml:space="preserve">
+    <value>Leisere Geräusche, etwa Hintergrundrauschen, zählen nicht als Sprechen.</value>
+  </data>
+  <data name="behavior.idleCountdown" xml:space="preserve">
+    <value>Countdown anzeigen</value>
+  </data>
+  <data name="behavior.idleCountdown.desc" xml:space="preserve">
+    <value>Zählt die letzten 10 Sekunden auf der schwebenden Anzeige herunter, falls sie eingeschaltet ist.</value>
   </data>
   <data name="behavior.volumeSection" xml:space="preserve">
     <value>Mikrofonlautstärke</value>

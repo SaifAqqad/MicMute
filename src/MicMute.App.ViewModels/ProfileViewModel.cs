@@ -534,6 +534,35 @@ public sealed partial class ProfileViewModel : ObservableObject
         }
     }
 
+    public static IReadOnlyList<Choice<AfkTrigger>> AfkTriggers =>
+    [
+        new(Core.Config.AfkTrigger.NoInput, Localizer.Current.Get(StringsKeys.behavior_idleTrigger_input)),
+        new(Core.Config.AfkTrigger.Silence, Localizer.Current.Get(StringsKeys.behavior_idleTrigger_voice)),
+        new(Core.Config.AfkTrigger.NoInputAndSilence, Localizer.Current.Get(StringsKeys.behavior_idleTrigger_both)),
+    ];
+
+    public Choice<AfkTrigger> AfkTrigger
+    {
+        get => AfkTriggers.First(t => t.Value == Config.AfkTrigger);
+        set
+        {
+            if (value is null)
+            {
+                return;
+            }
+
+            Set(Config.AfkTrigger, value.Value, v => Config.AfkTrigger = v);
+            OnPropertyChanged(nameof(AfkListens));
+        }
+    }
+
+    /// <summary>The idle mute listens to the microphone, so its silence level applies.</summary>
+    public bool AfkListens => Config.AfkTrigger != Core.Config.AfkTrigger.NoInput;
+
+    public double AfkSilenceThreshold { get => Config.AfkSilenceThreshold; set => Set(Config.AfkSilenceThreshold, (int)Math.Round(value), v => Config.AfkSilenceThreshold = v); }
+
+    public bool AfkCountdown { get => Config.AfkCountdown; set => Set(Config.AfkCountdown, value, v => Config.AfkCountdown = v); }
+
     public bool LinkedAppsForegroundOnly { get => Config.LinkedAppsForegroundOnly; set => Set(Config.LinkedAppsForegroundOnly, value, v => Config.LinkedAppsForegroundOnly = v); }
 
     public IReadOnlyList<AppOption> RunningApps => _host.GetRunningApps(!Config.LinkedAppsForegroundOnly);

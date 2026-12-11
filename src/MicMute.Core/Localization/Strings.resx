@@ -534,16 +534,43 @@
     <value>When you're away</value>
   </data>
   <data name="behavior.idle" xml:space="preserve">
-    <value>Mute when idle</value>
+    <value>Mute automatically on idle</value>
   </data>
   <data name="behavior.idle.desc" xml:space="preserve">
-    <value>Mutes the microphone when you haven't used the keyboard or mouse for a while.</value>
+    <value>Mutes the microphone after a period of inactivity.</value>
   </data>
   <data name="behavior.idleTime" xml:space="preserve">
-    <value>Idle time</value>
+    <value>Mute after</value>
   </data>
   <data name="behavior.idleTime.desc" xml:space="preserve">
-    <value>How long without keyboard or mouse input counts as away.</value>
+    <value>How long without activity before muting.</value>
+  </data>
+  <data name="behavior.idleTrigger" xml:space="preserve">
+    <value>Activity to watch</value>
+  </data>
+  <data name="behavior.idleTrigger.desc" xml:space="preserve">
+    <value>Mutes once none of this has happened for the time below.</value>
+  </data>
+  <data name="behavior.idleTrigger.input" xml:space="preserve">
+    <value>Keyboard and mouse</value>
+  </data>
+  <data name="behavior.idleTrigger.voice" xml:space="preserve">
+    <value>Voice</value>
+  </data>
+  <data name="behavior.idleTrigger.both" xml:space="preserve">
+    <value>Keyboard, mouse and voice</value>
+  </data>
+  <data name="behavior.idleSilence" xml:space="preserve">
+    <value>Minimum voice level</value>
+  </data>
+  <data name="behavior.idleSilence.desc" xml:space="preserve">
+    <value>Quieter sounds, like background noise, don't count as talking.</value>
+  </data>
+  <data name="behavior.idleCountdown" xml:space="preserve">
+    <value>Show a countdown</value>
+  </data>
+  <data name="behavior.idleCountdown.desc" xml:space="preserve">
+    <value>Counts down the last 10 seconds on the floating indicator, if it's turned on.</value>
   </data>
   <data name="behavior.volumeSection" xml:space="preserve">
     <value>Microphone volume</value>

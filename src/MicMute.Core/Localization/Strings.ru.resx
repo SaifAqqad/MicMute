@@ -529,16 +529,43 @@
     <value>Когда вас нет</value>
   </data>
   <data name="behavior.idle" xml:space="preserve">
-    <value>Выключать при бездействии</value>
+    <value>Выключать автоматически при бездействии</value>
   </data>
   <data name="behavior.idle.desc" xml:space="preserve">
-    <value>Выключает микрофон, если вы какое-то время не пользуетесь клавиатурой и мышью.</value>
+    <value>Выключает микрофон, если какое-то время нет активности.</value>
   </data>
   <data name="behavior.idleTime" xml:space="preserve">
-    <value>Время бездействия</value>
+    <value>Выключить через</value>
   </data>
   <data name="behavior.idleTime.desc" xml:space="preserve">
-    <value>Сколько времени без ввода с клавиатуры или мыши считается отсутствием.</value>
+    <value>Сколько времени без активности до выключения.</value>
+  </data>
+  <data name="behavior.idleTrigger" xml:space="preserve">
+    <value>Что считать активностью</value>
+  </data>
+  <data name="behavior.idleTrigger.desc" xml:space="preserve">
+    <value>Микрофон выключится, если ничего из этого не происходит в течение времени ниже.</value>
+  </data>
+  <data name="behavior.idleTrigger.input" xml:space="preserve">
+    <value>Клавиатура и мышь</value>
+  </data>
+  <data name="behavior.idleTrigger.voice" xml:space="preserve">
+    <value>Голос</value>
+  </data>
+  <data name="behavior.idleTrigger.both" xml:space="preserve">
+    <value>Клавиатура, мышь и голос</value>
+  </data>
+  <data name="behavior.idleSilence" xml:space="preserve">
+    <value>Минимальный уровень голоса</value>
+  </data>
+  <data name="behavior.idleSilence.desc" xml:space="preserve">
+    <value>Более тихие звуки, например фоновый шум, не считаются речью.</value>
+  </data>
+  <data name="behavior.idleCountdown" xml:space="preserve">
+    <value>Показывать обратный отсчёт</value>
+  </data>
+  <data name="behavior.idleCountdown.desc" xml:space="preserve">
+    <value>Отсчитывает последние 10 секунд на плавающем индикаторе, если он включён.</value>
   </data>
   <data name="behavior.volumeSection" xml:space="preserve">
     <value>Громкость микрофона</value>

@@ -21,8 +21,17 @@ public sealed class ProfileConfig
 
     public OverlayConfig Overlay { get; set; } = new();
 
-    /// <summary>Mute after this many milliseconds without physical input; 0 = off.</summary>
+    /// <summary>Mute after this many milliseconds of being away (see <see cref="AfkTrigger"/>); 0 = off.</summary>
     public long AfkTimeoutMs { get; set; }
+
+    /// <summary>What counts as being away for <see cref="AfkTimeoutMs"/>.</summary>
+    public AfkTrigger AfkTrigger { get; set; } = AfkTrigger.NoInput;
+
+    /// <summary>Microphone level (0-100) below which it counts as silent for <see cref="AfkTrigger.Silence"/>.</summary>
+    public int AfkSilenceThreshold { get; set; } = 20;
+
+    /// <summary>Count the last seconds down on the overlay before muting.</summary>
+    public bool AfkCountdown { get; set; } = true;
 
     /// <summary>
     /// Read only to upgrade earlier configs, which had one release delay per profile. <see cref="Normalize"/>
@@ -90,6 +99,7 @@ public sealed class ProfileConfig
         }
 
         AfkTimeoutMs = Math.Max(0, AfkTimeoutMs);
+        AfkSilenceThreshold = Math.Clamp(AfkSilenceThreshold, 0, 100);
         Overlay.Size = Math.Clamp(Overlay.Size, 16, 512);
         Overlay.ActivityIndicator.Threshold = Math.Clamp(Overlay.ActivityIndicator.Threshold, 0, 100);
         Sound.Volume = Math.Clamp(Sound.Volume, 0, 100);

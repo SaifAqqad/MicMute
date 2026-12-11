@@ -11,7 +11,7 @@ using RentADeveloper.ResXLocalization;
 
 namespace MicMute.Core;
 
-/// <summary>Linked apps, auto-exit and pause-hotkeys apps, the admin-app notice and AFK.</summary>
+/// <summary>Linked apps, auto-exit and pause-hotkeys apps, and the admin-app notice.</summary>
 public sealed partial class MicMuteService
 {
     private void OnForegroundChanged(AppInfo? app)
@@ -121,37 +121,5 @@ public sealed partial class MicMuteService
     {
         var apps = windows.GetRunningApps(includeBackground: !profile.LinkedAppsForegroundOnly);
         return apps.Any(app => profile.LinkedApps.Any(app.Matches));
-    }
-
-    private bool _wasIdle;
-
-    private void CheckIdle()
-    {
-        if (ActiveProfile is not { AfkTimeoutMs: > 0 } profile || _platform.Idle?.GetIdleTime() is not { } idle)
-        {
-            return;
-        }
-
-        if (idle.TotalMilliseconds < profile.AfkTimeoutMs)
-        {
-            if (_wasIdle)
-            {
-                Log.Info(Source, "Idling ended");
-            }
-
-            _wasIdle = false;
-            return;
-        }
-
-        if (!_wasIdle)
-        {
-            Log.Info(Source, $"Detected idling for {idle.TotalSeconds:0} s");
-        }
-
-        _wasIdle = true;
-        foreach (var controller in _controllers.Where(c => !c.IsPushMode))
-        {
-            controller.SetMuted(true);
-        }
     }
 }

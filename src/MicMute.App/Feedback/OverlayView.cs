@@ -10,8 +10,8 @@ using MicMute.Core.Platform.Audio;
 namespace MicMute.App.Feedback;
 
 /// <summary>
-/// What the overlay looks like: the microphone icon (or a custom one) with an activity dot, on a frame
-/// that only shows while unlocked. The overlay window hosts it, and the Wayland overlay renders it to a
+/// What the overlay looks like: the microphone icon (or a custom one) with an activity dot and the
+/// idle-mute countdown, on a frame that only shows while unlocked. The overlay window hosts it, and the Wayland overlay renders it to a
 /// bitmap, so it uses no templated controls: those only get a look once they are in a window.
 /// </summary>
 internal sealed class OverlayView : Border
@@ -23,20 +23,36 @@ internal sealed class OverlayView : Border
     private readonly Avalonia.Controls.Shapes.Path _icon;
     private readonly Image _customIcon;
     private readonly Ellipse _dot;
+    private readonly Border _countdown;
+    private readonly Avalonia.Controls.Shapes.Path _countdownDigits;
+    private double _countdownFontSize = 14;
 
     public OverlayView()
     {
         _icon = new Avalonia.Controls.Shapes.Path { Stretch = Stretch.Uniform };
         _customIcon = new Image { IsVisible = false };
         _dot = new Ellipse { Fill = new SolidColorBrush(Color.Parse("#22C55E")), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, IsVisible = false };
+        _countdownDigits = new Avalonia.Controls.Shapes.Path { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        _countdown = new Border
+        {
+            Child = _countdownDigits,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            VerticalAlignment = VerticalAlignment.Bottom,
+            // An outline, not a shadow: the Wayland overlay renders this view to a bitmap, and at
+            // high DPI a shadowed border draws its content in the wrong place there.
+            BorderBrush = new SolidColorBrush(Color.Parse("#59000000")),
+            BorderThickness = new Thickness(1),
+            IsVisible = false,
+        };
         CornerRadius = new CornerRadius(8);
         Padding = new Thickness(5);
-        Child = new Panel { Children = { _icon, _customIcon, _dot } };
+        Child = new Panel { Children = { _icon, _customIcon, _dot, _countdown } };
     }
 
     /// <summary>Whether the overlay shows at all: unlocked it always does, so it can be moved.</summary>
-    public static bool IsShown(OverlayConfig config, MicState state, bool locked, bool userHidden) =>
-        !userHidden && (!locked || config.ShowWhen == OverlayShowWhen.Always
+    /// <param name="counting">The idle-mute countdown runs: it shows even while the overlay is set to show only when muted.</param>
+    public static bool IsShown(OverlayConfig config, MicState state, bool locked, bool userHidden, bool counting) =>
+        !userHidden && (counting || !locked || config.ShowWhen == OverlayShowWhen.Always
             || (config.ShowWhen == OverlayShowWhen.Muted) == (state == MicState.Muted));
 
     public void Apply(OverlayConfig config, MicState state, bool locked, string? muteIcon, string? unmuteIcon)
@@ -61,8 +77,36 @@ internal sealed class OverlayView : Border
 
         _customIcon.Width = _customIcon.Height = config.Size;
         _dot.Width = _dot.Height = Math.Max(6, (config.Size + 10) / 6.0);
+        _countdownFontSize = Math.Max(9, Math.Round(config.Size * 0.3));
+        _countdown.Height = Math.Round(_countdownFontSize * 1.5);
+        _countdown.MinWidth = _countdown.Height;
+        _countdown.CornerRadius = new CornerRadius(_countdown.Height / 2);
+        _countdown.Padding = new Thickness(_countdown.Height / 4, 0);
         Background = locked ? Brushes.Transparent : new SolidColorBrush(light ? Color.Parse("#EFF3F3F3") : Color.Parse("#EF232323"));
     }
 
     public void SetActivity(bool visible) => _dot.IsVisible = visible;
+
+    /// <summary>Seconds left before the idle mute in a badge on the bottom edge, amber and then red for the last three.</summary>
+    public void SetCountdown(int? seconds)
+    {
+        _countdown.IsVisible = seconds is not null;
+        if (seconds is not { } left)
+        {
+            return;
+        }
+
+        // Drawn as a path centered on the digits' ink, which sits better in a small badge than a
+        // TextBlock's line box does.
+        var text = new FormattedText(left.ToString(System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture,
+            FlowDirection.LeftToRight, new Typeface(FontFamily.Default, FontStyle.Normal, FontWeight.Bold), _countdownFontSize, Brushes.Black);
+        var ink = text.BuildGeometry(default)?.Bounds ?? default;
+        _countdownDigits.Data = text.BuildGeometry(new Point(-ink.X, -ink.Y));
+        _countdown.Background = left <= 3 ? CountdownUrgent : CountdownWarning;
+        _countdownDigits.Fill = left <= 3 ? Brushes.White : CountdownWarningText;
+    }
+
+    private static readonly IBrush CountdownWarning = new SolidColorBrush(Color.Parse("#FFB224"));
+    private static readonly IBrush CountdownWarningText = new SolidColorBrush(Color.Parse("#1B1B1F"));
+    private static readonly IBrush CountdownUrgent = new SolidColorBrush(Color.Parse("#E5484D"));
 }

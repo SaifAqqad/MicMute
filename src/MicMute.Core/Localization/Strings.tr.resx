@@ -529,16 +529,43 @@
     <value>Uzaktayken</value>
   </data>
   <data name="behavior.idle" xml:space="preserve">
-    <value>Boştayken sessize al</value>
+    <value>Boştayken otomatik sessize al</value>
   </data>
   <data name="behavior.idle.desc" xml:space="preserve">
-    <value>Bir süre klavye veya fare kullanmadığınızda mikrofonu sessize alır.</value>
+    <value>Bir süre etkinlik olmazsa mikrofonu sessize alır.</value>
   </data>
   <data name="behavior.idleTime" xml:space="preserve">
-    <value>Boşta kalma süresi</value>
+    <value>Sessize alma süresi</value>
   </data>
   <data name="behavior.idleTime.desc" xml:space="preserve">
-    <value>Klavye veya fare girişi olmadan ne kadar süre geçince uzakta sayılacağınız.</value>
+    <value>Sessize almadan önce etkinliksiz geçmesi gereken süre.</value>
+  </data>
+  <data name="behavior.idleTrigger" xml:space="preserve">
+    <value>İzlenen etkinlik</value>
+  </data>
+  <data name="behavior.idleTrigger.desc" xml:space="preserve">
+    <value>Aşağıdaki süre boyunca bunların hiçbiri olmazsa sessize alınır.</value>
+  </data>
+  <data name="behavior.idleTrigger.input" xml:space="preserve">
+    <value>Klavye ve fare</value>
+  </data>
+  <data name="behavior.idleTrigger.voice" xml:space="preserve">
+    <value>Konuşma</value>
+  </data>
+  <data name="behavior.idleTrigger.both" xml:space="preserve">
+    <value>Klavye, fare ve konuşma</value>
+  </data>
+  <data name="behavior.idleSilence" xml:space="preserve">
+    <value>En düşük konuşma seviyesi</value>
+  </data>
+  <data name="behavior.idleSilence.desc" xml:space="preserve">
+    <value>Arka plan gürültüsü gibi daha alçak sesler konuşma sayılmaz.</value>
+  </data>
+  <data name="behavior.idleCountdown" xml:space="preserve">
+    <value>Geri sayım göster</value>
+  </data>
+  <data name="behavior.idleCountdown.desc" xml:space="preserve">
+    <value>Yüzen gösterge açıksa son 10 saniyeyi geri sayar.</value>
   </data>
   <data name="behavior.volumeSection" xml:space="preserve">
     <value>Mikrofon ses düzeyi</value>

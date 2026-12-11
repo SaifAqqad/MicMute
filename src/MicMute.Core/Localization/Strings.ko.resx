@@ -529,16 +529,43 @@
     <value>자리를 비웠을 때</value>
   </data>
   <data name="behavior.idle" xml:space="preserve">
-    <value>유휴 시 음소거</value>
+    <value>유휴 시 자동 음소거</value>
   </data>
   <data name="behavior.idle.desc" xml:space="preserve">
-    <value>한동안 키보드나 마우스를 사용하지 않으면 마이크를 음소거합니다.</value>
+    <value>한동안 활동이 없으면 마이크를 음소거합니다.</value>
   </data>
   <data name="behavior.idleTime" xml:space="preserve">
-    <value>유휴 시간</value>
+    <value>음소거까지 시간</value>
   </data>
   <data name="behavior.idleTime.desc" xml:space="preserve">
-    <value>키보드나 마우스 입력이 없을 때 자리를 비운 것으로 보는 시간입니다.</value>
+    <value>활동이 없는 상태가 이만큼 지속되면 음소거합니다.</value>
+  </data>
+  <data name="behavior.idleTrigger" xml:space="preserve">
+    <value>확인할 활동</value>
+  </data>
+  <data name="behavior.idleTrigger.desc" xml:space="preserve">
+    <value>아래 시간 동안 이 중 아무것도 없으면 음소거합니다.</value>
+  </data>
+  <data name="behavior.idleTrigger.input" xml:space="preserve">
+    <value>키보드와 마우스</value>
+  </data>
+  <data name="behavior.idleTrigger.voice" xml:space="preserve">
+    <value>목소리</value>
+  </data>
+  <data name="behavior.idleTrigger.both" xml:space="preserve">
+    <value>키보드, 마우스와 목소리</value>
+  </data>
+  <data name="behavior.idleSilence" xml:space="preserve">
+    <value>최소 목소리 크기</value>
+  </data>
+  <data name="behavior.idleSilence.desc" xml:space="preserve">
+    <value>배경 소음처럼 이보다 작은 소리는 말하는 것으로 보지 않습니다.</value>
+  </data>
+  <data name="behavior.idleCountdown" xml:space="preserve">
+    <value>카운트다운 표시</value>
+  </data>
+  <data name="behavior.idleCountdown.desc" xml:space="preserve">
+    <value>플로팅 표시기가 켜져 있으면 마지막 10초를 카운트다운합니다.</value>
   </data>
   <data name="behavior.volumeSection" xml:space="preserve">
     <value>마이크 볼륨</value>

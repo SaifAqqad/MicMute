@@ -50,6 +50,8 @@ internal sealed class AvaloniaOverlay(Func<string?>? limitation = null) : IOverl
 
     public void SetActivity(bool active) => Dispatcher.UIThread.Post(() => _window?.SetActivity(active));
 
+    public void SetCountdown(int? seconds) => Dispatcher.UIThread.Post(() => _window?.SetCountdown(seconds));
+
     public void ToggleVisible() => Dispatcher.UIThread.Post(() => _window?.ToggleVisible());
 
     public void ToggleLock() => Dispatcher.UIThread.Post(() => _window?.ToggleLock());

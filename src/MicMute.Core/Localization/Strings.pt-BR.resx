@@ -529,16 +529,43 @@
     <value>Quando você está ausente</value>
   </data>
   <data name="behavior.idle" xml:space="preserve">
-    <value>Silenciar quando ocioso</value>
+    <value>Silenciar automaticamente quando ocioso</value>
   </data>
   <data name="behavior.idle.desc" xml:space="preserve">
-    <value>Silencia o microfone quando você não usa o teclado ou o mouse por um tempo.</value>
+    <value>Silencia o microfone depois de um tempo sem atividade.</value>
   </data>
   <data name="behavior.idleTime" xml:space="preserve">
-    <value>Tempo de ociosidade</value>
+    <value>Silenciar após</value>
   </data>
   <data name="behavior.idleTime.desc" xml:space="preserve">
-    <value>Quanto tempo sem uso do teclado ou do mouse conta como ausência.</value>
+    <value>Quanto tempo sem atividade antes de silenciar.</value>
+  </data>
+  <data name="behavior.idleTrigger" xml:space="preserve">
+    <value>Atividade observada</value>
+  </data>
+  <data name="behavior.idleTrigger.desc" xml:space="preserve">
+    <value>Silencia quando nada disso acontece durante o tempo abaixo.</value>
+  </data>
+  <data name="behavior.idleTrigger.input" xml:space="preserve">
+    <value>Teclado e mouse</value>
+  </data>
+  <data name="behavior.idleTrigger.voice" xml:space="preserve">
+    <value>Voz</value>
+  </data>
+  <data name="behavior.idleTrigger.both" xml:space="preserve">
+    <value>Teclado, mouse e voz</value>
+  </data>
+  <data name="behavior.idleSilence" xml:space="preserve">
+    <value>Nível mínimo de voz</value>
+  </data>
+  <data name="behavior.idleSilence.desc" xml:space="preserve">
+    <value>Sons mais baixos, como ruído de fundo, não contam como fala.</value>
+  </data>
+  <data name="behavior.idleCountdown" xml:space="preserve">
+    <value>Mostrar contagem regressiva</value>
+  </data>
+  <data name="behavior.idleCountdown.desc" xml:space="preserve">
+    <value>Faz a contagem regressiva dos últimos 10 segundos no indicador flutuante, se estiver ligado.</value>
   </data>
   <data name="behavior.volumeSection" xml:space="preserve">
     <value>Volume do microfone</value>

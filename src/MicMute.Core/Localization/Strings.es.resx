@@ -529,16 +529,43 @@
     <value>Cuando no estás</value>
   </data>
   <data name="behavior.idle" xml:space="preserve">
-    <value>Silenciar por inactividad</value>
+    <value>Silenciar automáticamente por inactividad</value>
   </data>
   <data name="behavior.idle.desc" xml:space="preserve">
-    <value>Silencia el micrófono cuando no has usado el teclado ni el ratón durante un rato.</value>
+    <value>Silencia el micrófono tras un rato sin actividad.</value>
   </data>
   <data name="behavior.idleTime" xml:space="preserve">
-    <value>Tiempo de inactividad</value>
+    <value>Silenciar tras</value>
   </data>
   <data name="behavior.idleTime.desc" xml:space="preserve">
-    <value>Cuánto tiempo sin usar el teclado o el ratón cuenta como ausencia.</value>
+    <value>Cuánto tiempo sin actividad antes de silenciar.</value>
+  </data>
+  <data name="behavior.idleTrigger" xml:space="preserve">
+    <value>Actividad a vigilar</value>
+  </data>
+  <data name="behavior.idleTrigger.desc" xml:space="preserve">
+    <value>Se silencia cuando no ocurre nada de esto durante el tiempo indicado abajo.</value>
+  </data>
+  <data name="behavior.idleTrigger.input" xml:space="preserve">
+    <value>Teclado y ratón</value>
+  </data>
+  <data name="behavior.idleTrigger.voice" xml:space="preserve">
+    <value>Voz</value>
+  </data>
+  <data name="behavior.idleTrigger.both" xml:space="preserve">
+    <value>Teclado, ratón y voz</value>
+  </data>
+  <data name="behavior.idleSilence" xml:space="preserve">
+    <value>Nivel mínimo de voz</value>
+  </data>
+  <data name="behavior.idleSilence.desc" xml:space="preserve">
+    <value>Los sonidos más bajos, como el ruido de fondo, no cuentan como hablar.</value>
+  </data>
+  <data name="behavior.idleCountdown" xml:space="preserve">
+    <value>Mostrar una cuenta atrás</value>
+  </data>
+  <data name="behavior.idleCountdown.desc" xml:space="preserve">
+    <value>Cuenta atrás los últimos 10 segundos en el indicador flotante, si está activado.</value>
   </data>
   <data name="behavior.volumeSection" xml:space="preserve">
     <value>Volumen del micrófono</value>

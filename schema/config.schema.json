@@ -617,6 +617,23 @@
             ],
             "pattern": "^-?(?:0|[1-9]\\d*)$"
           },
+          "AfkTrigger": {
+            "enum": [
+              "NoInput",
+              "Silence",
+              "NoInputAndSilence"
+            ]
+          },
+          "AfkSilenceThreshold": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          },
+          "AfkCountdown": {
+            "type": "boolean"
+          },
           "PttDelayMs": {
             "type": [
               "string",

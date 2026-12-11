@@ -19,6 +19,7 @@ internal sealed class OverlayWindow : Window
     private MicState _state;
     private bool _locked = true;
     private bool _userHidden;
+    private int? _countdown;
     private string? _muteIconPath;
     private string? _unmuteIconPath;
 
@@ -53,6 +54,8 @@ internal sealed class OverlayWindow : Window
         _muteIconPath = muteIcon;
         _unmuteIconPath = unmuteIcon;
         _userHidden = false;
+        _countdown = null;
+        _view.SetCountdown(null);
         Redraw();
         RestorePosition();
     }
@@ -66,6 +69,17 @@ internal sealed class OverlayWindow : Window
     public void SetActivity(bool active)
     {
         _view.SetActivity(active && _state == MicState.Online && _config?.ActivityIndicator.Enabled == true);
+    }
+
+    public void SetCountdown(int? seconds)
+    {
+        var wasCounting = _countdown is not null;
+        _countdown = seconds;
+        _view.SetCountdown(seconds);
+        if (wasCounting != seconds is not null)
+        {
+            Redraw(); // the countdown can show an overlay that's set to show only while muted
+        }
     }
 
     public void ToggleVisible()
@@ -99,7 +113,7 @@ internal sealed class OverlayWindow : Window
             return;
         }
         _view.Apply(config, _state, _locked, _muteIconPath, _unmuteIconPath);
-        var visible = OverlayView.IsShown(config, _state, _locked, _userHidden);
+        var visible = OverlayView.IsShown(config, _state, _locked, _userHidden, _countdown is not null);
         if (visible && !IsVisible)
         {
             // Locked, it's a pure indicator that must never take focus; unlocked, the window manager has to move it.

@@ -173,6 +173,7 @@ static AppConfig SampleConfig()
     p.Osd.Enabled = true;
     p.Overlay.Enabled = true;
     p.AfkTimeoutMs = 90_000;
+    p.AfkTrigger = AfkTrigger.NoInputAndSilence;
     p.LinkedApps = [new AppMatcher("discord")];
     p.AutoExitApps = [new AppMatcher("VALORANT-Win64-Shipping.exe")];
     p.Actions = [new ShellActionConfig { Shell = "bash", Script = "notify-send \"Mic $MICMUTE_MIC_STATE\"" }, new OpenRgbActionConfig

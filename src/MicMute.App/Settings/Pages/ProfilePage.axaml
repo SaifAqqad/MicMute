@@ -328,6 +328,13 @@
             <StackPanel Margin="18,6,18,8">
               <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
                 <StackPanel VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.behavior_idleTrigger}}" />
+                  <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.behavior_idleTrigger_desc}}" TextWrapping="Wrap" />
+                </StackPanel>
+                <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:ProfileViewModel.AfkTriggers}" SelectedItem="{Binding AfkTrigger}" MinWidth="258" Margin="16,0,0,0" />
+              </Grid>
+              <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
                   <TextBlock Text="{l:Localize {x:Static res:StringsKeys.behavior_idleTime}}" />
                   <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.behavior_idleTime_desc}}" TextWrapping="Wrap" />
                 </StackPanel>
@@ -335,6 +342,27 @@
                   <NumericUpDown Value="{Binding AfkAmount}" LostFocus="OnEditLostFocus" Minimum="1" Maximum="3600" Increment="1" FormatString="0.#" Width="130" />
                   <ComboBox ItemsSource="{x:Static vm:ProfileViewModel.AfkUnits}" SelectedItem="{Binding AfkUnit}" MinWidth="120" />
                 </StackPanel>
+              </Grid>
+              <Grid Classes="optionRow" ColumnDefinitions="*,Auto" IsVisible="{Binding AfkListens}">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.behavior_idleSilence}}" />
+                  <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.behavior_idleSilence_desc}}" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" Margin="16,0,0,0">
+                  <Slider Minimum="0" Maximum="100" Value="{Binding AfkSilenceThreshold}" Width="200" />
+                  <TextBlock VerticalAlignment="Center" MinWidth="48">
+                    <TextBlock.Text>
+                      <l:Localize Key="{x:Static res:StringsKeys.units_percent}"><l:Argument Value="{Binding AfkSilenceThreshold}" /></l:Localize>
+                    </TextBlock.Text>
+                  </TextBlock>
+                </StackPanel>
+              </Grid>
+              <Grid Classes="optionRow last" ColumnDefinitions="*,Auto">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.behavior_idleCountdown}}" />
+                  <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.behavior_idleCountdown_desc}}" TextWrapping="Wrap" />
+                </StackPanel>
+                <ToggleSwitch Grid.Column="1" IsChecked="{Binding AfkCountdown}" Margin="16,0,0,0" />
               </Grid>
             </StackPanel>
           </Border>

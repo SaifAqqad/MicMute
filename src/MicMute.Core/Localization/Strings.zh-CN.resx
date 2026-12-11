@@ -531,16 +531,43 @@
     <value>离开时</value>
   </data>
   <data name="behavior.idle" xml:space="preserve">
-    <value>空闲时静音</value>
+    <value>空闲时自动静音</value>
   </data>
   <data name="behavior.idle.desc" xml:space="preserve">
-    <value>一段时间未使用键盘或鼠标时将麦克风静音。</value>
+    <value>一段时间没有活动后将麦克风静音。</value>
   </data>
   <data name="behavior.idleTime" xml:space="preserve">
-    <value>空闲时间</value>
+    <value>静音前等待</value>
   </data>
   <data name="behavior.idleTime.desc" xml:space="preserve">
-    <value>多长时间没有键盘或鼠标输入算作离开。</value>
+    <value>没有活动多久后静音。</value>
+  </data>
+  <data name="behavior.idleTrigger" xml:space="preserve">
+    <value>检测的活动</value>
+  </data>
+  <data name="behavior.idleTrigger.desc" xml:space="preserve">
+    <value>在下方设定的时间内这些都没有发生时静音。</value>
+  </data>
+  <data name="behavior.idleTrigger.input" xml:space="preserve">
+    <value>键盘和鼠标</value>
+  </data>
+  <data name="behavior.idleTrigger.voice" xml:space="preserve">
+    <value>说话声</value>
+  </data>
+  <data name="behavior.idleTrigger.both" xml:space="preserve">
+    <value>键盘、鼠标和说话声</value>
+  </data>
+  <data name="behavior.idleSilence" xml:space="preserve">
+    <value>最低说话音量</value>
+  </data>
+  <data name="behavior.idleSilence.desc" xml:space="preserve">
+    <value>比这更小的声音（如背景噪音）不算作说话。</value>
+  </data>
+  <data name="behavior.idleCountdown" xml:space="preserve">
+    <value>显示倒计时</value>
+  </data>
+  <data name="behavior.idleCountdown.desc" xml:space="preserve">
+    <value>如果悬浮指示器已开启，会在上面倒数最后 10 秒。</value>
   </data>
   <data name="behavior.volumeSection" xml:space="preserve">
     <value>麦克风音量</value>

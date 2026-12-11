@@ -529,16 +529,43 @@
     <value>Quando sei via</value>
   </data>
   <data name="behavior.idle" xml:space="preserve">
-    <value>Disattiva se inattivo</value>
+    <value>Disattiva automaticamente se inattivo</value>
   </data>
   <data name="behavior.idle.desc" xml:space="preserve">
-    <value>Disattiva il microfono se non usi tastiera o mouse per un po'.</value>
+    <value>Disattiva il microfono dopo un po' di inattività.</value>
   </data>
   <data name="behavior.idleTime" xml:space="preserve">
-    <value>Tempo di inattività</value>
+    <value>Disattiva dopo</value>
   </data>
   <data name="behavior.idleTime.desc" xml:space="preserve">
-    <value>Quanto tempo senza tastiera o mouse conta come assenza.</value>
+    <value>Quanto tempo senza attività prima di disattivare.</value>
+  </data>
+  <data name="behavior.idleTrigger" xml:space="preserve">
+    <value>Attività da controllare</value>
+  </data>
+  <data name="behavior.idleTrigger.desc" xml:space="preserve">
+    <value>Il microfono viene disattivato quando nulla di tutto ciò accade per il tempo indicato sotto.</value>
+  </data>
+  <data name="behavior.idleTrigger.input" xml:space="preserve">
+    <value>Tastiera e mouse</value>
+  </data>
+  <data name="behavior.idleTrigger.voice" xml:space="preserve">
+    <value>Voce</value>
+  </data>
+  <data name="behavior.idleTrigger.both" xml:space="preserve">
+    <value>Tastiera, mouse e voce</value>
+  </data>
+  <data name="behavior.idleSilence" xml:space="preserve">
+    <value>Livello minimo della voce</value>
+  </data>
+  <data name="behavior.idleSilence.desc" xml:space="preserve">
+    <value>I suoni più deboli, come il rumore di fondo, non contano come parlato.</value>
+  </data>
+  <data name="behavior.idleCountdown" xml:space="preserve">
+    <value>Mostra un conto alla rovescia</value>
+  </data>
+  <data name="behavior.idleCountdown.desc" xml:space="preserve">
+    <value>Conta alla rovescia gli ultimi 10 secondi sull'indicatore mobile, se è attivo.</value>
   </data>
   <data name="behavior.volumeSection" xml:space="preserve">
     <value>Volume del microfono</value>

@@ -56,6 +56,8 @@ public sealed class ConfigStoreTests : IDisposable
         profile.Overlay.Positions = [new ScreenPosition { DisplayId = "edid:DEL-1234-ABC", X = 0.96, Y = 0.05 }];
         profile.LinkedApps = [new AppMatcher("firefox.exe")];
         profile.Sound.Style = SoundStyle.PushToTalk;
+        profile.AfkTimeoutMs = 120_000;
+        profile.AfkTrigger = AfkTrigger.NoInputAndSilence;
         config.Hotkeys.LinuxBackend = LinuxHotkeyBackend.Portal;
 
         var json = ConfigStore.Serialize(config);
@@ -70,6 +72,7 @@ public sealed class ConfigStoreTests : IDisposable
         Assert.IsType<ShellActionConfig>(back.Profiles[0].Actions[2]);
         Assert.Equal(LinuxHotkeyBackend.Portal, back.Hotkeys.LinuxBackend);
         Assert.Contains("\"Style\": \"PushToTalk\"", json);
+        Assert.Contains("\"AfkTrigger\": \"NoInputAndSilence\"", json);
         Assert.Equal(SoundStyle.PushToTalk, back.Profiles[0].Sound.Style);
         var rgb = Assert.IsType<OpenRgbActionConfig>(back.Profiles[0].Actions[5]);
         Assert.Equal(["Logo"], rgb.Devices![0].Zones);
@@ -92,6 +95,16 @@ public sealed class ConfigStoreTests : IDisposable
         var back = ConfigStore.Deserialize("""{ "Profiles": [ { "Name": "Default", "Sound": { "Enabled": true } } ] }""");
 
         Assert.Equal(SoundStyle.MatchHotkey, back.Profiles[0].Sound.Style);
+    }
+
+    [Fact]
+    public void ConfigWithoutAfkTriggerWatchesInputAndCountsDown()
+    {
+        var back = ConfigStore.Deserialize("""{ "Profiles": [ { "Name": "Default", "AfkTimeoutMs": 300000 } ] }""");
+
+        Assert.Equal(AfkTrigger.NoInput, back.Profiles[0].AfkTrigger);
+        Assert.True(back.Profiles[0].AfkCountdown);
+        Assert.Equal(20, back.Profiles[0].AfkSilenceThreshold);
     }
 
     [Fact]

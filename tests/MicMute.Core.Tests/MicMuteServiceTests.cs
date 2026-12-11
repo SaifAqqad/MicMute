@@ -268,6 +268,118 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void AfkCountsTheLastSecondsDownOnTheOverlay()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.AfkTimeoutMs = 60_000;
+        profile.Overlay.Enabled = true;
+        Start(new AppConfig { Profiles = [profile] });
+
+        _idle.Idle = TimeSpan.FromSeconds(40);
+        _dispatcher.Advance(1000);
+        Assert.Empty(_overlay.Countdowns);
+
+        _idle.Idle = TimeSpan.FromSeconds(52);
+        _dispatcher.Advance(1000);
+        _idle.Idle = TimeSpan.FromSeconds(57.5);
+        _dispatcher.Advance(250);
+        Assert.Equal([8, 3], _overlay.Countdowns);
+
+        // Input stops it without muting.
+        _idle.Idle = TimeSpan.FromSeconds(1);
+        _dispatcher.Advance(250);
+        Assert.Null(_overlay.Countdowns[^1]);
+        Assert.False(_audio.IsMuted("headset"));
+
+        _idle.Idle = TimeSpan.FromSeconds(59.5);
+        _dispatcher.Advance(1000);
+        Assert.Equal(1, _overlay.Countdowns[^1]);
+        _idle.Idle = TimeSpan.FromSeconds(61);
+        _dispatcher.Advance(250);
+        Assert.True(_audio.IsMuted("headset"));
+        Assert.Null(_overlay.Countdowns[^1]);
+    }
+
+    [Fact]
+    public void AfkCountdownOnlyWhileUnmutedAndWhenEnabled()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.AfkTimeoutMs = 60_000;
+        profile.Overlay.Enabled = true;
+        Start(new AppConfig { Profiles = [profile] });
+        _input.Press(Key.ControlLeft, Key.KeyM);
+
+        _idle.Idle = TimeSpan.FromSeconds(55);
+        _dispatcher.Advance(1000);
+        Assert.Empty(_overlay.Countdowns);
+
+        profile.AfkCountdown = false;
+        _input.Press(Key.ControlLeft, Key.KeyM);
+        _dispatcher.Advance(1000);
+        Assert.Empty(_overlay.Countdowns);
+    }
+
+    [Fact]
+    public void AfkSilenceMutesAfterNothingIsHeard()
+    {
+        _audio.WithMeters();
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.AfkTimeoutMs = 30_000;
+        profile.AfkTrigger = AfkTrigger.Silence;
+        Start(new AppConfig { Profiles = [profile] });
+        var meter = _audio.Meters!["headset"];
+
+        _dispatcher.Advance(20_000);
+        meter.Report(50);
+        _dispatcher.Advance(20_000);
+        Assert.False(_audio.IsMuted("headset"));
+
+        meter.Report(5); // below the threshold: background noise
+        _dispatcher.Advance(11_000);
+        Assert.True(_audio.IsMuted("headset"));
+
+        // Unmuting starts the wait over instead of muting again at once.
+        _input.Press(Key.ControlLeft, Key.KeyM);
+        _dispatcher.Advance(1000);
+        Assert.False(_audio.IsMuted("headset"));
+    }
+
+    [Fact]
+    public void AfkNoInputAndSilenceWaitsForBoth()
+    {
+        _audio.WithMeters();
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.AfkTimeoutMs = 30_000;
+        profile.AfkTrigger = AfkTrigger.NoInputAndSilence;
+        Start(new AppConfig { Profiles = [profile] });
+
+        _idle.Idle = TimeSpan.Zero; // typing, not talking
+        _dispatcher.Advance(40_000);
+        Assert.False(_audio.IsMuted("headset"));
+
+        _idle.Idle = TimeSpan.FromSeconds(100); // talking, not typing
+        _audio.Meters!["headset"].Report(50);
+        _dispatcher.Advance(1000);
+        Assert.False(_audio.IsMuted("headset"));
+
+        _dispatcher.Advance(30_000);
+        Assert.True(_audio.IsMuted("headset"));
+    }
+
+    [Fact]
+    public void AfkSilenceFallsBackToInputWithoutALevelMeter()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.AfkTimeoutMs = 60_000;
+        profile.AfkTrigger = AfkTrigger.Silence;
+        Start(new AppConfig { Profiles = [profile] });
+
+        _idle.Idle = TimeSpan.FromSeconds(61);
+        _dispatcher.Advance(1000);
+        Assert.True(_audio.IsMuted("headset"));
+    }
+
+    [Fact]
     public void OsdRespectsExcludeFullscreen()
     {
         var profile = Profile("Default", Mic("Headset", "^M"));

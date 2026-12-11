@@ -25,6 +25,7 @@ internal sealed class LayerShellOverlay : IOverlayService
     private bool _active;
     private bool _locked = true;
     private bool _userHidden;
+    private int? _countdown;
     private string? _muteIcon;
     private string? _unmuteIcon;
 
@@ -53,6 +54,7 @@ internal sealed class LayerShellOverlay : IOverlayService
         _muteIcon = customMuteIcon;
         _unmuteIcon = customUnmuteIcon;
         _userHidden = false;
+        _countdown = null;
         Render();
     });
 
@@ -77,6 +79,13 @@ internal sealed class LayerShellOverlay : IOverlayService
         }
     });
 
+    public void SetCountdown(int? seconds) => Dispatcher.UIThread.Post(() =>
+    {
+        var restyle = (_countdown is null) != (seconds is null);
+        _countdown = seconds;
+        Render(restyle);
+    });
+
     public void ToggleVisible() => Dispatcher.UIThread.Post(() =>
     {
         _userHidden = !_userHidden;
@@ -97,10 +106,10 @@ internal sealed class LayerShellOverlay : IOverlayService
 
     private void Render() => Render(restyle: true);
 
-    /// <param name="restyle">False when only the activity dot changed: that happens many times while talking.</param>
+    /// <param name="restyle">False when only the activity dot or the countdown changed: that happens many times a second.</param>
     private void Render(bool restyle)
     {
-        if (_config is not { } config || !OverlayView.IsShown(config, _state, _locked, _userHidden))
+        if (_config is not { } config || !OverlayView.IsShown(config, _state, _locked, _userHidden, _countdown is not null))
         {
             _surface.Update(null);
             return;
@@ -113,6 +122,7 @@ internal sealed class LayerShellOverlay : IOverlayService
         }
 
         _view.SetActivity(_active && _state == MicState.Online && config.ActivityIndicator.Enabled);
+        _view.SetCountdown(_countdown);
         _view.Measure(Size.Infinity);
         var size = _view.DesiredSize;
         _view.Arrange(new Rect(size));

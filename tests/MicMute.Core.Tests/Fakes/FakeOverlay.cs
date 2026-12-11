@@ -8,6 +8,9 @@ public sealed class FakeOverlay : IOverlayService
 {
     public List<string> Calls { get; } = [];
 
+    /// <summary>Every countdown value sent, null for "removed".</summary>
+    public List<int?> Countdowns { get; } = [];
+
     public bool IsSupported => true;
 
     public string? UnsupportedReason => null;
@@ -29,6 +32,8 @@ public sealed class FakeOverlay : IOverlayService
     public void SetActivity(bool active)
     {
     }
+
+    public void SetCountdown(int? seconds) => Countdowns.Add(seconds);
 
     public void ToggleVisible() => Calls.Add("toggle-visible");
 

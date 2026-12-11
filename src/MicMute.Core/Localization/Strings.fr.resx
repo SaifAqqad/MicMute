@@ -529,16 +529,43 @@
     <value>Quand vous êtes absent</value>
   </data>
   <data name="behavior.idle" xml:space="preserve">
-    <value>Couper en cas d'inactivité</value>
+    <value>Couper automatiquement en cas d'inactivité</value>
   </data>
   <data name="behavior.idle.desc" xml:space="preserve">
-    <value>Coupe le micro quand vous n'avez pas utilisé le clavier ni la souris depuis un moment.</value>
+    <value>Coupe le micro après un moment d'inactivité.</value>
   </data>
   <data name="behavior.idleTime" xml:space="preserve">
-    <value>Délai d'inactivité</value>
+    <value>Couper après</value>
   </data>
   <data name="behavior.idleTime.desc" xml:space="preserve">
-    <value>Durée sans clavier ni souris considérée comme une absence.</value>
+    <value>Durée sans activité avant la coupure.</value>
+  </data>
+  <data name="behavior.idleTrigger" xml:space="preserve">
+    <value>Activité surveillée</value>
+  </data>
+  <data name="behavior.idleTrigger.desc" xml:space="preserve">
+    <value>Le micro est coupé quand rien de tout cela ne se produit pendant la durée ci-dessous.</value>
+  </data>
+  <data name="behavior.idleTrigger.input" xml:space="preserve">
+    <value>Clavier et souris</value>
+  </data>
+  <data name="behavior.idleTrigger.voice" xml:space="preserve">
+    <value>Voix</value>
+  </data>
+  <data name="behavior.idleTrigger.both" xml:space="preserve">
+    <value>Clavier, souris et voix</value>
+  </data>
+  <data name="behavior.idleSilence" xml:space="preserve">
+    <value>Niveau de voix minimal</value>
+  </data>
+  <data name="behavior.idleSilence.desc" xml:space="preserve">
+    <value>Les sons plus faibles, comme le bruit de fond, ne comptent pas comme de la parole.</value>
+  </data>
+  <data name="behavior.idleCountdown" xml:space="preserve">
+    <value>Afficher un compte à rebours</value>
+  </data>
+  <data name="behavior.idleCountdown.desc" xml:space="preserve">
+    <value>Décompte les 10 dernières secondes sur l'indicateur flottant, s'il est activé.</value>
   </data>
   <data name="behavior.volumeSection" xml:space="preserve">
     <value>Volume du micro</value>

@@ -15,6 +15,11 @@ public sealed partial class MicMuteService
 {
     private void OnControllerStateChanged(MicrophoneController controller, MicStateChange change)
     {
+        if (change.State == MicState.Online)
+        {
+            _lastSoundMs = _dispatcher.NowMs; // unmuting counts as being there, or silence would mute again at once
+        }
+
         if (_controllers.Count == 1)
         {
             _platform.Overlay?.SetState(change.State);
@@ -140,6 +145,18 @@ public sealed partial class MicMuteService
         UpdateTray();
     }
 
+    /// <summary>The controller's level meter, shared by the activity dot and the idle mute; null if it has none.</summary>
+    private ILevelMeter? LevelMeterFor(MicrophoneController controller)
+    {
+        if (!_meters.TryGetValue(controller, out var meter))
+        {
+            meter = controller.Target.CreateLevelMeter();
+            _meters[controller] = meter;
+        }
+
+        return meter;
+    }
+
     private void SetupOverlay(ProfileConfig profile)
     {
         if (_platform.Overlay is not { IsSupported: true } overlay || !profile.Overlay.Enabled || _controllers.Count != 1)
@@ -155,15 +172,14 @@ public sealed partial class MicMuteService
             return;
         }
 
-        _meter = controller.Target.CreateLevelMeter();
-        if (_meter is null)
+        if (LevelMeterFor(controller) is not { } meter)
         {
             return;
         }
 
         var threshold = profile.Overlay.ActivityIndicator.Threshold;
         long lastActiveMs = 0;
-        _meter.LevelChanged += level =>
+        meter.LevelChanged += level =>
         {
             // v1: active when above the threshold or when the level jumps by 3+ (speech onset).
             var now = Environment.TickCount64;

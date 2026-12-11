@@ -31,7 +31,7 @@ public sealed partial class MicMuteService : IDisposable
     private readonly List<IDisposable> _profileResources = [];
     private readonly List<IDisposable> _globalResources = [];
     private readonly Dictionary<MicrophoneController, bool> _sharedHotkey = [];
-    private ILevelMeter? _meter;
+    private readonly Dictionary<MicrophoneController, ILevelMeter?> _meters = [];
     private int _lastLevel;
     private bool _activity;
     private ProfileConfig? _linkedProfile;
@@ -193,10 +193,7 @@ public sealed partial class MicMuteService : IDisposable
             SetOverlayHidden(true); // hidden from the tray or a hotkey: a settings save doesn't show it again
         }
 
-        if (profile.AfkTimeoutMs > 0 && _controllers.Any(c => !c.IsPushMode))
-        {
-            _profileResources.Add(_dispatcher.Every(TimeSpan.FromSeconds(1), CheckIdle));
-        }
+        SetupIdle(profile);
 
         UpdatePauseForApp(_platform.Windows?.GetForegroundApp());
         UpdateTray();
@@ -366,10 +363,15 @@ public sealed partial class MicMuteService : IDisposable
 
         _commandPttTimers.Clear();
 
-        _meter?.Dispose();
-        _meter = null;
+        foreach (var meter in _meters.Values)
+        {
+            meter?.Dispose();
+        }
+
+        _meters.Clear();
         _platform.Overlay?.Hide();
         _overlayActive = false;
+        _countdown = null;
 
         foreach (var controller in _controllers)
         {
