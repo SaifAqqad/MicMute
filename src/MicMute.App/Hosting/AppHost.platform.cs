@@ -52,6 +52,19 @@ internal sealed partial class AppHost
         return linux.Services;
     }
 
+    /// <summary>
+    /// Run as an AppImage: puts this version in the menu entry an AppImage manager made for it, which
+    /// still shows the version the manager installed when MicMute has updated itself since.
+    /// </summary>
+    [SupportedOSPlatform("linux")]
+    private static void SyncAppImageMenuEntry()
+    {
+        if (Environment.GetEnvironmentVariable("APPIMAGE") is { Length: > 0 } appImage)
+        {
+            _ = Task.Run(() => AppImageMenuEntry.SyncVersion(appImage, AppEntry.Version));
+        }
+    }
+
     [SupportedOSPlatform("linux")]
     private void SwapLinuxInput(LinuxHotkeyBackend backend)
     {

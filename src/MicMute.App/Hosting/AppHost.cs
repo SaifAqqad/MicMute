@@ -97,6 +97,10 @@ internal sealed partial class AppHost
 
         WatchConfigFile();
         StartUpdateChecks();
+        if (OperatingSystem.IsLinux())
+        {
+            SyncAppImageMenuEntry();
+        }
 
         // A new config starts the setup, which asks for any permission itself; so does one just
         // imported from 1.x, to show what came over and let each part be checked.
