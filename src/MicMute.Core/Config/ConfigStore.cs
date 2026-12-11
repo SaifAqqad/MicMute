@@ -90,7 +90,10 @@ public sealed class ConfigStore : IDisposable
         }
     }
 
-    /// <summary>Imports a MicMute 1.x config from an arbitrary file (first-run wizard "Import…").</summary>
+    /// <summary>
+    /// Imports a MicMute 1.x config from an arbitrary file (the setup's "Import…"). A file that isn't
+    /// one fails without touching the current config.
+    /// </summary>
     public ConfigLoadResult ImportLegacy(string legacyPath)
     {
         if (_legacyImporter is null)
@@ -98,9 +101,28 @@ public sealed class ConfigStore : IDisposable
             throw new InvalidOperationException("No legacy importer configured.");
         }
 
-        var text = File.ReadAllText(legacyPath);
+        string text;
+        try
+        {
+            text = File.ReadAllText(legacyPath);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Log.Warn(Source, $"Can't read {legacyPath}: {ex.Message}");
+            return new ConfigLoadResult(AppConfig.CreateDefault(), ConfigLoadStatus.Failed, ex.Message);
+        }
+
+        if (!_legacyImporter.IsLegacy(text, legacyPath))
+        {
+            Log.Warn(Source, $"{legacyPath} isn't a MicMute 1.x config");
+            return new ConfigLoadResult(AppConfig.CreateDefault(), ConfigLoadStatus.Failed, NotLegacyError);
+        }
+
         return MigrateLegacy(text, legacyPath);
     }
+
+    /// <summary>The error of <see cref="ImportLegacy"/> for a file that isn't a MicMute 1.x config.</summary>
+    public const string NotLegacyError = "Not a MicMute 1.x config";
 
     private ConfigLoadResult MigrateLegacy(string text, string legacyPath)
     {

@@ -248,6 +248,40 @@ public sealed class LegacyConfigImporterTests : IDisposable
     }
 
     [Fact]
+    public void ImportLegacyReplacesTheCurrentConfigFromAnyFolder()
+    {
+        var paths = AppPaths.InDirectory(Path.Combine(_dir, "v2"));
+        using var store = new ConfigStore(paths, new LegacyConfigImporter(new LegacyImportOptions { AssetDestinationDirectory = paths.ConfigDirectory }));
+        store.Load();
+
+        var result = store.ImportLegacy(Fixture("full_1.3.5.json"));
+
+        Assert.Equal(ConfigLoadStatus.Migrated, result.Status);
+        Assert.Equal(3, result.Config.Profiles.Count);
+        Assert.True(File.Exists(Path.Combine(paths.ConfigDirectory, "config.v1.backup.json")));
+        Assert.Equal(ConfigLoadStatus.Loaded, store.Load().Status);
+        Assert.Equal(3, store.Load().Config.Profiles.Count);
+    }
+
+    [Fact]
+    public void ImportLegacyLeavesTheConfigAloneForAFileThatIsNotOne()
+    {
+        var paths = AppPaths.InDirectory(Path.Combine(_dir, "v2"));
+        using var store = new ConfigStore(paths, new LegacyConfigImporter());
+        var current = store.Load().Config;
+        var before = File.ReadAllText(paths.ConfigFile);
+        var other = Path.Combine(_dir, "other.json");
+        File.WriteAllText(other, ConfigStore.Serialize(current));
+
+        var result = store.ImportLegacy(other);
+
+        Assert.Equal(ConfigLoadStatus.Failed, result.Status);
+        Assert.Equal(ConfigStore.NotLegacyError, result.Error);
+        Assert.Equal(before, File.ReadAllText(paths.ConfigFile));
+        Assert.False(File.Exists(Path.Combine(paths.ConfigDirectory, "config.v1.backup.json")));
+    }
+
+    [Fact]
     public void LocatorFindsConfigsInExtraDirectories()
     {
         File.WriteAllText(Path.Combine(_dir, "config.json"), "{}");
