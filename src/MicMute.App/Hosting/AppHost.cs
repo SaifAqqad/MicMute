@@ -98,16 +98,16 @@ internal sealed partial class AppHost
         WatchConfigFile();
         StartUpdateChecks();
 
-        // A new config starts the setup, which asks for any permission itself. Right after the 1.x
-        // import the settings open instead, like v1 did: the imported settings are already made.
+        // A new config starts the setup, which asks for any permission itself; so does one just
+        // imported from 1.x, to show what came over and let each part be checked.
         var needsPermission = _platform.Input.Status == InputBackendStatus.NeedsPermission;
-        if (!_options.Background && result.Status == ConfigLoadStatus.Created)
+        if (!_options.Background && result.Status is ConfigLoadStatus.Created or ConfigLoadStatus.Migrated)
         {
             ShowSetup();
         }
-        else if (!_options.Background && (result.Status == ConfigLoadStatus.Migrated || needsPermission))
+        else if (!_options.Background && needsPermission)
         {
-            ShowSettings(needsPermission ? "permissions" : null);
+            ShowSettings("permissions");
         }
     }
 

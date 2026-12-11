@@ -1487,4 +1487,43 @@
   <data name="setup.gnome.apps" xml:space="preserve">
     <value>随当前应用切换的配置文件</value>
   </data>
+  <data name="setup.upgrade.title" xml:space="preserve">
+    <value>欢迎使用 MicMute 2</value>
+  </data>
+  <data name="setup.upgrade.subtitle" xml:space="preserve">
+    <value>已导入 MicMute 1.x 的设置，请边走边检查。</value>
+  </data>
+  <data name="setup.upgrade.from" xml:space="preserve">
+    <value>导入自</value>
+  </data>
+  <data name="setup.upgrade.version" xml:space="preserve">
+    <value>MicMute {0}</value>
+  </data>
+  <data name="setup.upgrade.profiles" xml:space="preserve">
+    <value>配置文件</value>
+  </data>
+  <data name="setup.upgrade.notes" xml:space="preserve">
+    <value>需要检查</value>
+  </data>
+  <data name="setup.import.title" xml:space="preserve">
+    <value>从 MicMute 1.x 迁移？</value>
+  </data>
+  <data name="setup.import.desc" xml:space="preserve">
+    <value>导入其配置文件、快捷键和声音。</value>
+  </data>
+  <data name="setup.import.button" xml:space="preserve">
+    <value>导入设置…</value>
+  </data>
+  <data name="setup.import.pick" xml:space="preserve">
+    <value>选择 MicMute 1.x 的 config.json</value>
+  </data>
+  <data name="setup.import.fileType" xml:space="preserve">
+    <value>MicMute 1.x 设置</value>
+  </data>
+  <data name="setup.import.notLegacy" xml:space="preserve">
+    <value>该文件不是 MicMute 1.x 的配置。</value>
+  </data>
+  <data name="setup.import.failed" xml:space="preserve">
+    <value>无法导入：{0}</value>
+  </data>
 </root>

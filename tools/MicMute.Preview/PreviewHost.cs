@@ -17,7 +17,7 @@ internal sealed class PreviewHost : ISettingsHost
     public string ConfigPath => "/home/you/.config/micmute/config.json";
     public string PlatformName => "Linux · GNOME";
     public KeyDisplayStyle KeyStyle => KeyDisplayStyle.Default;
-    public bool IsWindows => false;
+    public bool IsWindows { get; init; }
     public bool IsLinux => true;
     public bool IsMacOS => false;
     public MicState CurrentState => MicState.Muted;
@@ -85,7 +85,15 @@ internal sealed class PreviewHost : ISettingsHost
     public Task<ScreenPosition?> PickOsdPositionAsync(OsdConfig osd, bool dark) => Task.FromResult<ScreenPosition?>(null);
 
     public void PreviewOsd(OsdConfig osd, bool muted) { }
-    public MigrationReport? TakeMigrationReport() => null;
+    /// <summary>A 1.x import to report, once.</summary>
+    public MigrationReport? Migration { get; set; }
+    public string? ImportLegacyConfig(string path) => null;
+    public MigrationReport? TakeMigrationReport()
+    {
+        var report = Migration;
+        Migration = null;
+        return report;
+    }
     public Task<UpdateCheckResult> CheckForUpdatesAsync() => Task.FromResult(new UpdateCheckResult("MicMute 2.0.1 is available.", CanInstall: true));
     public Task<string?> InstallUpdateAsync(Action<int> progress) => Task.FromResult<string?>(null);
 }

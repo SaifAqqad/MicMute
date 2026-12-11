@@ -1485,4 +1485,43 @@
   <data name="setup.gnome.apps" xml:space="preserve">
     <value>Profile, die der aktiven App folgen</value>
   </data>
+  <data name="setup.upgrade.title" xml:space="preserve">
+    <value>Willkommen bei MicMute 2</value>
+  </data>
+  <data name="setup.upgrade.subtitle" xml:space="preserve">
+    <value>Deine Einstellungen aus MicMute 1.x sind übernommen. Prüf sie unterwegs.</value>
+  </data>
+  <data name="setup.upgrade.from" xml:space="preserve">
+    <value>Übernommen aus</value>
+  </data>
+  <data name="setup.upgrade.version" xml:space="preserve">
+    <value>MicMute {0}</value>
+  </data>
+  <data name="setup.upgrade.profiles" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="setup.upgrade.notes" xml:space="preserve">
+    <value>Bitte prüfen</value>
+  </data>
+  <data name="setup.import.title" xml:space="preserve">
+    <value>Kommst du von MicMute 1.x?</value>
+  </data>
+  <data name="setup.import.desc" xml:space="preserve">
+    <value>Übernimm Profile, Tastenkürzel und Töne.</value>
+  </data>
+  <data name="setup.import.button" xml:space="preserve">
+    <value>Einstellungen übernehmen…</value>
+  </data>
+  <data name="setup.import.pick" xml:space="preserve">
+    <value>config.json von MicMute 1.x auswählen</value>
+  </data>
+  <data name="setup.import.fileType" xml:space="preserve">
+    <value>MicMute-1.x-Einstellungen</value>
+  </data>
+  <data name="setup.import.notLegacy" xml:space="preserve">
+    <value>Diese Datei ist keine Konfiguration von MicMute 1.x.</value>
+  </data>
+  <data name="setup.import.failed" xml:space="preserve">
+    <value>Übernahme fehlgeschlagen: {0}</value>
+  </data>
 </root>

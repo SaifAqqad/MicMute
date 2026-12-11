@@ -1,4 +1,5 @@
-﻿using Avalonia.Platform.Storage;
+﻿using Avalonia.Controls;
+using Avalonia.Platform.Storage;
 using MicMute.App.Hosting;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Localization;
@@ -34,7 +35,8 @@ internal sealed partial class SettingsHost
 
     public async Task<string?> PickFileAsync(string title, string fileTypeName, IReadOnlyList<string> patterns)
     {
-        if (host.Settings?.StorageProvider is not { CanOpen: true } storage)
+        // The setup imports a MicMute 1.x config through here too.
+        if (((TopLevel?)host.Settings ?? host.Setup)?.StorageProvider is not { CanOpen: true } storage)
         {
             return null;
         }

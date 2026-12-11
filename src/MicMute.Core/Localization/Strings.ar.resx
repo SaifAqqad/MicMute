@@ -1485,4 +1485,43 @@
   <data name="setup.gnome.apps" xml:space="preserve">
     <value>ملفات تعريف تتبع التطبيق الذي تستخدمه</value>
   </data>
+  <data name="setup.upgrade.title" xml:space="preserve">
+    <value>مرحبًا بك في MicMute 2</value>
+  </data>
+  <data name="setup.upgrade.subtitle" xml:space="preserve">
+    <value>انتقلت إعداداتك من MicMute 1.x. راجعها أثناء المتابعة.</value>
+  </data>
+  <data name="setup.upgrade.from" xml:space="preserve">
+    <value>مستوردة من</value>
+  </data>
+  <data name="setup.upgrade.version" xml:space="preserve">
+    <value>MicMute {0}</value>
+  </data>
+  <data name="setup.upgrade.profiles" xml:space="preserve">
+    <value>ملفات التعريف</value>
+  </data>
+  <data name="setup.upgrade.notes" xml:space="preserve">
+    <value>يحتاج إلى مراجعة</value>
+  </data>
+  <data name="setup.import.title" xml:space="preserve">
+    <value>هل تنتقل من MicMute 1.x؟</value>
+  </data>
+  <data name="setup.import.desc" xml:space="preserve">
+    <value>انقل ملفات التعريف والاختصارات والأصوات.</value>
+  </data>
+  <data name="setup.import.button" xml:space="preserve">
+    <value>استيراد الإعدادات…</value>
+  </data>
+  <data name="setup.import.pick" xml:space="preserve">
+    <value>اختر ملف config.json الخاص بـ MicMute 1.x</value>
+  </data>
+  <data name="setup.import.fileType" xml:space="preserve">
+    <value>إعدادات MicMute 1.x</value>
+  </data>
+  <data name="setup.import.notLegacy" xml:space="preserve">
+    <value>هذا الملف ليس إعدادات MicMute 1.x.</value>
+  </data>
+  <data name="setup.import.failed" xml:space="preserve">
+    <value>تعذّر الاستيراد: {0}</value>
+  </data>
 </root>

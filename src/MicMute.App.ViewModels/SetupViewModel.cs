@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using MicMute.Core;
 using MicMute.Core.Config;
 using MicMute.Core.Localization;
+using MicMute.Core.Migration;
 using MicMute.Core.Platform.Audio;
 using RentADeveloper.ResXLocalization;
 using System.Collections.ObjectModel;
@@ -29,6 +30,9 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
     /// <summary>Direct input access was missing when the setup opened, so the hotkey page offers it.</summary>
     private readonly bool _offersDirectInput;
 
+    /// <summary>The config already came from 1.x (now or on an earlier run): nothing left to import.</summary>
+    private readonly bool _wasImported;
+
     public SetupViewModel(ISettingsHost host, AppConfig config)
     {
         _host = host;
@@ -38,6 +42,7 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
         Level = new MicLevelMonitor(host, () => [Microphone.SelectedDevice.Selector]);
 
         _offersDirectInput = Settings.Permissions.Any(r => IsDirectInputRow(r) && NeedsAction(r));
+        _wasImported = config.MigratedFrom is not null;
 
         // Only rows that ask for something now; once shown, a row stays as it turns into a check mark.
         foreach (var row in Settings.Permissions.Where(NeedsAction))
@@ -81,6 +86,34 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
 
     /// <summary>The settings the pages edit: language, theme, startup and permissions.</summary>
     public SettingsViewModel Settings { get; }
+
+    /// <summary>What came over from a MicMute 1.x config just imported, or null.</summary>
+    public MigrationReport? Import => Settings.MigrationReport;
+
+    /// <summary>The setup of someone coming from 1.x: its pages show the imported settings to check.</summary>
+    public bool IsUpgrade => Import is not null;
+
+    /// <summary>"MicMute 1.3.5": the version the settings were imported from.</summary>
+    public string ImportedVersion => Localizer.Current.Get(StringsKeys.setup_upgrade_version, MessageArguments.FromValues(Import?.FromVersion ?? "1.x"));
+
+    public int ProfileCount => Settings.Profiles.Count;
+
+    /// <summary>What the import changed or left out that the user should know; the rest is in the log.</summary>
+    public IReadOnlyList<string> ImportNotes =>
+    [
+        .. (Import?.Notes ?? [])
+            .Where(n => n.Kind is MigrationNoteKind.Warning or MigrationNoteKind.Unsupported)
+            .Select(n => n.Profile is null ? n.Message : $"{n.Profile}: {n.Message}"),
+    ];
+
+    public bool HasImportNotes => ImportNotes.Count > 0;
+
+    /// <summary>Windows, where MicMute 1.x ran, and a config that didn't come from it already.</summary>
+    public bool CanImportLegacy => _host.IsWindows && !IsUpgrade && !_wasImported;
+
+    /// <summary>Why the last import failed, or null.</summary>
+    [ObservableProperty]
+    public partial string? ImportError { get; private set; }
 
     /// <summary>The profile being set up, the one in use.</summary>
     public ProfileViewModel Profile { get; }
@@ -249,6 +282,25 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
     {
         var custom = Profile.UseCustomSounds ? _host.FindCustomSound(SoundKind.Unmute) : null;
         _host.PreviewSound(SoundKind.Unmute, custom, Profile.SoundDevice, Profile.Config.Sound.Volume);
+    }
+
+    /// <summary>
+    /// Imports a MicMute 1.x config the user picks. On success the host reopens the setup on the
+    /// imported settings, so nothing more happens here.
+    /// </summary>
+    [RelayCommand]
+    private async Task ImportLegacy()
+    {
+        ImportError = null;
+        var file = await _host.PickFileAsync(
+            Localizer.Current.Get(StringsKeys.setup_import_pick), Localizer.Current.Get(StringsKeys.setup_import_fileType), ["config.json", "config.ini"]);
+        if (file is null)
+        {
+            return;
+        }
+
+        Settings.Flush(); // the language picked so far is kept
+        ImportError = _host.ImportLegacyConfig(file);
     }
 
     /// <summary>Shows the on-screen pop-up for the microphone's current state.</summary>

@@ -18,6 +18,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private readonly ISettingsHost _host;
     private readonly AppConfig _config;
     private readonly Timer _saveTimer;
+    private bool _abandoned;
     private readonly IReadOnlyList<DeviceOption> _devices;
 
     public SettingsViewModel(ISettingsHost host, AppConfig config)
@@ -255,7 +256,13 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         ScheduleSave();
     }
 
-    private void ScheduleSave() => _saveTimer.Change(400, Timeout.Infinite);
+    private void ScheduleSave()
+    {
+        if (!_abandoned)
+        {
+            _saveTimer.Change(400, Timeout.Infinite);
+        }
+    }
 
     // ---- General settings
 
@@ -471,7 +478,20 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     public void Flush()
     {
         _saveTimer.Change(Timeout.Infinite, Timeout.Infinite);
-        _host.Save(ConfigStore.Deserialize(ConfigStore.Serialize(_config)));
+        if (!_abandoned)
+        {
+            _host.Save(ConfigStore.Deserialize(ConfigStore.Serialize(_config)));
+        }
+    }
+
+    /// <summary>
+    /// Drops changes not saved yet and saves nothing more: the config was replaced under this copy
+    /// (a MicMute 1.x import), which a last save would undo.
+    /// </summary>
+    public void Abandon()
+    {
+        _abandoned = true;
+        _saveTimer.Change(Timeout.Infinite, Timeout.Infinite);
     }
 
     public void Dispose()

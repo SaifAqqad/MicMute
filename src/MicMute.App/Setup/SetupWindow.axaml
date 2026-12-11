@@ -85,8 +85,45 @@
               <Border Classes="heroIcon">
                 <Image Source="avares://MicMute/Assets/micmute.png" Width="84" Height="84" />
               </Border>
-              <TextBlock Classes="hero" Margin="0,28,0,0" Text="{l:Localize {x:Static res:StringsKeys.setup_welcome_title}}" />
-              <TextBlock Classes="lead" Margin="0,8,0,28" Text="{l:Localize {x:Static res:StringsKeys.setup_welcome_subtitle}}" />
+              <TextBlock Classes="hero" Margin="0,28,0,0" Text="{l:Localize {x:Static res:StringsKeys.setup_welcome_title}}" IsVisible="{Binding !IsUpgrade}" />
+              <TextBlock Classes="lead" Margin="0,8,0,28" Text="{l:Localize {x:Static res:StringsKeys.setup_welcome_subtitle}}" IsVisible="{Binding !IsUpgrade}" />
+
+              <!-- Coming from 1.x: what came over, and what needs a look. -->
+              <StackPanel IsVisible="{Binding IsUpgrade}">
+                <TextBlock Classes="hero" Margin="0,28,0,0" Text="{l:Localize {x:Static res:StringsKeys.setup_upgrade_title}}" />
+                <TextBlock Classes="lead" Margin="0,8,0,24" Text="{l:Localize {x:Static res:StringsKeys.setup_upgrade_subtitle}}" />
+                <Border Classes="card" Padding="0,4">
+                  <StackPanel>
+                    <Grid Classes="summaryRow" ColumnDefinitions="Auto,*,Auto">
+                      <PathIcon Data="{StaticResource Icon.Rocket}" />
+                      <TextBlock Grid.Column="1" Text="{l:Localize {x:Static res:StringsKeys.setup_upgrade_from}}" />
+                      <TextBlock Grid.Column="2" Classes="value" Text="{Binding ImportedVersion}" />
+                    </Grid>
+                    <Border Classes="trayDivider" Margin="18,0" />
+                    <Grid Classes="summaryRow" ColumnDefinitions="Auto,*,Auto">
+                      <PathIcon Data="{StaticResource Icon.Account}" />
+                      <TextBlock Grid.Column="1" Text="{l:Localize {x:Static res:StringsKeys.setup_upgrade_profiles}}" />
+                      <TextBlock Grid.Column="2" Classes="value" Text="{Binding ProfileCount}" />
+                    </Grid>
+                  </StackPanel>
+                </Border>
+                <Border Classes="banner warning" IsVisible="{Binding HasImportNotes}">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <PathIcon Data="{StaticResource Icon.Warning}" Width="16" Height="16" Margin="0,2,10,0" VerticalAlignment="Top" Foreground="{StaticResource MM.Warning}" />
+                    <StackPanel Grid.Column="1" Spacing="4">
+                      <TextBlock Text="{l:Localize {x:Static res:StringsKeys.setup_upgrade_notes}}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                      <ItemsControl ItemsSource="{Binding ImportNotes}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="x:String">
+                            <TextBlock Classes="caption" Text="{Binding}" TextWrapping="Wrap" Margin="0,1" />
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <Border Height="12" />
+              </StackPanel>
 
               <c:SettingCard Icon="{StaticResource Icon.Translate}" Header="{l:Localize {x:Static res:StringsKeys.general_language}}">
                 <ComboBox ItemsSource="{Binding Settings.Languages}" SelectedItem="{Binding Settings.Language}" MinWidth="200" />
@@ -94,6 +131,15 @@
               <c:SettingCard Icon="{StaticResource Icon.Palette}" Header="{l:Localize {x:Static res:StringsKeys.general_theme}}">
                 <ComboBox ItemsSource="{x:Static vm:SettingsViewModel.Themes}" SelectedItem="{Binding Settings.Theme}" MinWidth="200" />
               </c:SettingCard>
+
+              <!-- Coming from 1.x but it wasn't found: pick its config. -->
+              <c:SettingCard Icon="{StaticResource Icon.Upload}" Header="{l:Localize {x:Static res:StringsKeys.setup_import_title}}"
+                             Description="{l:Localize {x:Static res:StringsKeys.setup_import_desc}}" IsVisible="{Binding CanImportLegacy}">
+                <Button Content="{l:Localize {x:Static res:StringsKeys.setup_import_button}}" Command="{Binding ImportLegacyCommand}" />
+              </c:SettingCard>
+              <Border Classes="banner warning" IsVisible="{Binding ImportError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding ImportError}" TextWrapping="Wrap" />
+              </Border>
             </StackPanel>
 
             <!-- ============ Access ============ -->

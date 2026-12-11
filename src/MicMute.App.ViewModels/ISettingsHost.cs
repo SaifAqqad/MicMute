@@ -130,6 +130,12 @@ public interface ISettingsHost
     /// <summary>Shows the on-screen pop-up as a mute would, with these options, without muting.</summary>
     void PreviewOsd(OsdConfig osd, bool muted);
 
+    /// <summary>
+    /// Replaces the config with one imported from a MicMute 1.x config file and reopens the setup on
+    /// it. Returns why it failed, or null.
+    /// </summary>
+    string? ImportLegacyConfig(string path);
+
     /// <summary>Shown once after a MicMute 1.x import.</summary>
     MigrationReport? TakeMigrationReport();
 

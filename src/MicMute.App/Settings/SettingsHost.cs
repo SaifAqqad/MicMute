@@ -212,5 +212,7 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
             MicrophoneController.MicrophoneStateText(state), muted ? OsdAccent.Muted : OsdAccent.Unmuted, state, osd, host.Service.IsDarkTheme));
     });
 
+    public string? ImportLegacyConfig(string path) => host.ImportLegacyConfig(path);
+
     public MigrationReport? TakeMigrationReport() => host.TakeMigrationReport();
 }

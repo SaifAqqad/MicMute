@@ -1485,4 +1485,43 @@
   <data name="setup.gnome.apps" xml:space="preserve">
     <value>Kullandığınız uygulamayı izleyen profiller</value>
   </data>
+  <data name="setup.upgrade.title" xml:space="preserve">
+    <value>MicMute 2'ye hoş geldiniz</value>
+  </data>
+  <data name="setup.upgrade.subtitle" xml:space="preserve">
+    <value>MicMute 1.x ayarlarınız aktarıldı. İlerlerken kontrol edin.</value>
+  </data>
+  <data name="setup.upgrade.from" xml:space="preserve">
+    <value>İçe aktarıldığı sürüm</value>
+  </data>
+  <data name="setup.upgrade.version" xml:space="preserve">
+    <value>MicMute {0}</value>
+  </data>
+  <data name="setup.upgrade.profiles" xml:space="preserve">
+    <value>Profiller</value>
+  </data>
+  <data name="setup.upgrade.notes" xml:space="preserve">
+    <value>Kontrol edin</value>
+  </data>
+  <data name="setup.import.title" xml:space="preserve">
+    <value>MicMute 1.x'ten mi geçiyorsunuz?</value>
+  </data>
+  <data name="setup.import.desc" xml:space="preserve">
+    <value>Profillerini, kısayollarını ve seslerini getirin.</value>
+  </data>
+  <data name="setup.import.button" xml:space="preserve">
+    <value>Ayarları içe aktar…</value>
+  </data>
+  <data name="setup.import.pick" xml:space="preserve">
+    <value>MicMute 1.x'in config.json dosyasını seçin</value>
+  </data>
+  <data name="setup.import.fileType" xml:space="preserve">
+    <value>MicMute 1.x ayarları</value>
+  </data>
+  <data name="setup.import.notLegacy" xml:space="preserve">
+    <value>Bu dosya bir MicMute 1.x yapılandırması değil.</value>
+  </data>
+  <data name="setup.import.failed" xml:space="preserve">
+    <value>İçe aktarılamadı: {0}</value>
+  </data>
 </root>

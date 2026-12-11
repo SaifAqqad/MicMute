@@ -1485,4 +1485,43 @@
   <data name="setup.gnome.apps" xml:space="preserve">
     <value>Des profils qui suivent l'app utilisée</value>
   </data>
+  <data name="setup.upgrade.title" xml:space="preserve">
+    <value>Bienvenue dans MicMute 2</value>
+  </data>
+  <data name="setup.upgrade.subtitle" xml:space="preserve">
+    <value>Vos réglages de MicMute 1.x ont été repris. Vérifiez-les au fil des étapes.</value>
+  </data>
+  <data name="setup.upgrade.from" xml:space="preserve">
+    <value>Importé de</value>
+  </data>
+  <data name="setup.upgrade.version" xml:space="preserve">
+    <value>MicMute {0}</value>
+  </data>
+  <data name="setup.upgrade.profiles" xml:space="preserve">
+    <value>Profils</value>
+  </data>
+  <data name="setup.upgrade.notes" xml:space="preserve">
+    <value>À vérifier</value>
+  </data>
+  <data name="setup.import.title" xml:space="preserve">
+    <value>Vous venez de MicMute 1.x ?</value>
+  </data>
+  <data name="setup.import.desc" xml:space="preserve">
+    <value>Récupérez ses profils, raccourcis et sons.</value>
+  </data>
+  <data name="setup.import.button" xml:space="preserve">
+    <value>Importer les réglages…</value>
+  </data>
+  <data name="setup.import.pick" xml:space="preserve">
+    <value>Choisissez le config.json de MicMute 1.x</value>
+  </data>
+  <data name="setup.import.fileType" xml:space="preserve">
+    <value>Réglages de MicMute 1.x</value>
+  </data>
+  <data name="setup.import.notLegacy" xml:space="preserve">
+    <value>Ce fichier n'est pas une configuration de MicMute 1.x.</value>
+  </data>
+  <data name="setup.import.failed" xml:space="preserve">
+    <value>Import impossible : {0}</value>
+  </data>
 </root>

@@ -1485,4 +1485,43 @@
   <data name="setup.gnome.apps" xml:space="preserve">
     <value>使用中のアプリに合わせたプロファイル</value>
   </data>
+  <data name="setup.upgrade.title" xml:space="preserve">
+    <value>MicMute 2 へようこそ</value>
+  </data>
+  <data name="setup.upgrade.subtitle" xml:space="preserve">
+    <value>MicMute 1.x の設定を引き継ぎました。進めながら確認してください。</value>
+  </data>
+  <data name="setup.upgrade.from" xml:space="preserve">
+    <value>インポート元</value>
+  </data>
+  <data name="setup.upgrade.version" xml:space="preserve">
+    <value>MicMute {0}</value>
+  </data>
+  <data name="setup.upgrade.profiles" xml:space="preserve">
+    <value>プロファイル</value>
+  </data>
+  <data name="setup.upgrade.notes" xml:space="preserve">
+    <value>確認が必要</value>
+  </data>
+  <data name="setup.import.title" xml:space="preserve">
+    <value>MicMute 1.x から移行しますか？</value>
+  </data>
+  <data name="setup.import.desc" xml:space="preserve">
+    <value>プロファイル、ホットキー、サウンドを引き継ぎます。</value>
+  </data>
+  <data name="setup.import.button" xml:space="preserve">
+    <value>設定をインポート…</value>
+  </data>
+  <data name="setup.import.pick" xml:space="preserve">
+    <value>MicMute 1.x の config.json を選択</value>
+  </data>
+  <data name="setup.import.fileType" xml:space="preserve">
+    <value>MicMute 1.x の設定</value>
+  </data>
+  <data name="setup.import.notLegacy" xml:space="preserve">
+    <value>そのファイルは MicMute 1.x の設定ではありません。</value>
+  </data>
+  <data name="setup.import.failed" xml:space="preserve">
+    <value>インポートできませんでした: {0}</value>
+  </data>
 </root>

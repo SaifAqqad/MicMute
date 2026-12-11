@@ -3,6 +3,11 @@ using Avalonia.Threading;
 using MicMute.App.Settings;
 using MicMute.App.Setup;
 using MicMute.App.ViewModels;
+using MicMute.Core.Config;
+using MicMute.Core.Diagnostics;
+using MicMute.Core.Localization;
+using MicMute.Core.Migration;
+using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.Hosting;
 
@@ -13,6 +18,8 @@ namespace MicMute.App.Hosting;
 internal sealed partial class AppHost
 {
     private SetupWindow? _setup;
+
+    internal SetupWindow? Setup => _setup;
 
     public void ShowSetup() => Dispatcher.UIThread.Post(() =>
     {
@@ -60,13 +67,61 @@ internal sealed partial class AppHost
     /// </summary>
     private void RebuildSetupWindow()
     {
-        if (_setup is not { DataContext: SetupViewModel oldModel } old)
+        if (_setup is not { DataContext: SetupViewModel oldModel })
         {
             return;
         }
 
-        var step = oldModel.Step;
-        var furthest = oldModel.FurthestStep;
+        // The new window reads the import report again, to keep showing what came from 1.x.
+        _migrationReport ??= oldModel.Import;
+        ReplaceSetupWindow(oldModel.Step, oldModel.FurthestStep);
+    }
+
+    /// <summary>
+    /// The setup's "Import…": replaces the config with one from a MicMute 1.x config file and reopens
+    /// the setup on it, keeping the language picked so far (1.x had none). Returns why it failed, or null.
+    /// </summary>
+    internal string? ImportLegacyConfig(string path)
+    {
+        var language = _dispatcher.Invoke(() => _service.Config.Language);
+        var result = _store.ImportLegacy(path);
+        if (result.Status != ConfigLoadStatus.Migrated)
+        {
+            return result.Error == ConfigStore.NotLegacyError
+                ? Localizer.Current.Get(StringsKeys.setup_import_notLegacy)
+                : Localizer.Current.Get(StringsKeys.setup_import_failed, MessageArguments.FromValues(result.Error ?? ""));
+        }
+
+        var config = result.Config;
+        config.Language = language;
+        _store.Save(config);
+        _migrationReport = result.Migration as MigrationReport;
+        Log.Info(Source, $"Imported the MicMute 1.x config at {path} from the setup");
+        _dispatcher.Invoke(() =>
+        {
+            ApplyToService(config);
+            return 0;
+        });
+        _app.ApplyTheme(config.Theme);
+
+        if (_setup is { DataContext: SetupViewModel oldModel })
+        {
+            // Its copy of the config is the one just replaced: a last save would bring it back.
+            oldModel.Settings.Abandon();
+            Dispatcher.UIThread.Post(() => ReplaceSetupWindow(SetupStep.Welcome, SetupStep.Welcome));
+        }
+
+        return null;
+    }
+
+    /// <summary>Opens a new setup window where the current one is, on <paramref name="step"/>, and closes the old one.</summary>
+    private void ReplaceSetupWindow(SetupStep step, SetupStep furthest)
+    {
+        if (_setup is not { } old)
+        {
+            return;
+        }
+
         _setup = CreateSetupWindow((window, model) =>
         {
             window.WindowStartupLocation = WindowStartupLocation.Manual;

@@ -112,28 +112,45 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
     }
 }
 
-// Each page of the first-run setup, as "<theme>-setup-<page>.png".
+// Each page of the first-run setup, as "<theme>-setup-<page>.png", then the welcome page of
+// someone coming from 1.x ("-upgrade") and of a Windows setup that offers to import it ("-import").
 static void RenderSetup(string output, ThemeVariant theme)
 {
     var steps = new SetupViewModel(new PreviewHost(), SetupConfig()).Steps.Select(s => s.Step).ToList();
     foreach (var step in steps)
     {
-        var vm = new SetupViewModel(new PreviewHost(), SetupConfig());
-        vm.Resume(step, step);
-        var window = new SetupWindow { DataContext = vm, Width = 960, Height = 700 };
-        window.Show();
-        for (var i = 0; i < 40; i++)
-        {
-            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
-            Dispatcher.UIThread.RunJobs();
-        }
-
-        var file = Path.Combine(output, $"{theme}-setup-{step}.png".ToLowerInvariant());
-        window.CaptureRenderedFrame()?.Save(file, PngBitmapEncoderOptions.Default);
-        Console.WriteLine(file);
-        window.Close();
-        vm.Dispose();
+        RenderSetupPage(output, $"{theme}-setup-{step}", new PreviewHost(), step);
     }
+
+    RenderSetupPage(output, $"{theme}-setup-upgrade", new PreviewHost { Migration = SampleMigration() }, SetupStep.Welcome);
+    RenderSetupPage(output, $"{theme}-setup-import", new PreviewHost { IsWindows = true }, SetupStep.Welcome);
+}
+
+static void RenderSetupPage(string output, string name, PreviewHost host, SetupStep step)
+{
+    var vm = new SetupViewModel(host, SetupConfig());
+    vm.Resume(step, step);
+    var window = new SetupWindow { DataContext = vm, Width = 960, Height = 700 };
+    window.Show();
+    for (var i = 0; i < 40; i++)
+    {
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    var file = Path.Combine(output, name.ToLowerInvariant() + ".png");
+    window.CaptureRenderedFrame()?.Save(file, PngBitmapEncoderOptions.Default);
+    Console.WriteLine(file);
+    window.Close();
+    vm.Dispose();
+}
+
+static MigrationReport SampleMigration()
+{
+    var report = new MigrationReport { FromVersion = "1.3.5" };
+    report.Notes.Add(new MigrationNote(MigrationNoteKind.Warning, "Gaming", "Hotkey 'XButton3 & F13' for Default couldn't be converted (unknown key); please record it again."));
+    report.Notes.Add(new MigrationNote(MigrationNoteKind.Unsupported, "Gaming", "Only one Aura Sync action per profile is supported (as in v1); the extra one was dropped."));
+    return report;
 }
 
 // A new config, part way through the setup: a hotkey recorded, every kind of feedback on.

@@ -1485,4 +1485,43 @@
   <data name="setup.gnome.apps" xml:space="preserve">
     <value>Профили, которые следуют за активным приложением</value>
   </data>
+  <data name="setup.upgrade.title" xml:space="preserve">
+    <value>Добро пожаловать в MicMute 2</value>
+  </data>
+  <data name="setup.upgrade.subtitle" xml:space="preserve">
+    <value>Настройки из MicMute 1.x перенесены. Проверьте их по ходу.</value>
+  </data>
+  <data name="setup.upgrade.from" xml:space="preserve">
+    <value>Импортировано из</value>
+  </data>
+  <data name="setup.upgrade.version" xml:space="preserve">
+    <value>MicMute {0}</value>
+  </data>
+  <data name="setup.upgrade.profiles" xml:space="preserve">
+    <value>Профили</value>
+  </data>
+  <data name="setup.upgrade.notes" xml:space="preserve">
+    <value>Стоит проверить</value>
+  </data>
+  <data name="setup.import.title" xml:space="preserve">
+    <value>Переходите с MicMute 1.x?</value>
+  </data>
+  <data name="setup.import.desc" xml:space="preserve">
+    <value>Перенесите профили, горячие клавиши и звуки.</value>
+  </data>
+  <data name="setup.import.button" xml:space="preserve">
+    <value>Импортировать настройки…</value>
+  </data>
+  <data name="setup.import.pick" xml:space="preserve">
+    <value>Выберите config.json от MicMute 1.x</value>
+  </data>
+  <data name="setup.import.fileType" xml:space="preserve">
+    <value>Настройки MicMute 1.x</value>
+  </data>
+  <data name="setup.import.notLegacy" xml:space="preserve">
+    <value>Этот файл не является конфигурацией MicMute 1.x.</value>
+  </data>
+  <data name="setup.import.failed" xml:space="preserve">
+    <value>Не удалось импортировать: {0}</value>
+  </data>
 </root>
