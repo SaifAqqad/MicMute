@@ -67,7 +67,26 @@ public sealed class ConfigStore : IDisposable
         catch (Exception ex) when (ex is JsonException or NotSupportedException or InvalidOperationException)
         {
             Log.Error(Source, $"Can't parse {path}", ex);
+            KeepUnreadable(path);
             return new ConfigLoadResult(AppConfig.CreateDefault(), ConfigLoadStatus.Failed, ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// Copies a config that can't be read aside: the app runs on defaults, and its next save (a
+    /// dragged overlay, a changed setting) would replace the user's settings with them.
+    /// </summary>
+    private static void KeepUnreadable(string path)
+    {
+        var copy = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, $"config.unreadable-{DateTime.Now:yyyyMMdd-HHmmss}.json");
+        try
+        {
+            File.Copy(path, copy, overwrite: false);
+            Log.Warn(Source, $"Kept a copy of the unreadable config at {copy}");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Log.Warn(Source, $"Can't keep a copy of the unreadable config: {ex.Message}");
         }
     }
 

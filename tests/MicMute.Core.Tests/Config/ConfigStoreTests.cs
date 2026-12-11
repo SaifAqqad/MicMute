@@ -175,6 +175,20 @@ public sealed class ConfigStoreTests : IDisposable
         Assert.Equal("{ not json", File.ReadAllText(path));
     }
 
+    [Fact]
+    public void KeepsAnUnreadableConfigBeforeDefaultsAreSavedOverIt()
+    {
+        var path = Path.Combine(_dir, "config.json");
+        File.WriteAllText(path, "{ \"Profiles\": [ }");
+        using var store = new ConfigStore(AppPaths.InDirectory(_dir));
+
+        var result = store.Load();
+        store.Save(result.Config);
+
+        var copy = Assert.Single(Directory.GetFiles(_dir, "config.unreadable-*.json"));
+        Assert.Equal("{ \"Profiles\": [ }", File.ReadAllText(copy));
+    }
+
     [Theory]
     [InlineData("firefox.exe", "firefox", true)]
     [InlineData("Firefox.EXE", "firefox.exe", true)]
