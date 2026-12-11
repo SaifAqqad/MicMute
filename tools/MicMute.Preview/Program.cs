@@ -12,6 +12,7 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using MicMute.App;
+using MicMute.App.Controls;
 using MicMute.App.Settings;
 using MicMute.App.ViewModels;
 using MicMute.Core.Config;
@@ -70,7 +71,7 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
         }
 
         // "-full" pages are tall enough to show the whole tab.
-        SettingsWindow.DrawsOwnTitleBar = false;
+        WindowChrome.DrawsOwnTitleBar = false;
         // The README shot is tall enough to show the whole Hotkeys tab without a scroll bar.
         var height = readme ? 880 : name.EndsWith("-full", StringComparison.Ordinal) ? 1400 : 760;
         var window = new SettingsWindow { DataContext = vm, Width = 1080, Height = height };

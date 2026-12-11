@@ -1,4 +1,5 @@
 ﻿using Avalonia.Threading;
+using MicMute.App.Controls;
 using MicMute.App.Hosting;
 using MicMute.App.ViewModels;
 using MicMute.Core.Config;
@@ -96,7 +97,7 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
 
     public string? ExplainUnsupported(HotkeyDefinition hotkey) => host.Services.Input.ExplainUnsupported(hotkey);
 
-    /// <summary>Raw keys from the global input backend, plus keys typed into the settings window itself.</summary>
+    /// <summary>Raw keys from the global input backend, plus keys typed into MicMute's own windows.</summary>
     public IDisposable StartRecording(Action<Key, bool> onKey)
     {
         void OnRaw(InputEvent e)
@@ -109,12 +110,12 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
 
         host.Engine.RawInput += OnRaw;
         host.Engine.Recording = true;
-        SettingsWindow.RecordingHandler = onKey;
+        RecordingInput.Handler = onKey;
         return new RecordingSubscription(() =>
         {
             host.Engine.Recording = false;
             host.Engine.RawInput -= OnRaw;
-            SettingsWindow.EndRecording();
+            RecordingInput.End();
         });
     }
 
