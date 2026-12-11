@@ -56,8 +56,14 @@ public sealed class FakeAudioBackend : IAudioBackend
     public void StaleEvent(string id, bool muted) =>
         DeviceChanged?.Invoke(this, new AudioDeviceChangedEventArgs(id, muted, _devices[id].Volume));
 
-    public IReadOnlyList<AudioDevice> GetCaptureDevices() =>
-        _devices.Values.Select(d => d.Device with { IsDefault = d.Device.Id == DefaultId }).ToList();
+    /// <summary>How often the device list was read: microphones look theirs up again on every reset.</summary>
+    public int ListCalls { get; private set; }
+
+    public IReadOnlyList<AudioDevice> GetCaptureDevices()
+    {
+        ListCalls++;
+        return _devices.Values.Select(d => d.Device with { IsDefault = d.Device.Id == DefaultId }).ToList();
+    }
 
     public AudioDevice? GetDefaultCaptureDevice() => GetCaptureDevices().FirstOrDefault(d => d.IsDefault);
 

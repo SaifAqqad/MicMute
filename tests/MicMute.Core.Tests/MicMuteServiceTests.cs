@@ -268,6 +268,22 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void AfkLeavesAnUnpluggedMicrophoneAloneWhileAway()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.AfkTimeoutMs = 60_000;
+        Start(new AppConfig { Profiles = [profile] });
+        _audio.Remove("headset");
+
+        _idle.Idle = TimeSpan.FromSeconds(61);
+        _dispatcher.Advance(1000);
+        var lookups = _audio.ListCalls;
+        _dispatcher.Advance(10_000);
+
+        Assert.Equal(lookups, _audio.ListCalls);
+    }
+
+    [Fact]
     public void WatchLevelReportsTheLoudestMicrophoneUntilDisposed()
     {
         _audio.WithMeters();

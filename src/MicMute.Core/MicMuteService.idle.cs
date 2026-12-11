@@ -112,7 +112,10 @@ public sealed partial class MicMuteService
         }
 
         _wasIdle = true;
-        foreach (var controller in _controllers.Where(c => IdleMutes(c) && !c.IsHolding))
+
+        // Only live ones: this runs every tick while away, and muting an unplugged microphone would
+        // reset its device and log the failure several times a second until the user is back.
+        foreach (var controller in _controllers.Where(c => IdleMutes(c) && !c.IsHolding && c.State == MicState.Online))
         {
             controller.SetMuted(true);
         }
