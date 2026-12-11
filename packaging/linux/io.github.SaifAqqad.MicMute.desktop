@@ -9,6 +9,7 @@ Terminal=false
 Categories=AudioVideo;Audio;Utility;
 Keywords=microphone;mute;push-to-talk;ptt;hotkey;
 StartupNotify=false
+StartupWMClass=MicMute
 SingleMainWindow=true
 Actions=Toggle;Settings;
 

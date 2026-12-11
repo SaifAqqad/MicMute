@@ -148,7 +148,7 @@ dotnet_diagnostic.CS8602.severity = warning
 indent_style = space
 indent_size = 2
 tab_width = 2
-[*.sh]
+[{*.sh,AppRun}]
 end_of_line = lf
 charset = utf-8
 

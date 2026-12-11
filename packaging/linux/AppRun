@@ -1,0 +1,11 @@
+#!/bin/sh
+# Starts MicMute from the AppImage. Gives the .AppImage file MicMute's icon in file managers first
+# (their thumbnail for it), as Velopack's own AppRun does.
+HERE="$(dirname "$(readlink -f "$0")")"
+if [ -n "$APPIMAGE" ] && [ -n "$HOME" ]; then
+  name="$(printf '%s' "file://$APPIMAGE" | md5sum | cut -d' ' -f1)"
+  for size in normal large; do
+    mkdir -p "$HOME/.cache/thumbnails/$size" 2>/dev/null && cp "$HERE/.DirIcon" "$HOME/.cache/thumbnails/$size/$name.png" 2>/dev/null
+  done
+fi
+exec "$HERE/usr/bin/MicMute" "$@"

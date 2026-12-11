@@ -86,8 +86,9 @@ jobs:
           v="${GITHUB_REF_NAME#v}"
           dotnet tool install -g vpk --version "$VPK_VERSION"
           vpk download github --repoUrl "$REPO_URL" --token "$GITHUB_TOKEN" --channel linux --pre -o velopack --skip-updates -x || echo "No previous release to diff against"
-          vpk pack -u "$PACK_ID" -v "$v" -p publish/linux-x64 -e MicMute --packTitle MicMute --packAuthors SaifAqqad \
-            -i packaging/linux/io.github.SaifAqqad.MicMute.png --categories 'AudioVideo;Audio' -o velopack --skip-updates -x
+          packaging/linux/make-appdir.sh publish/linux-x64 "$v" appdir
+          vpk pack -u "$PACK_ID" -v "$v" -p appdir/MicMute.AppDir -e MicMute --packTitle MicMute --packAuthors SaifAqqad \
+            -o velopack --skip-updates -x
           packaging/velopack-stage.sh linux
       - uses: actions/upload-artifact@v4
         with: { name: linux, path: "micmute*" }

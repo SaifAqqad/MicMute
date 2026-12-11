@@ -5,7 +5,7 @@
   <summary>Mute your microphone with hotkeys, push-to-talk and an overlay</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>Unlicense</project_license>
-  <developer id="io.github.SaifAqqad"><name>Saif Alaqqad</name></developer>
+  <developer id="io.github.saifaqqad"><name>Saif Alaqqad</name></developer>
   <description>
     <p>Super simple microphone control with all the tweaks you could ever want.</p>
     <ul>
