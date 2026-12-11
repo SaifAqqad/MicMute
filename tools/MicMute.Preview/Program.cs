@@ -123,6 +123,7 @@ static void RenderSetup(string output, ThemeVariant theme)
     }
 
     RenderSetupPage(output, $"{theme}-setup-upgrade", new PreviewHost { Migration = SampleMigration() }, SetupStep.Welcome);
+    RenderSetupPage(output, $"{theme}-setup-upgrade-legacy", new PreviewHost { Migration = SampleMigration(), IsWindows = true, LegacyApp = new(IsRunning: true, StartsAtSignIn: true) }, SetupStep.Welcome);
     RenderSetupPage(output, $"{theme}-setup-import", new PreviewHost { IsWindows = true }, SetupStep.Welcome);
 }
 

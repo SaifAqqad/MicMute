@@ -1503,6 +1503,27 @@
   <data name="setup.upgrade.notes" xml:space="preserve">
     <value>Kontrol edin</value>
   </data>
+  <data name="setup.legacy.running" xml:space="preserve">
+    <value>MicMute 1.x hâlâ çalışıyor</value>
+  </data>
+  <data name="setup.legacy.startup" xml:space="preserve">
+    <value>MicMute 1.x hâlâ Windows ile başlıyor</value>
+  </data>
+  <data name="setup.legacy.desc" xml:space="preserve">
+    <value>İkisi de aynı kısayollara tepki verir. MicMute 2 onu kapatıp Windows ile başlamasını durdurabilir; dosyaları olduğu yerde kalır.</value>
+  </data>
+  <data name="setup.legacy.close" xml:space="preserve">
+    <value>MicMute 1.x'i kapat</value>
+  </data>
+  <data name="setup.legacy.stopStartup" xml:space="preserve">
+    <value>Otomatik başlatmayı kapat</value>
+  </data>
+  <data name="setup.legacy.done" xml:space="preserve">
+    <value>MicMute 1.x kapatıldı ve artık Windows ile başlamayacak.</value>
+  </data>
+  <data name="setup.legacy.failed" xml:space="preserve">
+    <value>MicMute 1.x kapatılamadı: {0}</value>
+  </data>
   <data name="setup.import.title" xml:space="preserve">
     <value>MicMute 1.x'ten mi geçiyorsunuz?</value>
   </data>

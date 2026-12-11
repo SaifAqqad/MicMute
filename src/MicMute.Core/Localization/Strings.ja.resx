@@ -1503,6 +1503,27 @@
   <data name="setup.upgrade.notes" xml:space="preserve">
     <value>確認が必要</value>
   </data>
+  <data name="setup.legacy.running" xml:space="preserve">
+    <value>MicMute 1.x がまだ実行中です</value>
+  </data>
+  <data name="setup.legacy.startup" xml:space="preserve">
+    <value>MicMute 1.x がまだ Windows と一緒に起動します</value>
+  </data>
+  <data name="setup.legacy.desc" xml:space="preserve">
+    <value>どちらも同じホットキーに反応します。MicMute 2 で終了させ、Windows との自動起動を止められます。ファイルはそのまま残ります。</value>
+  </data>
+  <data name="setup.legacy.close" xml:space="preserve">
+    <value>MicMute 1.x を終了</value>
+  </data>
+  <data name="setup.legacy.stopStartup" xml:space="preserve">
+    <value>自動起動を止める</value>
+  </data>
+  <data name="setup.legacy.done" xml:space="preserve">
+    <value>MicMute 1.x を終了しました。今後 Windows と一緒に起動しません。</value>
+  </data>
+  <data name="setup.legacy.failed" xml:space="preserve">
+    <value>MicMute 1.x を終了できませんでした: {0}</value>
+  </data>
   <data name="setup.import.title" xml:space="preserve">
     <value>MicMute 1.x から移行しますか？</value>
   </data>

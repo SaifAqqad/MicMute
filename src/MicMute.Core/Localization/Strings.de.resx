@@ -1503,6 +1503,27 @@
   <data name="setup.upgrade.notes" xml:space="preserve">
     <value>Bitte prüfen</value>
   </data>
+  <data name="setup.legacy.running" xml:space="preserve">
+    <value>MicMute 1.x läuft noch</value>
+  </data>
+  <data name="setup.legacy.startup" xml:space="preserve">
+    <value>MicMute 1.x startet noch mit Windows</value>
+  </data>
+  <data name="setup.legacy.desc" xml:space="preserve">
+    <value>Beide reagieren auf dieselben Tastenkürzel. MicMute 2 kann es beenden und seinen Autostart abschalten; seine Dateien bleiben, wo sie sind.</value>
+  </data>
+  <data name="setup.legacy.close" xml:space="preserve">
+    <value>MicMute 1.x beenden</value>
+  </data>
+  <data name="setup.legacy.stopStartup" xml:space="preserve">
+    <value>Autostart abschalten</value>
+  </data>
+  <data name="setup.legacy.done" xml:space="preserve">
+    <value>MicMute 1.x ist beendet und startet nicht mehr mit Windows.</value>
+  </data>
+  <data name="setup.legacy.failed" xml:space="preserve">
+    <value>MicMute 1.x konnte nicht beendet werden: {0}</value>
+  </data>
   <data name="setup.import.title" xml:space="preserve">
     <value>Kommst du von MicMute 1.x?</value>
   </data>

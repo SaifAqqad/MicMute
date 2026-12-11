@@ -1503,6 +1503,27 @@
   <data name="setup.upgrade.notes" xml:space="preserve">
     <value>Стоит проверить</value>
   </data>
+  <data name="setup.legacy.running" xml:space="preserve">
+    <value>MicMute 1.x всё ещё запущен</value>
+  </data>
+  <data name="setup.legacy.startup" xml:space="preserve">
+    <value>MicMute 1.x всё ещё запускается вместе с Windows</value>
+  </data>
+  <data name="setup.legacy.desc" xml:space="preserve">
+    <value>Обе версии реагируют на одни и те же сочетания клавиш. MicMute 2 может закрыть его и отключить его автозапуск; его файлы останутся на месте.</value>
+  </data>
+  <data name="setup.legacy.close" xml:space="preserve">
+    <value>Закрыть MicMute 1.x</value>
+  </data>
+  <data name="setup.legacy.stopStartup" xml:space="preserve">
+    <value>Отключить автозапуск</value>
+  </data>
+  <data name="setup.legacy.done" xml:space="preserve">
+    <value>MicMute 1.x закрыт и больше не будет запускаться вместе с Windows.</value>
+  </data>
+  <data name="setup.legacy.failed" xml:space="preserve">
+    <value>Не удалось закрыть MicMute 1.x: {0}</value>
+  </data>
   <data name="setup.import.title" xml:space="preserve">
     <value>Переходите с MicMute 1.x?</value>
   </data>

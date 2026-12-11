@@ -122,6 +122,26 @@
                     </StackPanel>
                   </Grid>
                 </Border>
+
+                <!-- 1.x still running or starting at sign-in (Windows): it reacts to the same hotkeys. -->
+                <Border Classes="banner warning" IsVisible="{Binding ShowsLegacyApp}">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <PathIcon Data="{StaticResource Icon.Warning}" Width="16" Height="16" Margin="0,2,10,0" VerticalAlignment="Top" Foreground="{StaticResource MM.Warning}" />
+                    <StackPanel Grid.Column="1" Spacing="4">
+                      <TextBlock Text="{Binding LegacyTitle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                      <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.setup_legacy_desc}}" TextWrapping="Wrap" />
+                      <Button Margin="0,6,0,0" Content="{Binding LegacyButtonText}" Command="{Binding RetireLegacyAppCommand}" />
+                      <TextBlock Classes="caption" Text="{Binding LegacyError}" TextWrapping="Wrap" Foreground="{StaticResource MM.Warning}"
+                                 IsVisible="{Binding LegacyError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <Border Classes="banner" IsVisible="{Binding LegacyRetired}">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <PathIcon Data="{StaticResource Icon.Check}" Width="16" Height="16" Margin="0,2,10,0" VerticalAlignment="Top" Foreground="{DynamicResource MM.Live}" />
+                    <TextBlock Grid.Column="1" Text="{l:Localize {x:Static res:StringsKeys.setup_legacy_done}}" TextWrapping="Wrap" />
+                  </Grid>
+                </Border>
                 <Border Height="12" />
               </StackPanel>
 

@@ -1508,6 +1508,27 @@
   <data name="setup.upgrade.notes" xml:space="preserve">
     <value>Needs a look</value>
   </data>
+  <data name="setup.legacy.running" xml:space="preserve">
+    <value>MicMute 1.x is still running</value>
+  </data>
+  <data name="setup.legacy.startup" xml:space="preserve">
+    <value>MicMute 1.x still starts with Windows</value>
+  </data>
+  <data name="setup.legacy.desc" xml:space="preserve">
+    <value>Both react to the same hotkeys. MicMute 2 can close it and stop it starting with Windows; its files stay where they are.</value>
+  </data>
+  <data name="setup.legacy.close" xml:space="preserve">
+    <value>Close MicMute 1.x</value>
+  </data>
+  <data name="setup.legacy.stopStartup" xml:space="preserve">
+    <value>Stop it starting</value>
+  </data>
+  <data name="setup.legacy.done" xml:space="preserve">
+    <value>MicMute 1.x is closed and won't start with Windows again.</value>
+  </data>
+  <data name="setup.legacy.failed" xml:space="preserve">
+    <value>Couldn't close MicMute 1.x: {0}</value>
+  </data>
   <data name="setup.import.title" xml:space="preserve">
     <value>Coming from MicMute 1.x?</value>
   </data>

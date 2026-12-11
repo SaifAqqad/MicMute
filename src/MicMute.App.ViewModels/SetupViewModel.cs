@@ -79,6 +79,7 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
                     mode == HotkeyMode.Auto ? Localizer.Current.Get(StringsKeys.setup_hotkey_auto) : null)),
         ];
         UpdateSteps();
+        _ = RefreshLegacyAppAsync();
     }
 
     /// <summary>The setup is over: closed with Done or Skip, or to open the full settings.</summary>
@@ -214,6 +215,14 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
         if (value is SetupStep.Permissions or SetupStep.Hotkey or SetupStep.GnomeExtension)
         {
             Settings.RefreshPermissionsCommand.Execute(null);
+        }
+        else if (value == SetupStep.Welcome)
+        {
+            _ = RefreshLegacyAppAsync();
+        }
+        else if (value == SetupStep.Startup)
+        {
+            Settings.RefreshAutostart();
         }
     }
 

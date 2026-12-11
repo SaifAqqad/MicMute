@@ -378,6 +378,13 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial string? AutostartError { get; set; }
 
+    /// <summary>Reads start-at-sign-in again, after something else changed it (removing MicMute 1.x's).</summary>
+    public void RefreshAutostart()
+    {
+        OnPropertyChanged(nameof(StartOnBoot));
+        OnPropertyChanged(nameof(StartElevated));
+    }
+
     [RelayCommand]
     private void OpenConfigFile() => _host.OpenConfigFile();
 

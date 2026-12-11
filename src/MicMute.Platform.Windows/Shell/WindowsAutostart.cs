@@ -25,11 +25,14 @@ public sealed class WindowsAutostart : IAutostartService
     private const string ValueName = "MicMute";
     private const string TaskName = "MicMute";
 
-    public bool IsEnabled => (RunKeyPresent() && !DisabledInTaskManager()) || TaskExists();
+    public bool IsEnabled => (RunKeyPresent() && !DisabledInTaskManager()) || OwnTaskExists();
 
     public bool SupportsElevated => true;
 
-    public bool IsElevated => TaskExists();
+    public bool IsElevated => OwnTaskExists();
+
+    /// <summary>This exe, which the Run value and the task start.</summary>
+    internal static string OwnExe => Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "MicMute.exe");
 
     public static bool IsProcessElevated()
     {
@@ -50,11 +53,54 @@ public sealed class WindowsAutostart : IAutostartService
         return key?.GetValue(ValueName) is byte[] { Length: > 0 } data && (data[0] & 1) == 1;
     }
 
-    private static bool TaskExists() => RunSchtasks($"/Query /TN \"{TaskName}\"", out _) == 0;
+    /// <summary>
+    /// MicMute 1.x's startup task has the same name, so a task counts as ours only when it starts
+    /// this exe: 1.x's would start the old app at sign-in.
+    /// </summary>
+    private static bool OwnTaskExists() => TaskCommand() is { } command && IsSamePath(command, OwnExe);
+
+    /// <summary>The program the "MicMute" task starts, or null without one.</summary>
+    internal static string? TaskCommand()
+    {
+        if (RunSchtasks($"/Query /TN \"{TaskName}\" /XML", out var xml) != 0)
+        {
+            return null;
+        }
+
+        var start = xml.IndexOf("<Command>", StringComparison.Ordinal);
+        var end = xml.IndexOf("</Command>", StringComparison.Ordinal);
+        return start >= 0 && end > start
+            ? System.Net.WebUtility.HtmlDecode(xml[(start + 9)..end]).Trim().Trim('"')
+            : null;
+    }
+
+    /// <summary>Deletes the "MicMute" task, through the administrator prompt when that's what it takes.</summary>
+    internal static string? DeleteTask()
+    {
+        if (RunSchtasks($"/Delete /TN \"{TaskName}\" /F", out var output) == 0)
+        {
+            return null;
+        }
+
+        var code = RunElevated("schtasks.exe", $"/Delete /TN \"{TaskName}\" /F", out var elevatedOutput);
+        return code == 0 ? null : $"schtasks failed ({code}): {(elevatedOutput.Length > 0 ? elevatedOutput : output).Trim()}";
+    }
+
+    internal static bool IsSamePath(string a, string b)
+    {
+        try
+        {
+            return string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase);
+        }
+        catch (ArgumentException)
+        {
+            return false;
+        }
+    }
 
     public string? SetEnabled(bool enabled, bool elevated, string arguments)
     {
-        var exe = Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "MicMute.exe");
+        var exe = OwnExe;
         try
         {
             // Only one mechanism at a time.
@@ -63,7 +109,7 @@ public sealed class WindowsAutostart : IAutostartService
                 run.DeleteValue(ValueName, throwOnMissingValue: false);
             }
 
-            if (TaskExists())
+            if (OwnTaskExists())
             {
                 RunSchtasks($"/Delete /TN \"{TaskName}\" /F", out _);
             }
@@ -119,7 +165,7 @@ public sealed class WindowsAutostart : IAutostartService
         }
     }
 
-    private static int RunSchtasks(string args, out string output)
+    internal static int RunSchtasks(string args, out string output)
     {
         var info = new ProcessStartInfo("schtasks.exe", args) { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true };
         using var process = Process.Start(info)!;
@@ -128,7 +174,7 @@ public sealed class WindowsAutostart : IAutostartService
         return process.ExitCode;
     }
 
-    private static int RunElevated(string file, string args, out string output)
+    internal static int RunElevated(string file, string args, out string output)
     {
         output = string.Empty;
         try
@@ -147,28 +193,22 @@ public sealed class WindowsAutostart : IAutostartService
     /// <summary>Folders of the exe referenced by v1's scheduled task or Startup shortcut (to find old configs).</summary>
     public static IEnumerable<string> FindLegacyInstallDirectories()
     {
-        if (RunSchtasks($"/Query /TN \"{TaskName}\" /XML", out var xml) == 0)
+        if (TaskCommand() is { } command && Path.GetDirectoryName(command) is { } dir)
         {
-            var start = xml.IndexOf("<Command>", StringComparison.Ordinal);
-            var end = xml.IndexOf("</Command>", StringComparison.Ordinal);
-            if (start >= 0 && end > start)
-            {
-                var command = xml[(start + 9)..end].Trim('"');
-                if (Path.GetDirectoryName(command) is { } dir)
-                {
-                    yield return dir;
-                }
-            }
+            yield return dir;
         }
-        var shortcut = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "MicMute.lnk");
-        if (File.Exists(shortcut) && ShortcutTarget(shortcut) is { } target && Path.GetDirectoryName(target) is { } shortcutDir)
+
+        if (File.Exists(LegacyShortcut) && ShortcutTarget(LegacyShortcut) is { } target && Path.GetDirectoryName(target) is { } shortcutDir)
         {
             yield return shortcutDir;
         }
     }
 
+    /// <summary>The Startup folder shortcut MicMute 1.x made before it used a task.</summary>
+    internal static string LegacyShortcut => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "MicMute.lnk");
+
     /// <summary>Reads the target path from a .lnk file (LinkInfo local base path).</summary>
-    private static string? ShortcutTarget(string lnk)
+    internal static string? ShortcutTarget(string lnk)
     {
         try
         {

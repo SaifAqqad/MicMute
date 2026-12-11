@@ -139,6 +139,12 @@ public interface ISettingsHost
     /// <summary>Shown once after a MicMute 1.x import.</summary>
     MigrationReport? TakeMigrationReport();
 
+    /// <summary>Whether MicMute 1.x still runs or starts at sign-in; nothing outside Windows.</summary>
+    Task<LegacyAppStatus> GetLegacyAppAsync();
+
+    /// <summary>Closes MicMute 1.x and stops it starting at sign-in. Returns why it couldn't, or null.</summary>
+    Task<string?> RetireLegacyAppAsync();
+
     Task<UpdateCheckResult> CheckForUpdatesAsync();
 
     /// <summary>Downloads the update found by the last check, then restarts into it.</summary>

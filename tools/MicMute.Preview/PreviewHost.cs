@@ -88,6 +88,13 @@ internal sealed class PreviewHost : ISettingsHost
     /// <summary>A 1.x import to report, once.</summary>
     public MigrationReport? Migration { get; set; }
     public string? ImportLegacyConfig(string path) => null;
+
+    /// <summary>What is left of MicMute 1.x, for the setup's notice after an import on Windows.</summary>
+    public LegacyAppStatus LegacyApp { get; set; }
+
+    public Task<LegacyAppStatus> GetLegacyAppAsync() => Task.FromResult(LegacyApp);
+
+    public Task<string?> RetireLegacyAppAsync() => Task.FromResult<string?>(null);
     public MigrationReport? TakeMigrationReport()
     {
         var report = Migration;
