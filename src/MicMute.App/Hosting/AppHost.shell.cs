@@ -111,6 +111,7 @@ internal sealed partial class AppHost : IAppShell
             Log.Error(Source, "Shutdown failed", ex);
         }
 
+        _updateTimer?.Dispose();
         _control?.Dispose();
         _store.SaveState(_state);
         _platform.Tray?.Dispose();

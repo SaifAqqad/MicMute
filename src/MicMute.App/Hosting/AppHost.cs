@@ -96,10 +96,7 @@ internal sealed partial class AppHost
         }
 
         WatchConfigFile();
-        if (config.UpdateCheck != UpdateCheckMode.Off)
-        {
-            _ = Task.Delay(TimeSpan.FromSeconds(10)).ContinueWith(_ => CheckForUpdatesInBackgroundAsync());
-        }
+        StartUpdateChecks();
 
         // First run (or right after the 1.x import) opens the settings, like v1 did.
         var firstRun = result.Status is ConfigLoadStatus.Created or ConfigLoadStatus.Migrated;
