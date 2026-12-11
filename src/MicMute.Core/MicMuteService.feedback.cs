@@ -96,8 +96,11 @@ public sealed partial class MicMuteService
         _ => _platform.Theme?.IsDark ?? true,
     };
 
-    /// <summary>How long the activity indicator stays on after the level drops.</summary>
-    private const int ActivityHoldMs = 350;
+    /// <summary>
+    /// How long the activity indicator stays on after the level drops below its threshold: speech
+    /// has short gaps, and turning off at once makes it flicker. The settings' level bar uses it too.
+    /// </summary>
+    public const int ActivityHoldMs = 350;
 
     /// <summary>Custom sounds: mute|unmute|ptt_on|ptt_off.{wav,mp3,ogg,flac} in the config/exe folders (v1).</summary>
     public Func<SoundKind, string?> FindCustomSound { get; set; } = _ => null;
@@ -220,17 +223,17 @@ public sealed partial class MicMuteService
         long lastActiveMs = 0;
         meter.LevelChanged += level =>
         {
-            // v1: active when above the threshold or when the level jumps by 3+ (speech onset).
+            // Only the threshold counts, so the level bar under its slider shows what lights the dot.
+            // (v1 also lit it when the level jumped by 3, which almost any noise does.)
             var now = Environment.TickCount64;
-            var active = level >= threshold || Math.Abs(level - _lastLevel) >= 3;
-            _lastLevel = level;
+            var active = level >= threshold;
             if (active)
             {
                 lastActiveMs = now;
             }
             else if (now - lastActiveMs < ActivityHoldMs)
             {
-                active = true; // speech has short gaps; turning off at once makes the indicator flicker
+                active = true;
             }
 
             if (active != _activity)

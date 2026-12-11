@@ -141,29 +141,32 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
 
     public IDisposable WatchMicrophoneLevel(IReadOnlyList<DeviceSelector> devices, Action<int> onLevel)
     {
-        // Meters report many times a second from their own threads: only the newest level is passed
-        // on, with at most one post waiting on the UI thread.
-        var latest = 0;
-        var posted = 0;
-        var stopped = false;
+        // Each microphone reports 25 times a second on its own thread, and loud input changes the
+        // level every time: passing each one on kept the UI thread busy. Instead the UI takes the
+        // loudest reading since its last look, at most 25 times a second and after input and
+        // drawing. The loudest, not the latest: the idle mute and the activity dot count every
+        // reading, so a short peak over the threshold must show too.
+        const int None = -1;
+        var loudest = None;
         var watch = host.CoreDispatcher.Invoke(() => host.Service.WatchLevel(devices, level =>
         {
-            Volatile.Write(ref latest, level);
-            if (Interlocked.Exchange(ref posted, 1) == 0)
+            var seen = Volatile.Read(ref loudest);
+            while (level > seen && Interlocked.CompareExchange(ref loudest, level, seen) is var actual && actual != seen)
             {
-                Dispatcher.UIThread.Post(() =>
-                {
-                    Volatile.Write(ref posted, 0);
-                    if (!stopped)
-                    {
-                        onLevel(Volatile.Read(ref latest));
-                    }
-                });
+                seen = actual;
             }
         }));
+        var timer = new DispatcherTimer(TimeSpan.FromMilliseconds(40), DispatcherPriority.Background, (_, _) =>
+        {
+            if (Interlocked.Exchange(ref loudest, None) is var level and not None)
+            {
+                onLevel(level);
+            }
+        });
+        timer.Start();
         return new RecordingSubscription(() =>
         {
-            stopped = true;
+            timer.Stop();
             host.CoreDispatcher.Post(watch.Dispose);
         });
     }

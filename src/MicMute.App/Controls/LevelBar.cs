@@ -2,13 +2,13 @@
 using Avalonia.Controls;
 using Avalonia.Media;
 using MicMute.App.ViewModels;
-using System.ComponentModel;
 
 namespace MicMute.App.Controls;
 
 /// <summary>
-/// The live microphone level under a threshold slider: it fills to the level, green once it reaches
-/// the threshold (it would count) and grey below it, with a tick at the threshold. It holds
+/// The live microphone level under a threshold slider, with a tick at the threshold. It fills to the
+/// level as measured, without smoothing, and is green exactly while the setting would count it as
+/// sound: at or over the threshold, and for <see cref="HoldMs"/> after, like the activity dot. It holds
 /// <see cref="Monitor"/> only while <see cref="IsActive"/> and in a window, so the microphone is
 /// metered only while the bar can be seen.
 /// </summary>
@@ -22,6 +22,9 @@ internal sealed class LevelBar : Control
 
     public static readonly StyledProperty<bool> IsActiveProperty =
         AvaloniaProperty.Register<LevelBar, bool>(nameof(IsActive));
+
+    public static readonly StyledProperty<int> HoldMsProperty =
+        AvaloniaProperty.Register<LevelBar, int>(nameof(HoldMs));
 
     /// <summary>Half the slider thumb's width: the slider's 0 and 100 sit this far in from its edges.</summary>
     private const double Inset = 10;
@@ -38,8 +41,9 @@ internal sealed class LevelBar : Control
     private bool _attached;
     private IDisposable? _hold;
 
-    /// <summary>The level drawn: it follows a rise at once and falls back gently, so speech doesn't flicker.</summary>
-    private double _shown;
+    private int _level;
+    private long _aboveMs = long.MinValue;
+    private bool _heard;
 
     static LevelBar()
     {
@@ -57,6 +61,13 @@ internal sealed class LevelBar : Control
     {
         get => GetValue(ThresholdProperty);
         set => SetValue(ThresholdProperty, value);
+    }
+
+    /// <summary>How long the setting keeps counting sound after the level drops below the threshold.</summary>
+    public int HoldMs
+    {
+        get => GetValue(HoldMsProperty);
+        set => SetValue(HoldMsProperty, value);
     }
 
     /// <summary>The threshold is in use, so the level is worth listening to.</summary>
@@ -90,6 +101,11 @@ internal sealed class LevelBar : Control
         {
             UpdateHold();
         }
+        else if (change.Property == ThresholdProperty)
+        {
+            _aboveMs = long.MinValue; // the hold belonged to the old threshold
+            Update(_level);
+        }
     }
 
     private void UpdateHold()
@@ -102,27 +118,46 @@ internal sealed class LevelBar : Control
 
         if (_held is not null)
         {
-            _held.PropertyChanged -= OnMonitorChanged;
+            _held.Sampled -= OnSampled;
             _hold?.Dispose();
             _hold = null;
         }
 
         _held = wanted;
-        _shown = 0;
+        _level = 0;
+        _heard = false;
+        _aboveMs = long.MinValue;
         if (wanted is not null)
         {
-            wanted.PropertyChanged += OnMonitorChanged;
+            wanted.Sampled += OnSampled;
             _hold = wanted.Acquire();
         }
 
         InvalidateVisual();
     }
 
-    private void OnMonitorChanged(object? sender, PropertyChangedEventArgs e)
+    private void OnSampled()
     {
-        if (e.PropertyName == nameof(MicLevelMonitor.Level) && _held is { } monitor)
+        if (_held is { } monitor)
         {
-            _shown = Math.Max(monitor.Level, _shown - 4);
+            Update(monitor.Level);
+        }
+    }
+
+    /// <summary>Redraws only when what's drawn changes: most readings of a quiet room are equal.</summary>
+    private void Update(int level)
+    {
+        var now = Environment.TickCount64;
+        if (level >= Threshold)
+        {
+            _aboveMs = now;
+        }
+
+        var heard = level >= Threshold || now - _aboveMs < HoldMs;
+        if (level != _level || heard != _heard)
+        {
+            _level = level;
+            _heard = heard;
             InvalidateVisual();
         }
     }
@@ -137,10 +172,10 @@ internal sealed class LevelBar : Control
 
         var top = (TickHeight - BarHeight) / 2;
         context.DrawRectangle(TrackBrush, null, new RoundedRect(new Rect(Inset, top, width, BarHeight), BarHeight / 2));
-        if (_shown > 0)
+        if (_level > 0)
         {
-            var fill = new Rect(Inset, top, width * Math.Clamp(_shown, 0, 100) / 100, BarHeight);
-            context.DrawRectangle(_shown >= Threshold ? HeardBrush : QuietBrush, null, new RoundedRect(fill, BarHeight / 2));
+            var fill = new Rect(Inset, top, width * Math.Clamp(_level, 0, 100) / 100, BarHeight);
+            context.DrawRectangle(_heard ? HeardBrush : QuietBrush, null, new RoundedRect(fill, BarHeight / 2));
         }
 
         var tick = Inset + (width * Math.Clamp(Threshold, 0, 100) / 100);

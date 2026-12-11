@@ -301,6 +301,27 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void TheActivityDotLightsOnlyAtItsThreshold()
+    {
+        _audio.WithMeters();
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.Overlay.Enabled = true;
+        profile.Overlay.ActivityIndicator.Threshold = 30;
+        Start(new AppConfig { Profiles = [profile] });
+
+        // Rising noise below the threshold doesn't count, however much it jumps.
+        _audio.Meters!["headset"].Report(5);
+        _audio.Meters["headset"].Report(15);
+        _audio.Meters["headset"].Report(29);
+        _dispatcher.Advance(10);
+        Assert.Empty(_overlay.Activity);
+
+        _audio.Meters["headset"].Report(30);
+        _dispatcher.Advance(10);
+        Assert.Equal([true], _overlay.Activity);
+    }
+
+    [Fact]
     public void AfkCountsTheLastSecondsDownOnTheOverlay()
     {
         var profile = Profile("Default", Mic("Headset", "^M"));

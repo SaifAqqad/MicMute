@@ -29,9 +29,9 @@ public sealed class FakeOverlay : IOverlayService
     {
     }
 
-    public void SetActivity(bool active)
-    {
-    }
+    public List<bool> Activity { get; } = [];
+
+    public void SetActivity(bool active) => Activity.Add(active);
 
     public void SetCountdown(int? seconds) => Countdowns.Add(seconds);
 

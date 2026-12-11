@@ -23,6 +23,12 @@ public sealed partial class MicLevelMonitor(ISettingsHost host, Func<IReadOnlyLi
     [ObservableProperty]
     public partial int Level { get; private set; }
 
+    /// <summary>
+    /// A new reading, even one equal to the last: a bar that keeps something lit for a while after
+    /// the level drops needs the time to move on.
+    /// </summary>
+    public event Action? Sampled;
+
     /// <summary>Nothing is heard because the microphone is muted: a muted device reports silence.</summary>
     [ObservableProperty]
     public partial bool IsMutedSilence { get; private set; }
@@ -74,6 +80,8 @@ public sealed partial class MicLevelMonitor(ISettingsHost host, Func<IReadOnlyLi
             _nextStateCheckMs = now + 500; // asking the app for its state crosses threads
             IsMutedSilence = host.CurrentState == MicState.Muted;
         }
+
+        Sampled?.Invoke();
     }
 
     private sealed class Release(Action action) : IDisposable

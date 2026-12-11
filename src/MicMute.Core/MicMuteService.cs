@@ -32,7 +32,6 @@ public sealed partial class MicMuteService : IDisposable
     private readonly List<IDisposable> _globalResources = [];
     private readonly Dictionary<MicrophoneController, bool> _sharedHotkey = [];
     private readonly Dictionary<MicrophoneController, ILevelMeter?> _meters = [];
-    private int _lastLevel;
     private bool _activity;
     private ProfileConfig? _linkedProfile;
     private string? _lastElevatedApp;
