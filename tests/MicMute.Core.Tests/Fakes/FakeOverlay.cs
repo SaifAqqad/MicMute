@@ -25,9 +25,9 @@ public sealed class FakeOverlay : IOverlayService
 
     public void Hide() => Calls.Add("hide");
 
-    public void SetState(MicState state)
-    {
-    }
+    public List<MicState> States { get; } = [];
+
+    public void SetState(MicState state) => States.Add(state);
 
     public List<bool> Activity { get; } = [];
 

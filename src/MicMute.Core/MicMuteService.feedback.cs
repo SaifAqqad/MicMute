@@ -20,7 +20,9 @@ public sealed partial class MicMuteService
             _lastSoundMs = _dispatcher.NowMs; // unmuting counts as being there, or silence would mute again at once
         }
 
-        if (_controllers.Count == 1)
+        // Only while it's up: an overlay that was turned off (or left behind by a profile without
+        // one) would show itself again to report the new state.
+        if (_controllers.Count == 1 && _overlayActive)
         {
             _platform.Overlay?.SetState(change.State);
             if (change.State == MicState.Muted && _activity)

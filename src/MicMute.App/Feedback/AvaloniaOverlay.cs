@@ -44,7 +44,7 @@ internal sealed class AvaloniaOverlay(Func<string?>? limitation = null) : IOverl
     public void Show(OverlayConfig config, MicState state, string? customMuteIcon, string? customUnmuteIcon) =>
         Dispatcher.UIThread.Post(() => Window.Configure(config, state, customMuteIcon, customUnmuteIcon));
 
-    public void Hide() => Dispatcher.UIThread.Post(() => _window?.Hide());
+    public void Hide() => Dispatcher.UIThread.Post(() => _window?.Remove());
 
     public void SetState(MicState state) => Dispatcher.UIThread.Post(() => _window?.SetState(state));
 

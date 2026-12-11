@@ -539,6 +539,25 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void TurningTheOverlayOffStopsItsUpdates()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.Overlay.Enabled = true;
+        var config = new AppConfig { Profiles = [profile] };
+        var service = Start(config);
+        var withoutOverlay = ConfigStore.Deserialize(ConfigStore.Serialize(config));
+        withoutOverlay.Profiles[0].Overlay.Enabled = false;
+        service.ApplyConfig(withoutOverlay);
+        _overlay.States.Clear();
+
+        _input.Press(Key.ControlLeft, Key.KeyM);
+
+        Assert.True(_audio.IsMuted("headset"));
+        Assert.Equal("hide", _overlay.Calls[^1]);
+        Assert.Empty(_overlay.States);
+    }
+
+    [Fact]
     public void SavingSettingsKeepsAHiddenOverlayHidden()
     {
         var profile = Profile("Default", Mic("Headset", "^M"));

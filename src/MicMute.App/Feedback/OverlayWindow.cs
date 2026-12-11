@@ -60,6 +60,13 @@ internal sealed class OverlayWindow : Window
         RestorePosition();
     }
 
+    /// <summary>Hides the overlay until it's configured again: state changes alone don't bring it back.</summary>
+    public void Remove()
+    {
+        _config = null;
+        Hide();
+    }
+
     public void SetState(MicState state)
     {
         _state = state;
