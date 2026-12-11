@@ -90,9 +90,11 @@ public sealed class MicrophoneController : IDisposable
     /// <summary>
     /// Reads the current state, puts push-mode mics in their idle state and applies the volume lock.
     /// Auto waits for a hotkey: a fresh install defaults to it, and muting a microphone the user has
-    /// no key to unmute yet would only confuse them.
+    /// no key to unmute yet would only confuse them. <paramref name="keepState"/> (settings saved
+    /// without changing how this microphone's hotkey works) leaves an Auto microphone as it is: it
+    /// was toggled there, and unlike push-to-talk its idle state isn't what the user last asked for.
     /// </summary>
-    public void Enable(bool muteOnStartup)
+    public void Enable(bool muteOnStartup, bool keepState = false)
     {
         _enabled = true;
         if (Options.VolumeLock is { } volume)
@@ -100,7 +102,7 @@ public sealed class MicrophoneController : IDisposable
             _target.SetVolume(volume);
         }
 
-        if (IsPushMode && (!IsAuto || Config.HasHotkeys))
+        if (IsPushMode && (!IsAuto || (Config.HasHotkeys && !keepState)))
         {
             Apply(IdleMuted, hotkeyTriggered: false, feedback: false, notifyIfUnchanged: true);
         }

@@ -13,6 +13,10 @@ public sealed partial class MicrophoneViewModel : ObservableObject
     private readonly ISettingsHost _host;
     private readonly Action _changed;
 
+    // The constructor fills the pickers through their setters: that only shows the saved config
+    // and mustn't save it again (a save re-applies the profile).
+    private readonly bool _loaded;
+
     public MicrophoneViewModel(ISettingsHost host, MicrophoneConfig config, IReadOnlyList<DeviceOption> devices, Action changed, Action<MicrophoneViewModel> remove)
     {
         _host = host;
@@ -28,6 +32,7 @@ public sealed partial class MicrophoneViewModel : ObservableObject
         SelectedDevice = Devices.First(d => d.Selector.Equals(config.Device));
         Mode = Modes.First(m => m.Value == config.Mode);
         HoldAction = HoldActions.First(a => a.Value == config.HoldAction);
+        _loaded = true;
         MuteHotkey = new HotkeyViewModel(host, MuteLabel, config.MuteHotkey, hk => { Config.MuteHotkey = hk; _changed(); });
         UnmuteHotkey = new HotkeyViewModel(host, Localizer.Current.Get(StringsKeys.hotkey_label_unmute), config.UnmuteHotkey, hk => { Config.UnmuteHotkey = hk; _changed(); });
     }
@@ -89,7 +94,7 @@ public sealed partial class MicrophoneViewModel : ObservableObject
             {
                 Config.HoldAction = value.Value;
                 OnPropertyChanged(nameof(ReleaseDelayDescription));
-                _changed();
+                Changed();
             }
         }
     }
@@ -133,7 +138,7 @@ public sealed partial class MicrophoneViewModel : ObservableObject
     {
         Config.Device = value.Selector;
         OnPropertyChanged(nameof(Title));
-        _changed();
+        Changed();
     }
 
     private void OnModeChanged(Choice<HotkeyMode> value)
@@ -155,6 +160,14 @@ public sealed partial class MicrophoneViewModel : ObservableObject
         OnPropertyChanged(nameof(MuteLabel));
         OnPropertyChanged(nameof(IsAuto));
         OnPropertyChanged(nameof(ReleaseDelayDescription));
-        _changed();
+        Changed();
+    }
+
+    private void Changed()
+    {
+        if (_loaded)
+        {
+            _changed();
+        }
     }
 }

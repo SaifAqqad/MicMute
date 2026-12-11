@@ -161,6 +161,7 @@ public sealed partial class MicMuteService : IDisposable
     private void ApplyProfile(ProfileConfig profile, bool showOsd, bool keepState, string? previousActions)
     {
         var overlayWasHidden = keepState && _overlayActive && _overlayHidden;
+        var before = keepState ? _controllers.Select(c => c.Config).ToList() : [];
 
         // A microphone that's no longer in the profile is unmuted like on a profile switch (v1).
         TearDownProfile(controller => !keepState || !profile.Microphones.Any(m => Equals(m.Device, controller.Config.Device)));
@@ -174,7 +175,7 @@ public sealed partial class MicMuteService : IDisposable
         {
             foreach (var controller in _controllers)
             {
-                controller.Enable(!keepState && Config.MuteOnStartup);
+                controller.Enable(!keepState && Config.MuteOnStartup, keepState && before.Any(old => WorksTheSame(old, controller.Config)));
             }
         }
         finally
@@ -211,6 +212,13 @@ public sealed partial class MicMuteService : IDisposable
 
         StatusChanged?.Invoke();
     }
+
+    /// <summary>
+    /// The save didn't change how this microphone's hotkey behaves. When it did (e.g. an Auto
+    /// microphone got its first hotkey), the microphone starts over in its idle state.
+    /// </summary>
+    private static bool WorksTheSame(MicrophoneConfig old, MicrophoneConfig updated) =>
+        Equals(old.Device, updated.Device) && old.Mode == updated.Mode && old.HoldAction == updated.HoldAction && old.HasHotkeys == updated.HasHotkeys;
 
     private void CreateControllers(ProfileConfig profile)
     {

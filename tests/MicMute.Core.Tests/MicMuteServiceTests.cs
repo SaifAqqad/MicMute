@@ -560,6 +560,21 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void SavingSettingsKeepsAnAutoMicrophoneToggledOn()
+    {
+        var config = new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M", HotkeyMode.Auto))] };
+        var service = Start(config);
+        Assert.True(_audio.IsMuted("headset")); // Auto starts in its idle state
+        service.Controllers[0].Toggle();
+        Assert.False(_audio.IsMuted("headset"));
+
+        service.ApplyConfig(ConfigStore.Deserialize(ConfigStore.Serialize(config)));
+
+        Assert.False(_audio.IsMuted("headset"));
+        Assert.Equal(MicState.Online, service.Controllers[0].State);
+    }
+
+    [Fact]
     public void ActionsRunOncePerProfileSwitchAndNotOnUnrelatedSettingChanges()
     {
         var profile = Profile("Default", Mic("Headset", "^M"));
