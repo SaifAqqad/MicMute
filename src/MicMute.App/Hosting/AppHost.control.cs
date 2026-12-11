@@ -36,7 +36,14 @@ internal sealed partial class AppHost
         var last = string.Empty;
         while (!ct.IsCancellationRequested)
         {
-            var status = _dispatcher.Invoke(_service.GetStatus);
+            // Waits for the change after this reading, taken together on the core thread: a change
+            // in between (a quick push-to-talk tap) would otherwise leave the watcher on the old state.
+            var next = new TaskCompletionSource<StatusSnapshot>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var status = _dispatcher.Invoke(() =>
+            {
+                _statusWaiters.Add(next);
+                return _service.GetStatus();
+            });
             var line = json ? JsonSerializer.Serialize(status, CommandJsonContext.Default.StatusSnapshot) : status.State;
             if (line != last)
             {
@@ -44,8 +51,6 @@ internal sealed partial class AppHost
                 yield return new CommandResponse { Output = line, ExitCode = ExitCodeFor(status.State) };
             }
 
-            var next = new TaskCompletionSource<StatusSnapshot>(TaskCreationOptions.RunContinuationsAsynchronously);
-            _dispatcher.Post(() => _statusWaiters.Add(next));
             try
             {
                 await next.Task.WaitAsync(ct);
