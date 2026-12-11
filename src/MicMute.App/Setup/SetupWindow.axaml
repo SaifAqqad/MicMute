@@ -5,6 +5,7 @@
         xmlns:vm="using:MicMute.App.ViewModels"
         xmlns:c="using:MicMute.App.Controls"
         xmlns:conv="using:MicMute.App.Converters"
+        xmlns:core="using:MicMute.Core"
         x:Class="MicMute.App.Setup.SetupWindow"
         x:DataType="vm:SetupViewModel"
         Title="{l:Localize {x:Static res:StringsKeys.setup_title}}"
@@ -177,6 +178,32 @@
                 </Border>
                 <TextBlock Grid.Column="1" Classes="caption" FontSize="13" Margin="14,0,0,0" VerticalAlignment="Center" Text="{l:Localize {x:Static res:StringsKeys.setup_hotkey_try}}" />
               </Grid>
+              <c:PermissionRow Margin="0,14,0,0" DataContext="{Binding DirectInput}" IsVisible="{Binding $parent[Window].((vm:SetupViewModel)DataContext).DirectInput, Converter={x:Static ObjectConverters.IsNotNull}}"
+                               Command="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunPermissionActionCommand}"
+                               SecondaryCommand="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunSecondaryPermissionActionCommand}" />
+            </StackPanel>
+
+            <!-- ============ GNOME extension ============ -->
+            <StackPanel x:Name="GnomeExtensionPage" IsVisible="{Binding IsGnomeExtensionStep}">
+              <TextBlock Classes="title" Text="{l:Localize {x:Static res:StringsKeys.setup_gnome_title}}" TextWrapping="Wrap" />
+              <TextBlock Classes="lead" Margin="0,4,0,20" Text="{l:Localize {x:Static res:StringsKeys.setup_gnome_subtitle}}" />
+              <StackPanel Spacing="12" Margin="2,0,0,22">
+                <Grid ColumnDefinitions="Auto,*">
+                  <Border Classes="iconBubble"><PathIcon Data="{StaticResource Icon.Bell}" /></Border>
+                  <TextBlock Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" FontSize="14" TextWrapping="Wrap" Text="{l:Localize {x:Static res:StringsKeys.setup_gnome_osd}}" />
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*">
+                  <Border Classes="iconBubble"><PathIcon Data="{StaticResource Icon.Monitor}" /></Border>
+                  <TextBlock Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" FontSize="14" TextWrapping="Wrap" Text="{l:Localize {x:Static res:StringsKeys.setup_gnome_overlay}}" />
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*">
+                  <Border Classes="iconBubble"><PathIcon Data="{StaticResource Icon.Apps}" /></Border>
+                  <TextBlock Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" FontSize="14" TextWrapping="Wrap" Text="{l:Localize {x:Static res:StringsKeys.setup_gnome_apps}}" />
+                </Grid>
+              </StackPanel>
+              <c:PermissionRow DataContext="{Binding GnomeExtension}" IsVisible="{Binding $parent[Window].((vm:SetupViewModel)DataContext).GnomeExtension, Converter={x:Static ObjectConverters.IsNotNull}}"
+                               Command="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunPermissionActionCommand}"
+                               SecondaryCommand="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunSecondaryPermissionActionCommand}" />
             </StackPanel>
 
             <!-- ============ Feedback ============ -->
@@ -224,12 +251,20 @@
                   </StackPanel>
                 </ToggleButton>
               </UniformGrid>
-              <Button HorizontalAlignment="Left" Command="{Binding PlaySoundCommand}" IsVisible="{Binding Profile.SoundEnabled}" Margin="0,0,0,12">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <PathIcon Data="{StaticResource Icon.Play}" Width="14" Height="14" />
-                  <TextBlock Text="{l:Localize {x:Static res:StringsKeys.setup_feedback_play}}" />
-                </StackPanel>
-              </Button>
+              <WrapPanel Margin="0,0,0,12">
+                <Button Command="{Binding PlaySoundCommand}" IsVisible="{Binding Profile.SoundEnabled}" Margin="0,0,8,0">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <PathIcon Data="{StaticResource Icon.Play}" Width="14" Height="14" />
+                    <TextBlock Text="{l:Localize {x:Static res:StringsKeys.setup_feedback_play}}" />
+                  </StackPanel>
+                </Button>
+                <Button Command="{Binding PreviewOsdCommand}" IsVisible="{Binding Profile.OsdEnabled}">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <PathIcon Data="{StaticResource Icon.Bell}" Width="14" Height="14" />
+                    <TextBlock Text="{l:Localize {x:Static res:StringsKeys.setup_feedback_showOsd}}" />
+                  </StackPanel>
+                </Button>
+              </WrapPanel>
               <Border Classes="banner warning">
                 <Border.IsVisible>
                   <MultiBinding Converter="{x:Static BoolConverters.And}">
@@ -241,6 +276,95 @@
                   <PathIcon Data="{StaticResource Icon.Warning}" Width="16" Height="16" Margin="0,2,10,0" VerticalAlignment="Top" Foreground="{StaticResource MM.Warning}" />
                   <TextBlock Grid.Column="1" Text="{Binding Profile.OverlayWarning}" TextWrapping="Wrap" FontSize="13" />
                 </Grid>
+              </Border>
+
+              <!-- The overlay, drawn here: try the activity dot by speaking. -->
+              <Border Classes="card" Padding="0" IsVisible="{Binding Profile.OverlayEnabled}">
+                <StackPanel>
+                  <Border Classes="preview" CornerRadius="12,12,0,0">
+                    <StackPanel Orientation="Horizontal" Spacing="28" HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <StackPanel Spacing="8">
+                        <Border Classes="indicator" Classes.light="{Binding Profile.OverlayLightTheme}" HorizontalAlignment="Center">
+                          <Panel Width="{Binding Profile.OverlaySize}" Height="{Binding Profile.OverlaySize}">
+                            <PathIcon Data="{StaticResource Icon.MicOff}" Width="{Binding Profile.OverlaySize}" Height="{Binding Profile.OverlaySize}"
+                                      Foreground="{StaticResource MM.Muted}"
+                                      IsVisible="{Binding Profile.MutedIconPreview, Converter={x:Static ObjectConverters.IsNull}}" />
+                            <Image Source="{Binding Profile.MutedIconPreview, Converter={x:Static conv:ImageFileConverter.Instance}}" />
+                          </Panel>
+                        </Border>
+                        <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.state_muted}}" HorizontalAlignment="Center" />
+                      </StackPanel>
+                      <StackPanel Spacing="8">
+                        <Border Classes="indicator" Classes.light="{Binding Profile.OverlayLightTheme}" HorizontalAlignment="Center">
+                          <Panel Width="{Binding Profile.OverlaySize}" Height="{Binding Profile.OverlaySize}">
+                            <PathIcon Classes="liveIcon" Data="{StaticResource Icon.Mic}" Width="{Binding Profile.OverlaySize}" Height="{Binding Profile.OverlaySize}"
+                                      IsVisible="{Binding Profile.LiveIconPreview, Converter={x:Static ObjectConverters.IsNull}}" />
+                            <Image Source="{Binding Profile.LiveIconPreview, Converter={x:Static conv:ImageFileConverter.Instance}}" />
+                            <Ellipse Classes="activityDot">
+                              <Ellipse.IsVisible>
+                                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                  <Binding Path="Profile.ActivityIndicator" />
+                                  <Binding Path="PreviewSpeaking" />
+                                </MultiBinding>
+                              </Ellipse.IsVisible>
+                            </Ellipse>
+                          </Panel>
+                        </Border>
+                        <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.state_live}}" HorizontalAlignment="Center" />
+                      </StackPanel>
+                    </StackPanel>
+                  </Border>
+
+                  <StackPanel Margin="18,6,18,8">
+                    <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                      <TextBlock Text="{l:Localize {x:Static res:StringsKeys.overlay_style}}" VerticalAlignment="Center" />
+                      <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:ProfileViewModel.OverlayStyles}" SelectedItem="{Binding Profile.OverlayStyle}" MinWidth="200" />
+                    </Grid>
+                    <Grid Classes="optionRow" ColumnDefinitions="*,Auto">
+                      <TextBlock Text="{l:Localize {x:Static res:StringsKeys.overlay_size}}" VerticalAlignment="Center" />
+                      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                        <Slider Minimum="24" Maximum="128" Value="{Binding Profile.OverlaySize}" Width="200" />
+                        <TextBlock VerticalAlignment="Center" MinWidth="48">
+                          <TextBlock.Text>
+                            <l:Localize Key="{x:Static res:StringsKeys.units_px}"><l:Argument Value="{Binding Profile.OverlaySize}" /></l:Localize>
+                          </TextBlock.Text>
+                        </TextBlock>
+                      </StackPanel>
+                    </Grid>
+                    <Grid Classes="optionRow" Classes.last="{Binding !Profile.ActivityIndicator}" ColumnDefinitions="*,Auto">
+                      <StackPanel VerticalAlignment="Center" Spacing="2">
+                        <TextBlock Text="{l:Localize {x:Static res:StringsKeys.overlay_activityDot}}" />
+                        <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.overlay_activityDot_desc}}" TextWrapping="Wrap" />
+                      </StackPanel>
+                      <ToggleSwitch Grid.Column="1" IsChecked="{Binding Profile.ActivityIndicator}" Margin="16,0,0,0" />
+                    </Grid>
+                    <Grid Classes="optionRow last" ColumnDefinitions="*,Auto" IsVisible="{Binding Profile.ActivityIndicator}">
+                      <StackPanel VerticalAlignment="Center" Spacing="2">
+                        <TextBlock Text="{l:Localize {x:Static res:StringsKeys.overlay_threshold}}" />
+                        <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.common_levelMuted}}" IsVisible="{Binding Profile.MicLevel.IsMutedSilence}" TextWrapping="Wrap" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" Margin="16,0,0,0">
+                        <StackPanel VerticalAlignment="Center">
+                          <Slider Minimum="0" Maximum="100" Value="{Binding Profile.ActivityThreshold}" Width="200" />
+                          <c:LevelBar Width="200" Margin="0,-6,0,4" Monitor="{Binding Profile.MicLevel}" Threshold="{Binding Profile.ActivityThreshold}"
+                                      HoldMs="{x:Static core:MicMuteService.ActivityHoldMs}">
+                            <c:LevelBar.IsActive>
+                              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="IsFeedbackStep" />
+                                <Binding Path="Profile.ActivityLevelShown" />
+                              </MultiBinding>
+                            </c:LevelBar.IsActive>
+                          </c:LevelBar>
+                        </StackPanel>
+                        <TextBlock VerticalAlignment="Center" MinWidth="48">
+                          <TextBlock.Text>
+                            <l:Localize Key="{x:Static res:StringsKeys.units_percent}"><l:Argument Value="{Binding Profile.ActivityThreshold}" /></l:Localize>
+                          </TextBlock.Text>
+                        </TextBlock>
+                      </StackPanel>
+                    </Grid>
+                  </StackPanel>
+                </StackPanel>
               </Border>
             </StackPanel>
 

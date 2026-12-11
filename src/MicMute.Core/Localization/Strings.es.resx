@@ -1464,4 +1464,25 @@
   <data name="setup.done.more" xml:space="preserve">
     <value>Perfiles, silencio automático, acciones y más están en los ajustes completos.</value>
   </data>
+  <data name="setup.feedback.showOsd" xml:space="preserve">
+    <value>Ver ejemplo</value>
+  </data>
+  <data name="setup.step.gnome" xml:space="preserve">
+    <value>Extensión de GNOME</value>
+  </data>
+  <data name="setup.gnome.title" xml:space="preserve">
+    <value>Añade la extensión de GNOME</value>
+  </data>
+  <data name="setup.gnome.subtitle" xml:space="preserve">
+    <value>Opcional, pero MicMute se integra mucho mejor con ella.</value>
+  </data>
+  <data name="setup.gnome.osd" xml:space="preserve">
+    <value>El aviso propio de GNOME al silenciar</value>
+  </data>
+  <data name="setup.gnome.overlay" xml:space="preserve">
+    <value>El indicador flotante, incluso sobre apps a pantalla completa</value>
+  </data>
+  <data name="setup.gnome.apps" xml:space="preserve">
+    <value>Perfiles que siguen a la app que usas</value>
+  </data>
 </root>

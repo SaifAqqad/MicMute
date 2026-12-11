@@ -1464,4 +1464,25 @@
   <data name="setup.done.more" xml:space="preserve">
     <value>Профили, автовыключение, действия и другое — в полных настройках.</value>
   </data>
+  <data name="setup.feedback.showOsd" xml:space="preserve">
+    <value>Показать пример</value>
+  </data>
+  <data name="setup.step.gnome" xml:space="preserve">
+    <value>Расширение GNOME</value>
+  </data>
+  <data name="setup.gnome.title" xml:space="preserve">
+    <value>Добавьте расширение GNOME</value>
+  </data>
+  <data name="setup.gnome.subtitle" xml:space="preserve">
+    <value>Необязательно, но с ним MicMute работает гораздо лучше.</value>
+  </data>
+  <data name="setup.gnome.osd" xml:space="preserve">
+    <value>Собственное окно GNOME при выключении микрофона</value>
+  </data>
+  <data name="setup.gnome.overlay" xml:space="preserve">
+    <value>Плавающий индикатор, даже поверх полноэкранных приложений</value>
+  </data>
+  <data name="setup.gnome.apps" xml:space="preserve">
+    <value>Профили, которые следуют за активным приложением</value>
+  </data>
 </root>

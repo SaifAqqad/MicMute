@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MicMute.Core;
 using MicMute.Core.Config;
 using MicMute.Core.Localization;
 using MicMute.Core.Platform.Audio;
@@ -23,6 +24,10 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
     private readonly HashSet<string> _permissionRows = new(StringComparer.Ordinal);
 
     private IDisposable? _levelWatch;
+    private long _speakingUntilMs;
+
+    /// <summary>Direct input access was missing when the setup opened, so the hotkey page offers it.</summary>
+    private readonly bool _offersDirectInput;
 
     public SetupViewModel(ISettingsHost host, AppConfig config)
     {
@@ -31,6 +36,8 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
         Profile = Settings.SelectedProfile;
         Microphone = Profile.Microphones[0];
         Level = new MicLevelMonitor(host, () => [Microphone.SelectedDevice.Selector]);
+
+        _offersDirectInput = Settings.Permissions.Any(r => IsDirectInputRow(r) && NeedsAction(r));
 
         // Only rows that ask for something now; once shown, a row stays as it turns into a check mark.
         foreach (var row in Settings.Permissions.Where(NeedsAction))
@@ -42,6 +49,7 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
         UpdatePermissions();
         Settings.Permissions.CollectionChanged += OnPermissionsChanged;
         Microphone.PropertyChanged += OnMicrophoneChanged;
+        Profile.MicLevel.Sampled += OnProfileLevelSampled;
 
         List<SetupStep> steps = [SetupStep.Welcome];
         if (Permissions.Count > 0)
@@ -49,7 +57,13 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
             steps.Add(SetupStep.Permissions);
         }
 
-        steps.AddRange([SetupStep.Microphone, SetupStep.Hotkey, SetupStep.Feedback, SetupStep.Startup, SetupStep.Done]);
+        steps.AddRange([SetupStep.Microphone, SetupStep.Hotkey]);
+        if (GnomeExtension is { Status: not PermissionStatus.Ok })
+        {
+            steps.Add(SetupStep.GnomeExtension);
+        }
+
+        steps.AddRange([SetupStep.Feedback, SetupStep.Startup, SetupStep.Done]);
         Steps = [.. steps.Select((step, i) => new SetupStepItem(step, i + 1, StepTitle(step)))];
         ModeOptions =
         [
@@ -77,10 +91,28 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
     /// <summary>The chosen microphone's level, measured while the microphone page is open.</summary>
     public MicLevelMonitor Level { get; }
 
+    /// <summary>
+    /// The overlay preview's activity dot: lit while the microphone is above the threshold, and a
+    /// moment longer, as the real overlay does.
+    /// </summary>
+    [ObservableProperty]
+    public partial bool PreviewSpeaking { get; private set; }
+
     public IReadOnlyList<SetupStepItem> Steps { get; }
 
     /// <summary>The permission rows that needed something when the setup opened.</summary>
     public ObservableCollection<PermissionItem> Permissions { get; } = [];
+
+    /// <summary>
+    /// The Direct input row under the hotkey recorder (Linux, when access was missing), where a key
+    /// that needs it is recorded and can be tried once it's granted. Stays as a check mark once granted.
+    /// </summary>
+    [ObservableProperty]
+    public partial PermissionItem? DirectInput { get; private set; }
+
+    /// <summary>The GNOME Shell extension row; null on other desktops.</summary>
+    [ObservableProperty]
+    public partial PermissionItem? GnomeExtension { get; private set; }
 
     /// <summary>The common hotkey modes; "Separate mute and unmute" is left to the full settings.</summary>
     public IReadOnlyList<SetupModeOption> ModeOptions { get; }
@@ -115,6 +147,8 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
 
     public bool IsHotkeyStep => Step == SetupStep.Hotkey;
 
+    public bool IsGnomeExtensionStep => Step == SetupStep.GnomeExtension;
+
     public bool IsFeedbackStep => Step == SetupStep.Feedback;
 
     public bool IsStartupStep => Step == SetupStep.Startup;
@@ -138,12 +172,13 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(IsPermissionsStep));
         OnPropertyChanged(nameof(IsMicrophoneStep));
         OnPropertyChanged(nameof(IsHotkeyStep));
+        OnPropertyChanged(nameof(IsGnomeExtensionStep));
         OnPropertyChanged(nameof(IsFeedbackStep));
         OnPropertyChanged(nameof(IsStartupStep));
         OnPropertyChanged(nameof(IsDoneStep));
         OnPropertyChanged(nameof(CanGoBack));
         OnPropertyChanged(nameof(NextText));
-        if (value == SetupStep.Permissions)
+        if (value is SetupStep.Permissions or SetupStep.Hotkey or SetupStep.GnomeExtension)
         {
             Settings.RefreshPermissionsCommand.Execute(null);
         }
@@ -216,14 +251,40 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
         _host.PreviewSound(SoundKind.Unmute, custom, Profile.SoundDevice, Profile.Config.Sound.Volume);
     }
 
+    /// <summary>Shows the on-screen pop-up for the microphone's current state.</summary>
+    [RelayCommand]
+    private void PreviewOsd() => _host.PreviewOsd(Profile.Config.Osd, Settings.IsMuted);
+
+    private void OnProfileLevelSampled()
+    {
+        var now = Environment.TickCount64;
+        if (Profile.MicLevel.Level > 0 && Profile.MicLevel.Level >= Profile.ActivityThreshold)
+        {
+            _speakingUntilMs = now + MicMuteService.ActivityHoldMs;
+        }
+
+        PreviewSpeaking = now < _speakingUntilMs;
+    }
+
     private static bool NeedsAction(PermissionItem item) => item.Status is PermissionStatus.Required or PermissionStatus.Recommended;
+
+    private static bool IsDirectInputRow(PermissionItem item) => item.Id == "evdev";
+
+    private static bool IsGnomeExtensionRow(PermissionItem item) => item.Id.StartsWith("gnome-extension", StringComparison.Ordinal);
 
     private void OnPermissionsChanged(object? sender, NotifyCollectionChangedEventArgs e) => UpdatePermissions();
 
+    /// <summary>
+    /// The GNOME extension has a page of its own and Direct input goes with the hotkey; the rest
+    /// go on the access page.
+    /// </summary>
     private void UpdatePermissions()
     {
+        GnomeExtension = Settings.Permissions.FirstOrDefault(IsGnomeExtensionRow);
+        DirectInput = _offersDirectInput ? Settings.Permissions.FirstOrDefault(IsDirectInputRow) : null;
         Permissions.Clear();
-        foreach (var row in Settings.Permissions.Where(r => _permissionRows.Contains(r.Id) || _permissionRows.Contains(r.Title)))
+        foreach (var row in Settings.Permissions.Where(r => !IsGnomeExtensionRow(r) && !IsDirectInputRow(r)
+            && (_permissionRows.Contains(r.Id) || _permissionRows.Contains(r.Title))))
         {
             _permissionRows.Add(row.Id);
             _permissionRows.Add(row.Title);
@@ -270,6 +331,7 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
         SetupStep.Permissions => StringsKeys.setup_step_permissions,
         SetupStep.Microphone => StringsKeys.setup_step_microphone,
         SetupStep.Hotkey => StringsKeys.setup_step_hotkey,
+        SetupStep.GnomeExtension => StringsKeys.setup_step_gnome,
         SetupStep.Feedback => StringsKeys.setup_step_feedback,
         SetupStep.Startup => StringsKeys.setup_step_startup,
         _ => StringsKeys.setup_step_done,
@@ -283,6 +345,7 @@ public sealed partial class SetupViewModel : ObservableObject, IDisposable
         StopListening();
         Settings.Permissions.CollectionChanged -= OnPermissionsChanged;
         Microphone.PropertyChanged -= OnMicrophoneChanged;
+        Profile.MicLevel.Sampled -= OnProfileLevelSampled;
         Settings.Dispose();
     }
 }

@@ -83,6 +83,8 @@ internal sealed class PreviewHost : ISettingsHost
     public string? ImportIcon(bool muted, string file) => null;
     public string? RemoveCustomIcon(bool muted) => null;
     public Task<ScreenPosition?> PickOsdPositionAsync(OsdConfig osd, bool dark) => Task.FromResult<ScreenPosition?>(null);
+
+    public void PreviewOsd(OsdConfig osd, bool muted) { }
     public MigrationReport? TakeMigrationReport() => null;
     public Task<UpdateCheckResult> CheckForUpdatesAsync() => Task.FromResult(new UpdateCheckResult("MicMute 2.0.1 is available.", CanInstall: true));
     public Task<string?> InstallUpdateAsync(Action<int> progress) => Task.FromResult<string?>(null);

@@ -7,6 +7,9 @@ public enum SetupStep
     Permissions,
     Microphone,
     Hotkey,
+
+    /// <summary>GNOME: the Shell extension, unless it's already running.</summary>
+    GnomeExtension,
     Feedback,
     Startup,
     Done,

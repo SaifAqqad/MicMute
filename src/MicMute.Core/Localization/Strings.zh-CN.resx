@@ -1466,4 +1466,25 @@
   <data name="setup.done.more" xml:space="preserve">
     <value>配置文件、自动静音、动作等更多功能都在完整设置中。</value>
   </data>
+  <data name="setup.feedback.showOsd" xml:space="preserve">
+    <value>显示示例</value>
+  </data>
+  <data name="setup.step.gnome" xml:space="preserve">
+    <value>GNOME 扩展</value>
+  </data>
+  <data name="setup.gnome.title" xml:space="preserve">
+    <value>添加 GNOME 扩展</value>
+  </data>
+  <data name="setup.gnome.subtitle" xml:space="preserve">
+    <value>可选，但装上后 MicMute 会更好地融入桌面。</value>
+  </data>
+  <data name="setup.gnome.osd" xml:space="preserve">
+    <value>静音时显示 GNOME 自带的弹窗</value>
+  </data>
+  <data name="setup.gnome.overlay" xml:space="preserve">
+    <value>浮动指示器，即使在全屏应用之上</value>
+  </data>
+  <data name="setup.gnome.apps" xml:space="preserve">
+    <value>随当前应用切换的配置文件</value>
+  </data>
 </root>

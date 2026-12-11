@@ -5,8 +5,10 @@ using MicMute.App.ViewModels;
 using MicMute.Core.Config;
 using MicMute.Core.Hotkeys;
 using MicMute.Core.Localization;
+using MicMute.Core.Microphones;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform.Audio;
+using MicMute.Core.Platform.Feedback;
 using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.Settings;
@@ -202,6 +204,13 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
 
     public Task<ScreenPosition?> PickOsdPositionAsync(OsdConfig osd, bool dark) =>
         host.Services.Osd?.PickPositionAsync(osd, dark) ?? Task.FromResult<ScreenPosition?>(null);
+
+    public void PreviewOsd(OsdConfig osd, bool muted) => host.CoreDispatcher.Post(() =>
+    {
+        var state = muted ? MicState.Muted : MicState.Online;
+        host.Services.Osd?.Show(new OsdRequest(
+            MicrophoneController.MicrophoneStateText(state), muted ? OsdAccent.Muted : OsdAccent.Unmuted, state, osd, host.Service.IsDarkTheme));
+    });
 
     public MigrationReport? TakeMigrationReport() => host.TakeMigrationReport();
 }

@@ -1464,4 +1464,25 @@
   <data name="setup.done.more" xml:space="preserve">
     <value>ملفات التعريف والكتم التلقائي والإجراءات والمزيد في الإعدادات الكاملة.</value>
   </data>
+  <data name="setup.feedback.showOsd" xml:space="preserve">
+    <value>عرض نموذج</value>
+  </data>
+  <data name="setup.step.gnome" xml:space="preserve">
+    <value>إضافة GNOME</value>
+  </data>
+  <data name="setup.gnome.title" xml:space="preserve">
+    <value>أضف إضافة GNOME</value>
+  </data>
+  <data name="setup.gnome.subtitle" xml:space="preserve">
+    <value>اختيارية، لكن MicMute يندمج أفضل بكثير معها.</value>
+  </data>
+  <data name="setup.gnome.osd" xml:space="preserve">
+    <value>نافذة GNOME المنبثقة الخاصة عند الكتم</value>
+  </data>
+  <data name="setup.gnome.overlay" xml:space="preserve">
+    <value>المؤشر العائم، حتى فوق التطبيقات بملء الشاشة</value>
+  </data>
+  <data name="setup.gnome.apps" xml:space="preserve">
+    <value>ملفات تعريف تتبع التطبيق الذي تستخدمه</value>
+  </data>
 </root>

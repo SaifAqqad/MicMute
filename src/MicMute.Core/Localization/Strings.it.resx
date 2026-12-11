@@ -1464,4 +1464,25 @@
   <data name="setup.done.more" xml:space="preserve">
     <value>Profili, disattivazione automatica, azioni e altro sono nelle impostazioni complete.</value>
   </data>
+  <data name="setup.feedback.showOsd" xml:space="preserve">
+    <value>Mostra esempio</value>
+  </data>
+  <data name="setup.step.gnome" xml:space="preserve">
+    <value>Estensione GNOME</value>
+  </data>
+  <data name="setup.gnome.title" xml:space="preserve">
+    <value>Aggiungi l'estensione GNOME</value>
+  </data>
+  <data name="setup.gnome.subtitle" xml:space="preserve">
+    <value>Facoltativa, ma con essa MicMute si integra molto meglio.</value>
+  </data>
+  <data name="setup.gnome.osd" xml:space="preserve">
+    <value>Il pop-up di GNOME quando disattivi il microfono</value>
+  </data>
+  <data name="setup.gnome.overlay" xml:space="preserve">
+    <value>L'indicatore fluttuante, anche sopra le app a schermo intero</value>
+  </data>
+  <data name="setup.gnome.apps" xml:space="preserve">
+    <value>Profili che seguono l'app che stai usando</value>
+  </data>
 </root>

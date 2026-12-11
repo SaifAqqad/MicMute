@@ -127,6 +127,9 @@ public interface ISettingsHost
 
     Task<ScreenPosition?> PickOsdPositionAsync(OsdConfig osd, bool dark);
 
+    /// <summary>Shows the on-screen pop-up as a mute would, with these options, without muting.</summary>
+    void PreviewOsd(OsdConfig osd, bool muted);
+
     /// <summary>Shown once after a MicMute 1.x import.</summary>
     MigrationReport? TakeMigrationReport();
 

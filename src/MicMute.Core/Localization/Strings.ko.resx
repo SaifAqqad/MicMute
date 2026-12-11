@@ -1464,4 +1464,25 @@
   <data name="setup.done.more" xml:space="preserve">
     <value>프로필, 자동 음소거, 동작 등은 전체 설정에 있습니다.</value>
   </data>
+  <data name="setup.feedback.showOsd" xml:space="preserve">
+    <value>미리 보기</value>
+  </data>
+  <data name="setup.step.gnome" xml:space="preserve">
+    <value>GNOME 확장</value>
+  </data>
+  <data name="setup.gnome.title" xml:space="preserve">
+    <value>GNOME 확장 추가</value>
+  </data>
+  <data name="setup.gnome.subtitle" xml:space="preserve">
+    <value>선택 사항이지만, 있으면 MicMute가 훨씬 잘 어울립니다.</value>
+  </data>
+  <data name="setup.gnome.osd" xml:space="preserve">
+    <value>음소거 시 GNOME 자체 팝업</value>
+  </data>
+  <data name="setup.gnome.overlay" xml:space="preserve">
+    <value>전체 화면 앱 위에도 떠 있는 표시기</value>
+  </data>
+  <data name="setup.gnome.apps" xml:space="preserve">
+    <value>사용 중인 앱에 맞춰 바뀌는 프로필</value>
+  </data>
 </root>

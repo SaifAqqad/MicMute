@@ -1464,4 +1464,25 @@
   <data name="setup.done.more" xml:space="preserve">
     <value>Profile, automatisches Stummschalten, Aktionen und mehr findest du in den Einstellungen.</value>
   </data>
+  <data name="setup.feedback.showOsd" xml:space="preserve">
+    <value>Beispiel zeigen</value>
+  </data>
+  <data name="setup.step.gnome" xml:space="preserve">
+    <value>GNOME-Erweiterung</value>
+  </data>
+  <data name="setup.gnome.title" xml:space="preserve">
+    <value>GNOME-Erweiterung hinzufügen</value>
+  </data>
+  <data name="setup.gnome.subtitle" xml:space="preserve">
+    <value>Optional, aber damit fügt sich MicMute viel besser ein.</value>
+  </data>
+  <data name="setup.gnome.osd" xml:space="preserve">
+    <value>GNOMEs eigenes Pop-up beim Stummschalten</value>
+  </data>
+  <data name="setup.gnome.overlay" xml:space="preserve">
+    <value>Die schwebende Anzeige, auch über Vollbild-Apps</value>
+  </data>
+  <data name="setup.gnome.apps" xml:space="preserve">
+    <value>Profile, die der aktiven App folgen</value>
+  </data>
 </root>

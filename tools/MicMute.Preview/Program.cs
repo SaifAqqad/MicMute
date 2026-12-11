@@ -136,13 +136,14 @@ static void RenderSetup(string output, ThemeVariant theme)
     }
 }
 
-// A new config, part way through the setup: a hotkey recorded, sound and the indicator on.
+// A new config, part way through the setup: a hotkey recorded, every kind of feedback on.
 static AppConfig SetupConfig()
 {
     var config = AppConfig.CreateDefault();
     var profile = config.Profiles[0];
     profile.Microphones[0].MuteHotkey = AhkHotkeyParser.Parse("^!m");
     profile.Sound.Enabled = true;
+    profile.Osd.Enabled = true;
     profile.Overlay.Enabled = true;
     return config;
 }

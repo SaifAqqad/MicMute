@@ -1464,4 +1464,25 @@
   <data name="setup.done.more" xml:space="preserve">
     <value>Profiller, otomatik sessize alma, eylemler ve daha fazlası tüm ayarlarda.</value>
   </data>
+  <data name="setup.feedback.showOsd" xml:space="preserve">
+    <value>Örnek göster</value>
+  </data>
+  <data name="setup.step.gnome" xml:space="preserve">
+    <value>GNOME uzantısı</value>
+  </data>
+  <data name="setup.gnome.title" xml:space="preserve">
+    <value>GNOME uzantısını ekleyin</value>
+  </data>
+  <data name="setup.gnome.subtitle" xml:space="preserve">
+    <value>İsteğe bağlı, ama MicMute onunla çok daha iyi uyum sağlar.</value>
+  </data>
+  <data name="setup.gnome.osd" xml:space="preserve">
+    <value>Sessizlikte GNOME'un kendi açılır penceresi</value>
+  </data>
+  <data name="setup.gnome.overlay" xml:space="preserve">
+    <value>Tam ekran uygulamaların üstünde bile kayan gösterge</value>
+  </data>
+  <data name="setup.gnome.apps" xml:space="preserve">
+    <value>Kullandığınız uygulamayı izleyen profiller</value>
+  </data>
 </root>

@@ -1464,4 +1464,25 @@
   <data name="setup.done.more" xml:space="preserve">
     <value>プロファイル、自動ミュート、アクションなどは設定画面にあります。</value>
   </data>
+  <data name="setup.feedback.showOsd" xml:space="preserve">
+    <value>サンプルを表示</value>
+  </data>
+  <data name="setup.step.gnome" xml:space="preserve">
+    <value>GNOME 拡張機能</value>
+  </data>
+  <data name="setup.gnome.title" xml:space="preserve">
+    <value>GNOME 拡張機能を追加</value>
+  </data>
+  <data name="setup.gnome.subtitle" xml:space="preserve">
+    <value>任意ですが、入れると MicMute がずっと馴染みます。</value>
+  </data>
+  <data name="setup.gnome.osd" xml:space="preserve">
+    <value>ミュート時に GNOME 標準のポップアップ</value>
+  </data>
+  <data name="setup.gnome.overlay" xml:space="preserve">
+    <value>全画面アプリの上にもフローティング表示</value>
+  </data>
+  <data name="setup.gnome.apps" xml:space="preserve">
+    <value>使用中のアプリに合わせたプロファイル</value>
+  </data>
 </root>

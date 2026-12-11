@@ -1469,4 +1469,25 @@
   <data name="setup.done.more" xml:space="preserve">
     <value>Profiles, auto-mute, actions and more are in the full settings.</value>
   </data>
+  <data name="setup.feedback.showOsd" xml:space="preserve">
+    <value>Show sample</value>
+  </data>
+  <data name="setup.step.gnome" xml:space="preserve">
+    <value>GNOME extension</value>
+  </data>
+  <data name="setup.gnome.title" xml:space="preserve">
+    <value>Add the GNOME extension</value>
+  </data>
+  <data name="setup.gnome.subtitle" xml:space="preserve">
+    <value>Optional, but MicMute fits in much better with it.</value>
+  </data>
+  <data name="setup.gnome.osd" xml:space="preserve">
+    <value>GNOME's own pop-up when you mute</value>
+  </data>
+  <data name="setup.gnome.overlay" xml:space="preserve">
+    <value>The floating indicator, even over fullscreen apps</value>
+  </data>
+  <data name="setup.gnome.apps" xml:space="preserve">
+    <value>Profiles that follow the app you're using</value>
+  </data>
 </root>

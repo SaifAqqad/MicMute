@@ -1464,4 +1464,25 @@
   <data name="setup.done.more" xml:space="preserve">
     <value>Profils, coupure automatique, actions et plus encore sont dans les réglages complets.</value>
   </data>
+  <data name="setup.feedback.showOsd" xml:space="preserve">
+    <value>Voir un exemple</value>
+  </data>
+  <data name="setup.step.gnome" xml:space="preserve">
+    <value>Extension GNOME</value>
+  </data>
+  <data name="setup.gnome.title" xml:space="preserve">
+    <value>Ajoutez l'extension GNOME</value>
+  </data>
+  <data name="setup.gnome.subtitle" xml:space="preserve">
+    <value>Facultative, mais MicMute s'intègre bien mieux avec.</value>
+  </data>
+  <data name="setup.gnome.osd" xml:space="preserve">
+    <value>La fenêtre de GNOME quand vous coupez le micro</value>
+  </data>
+  <data name="setup.gnome.overlay" xml:space="preserve">
+    <value>L'indicateur flottant, même au-dessus des apps en plein écran</value>
+  </data>
+  <data name="setup.gnome.apps" xml:space="preserve">
+    <value>Des profils qui suivent l'app utilisée</value>
+  </data>
 </root>
