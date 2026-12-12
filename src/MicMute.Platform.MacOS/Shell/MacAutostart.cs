@@ -15,9 +15,16 @@ namespace MicMute.Platform.MacOS.Shell;
 [SupportedOSPlatform("macos")]
 public sealed class MacAutostart : IAutostartService
 {
-    private static nint Service => Send(Class("SMAppService"), Sel("mainAppService"));
+    private const string ServiceManagement = "/System/Library/Frameworks/ServiceManagement.framework/ServiceManagement";
+    private const long StatusEnabled = 1;
+    private const long StatusRequiresApproval = 2;
 
-    public bool IsEnabled => Service != 0 && SendInt(Service, Sel("status")) == 1; // SMAppServiceStatusEnabled
+    /// <summary>Nothing else MicMute uses loads this framework, and its classes don't exist until it is.</summary>
+    private static readonly bool IsLoaded = NativeLibrary.TryLoad(ServiceManagement, out _);
+
+    private static nint Service => !IsLoaded ? 0 : Send(Class("SMAppService"), Sel("mainAppService"));
+
+    public bool IsEnabled => Service != 0 && SendInt(Service, Sel("status")) == StatusEnabled;
 
     public bool SupportsElevated => false;
 
@@ -32,6 +39,12 @@ public sealed class MacAutostart : IAutostartService
 
         nint error = 0;
         var ok = SendBool(Service, Sel(enabled ? "registerAndReturnError:" : "unregisterAndReturnError:"), (nint)(&error));
+        if (enabled && SendInt(Service, Sel("status")) == StatusRequiresApproval)
+        {
+            // The user turned it off in System Settings before, and only they can turn it on again there.
+            Send(Class("SMAppService"), Sel("openSystemSettingsLoginItems"));
+        }
+
         return ok ? null : FromNSString(Send(error, Sel("localizedDescription"))) ?? "SMAppService failed";
     }
 }
