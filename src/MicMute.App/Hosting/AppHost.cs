@@ -89,6 +89,9 @@ internal sealed partial class AppHost
             return 0;
         });
 
+        RestoreOnExit();
+        ShowSettingsOnReopen();
+
         _control = new ControlServer(_paths, HandleCommandAsync);
         if (!_control.Start())
         {

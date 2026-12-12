@@ -1,4 +1,6 @@
-﻿using Avalonia.Controls.ApplicationLifetimes;
+﻿using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Platform;
 using Avalonia.Threading;
 using MicMute.App.Settings;
 using MicMute.App.ViewModels;
@@ -6,6 +8,7 @@ using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform.Shell;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 
 namespace MicMute.App.Hosting;
 
@@ -13,6 +16,7 @@ namespace MicMute.App.Hosting;
 internal sealed partial class AppHost : IAppShell
 {
     private readonly Lock _stateFileLock = new();
+    private IReadOnlyList<PosixSignalRegistration> _signals = [];
     private SettingsWindow? _settings;
 
     /// <summary>The open settings window, the owner for its file dialogs.</summary>
@@ -148,6 +152,48 @@ internal sealed partial class AppHost : IAppShell
             }
 
             _store.SaveState(copy);
+        }
+    }
+
+    /// <summary>
+    /// Restores the microphones however MicMute is closed: its own Quit, ⌘Q, logging out, or a
+    /// signal (Linux and macOS ask apps to stop that way too).
+    /// </summary>
+    private void RestoreOnExit()
+    {
+        if (_app.ApplicationLifetime is IControlledApplicationLifetime lifetime)
+        {
+            lifetime.Exit += (_, _) => ReleaseResources();
+        }
+
+        if (!OperatingSystem.IsWindows())
+        {
+            _signals =
+            [
+                .. new[] { PosixSignal.SIGTERM, PosixSignal.SIGINT }.Select(signal => PosixSignalRegistration.Create(signal, context =>
+                {
+                    context.Cancel = true; // Exit ends the process once everything is restored
+                    Exit();
+                })),
+            ];
+        }
+    }
+
+    /// <summary>
+    /// macOS doesn't start an app twice: opening MicMute again only tells the running one. Shows the
+    /// settings then, like a second launch does elsewhere.
+    /// </summary>
+    private void ShowSettingsOnReopen()
+    {
+        if (_app.TryGetFeature<IActivatableLifetime>() is { } lifetime)
+        {
+            lifetime.Activated += (_, e) =>
+            {
+                if (e.Kind == ActivationKind.Reopen)
+                {
+                    ShowSettings();
+                }
+            };
         }
     }
 

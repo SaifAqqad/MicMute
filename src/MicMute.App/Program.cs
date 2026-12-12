@@ -34,6 +34,7 @@ internal static class Program
         {
             DefaultFamilyName = DefaultFontFamily,
         })
+        .With(new MacOSPlatformOptions { ShowInDock = false }) // MicMute lives in the menu bar
         .LogToTrace();
 
     /// <summary>
