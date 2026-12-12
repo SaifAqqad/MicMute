@@ -28,6 +28,7 @@ public partial class SetupWindow : Window
         _chrome.Apply();
         RecordingInput.Attach(this);
         DataContextChanged += OnDataContextChanged;
+        Activated += (_, _) => _model?.Settings.UpdateChangedPermissions();
     }
 
     /// <summary>Moves the step list or the page below the title bar where window buttons would cover them.</summary>

@@ -23,6 +23,7 @@ public partial class SettingsWindow : Window
         SetUpTitleBar();
         DataContextChanged += OnDataContextChanged;
         RecordingInput.Attach(this);
+        Activated += (_, _) => _model?.UpdateChangedPermissions();
     }
 
     private void OnDataContextChanged(object? sender, EventArgs e)

@@ -1182,6 +1182,9 @@
   <data name="permissions.macAccessibility.desc" xml:space="preserve">
     <value>Нужен для горячих клавиш, которые блокируют клавишу для других приложений.</value>
   </data>
+  <data name="permissions.mac.turnOn" xml:space="preserve">
+    <value>Включите MicMute в Системных настройках. Если он уже включён, удалите его из списка кнопкой − и попробуйте снова.</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>Индикатор голоса</value>
   </data>

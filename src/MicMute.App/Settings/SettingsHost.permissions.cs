@@ -44,7 +44,7 @@ internal sealed partial class SettingsHost
         }
         else if (OperatingSystem.IsMacOS())
         {
-            RunMacPermissionAction(id);
+            return RunMacPermissionAction(id);
         }
 
         return PermissionActionResult.None;

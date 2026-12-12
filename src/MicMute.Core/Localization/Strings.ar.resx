@@ -1182,6 +1182,9 @@
   <data name="permissions.macAccessibility.desc" xml:space="preserve">
     <value>مطلوبة للاختصارات التي تحجب المفتاح عن التطبيقات الأخرى.</value>
   </data>
+  <data name="permissions.mac.turnOn" xml:space="preserve">
+    <value>فعّل MicMute في إعدادات النظام. إذا كان مفعّلًا بالفعل، فأزِله من القائمة بزر − ثم حاول مجددًا.</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>مؤشر نشاط الصوت</value>
   </data>

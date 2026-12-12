@@ -1182,6 +1182,9 @@
   <data name="permissions.macAccessibility.desc" xml:space="preserve">
     <value>Necesaria para atajos que bloquean la tecla a otras apps.</value>
   </data>
+  <data name="permissions.mac.turnOn" xml:space="preserve">
+    <value>Activa MicMute en Ajustes del Sistema. Si ya está activado, quítalo de la lista con el botón − e inténtalo de nuevo.</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>Indicador de actividad de voz</value>
   </data>

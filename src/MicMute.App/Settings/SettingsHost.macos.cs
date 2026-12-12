@@ -1,4 +1,5 @@
-﻿using MicMute.App.ViewModels;
+﻿using MicMute.App.Hosting;
+using MicMute.App.ViewModels;
 using MicMute.Core.Localization;
 using MicMute.Platform.MacOS.Input;
 using RentADeveloper.ResXLocalization;
@@ -9,6 +10,8 @@ namespace MicMute.App.Settings;
 /// <summary>macOS rows of the Permissions page: Input Monitoring and Accessibility.</summary>
 internal sealed partial class SettingsHost
 {
+    private const string PrivacySettings = "x-apple.systempreferences:com.apple.preference.security?";
+
     [SupportedOSPlatform("macos")]
     private static void AddMacPermissions(List<PermissionItem> items)
     {
@@ -20,18 +23,28 @@ internal sealed partial class SettingsHost
         items.Add(new PermissionItem("mac-updates", Localizer.Current.Get(StringsKeys.permissions_macUpdates), Localizer.Current.Get(StringsKeys.permissions_macUpdates_desc), PermissionStatus.Info));
     }
 
+    /// <summary>
+    /// Asks macOS for the permission, then opens its list in System Settings: macOS shows its own
+    /// prompt only once, so the button would otherwise do nothing from the second time on.
+    /// </summary>
     [SupportedOSPlatform("macos")]
-    private static void RunMacPermissionAction(string id)
+    private static PermissionActionResult RunMacPermissionAction(string id)
     {
         switch (id)
         {
             case "mac-input":
             case "input":
-                EventTapBackend.RequestAccess(blocking: false);
+                EventTapBackend.RequestListenAccess();
+                AppHost.OpenPath(PrivacySettings + "Privacy_ListenEvent");
                 break;
             case "mac-accessibility":
-                EventTapBackend.RequestAccess(blocking: true);
+                EventTapBackend.RequestAccessibility();
+                AppHost.OpenPath(PrivacySettings + "Privacy_Accessibility");
                 break;
+            default:
+                return PermissionActionResult.None;
         }
+
+        return PermissionActionResult.Done(Localizer.Current.Get(StringsKeys.permissions_mac_turnOn));
     }
 }

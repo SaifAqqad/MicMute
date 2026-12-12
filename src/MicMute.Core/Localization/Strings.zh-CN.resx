@@ -1184,6 +1184,9 @@
   <data name="permissions.macAccessibility.desc" xml:space="preserve">
     <value>用于阻止其他应用收到按键的快捷键。</value>
   </data>
+  <data name="permissions.mac.turnOn" xml:space="preserve">
+    <value>请在“系统设置”中打开 MicMute。如果已经打开，请用 − 按钮将其从列表中移除，然后重试。</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>语音活动指示器</value>
   </data>

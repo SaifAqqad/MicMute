@@ -62,9 +62,11 @@ internal static unsafe partial class ObjC
     [LibraryImport(CF)] public static partial nint CFDictionaryGetValue(nint dict, nint key);
     [LibraryImport(CF)][return: MarshalAs(UnmanagedType.U1)] public static partial bool CFNumberGetValue(nint number, int type, void* value);
     [LibraryImport(CF)] public static partial nint CFRunLoopGetCurrent();
-    [LibraryImport(CF)] public static partial void CFRunLoopRun();
+    [LibraryImport(CF)] public static partial int CFRunLoopRunInMode(nint mode, double seconds, byte returnAfterSourceHandled);
     [LibraryImport(CF)] public static partial void CFRunLoopStop(nint loop);
     [LibraryImport(CF)] public static partial void CFRunLoopAddSource(nint loop, nint source, nint mode);
+    [LibraryImport(CF)] public static partial void CFRunLoopRemoveSource(nint loop, nint source, nint mode);
+    [LibraryImport(CF)] public static partial void CFMachPortInvalidate(nint port);
     [LibraryImport(CF)] public static partial nint CFMachPortCreateRunLoopSource(nint allocator, nint port, nint order);
 
     public static nint CFString(string value)
@@ -87,14 +89,11 @@ internal static unsafe partial class ObjC
         return CFStringGetCString(text, buffer, 1024, kCFStringEncodingUTF8) ? Marshal.PtrToStringUTF8((nint)buffer) : null;
     }
 
-    public static nint CommonModes
-    {
-        get
-        {
-            var handle = NativeLibrary.Load(CF);
-            return *(nint*)NativeLibrary.GetExport(handle, "kCFRunLoopCommonModes");
-        }
-    }
+    public static nint CommonModes => CFConstant("kCFRunLoopCommonModes");
+
+    public static nint DefaultMode => CFConstant("kCFRunLoopDefaultMode");
+
+    private static nint CFConstant(string name) => *(nint*)NativeLibrary.GetExport(NativeLibrary.Load(CF), name);
 
     // ---- Main-thread dispatch (AppKit objects must be touched on the main thread)
 

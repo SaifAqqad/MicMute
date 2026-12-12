@@ -1182,6 +1182,9 @@
   <data name="permissions.macAccessibility.desc" xml:space="preserve">
     <value>Nécessaire pour les raccourcis qui bloquent la touche aux autres apps.</value>
   </data>
+  <data name="permissions.mac.turnOn" xml:space="preserve">
+    <value>Activez MicMute dans Réglages Système. S'il est déjà activé, retirez-le de la liste avec le bouton − et réessayez.</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>Indicateur d'activité vocale</value>
   </data>

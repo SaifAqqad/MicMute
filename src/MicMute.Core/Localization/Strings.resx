@@ -1187,6 +1187,9 @@
   <data name="permissions.macAccessibility.desc" xml:space="preserve">
     <value>Needed for hotkeys that block the key from other apps.</value>
   </data>
+  <data name="permissions.mac.turnOn" xml:space="preserve">
+    <value>Turn on MicMute in System Settings. If it's already on, remove it from the list with the − button and try again.</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>Voice activity indicator</value>
   </data>

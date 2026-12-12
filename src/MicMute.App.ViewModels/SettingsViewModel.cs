@@ -469,6 +469,28 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         }
     }
 
+    /// <summary>
+    /// Shows what was allowed outside the app, when the user comes back to its window. Rows that
+    /// didn't change are left alone, so they keep what their last action said.
+    /// </summary>
+    public void UpdateChangedPermissions()
+    {
+        var items = _host.GetPermissions();
+        if (!items.Select(i => i.Id).SequenceEqual(Permissions.Select(p => p.Id)))
+        {
+            RefreshPermissions();
+            return;
+        }
+
+        for (var i = 0; i < items.Count; i++)
+        {
+            if (Permissions[i] with { Feedback = null, FeedbackIsError = false } != items[i])
+            {
+                Permissions[i] = items[i];
+            }
+        }
+    }
+
     private void Set<T>(T current, T value, Action<T> apply, [System.Runtime.CompilerServices.CallerMemberName] string? property = null)
     {
         if (EqualityComparer<T>.Default.Equals(current, value))

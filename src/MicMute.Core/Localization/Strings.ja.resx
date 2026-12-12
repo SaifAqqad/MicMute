@@ -1182,6 +1182,9 @@
   <data name="permissions.macAccessibility.desc" xml:space="preserve">
     <value>キーを他のアプリからブロックするホットキーに必要です。</value>
   </data>
+  <data name="permissions.mac.turnOn" xml:space="preserve">
+    <value>システム設定で MicMute をオンにしてください。すでにオンの場合は、− ボタンでリストから削除してからもう一度お試しください。</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>音声アクティビティ表示</value>
   </data>

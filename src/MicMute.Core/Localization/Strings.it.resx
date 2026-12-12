@@ -1182,6 +1182,9 @@
   <data name="permissions.macAccessibility.desc" xml:space="preserve">
     <value>Necessaria per le scorciatoie che bloccano il tasto alle altre app.</value>
   </data>
+  <data name="permissions.mac.turnOn" xml:space="preserve">
+    <value>Attiva MicMute in Impostazioni di Sistema. Se è già attivo, rimuovilo dall'elenco con il pulsante − e riprova.</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>Indicatore di attività vocale</value>
   </data>

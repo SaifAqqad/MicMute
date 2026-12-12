@@ -40,9 +40,13 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     private const uint LeftMouseDown = 1, LeftMouseUp = 2, RightMouseDown = 3, RightMouseUp = 4;
     private const uint KeyDown = 10, KeyUp = 11, FlagsChanged = 12, ScrollWheel = 22, OtherMouseDown = 25, OtherMouseUp = 26;
 
+    /// <summary>How often to look for access granted in System Settings; macOS doesn't announce it.</summary>
+    private static readonly TimeSpan AccessCheckInterval = TimeSpan.FromSeconds(1);
+
     private static EventTapBackend? Current;
     private HotkeyEngine? _engine;
     private Thread? _thread;
+    private ManualResetEventSlim? _stopping;
     private nint _tap;
     private nint _runLoop;
     private ulong _flags;
@@ -68,35 +72,55 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
 
     public static bool HasAccessibility() => AXIsProcessTrusted() != 0;
 
-    /// <summary>Shows the system prompt for Input Monitoring (and Accessibility when blocking).</summary>
-    public static void RequestAccess(bool blocking)
+    /// <summary>
+    /// Asks for Input Monitoring, which also lists MicMute in System Settings. macOS only shows its
+    /// prompt the first time; after that this does nothing, so open the settings pane as well.
+    /// </summary>
+    public static void RequestListenAccess() => CGRequestListenEventAccess();
+
+    /// <summary>Asks for Accessibility, with the same limits as <see cref="RequestListenAccess"/>.</summary>
+    public static void RequestAccessibility()
     {
-        CGRequestListenEventAccess();
-        if (blocking)
-        {
-            var key = ObjC.NSString("AXTrustedCheckOptionPrompt");
-            var dict = ObjC.Send(ObjC.Class("NSDictionary"), ObjC.Sel("dictionaryWithObject:forKey:"), ObjC.Send(ObjC.Class("NSNumber"), ObjC.Sel("numberWithBool:"), 1), key);
-            AXIsProcessTrustedWithOptions(dict);
-        }
+        var key = ObjC.NSString("AXTrustedCheckOptionPrompt");
+        var dict = ObjC.Send(ObjC.Class("NSDictionary"), ObjC.Sel("dictionaryWithObject:forKey:"), ObjC.Send(ObjC.Class("NSNumber"), ObjC.Sel("numberWithBool:"), 1), key);
+        AXIsProcessTrustedWithOptions(dict);
     }
 
     public void Start(HotkeyEngine engine)
     {
         _engine = engine;
         Current = this;
-        _thread = new Thread(Run) { IsBackground = true, Name = "Event tap" };
+        var stopping = _stopping = new ManualResetEventSlim();
+        _thread = new Thread(() => Run(stopping)) { IsBackground = true, Name = "Event tap" };
         _thread.Start();
     }
 
-    private void Run()
+    /// <summary>
+    /// Keeps a tap running. Access is usually granted while the app is open, so this waits for it
+    /// instead of giving up, and replaces a listen-only tap once blocking is allowed.
+    /// </summary>
+    private void Run(ManualResetEventSlim stopping)
     {
-        var blocking = EnableBlocking && HasAccessibility();
-        if (!blocking && !HasListenAccess())
+        while (!stopping.IsSet)
         {
-            SetStatus(InputBackendStatus.NeedsPermission, () => Localizer.Current.Get(StringsKeys.input_mac_needsPermission));
-            return;
+            var blocking = EnableBlocking && HasAccessibility();
+            if (!blocking && !HasListenAccess())
+            {
+                SetStatus(InputBackendStatus.NeedsPermission, () => Localizer.Current.Get(StringsKeys.input_mac_needsPermission));
+                stopping.Wait(AccessCheckInterval);
+            }
+            else if (!RunTap(blocking, stopping))
+            {
+                SetStatus(InputBackendStatus.NeedsPermission, () => Localizer.Current.Get(StringsKeys.input_mac_refused));
+                stopping.Wait(AccessCheckInterval);
+            }
         }
+    }
 
+    /// <summary>Runs a tap until it's stopped or a blocking one can take its place.</summary>
+    /// <returns>False if macOS refused the tap.</returns>
+    private bool RunTap(bool blocking, ManualResetEventSlim stopping)
+    {
         ulong mask = 0;
         foreach (var type in new[] { LeftMouseDown, LeftMouseUp, RightMouseDown, RightMouseUp, KeyDown, KeyUp, FlagsChanged, ScrollWheel, OtherMouseDown, OtherMouseUp })
         {
@@ -106,16 +130,31 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
         _tap = CGEventTapCreate(CGSessionEventTap, CGHeadInsertEventTap, blocking ? CGEventTapOptionDefault : CGEventTapOptionListenOnly, mask, &TapCallback, 0);
         if (_tap == 0)
         {
-            SetStatus(InputBackendStatus.NeedsPermission, () => Localizer.Current.Get(StringsKeys.input_mac_refused));
-            return;
+            return false;
         }
 
         var source = ObjC.CFMachPortCreateRunLoopSource(0, _tap, 0);
-        _runLoop = ObjC.CFRunLoopGetCurrent();
-        ObjC.CFRunLoopAddSource(_runLoop, source, ObjC.CommonModes);
+        var runLoop = _runLoop = ObjC.CFRunLoopGetCurrent();
+        ObjC.CFRunLoopAddSource(runLoop, source, ObjC.CommonModes);
         CGEventTapEnable(_tap, 1);
         SetStatus(InputBackendStatus.Running, () => Localizer.Current.Get(blocking ? StringsKeys.input_mac_blocking : StringsKeys.input_mac_passthrough));
-        ObjC.CFRunLoopRun();
+
+        // Only a listen-only tap has something to check for; a blocking one sleeps until Stop.
+        var waitsForBlocking = EnableBlocking && !blocking;
+        var mode = ObjC.DefaultMode;
+        while (!stopping.IsSet && !(waitsForBlocking && HasAccessibility()))
+        {
+            ObjC.CFRunLoopRunInMode(mode, waitsForBlocking ? AccessCheckInterval.TotalSeconds : double.MaxValue, 0);
+        }
+
+        _runLoop = 0;
+        CGEventTapEnable(_tap, 0);
+        ObjC.CFRunLoopRemoveSource(runLoop, source, ObjC.CommonModes);
+        ObjC.CFMachPortInvalidate(_tap);
+        ObjC.CFRelease(source);
+        ObjC.CFRelease(_tap);
+        _tap = 0;
+        return true;
     }
 
     [UnmanagedCallersOnly]
@@ -224,12 +263,12 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
 
     public void Stop()
     {
-        if (_runLoop != 0)
+        _stopping?.Set();
+        if (_runLoop is var runLoop and not 0)
         {
-            ObjC.CFRunLoopStop(_runLoop);
+            ObjC.CFRunLoopStop(runLoop);
         }
 
-        _runLoop = 0;
         _engine?.ReleaseAll();
         SetStatus(InputBackendStatus.Stopped, null);
     }
@@ -238,6 +277,11 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
 
     private void SetStatus(InputBackendStatus status, Func<string>? message)
     {
+        if (status == Status && message?.Invoke() == StatusMessage)
+        {
+            return; // still waiting for access
+        }
+
         Status = status;
         _statusMessage = message;
         if (message is not null)

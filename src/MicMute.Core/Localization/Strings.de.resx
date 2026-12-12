@@ -1182,6 +1182,9 @@
   <data name="permissions.macAccessibility.desc" xml:space="preserve">
     <value>Nötig für Tastenkürzel, die die Taste vor anderen Apps blockieren.</value>
   </data>
+  <data name="permissions.mac.turnOn" xml:space="preserve">
+    <value>Schalte MicMute in den Systemeinstellungen ein. Ist es schon eingeschaltet, entferne es mit der Taste − aus der Liste und versuche es erneut.</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>Sprachaktivitätsanzeige</value>
   </data>
