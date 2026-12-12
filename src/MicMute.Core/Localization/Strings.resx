@@ -1190,6 +1190,9 @@
   <data name="permissions.mac.turnOn" xml:space="preserve">
     <value>Turn on MicMute in System Settings. If it's already on, remove it from the list with the − button and try again.</value>
   </data>
+  <data name="permissions.mac.restart" xml:space="preserve">
+    <value>Restart MicMute</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>Voice activity indicator</value>
   </data>
@@ -1238,8 +1241,8 @@
   <data name="input.mac.needsPermission" xml:space="preserve">
     <value>Allow MicMute in System Settings ▸ Privacy &amp; Security ▸ Input Monitoring (and Accessibility for blocking hotkeys).</value>
   </data>
-  <data name="input.mac.refused" xml:space="preserve">
-    <value>macOS refused the event tap. Check Input Monitoring / Accessibility permissions.</value>
+  <data name="input.mac.needsRestart" xml:space="preserve">
+    <value>Access is on. Restart MicMute to start using it.</value>
   </data>
   <data name="input.mac.blocking" xml:space="preserve">
     <value>Listening for hotkeys (blocking enabled)</value>

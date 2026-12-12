@@ -1187,6 +1187,9 @@
   <data name="permissions.mac.turnOn" xml:space="preserve">
     <value>请在“系统设置”中打开 MicMute。如果已经打开，请用 − 按钮将其从列表中移除，然后重试。</value>
   </data>
+  <data name="permissions.mac.restart" xml:space="preserve">
+    <value>重启 MicMute</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>语音活动指示器</value>
   </data>
@@ -1235,8 +1238,8 @@
   <data name="input.mac.needsPermission" xml:space="preserve">
     <value>请在“系统设置 ▸ 隐私与安全性 ▸ 输入监控”中允许 MicMute（拦截按键的快捷键还需要辅助功能权限）。</value>
   </data>
-  <data name="input.mac.refused" xml:space="preserve">
-    <value>macOS 拒绝了事件监听。请检查输入监控 / 辅助功能权限。</value>
+  <data name="input.mac.needsRestart" xml:space="preserve">
+    <value>权限已开启。请重启 MicMute 以开始使用。</value>
   </data>
   <data name="input.mac.blocking" xml:space="preserve">
     <value>正在监听快捷键（已启用拦截）</value>

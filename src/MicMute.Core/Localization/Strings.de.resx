@@ -1185,6 +1185,9 @@
   <data name="permissions.mac.turnOn" xml:space="preserve">
     <value>Schalte MicMute in den Systemeinstellungen ein. Ist es schon eingeschaltet, entferne es mit der Taste − aus der Liste und versuche es erneut.</value>
   </data>
+  <data name="permissions.mac.restart" xml:space="preserve">
+    <value>MicMute neu starten</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>Sprachaktivitätsanzeige</value>
   </data>
@@ -1233,8 +1236,8 @@
   <data name="input.mac.needsPermission" xml:space="preserve">
     <value>Erlaube MicMute unter Systemeinstellungen ▸ Datenschutz &amp; Sicherheit ▸ Eingabeüberwachung (und Bedienungshilfen für blockierende Tastenkürzel).</value>
   </data>
-  <data name="input.mac.refused" xml:space="preserve">
-    <value>macOS hat den Event-Tap abgelehnt. Prüfe die Berechtigungen für Eingabeüberwachung / Bedienungshilfen.</value>
+  <data name="input.mac.needsRestart" xml:space="preserve">
+    <value>Der Zugriff ist eingeschaltet. Starte MicMute neu, um ihn zu nutzen.</value>
   </data>
   <data name="input.mac.blocking" xml:space="preserve">
     <value>Wartet auf Tastenkürzel (Blockieren aktiv)</value>

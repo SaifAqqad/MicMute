@@ -1185,6 +1185,9 @@
   <data name="permissions.mac.turnOn" xml:space="preserve">
     <value>Activa MicMute en Ajustes del Sistema. Si ya está activado, quítalo de la lista con el botón − e inténtalo de nuevo.</value>
   </data>
+  <data name="permissions.mac.restart" xml:space="preserve">
+    <value>Reiniciar MicMute</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>Indicador de actividad de voz</value>
   </data>
@@ -1233,8 +1236,8 @@
   <data name="input.mac.needsPermission" xml:space="preserve">
     <value>Permite MicMute en Ajustes del Sistema ▸ Privacidad y seguridad ▸ Monitorización de entrada (y Accesibilidad para atajos que bloquean).</value>
   </data>
-  <data name="input.mac.refused" xml:space="preserve">
-    <value>macOS rechazó el event tap. Revisa los permisos de Monitorización de entrada / Accesibilidad.</value>
+  <data name="input.mac.needsRestart" xml:space="preserve">
+    <value>El acceso está activado. Reinicia MicMute para empezar a usarlo.</value>
   </data>
   <data name="input.mac.blocking" xml:space="preserve">
     <value>Escuchando atajos (bloqueo activado)</value>

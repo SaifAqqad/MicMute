@@ -20,7 +20,6 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
 {
     private const string Source = "EventTap";
     private const string CG = "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics";
-    private const string AppServices = "/System/Library/Frameworks/ApplicationServices.framework/ApplicationServices";
 
     private const int CGSessionEventTap = 1;
     private const int CGHeadInsertEventTap = 0;
@@ -41,7 +40,7 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     private const uint KeyDown = 10, KeyUp = 11, FlagsChanged = 12, ScrollWheel = 22, OtherMouseDown = 25, OtherMouseUp = 26;
 
     /// <summary>How often to look for access granted in System Settings; macOS doesn't announce it.</summary>
-    private static readonly TimeSpan AccessCheckInterval = TimeSpan.FromSeconds(1);
+    private static readonly TimeSpan AccessCheckInterval = TimeSpan.FromSeconds(2);
 
     private static EventTapBackend? Current;
     private HotkeyEngine? _engine;
@@ -50,6 +49,7 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     private nint _tap;
     private nint _runLoop;
     private ulong _flags;
+    private volatile bool _needsRestart;
 
     public string Name => Localizer.Current.Get(StringsKeys.input_mac);
 
@@ -61,30 +61,15 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
 
     public InputBackendStatus Status { get; private set; } = InputBackendStatus.Stopped;
 
+    /// <summary>Access was granted while MicMute was running, but macOS won't give it to this process anymore.</summary>
+    public bool NeedsRestart => _needsRestart;
+
     /// <summary>Kept as a function so it reads in the current language when the language changes.</summary>
     private Func<string>? _statusMessage;
 
     public string? StatusMessage => _statusMessage?.Invoke();
 
     public event Action? StatusChanged;
-
-    public static bool HasListenAccess() => CGPreflightListenEventAccess() != 0;
-
-    public static bool HasAccessibility() => AXIsProcessTrusted() != 0;
-
-    /// <summary>
-    /// Asks for Input Monitoring, which also lists MicMute in System Settings. macOS only shows its
-    /// prompt the first time; after that this does nothing, so open the settings pane as well.
-    /// </summary>
-    public static void RequestListenAccess() => CGRequestListenEventAccess();
-
-    /// <summary>Asks for Accessibility, with the same limits as <see cref="RequestListenAccess"/>.</summary>
-    public static void RequestAccessibility()
-    {
-        var key = ObjC.NSString("AXTrustedCheckOptionPrompt");
-        var dict = ObjC.Send(ObjC.Class("NSDictionary"), ObjC.Sel("dictionaryWithObject:forKey:"), ObjC.Send(ObjC.Class("NSNumber"), ObjC.Sel("numberWithBool:"), 1), key);
-        AXIsProcessTrustedWithOptions(dict);
-    }
 
     public void Start(HotkeyEngine engine)
     {
@@ -103,17 +88,23 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     {
         while (!stopping.IsSet)
         {
-            var blocking = EnableBlocking && HasAccessibility();
-            if (!blocking && !HasListenAccess())
+            MacPermissions.Refresh();
+            var blocking = EnableBlocking && MacPermissions.HasAccessibility;
+            if (blocking && RunTap(blocking: true, stopping))
             {
-                SetStatus(InputBackendStatus.NeedsPermission, () => Localizer.Current.Get(StringsKeys.input_mac_needsPermission));
-                stopping.Wait(AccessCheckInterval);
+                continue;
             }
-            else if (!RunTap(blocking, stopping))
+
+            _needsRestart |= blocking;
+            var listen = MacPermissions.HasInputMonitoring;
+            if (listen && RunTap(blocking: false, stopping))
             {
-                SetStatus(InputBackendStatus.NeedsPermission, () => Localizer.Current.Get(StringsKeys.input_mac_refused));
-                stopping.Wait(AccessCheckInterval);
+                continue;
             }
+
+            _needsRestart |= listen;
+            SetStatus(InputBackendStatus.NeedsPermission, () => Localizer.Current.Get(_needsRestart ? StringsKeys.input_mac_needsRestart : StringsKeys.input_mac_needsPermission));
+            stopping.Wait(AccessCheckInterval);
         }
     }
 
@@ -140,11 +131,15 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
         SetStatus(InputBackendStatus.Running, () => Localizer.Current.Get(blocking ? StringsKeys.input_mac_blocking : StringsKeys.input_mac_passthrough));
 
         // Only a listen-only tap has something to check for; a blocking one sleeps until Stop.
-        var waitsForBlocking = EnableBlocking && !blocking;
+        var waitsForBlocking = EnableBlocking && !blocking && !_needsRestart;
         var mode = ObjC.DefaultMode;
-        while (!stopping.IsSet && !(waitsForBlocking && HasAccessibility()))
+        while (!stopping.IsSet && !(waitsForBlocking && MacPermissions.HasAccessibility))
         {
             ObjC.CFRunLoopRunInMode(mode, waitsForBlocking ? AccessCheckInterval.TotalSeconds : double.MaxValue, 0);
+            if (waitsForBlocking)
+            {
+                MacPermissions.Refresh();
+            }
         }
 
         _runLoop = 0;
@@ -297,8 +292,4 @@ public sealed unsafe partial class EventTapBackend : IInputBackend, IIdleService
     [LibraryImport(CG)] private static partial long CGEventGetIntegerValueField(nint cgEvent, int field);
     [LibraryImport(CG)] private static partial ulong CGEventGetFlags(nint cgEvent);
     [LibraryImport(CG)] private static partial double CGEventSourceSecondsSinceLastEventType(int stateId, uint eventType);
-    [LibraryImport(CG)] private static partial byte CGPreflightListenEventAccess();
-    [LibraryImport(CG)] private static partial byte CGRequestListenEventAccess();
-    [LibraryImport(AppServices)] private static partial byte AXIsProcessTrusted();
-    [LibraryImport(AppServices)] private static partial byte AXIsProcessTrustedWithOptions(nint options);
 }

@@ -1,6 +1,7 @@
 ﻿using Avalonia;
 using Avalonia.Media;
 using MicMute.App.Hosting;
+using MicMute.Platform.MacOS.Input;
 using MicMute.Platform.Windows.Shell;
 using System.Runtime.Versioning;
 using Velopack;
@@ -12,7 +13,12 @@ internal static class Program
     [STAThread]
     public static int Main(string[] args)
     {
-        // Must run first: handles Velopack's install, update and uninstall hooks, then returns.
+        if (OperatingSystem.IsMacOS() && args is [MacPermissions.HelperOption, var request])
+        {
+            return MacPermissions.RunAsHelper(request);
+        }
+
+        // Must run before the app: handles Velopack's install, update and uninstall hooks, then returns.
         var velopack = VelopackApp.Build();
         if (OperatingSystem.IsWindows())
         {

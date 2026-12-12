@@ -13,36 +13,65 @@ internal sealed partial class SettingsHost
     private const string PrivacySettings = "x-apple.systempreferences:com.apple.preference.security?";
 
     [SupportedOSPlatform("macos")]
-    private static void AddMacPermissions(List<PermissionItem> items)
+    private void AddMacPermissions(List<PermissionItem> items)
     {
-        var listen = EventTapBackend.HasListenAccess();
-        var accessibility = EventTapBackend.HasAccessibility();
-        items.Add(new PermissionItem("mac-input", Localizer.Current.Get(StringsKeys.permissions_macInput), Localizer.Current.Get(StringsKeys.permissions_macInput_desc), listen ? PermissionStatus.Ok : PermissionStatus.Required, listen ? null : Localizer.Current.Get(StringsKeys.common_allow)));
-        items.Add(new PermissionItem("mac-accessibility", Localizer.Current.Get(StringsKeys.permissions_macAccessibility), Localizer.Current.Get(StringsKeys.permissions_macAccessibility_desc), accessibility ? PermissionStatus.Ok : PermissionStatus.Recommended, accessibility ? null : Localizer.Current.Get(StringsKeys.common_allow)));
+        items.Add(MacPermission("mac-input", StringsKeys.permissions_macInput, StringsKeys.permissions_macInput_desc, MacPermissions.HasInputMonitoring, PermissionStatus.Required));
+        items.Add(MacPermission("mac-accessibility", StringsKeys.permissions_macAccessibility, StringsKeys.permissions_macAccessibility_desc, MacPermissions.HasAccessibility, PermissionStatus.Recommended));
         items.Add(new PermissionItem("mac-meter", Localizer.Current.Get(StringsKeys.permissions_macMeter), Localizer.Current.Get(StringsKeys.permissions_macMeter_desc), PermissionStatus.Info));
         items.Add(new PermissionItem("mac-updates", Localizer.Current.Get(StringsKeys.permissions_macUpdates), Localizer.Current.Get(StringsKeys.permissions_macUpdates_desc), PermissionStatus.Info));
     }
 
+    [SupportedOSPlatform("macos")]
+    private PermissionItem MacPermission(string id, ResourceKey title, ResourceKey description, bool isGranted, PermissionStatus missing)
+    {
+        var needsRestart = isGranted && NeedsMacRestart;
+        return new PermissionItem(
+            id,
+            Localizer.Current.Get(title),
+            Localizer.Current.Get(needsRestart ? StringsKeys.input_mac_needsRestart : description),
+            isGranted && !needsRestart ? PermissionStatus.Ok : missing,
+            needsRestart ? Localizer.Current.Get(StringsKeys.permissions_mac_restart) : isGranted ? null : Localizer.Current.Get(StringsKeys.common_allow));
+    }
+
+    [SupportedOSPlatform("macos")]
+    private string MacInputActionText() =>
+        Localizer.Current.Get(NeedsMacRestart ? StringsKeys.permissions_mac_restart : StringsKeys.permissions_openSettings);
+
+    [SupportedOSPlatform("macos")]
+    private bool NeedsMacRestart => host.Services.Input is EventTapBackend { NeedsRestart: true };
+
     /// <summary>
-    /// Asks macOS for the permission, then opens its list in System Settings: macOS shows its own
-    /// prompt only once, so the button would otherwise do nothing from the second time on.
+    /// Asks macOS for the permission. Its list in System Settings is only opened when macOS doesn't
+    /// prompt: the prompt links there itself, and would end up hidden behind it.
     /// </summary>
     [SupportedOSPlatform("macos")]
-    private static PermissionActionResult RunMacPermissionAction(string id)
+    private async Task<PermissionActionResult> RunMacPermissionActionAsync(string id)
     {
+        bool prompts;
+        string pane;
         switch (id)
         {
-            case "mac-input":
+            case "input" when NeedsMacRestart:
+            case "mac-input" when NeedsMacRestart && MacPermissions.HasInputMonitoring:
+            case "mac-accessibility" when NeedsMacRestart && MacPermissions.HasAccessibility:
+                host.RestartOnMac();
+                return PermissionActionResult.None;
             case "input":
-                EventTapBackend.RequestListenAccess();
-                AppHost.OpenPath(PrivacySettings + "Privacy_ListenEvent");
+            case "mac-input":
+                prompts = await MacPermissions.RequestInputMonitoringAsync();
+                pane = "Privacy_ListenEvent";
                 break;
             case "mac-accessibility":
-                EventTapBackend.RequestAccessibility();
-                AppHost.OpenPath(PrivacySettings + "Privacy_Accessibility");
+                prompts = await MacPermissions.RequestAccessibilityAsync();
+                pane = "Privacy_Accessibility";
                 break;
             default:
                 return PermissionActionResult.None;
+        }
+
+        if (!prompts)
+        {
+            AppHost.OpenPath(PrivacySettings + pane);
         }
 
         return PermissionActionResult.Done(Localizer.Current.Get(StringsKeys.permissions_mac_turnOn));

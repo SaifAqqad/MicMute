@@ -1185,6 +1185,9 @@
   <data name="permissions.mac.turnOn" xml:space="preserve">
     <value>فعّل MicMute في إعدادات النظام. إذا كان مفعّلًا بالفعل، فأزِله من القائمة بزر − ثم حاول مجددًا.</value>
   </data>
+  <data name="permissions.mac.restart" xml:space="preserve">
+    <value>إعادة تشغيل MicMute</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>مؤشر نشاط الصوت</value>
   </data>
@@ -1233,8 +1236,8 @@
   <data name="input.mac.needsPermission" xml:space="preserve">
     <value>اسمح لـ MicMute في إعدادات النظام ◂ الخصوصية والأمن ◂ مراقبة الإدخال (وإمكانية الوصول لحجب المفاتيح).</value>
   </data>
-  <data name="input.mac.refused" xml:space="preserve">
-    <value>رفض macOS اعتراض الأحداث. تحقق من أذونات مراقبة الإدخال / إمكانية الوصول.</value>
+  <data name="input.mac.needsRestart" xml:space="preserve">
+    <value>الإذن مفعّل. أعد تشغيل MicMute لبدء استخدامه.</value>
   </data>
   <data name="input.mac.blocking" xml:space="preserve">
     <value>يستمع للاختصارات (الحجب مفعّل)</value>

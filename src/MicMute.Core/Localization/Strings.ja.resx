@@ -1185,6 +1185,9 @@
   <data name="permissions.mac.turnOn" xml:space="preserve">
     <value>システム設定で MicMute をオンにしてください。すでにオンの場合は、− ボタンでリストから削除してからもう一度お試しください。</value>
   </data>
+  <data name="permissions.mac.restart" xml:space="preserve">
+    <value>MicMute を再起動</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>音声アクティビティ表示</value>
   </data>
@@ -1233,8 +1236,8 @@
   <data name="input.mac.needsPermission" xml:space="preserve">
     <value>システム設定 ▸ プライバシーとセキュリティ ▸ 入力監視 で MicMute を許可してください（キーをブロックするホットキーにはアクセシビリティも必要です）。</value>
   </data>
-  <data name="input.mac.refused" xml:space="preserve">
-    <value>macOS がイベントタップを拒否しました。入力監視／アクセシビリティの権限を確認してください。</value>
+  <data name="input.mac.needsRestart" xml:space="preserve">
+    <value>アクセスはオンになっています。使用を開始するには MicMute を再起動してください。</value>
   </data>
   <data name="input.mac.blocking" xml:space="preserve">
     <value>ホットキーを監視しています（ブロック有効）</value>

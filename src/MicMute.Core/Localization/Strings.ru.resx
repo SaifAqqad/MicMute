@@ -1185,6 +1185,9 @@
   <data name="permissions.mac.turnOn" xml:space="preserve">
     <value>Включите MicMute в Системных настройках. Если он уже включён, удалите его из списка кнопкой − и попробуйте снова.</value>
   </data>
+  <data name="permissions.mac.restart" xml:space="preserve">
+    <value>Перезапустить MicMute</value>
+  </data>
   <data name="permissions.macMeter" xml:space="preserve">
     <value>Индикатор голоса</value>
   </data>
@@ -1233,8 +1236,8 @@
   <data name="input.mac.needsPermission" xml:space="preserve">
     <value>Разрешите MicMute в Системных настройках ▸ Конфиденциальность и безопасность ▸ Мониторинг ввода (и Универсальный доступ для блокирующих клавиш).</value>
   </data>
-  <data name="input.mac.refused" xml:space="preserve">
-    <value>macOS отказала в перехвате событий. Проверьте разрешения «Мониторинг ввода» / «Универсальный доступ».</value>
+  <data name="input.mac.needsRestart" xml:space="preserve">
+    <value>Доступ включён. Перезапустите MicMute, чтобы начать им пользоваться.</value>
   </data>
   <data name="input.mac.blocking" xml:space="preserve">
     <value>Отслеживает горячие клавиши (блокировка включена)</value>

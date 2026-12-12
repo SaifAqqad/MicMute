@@ -44,7 +44,7 @@ internal sealed partial class SettingsHost
         }
         else if (OperatingSystem.IsMacOS())
         {
-            return RunMacPermissionAction(id);
+            return await RunMacPermissionActionAsync(id);
         }
 
         return PermissionActionResult.None;
@@ -69,7 +69,7 @@ internal sealed partial class SettingsHost
             return Localizer.Current.Get(StringsKeys.permissions_grantAccess);
         }
 
-        return IsMacOS ? Localizer.Current.Get(StringsKeys.permissions_openSettings) : null;
+        return OperatingSystem.IsMacOS() ? MacInputActionText() : null;
     }
 
     private PermissionItem OverlayPermission()
