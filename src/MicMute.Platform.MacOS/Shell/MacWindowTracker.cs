@@ -14,6 +14,8 @@ namespace MicMute.Platform.MacOS.Shell;
 public sealed unsafe partial class MacWindowTracker : IWindowTracker
 {
     private const string CG = "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics";
+    private const int MenuBarLayer = 24; // kCGMainMenuWindowLevel
+    private const double MaxNotchHeight = 50;
     private readonly Timer _timer;
     private int _lastPid;
 
@@ -37,6 +39,7 @@ public sealed unsafe partial class MacWindowTracker : IWindowTracker
 
     public AppInfo? GetForegroundApp()
     {
+        using var pool = new AutoreleasePool();
         var running = Send(Send(Class("NSWorkspace"), Sel("sharedWorkspace")), Sel("frontmostApplication"));
         return running == 0 ? null : Describe(running);
     }
@@ -54,6 +57,7 @@ public sealed unsafe partial class MacWindowTracker : IWindowTracker
 
     public IReadOnlyList<AppInfo> GetRunningApps(bool includeBackground)
     {
+        using var pool = new AutoreleasePool();
         var apps = Send(Send(Class("NSWorkspace"), Sel("sharedWorkspace")), Sel("runningApplications"));
         var count = SendInt(apps, Sel("count"));
         var visiblePids = includeBackground ? null : VisibleWindowOwners();
@@ -77,9 +81,9 @@ public sealed unsafe partial class MacWindowTracker : IWindowTracker
     /// <summary>PIDs owning an on-screen, normal-layer window (owner fields need no Screen Recording permission).</summary>
     private static HashSet<int> VisibleWindowOwners() => [.. Windows().Where(w => w.Layer == 0).Select(w => w.Pid)];
 
-    private static List<(int Pid, int Layer, double Width, double Height)> Windows()
+    private static List<(int Pid, int Layer, CGRect Bounds)> Windows()
     {
-        var result = new List<(int, int, double, double)>();
+        var result = new List<(int, int, CGRect)>();
         var list = CGWindowListCopyWindowInfo(1 /* OnScreenOnly */ | 16 /* ExcludeDesktopElements */, 0);
         if (list == 0)
         {
@@ -91,25 +95,22 @@ public sealed unsafe partial class MacWindowTracker : IWindowTracker
             var pidKey = CFString("kCGWindowOwnerPID");
             var layerKey = CFString("kCGWindowLayer");
             var boundsKey = CFString("kCGWindowBounds");
-            var widthKey = CFString("Width");
-            var heightKey = CFString("Height");
             var count = CFArrayGetCount(list);
             for (nint i = 0; i < count; i++)
             {
                 var dict = CFArrayGetValueAtIndex(list, i);
                 int pid = 0, layer = 0;
-                double width = 0, height = 0;
+                var rect = default(CGRect);
                 CFNumberGetValue(CFDictionaryGetValue(dict, pidKey), 9 /* kCFNumberIntType */, &pid);
                 CFNumberGetValue(CFDictionaryGetValue(dict, layerKey), 9, &layer);
                 var bounds = CFDictionaryGetValue(dict, boundsKey);
                 if (bounds != 0)
                 {
-                    CFNumberGetValue(CFDictionaryGetValue(bounds, widthKey), 13 /* kCFNumberDoubleType */, &width);
-                    CFNumberGetValue(CFDictionaryGetValue(bounds, heightKey), 13, &height);
+                    CGRectMakeWithDictionaryRepresentation(bounds, &rect);
                 }
-                result.Add((pid, layer, width, height));
+                result.Add((pid, layer, rect));
             }
-            foreach (var key in new[] { pidKey, layerKey, boundsKey, widthKey, heightKey })
+            foreach (var key in new[] { pidKey, layerKey, boundsKey })
             {
                 CFRelease(key);
             }
@@ -129,16 +130,42 @@ public sealed unsafe partial class MacWindowTracker : IWindowTracker
             return false;
         }
 
-        var display = CGMainDisplayID();
-        var screenWidth = CGDisplayPixelsWide(display);
-        var screenHeight = CGDisplayPixelsHigh(display);
-        return Windows().Any(w => w.Pid == front.ProcessId && w.Layer == 0 && w.Width >= screenWidth && w.Height >= screenHeight);
+        var windows = Windows();
+        var fronts = windows.Where(w => w.Pid == front.ProcessId && w.Layer == 0).Select(w => w.Bounds).ToList();
+        return Displays().Any(display =>
+        {
+            // Fullscreen apps start below the notch, as high as the menu bar. A maximized window does
+            // too, but the menu bar is only on screen with that one.
+            var hasMenuBar = windows.Any(w => w.Layer == MenuBarLayer && w.Bounds.Width >= display.Width && display.Contains(w.Bounds));
+            var top = display.Y + (hasMenuBar ? 0 : MaxNotchHeight);
+            return fronts.Any(w => w.X <= display.X && w.Y <= top
+                && w.X + w.Width >= display.X + display.Width && w.Y + w.Height >= display.Y + display.Height);
+        });
+    }
+
+    private static List<CGRect> Displays()
+    {
+        const int Max = 16;
+        var ids = stackalloc uint[Max];
+        uint count = 0;
+        return CGGetActiveDisplayList(Max, ids, &count) == 0 ? BoundsOf(new ReadOnlySpan<uint>(ids, (int)count)) : [];
+    }
+
+    private static List<CGRect> BoundsOf(ReadOnlySpan<uint> displays)
+    {
+        var result = new List<CGRect>();
+        foreach (var display in displays)
+        {
+            result.Add(CGDisplayBounds(display));
+        }
+
+        return result;
     }
 
     public void Dispose() => _timer.Dispose();
 
     [LibraryImport(CG)] private static partial nint CGWindowListCopyWindowInfo(uint option, uint relativeToWindow);
-    [LibraryImport(CG)] private static partial uint CGMainDisplayID();
-    [LibraryImport(CG)] private static partial nuint CGDisplayPixelsWide(uint display);
-    [LibraryImport(CG)] private static partial nuint CGDisplayPixelsHigh(uint display);
+    [LibraryImport(CG)] private static partial int CGGetActiveDisplayList(uint max, uint* displays, uint* count);
+    [LibraryImport(CG)] private static partial CGRect CGDisplayBounds(uint display);
+    [LibraryImport(CG)] private static partial byte CGRectMakeWithDictionaryRepresentation(nint dictionary, CGRect* rect);
 }

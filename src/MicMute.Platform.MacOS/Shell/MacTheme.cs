@@ -39,6 +39,7 @@ public sealed class MacTheme : IThemeService, IDisposable
 
     private static bool Read()
     {
+        using var pool = new AutoreleasePool();
         var defaults = Send(Class("NSUserDefaults"), Sel("standardUserDefaults"));
         return FromNSString(Send(defaults, Sel("stringForKey:"), NSString("AppleInterfaceStyle"))) == "Dark";
     }
