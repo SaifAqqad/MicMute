@@ -2,6 +2,7 @@
 using MicMute.Core.Config;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform;
+using MicMute.Core.Platform.Audio;
 using MicMute.Integrations.OpenRgb;
 using MicMute.Integrations.Voicemeeter;
 using MicMute.Platform.Linux;
@@ -26,7 +27,7 @@ internal sealed partial class AppHost
 
         if (OperatingSystem.IsMacOS())
         {
-            return Task.FromResult(MacPlatform.Create(new AvaloniaOsd(), new AvaloniaOverlay(), () => _state.SoftMutedVolumes));
+            return Task.FromResult(MacPlatform.Create(new AvaloniaOsd(), new AvaloniaOverlay(), new SoftMuteVolumes(_state.SoftMutedVolumes, SaveStateInBackground)));
         }
 
         if (OperatingSystem.IsLinux())

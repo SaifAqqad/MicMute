@@ -1,4 +1,5 @@
 ﻿using MicMute.Core.Platform;
+using MicMute.Core.Platform.Audio;
 using MicMute.Core.Platform.Feedback;
 using MicMute.Platform.MacOS.Audio;
 using MicMute.Platform.MacOS.Input;
@@ -10,9 +11,9 @@ namespace MicMute.Platform.MacOS;
 [SupportedOSPlatform("macos")]
 public static class MacPlatform
 {
-    public static PlatformServices Create(IOsdService? osd, IOverlayService? overlay, Func<IDictionary<string, int>> softMuteState)
+    public static PlatformServices Create(IOsdService? osd, IOverlayService? overlay, SoftMuteVolumes softMutes)
     {
-        var audio = new MacCoreAudioBackend(softMuteState);
+        var audio = new MacCoreAudioBackend(softMutes);
         var input = new EventTapBackend();
         var notifications = new MacNotifications();
         return new PlatformServices

@@ -2,6 +2,7 @@
 using Avalonia.Threading;
 using MicMute.App.Settings;
 using MicMute.App.ViewModels;
+using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Platform.Shell;
 using System.Diagnostics;
@@ -11,6 +12,7 @@ namespace MicMute.App.Hosting;
 /// <summary>The UI entry points the core asks for: settings, logs, config file, help and exit.</summary>
 internal sealed partial class AppHost : IAppShell
 {
+    private readonly Lock _stateFileLock = new();
     private SettingsWindow? _settings;
 
     /// <summary>The open settings window, the owner for its file dialogs.</summary>
@@ -121,11 +123,31 @@ internal sealed partial class AppHost : IAppShell
 
         _updateTimer?.Dispose();
         _control?.Dispose();
-        _store.SaveState(_state);
+        SaveState();
         _platform.Tray?.Dispose();
         foreach (var light in _platform.Lighting)
         {
             light.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// Saves right away, so a crash can't lose a soft-muted microphone's volume, but off the calling
+    /// thread: writing to disk would delay the mute.
+    /// </summary>
+    private void SaveStateInBackground() => _ = Task.Run(SaveState);
+
+    private void SaveState()
+    {
+        lock (_stateFileLock)
+        {
+            AppState copy;
+            lock (_state.SoftMutedVolumes)
+            {
+                copy = _state.Copy();
+            }
+
+            _store.SaveState(copy);
         }
     }
 

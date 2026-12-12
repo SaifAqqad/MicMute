@@ -27,24 +27,18 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     private const uint AudioObjectPropertyName = 0x6C6E616D;       // 'lnam'
     private const uint AudioDevicePropertyDeviceUID = 0x75696420;   // 'uid '
     private const uint AudioDevicePropertyStreams = 0x73746D23;     // 'stm#'
+    private const uint AudioDevicePropertyStreamConfiguration = 0x736C6179; // 'slay'
     private const uint AudioDevicePropertyMute = 0x6D757465;        // 'mute'
     private const uint AudioDevicePropertyVolumeScalar = 0x766F6C6D; // 'volm'
 
     private static MacCoreAudioBackend? Current;
-    private readonly Dictionary<string, int> _softMuted = [];
     private readonly HashSet<uint> _listening = [];
-    private readonly Func<IDictionary<string, int>> _persistedSoftMutes;
+    private readonly SoftMuteVolumes _softMutes;
 
-    /// <param name="persistedSoftMutes">Saved volumes of soft-muted devices (from state.json), restored after a crash.</param>
-    public MacCoreAudioBackend(Func<IDictionary<string, int>>? persistedSoftMutes = null)
+    public MacCoreAudioBackend(SoftMuteVolumes softMutes)
     {
         Current = this;
-        _persistedSoftMutes = persistedSoftMutes ?? (() => _softMuted);
-        foreach (var (uid, volume) in _persistedSoftMutes())
-        {
-            _softMuted[uid] = volume;
-        }
-
+        _softMutes = softMutes;
         var devices = Address(AudioHardwarePropertyDevices, AudioObjectPropertyScopeGlobal);
         AudioObjectAddPropertyListener(AudioObjectSystemObject, &devices, &OnHardwareChanged, 0);
         var defaultInput = Address(AudioHardwarePropertyDefaultInputDevice, AudioObjectPropertyScopeGlobal);
@@ -127,25 +121,10 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
         var result = new List<AudioDevice>();
         foreach (var id in AllDeviceIds())
         {
-            if (!HasStreams(id, scope))
+            if (HasStreams(id, scope) && Describe(id, scope, id == defaultInput) is { } device)
             {
-                continue;
+                result.Add(device);
             }
-
-            var uid = StringProperty(id, AudioDevicePropertyDeviceUID);
-            if (uid is null)
-            {
-                continue;
-            }
-
-            if (scope == AudioDevicePropertyScopeInput)
-            {
-                Listen(id);
-            }
-
-            result.Add(new AudioDevice(uid, StringProperty(id, AudioObjectPropertyName) ?? uid, id == defaultInput,
-                CanMute: Settable(id, AudioDevicePropertyMute) != null || Settable(id, AudioDevicePropertyVolumeScalar) != null,
-                CanSetVolume: Settable(id, AudioDevicePropertyVolumeScalar) != null));
         }
         return result;
     }
@@ -153,28 +132,90 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
     public AudioDevice? GetDefaultCaptureDevice()
     {
         var id = DefaultInput();
-        var uid = id == 0 ? null : StringProperty(id, AudioDevicePropertyDeviceUID);
-        return uid is null ? null : new AudioDevice(uid, StringProperty(id, AudioObjectPropertyName) ?? uid, true);
+        return id == 0 ? null : Describe(id, AudioDevicePropertyScopeInput, isDefault: true);
     }
 
-    /// <summary>Element where the control is settable (main, then channel 1), or null.</summary>
-    private static uint? Settable(uint device, uint selector)
+    private AudioDevice? Describe(uint id, uint scope, bool isDefault)
     {
-        foreach (var element in new uint[] { 0, 1 })
+        if (StringProperty(id, AudioDevicePropertyDeviceUID) is not { } uid)
         {
-            var address = Address(selector, AudioDevicePropertyScopeInput, element);
-            if (AudioObjectHasProperty(device, &address) == 0)
+            return null;
+        }
+
+        var name = StringProperty(id, AudioObjectPropertyName) ?? uid;
+        if (scope != AudioDevicePropertyScopeInput)
+        {
+            return new AudioDevice(uid, name, isDefault);
+        }
+
+        Listen(id);
+        var hasVolume = Control(id, AudioDevicePropertyVolumeScalar).Exists;
+        return new AudioDevice(uid, name, isDefault, CanMute: hasVolume || Control(id, AudioDevicePropertyMute).Exists, CanSetVolume: hasVolume);
+    }
+
+    private static uint InputChannels(uint device)
+    {
+        var address = Address(AudioDevicePropertyStreamConfiguration, AudioDevicePropertyScopeInput);
+        uint size;
+        if (AudioObjectGetPropertyDataSize(device, &address, 0, null, &size) != 0 || size < sizeof(uint))
+        {
+            return 0;
+        }
+
+        // AudioBufferList: a count, then { channels, byte size, data pointer } for each stream.
+        var data = new byte[size];
+        fixed (byte* p = data)
+        {
+            if (AudioObjectGetPropertyData(device, &address, 0, null, &size, p) != 0)
             {
-                continue;
+                return 0;
             }
 
-            byte settable;
-            if (AudioObjectIsPropertySettable(device, &address, &settable) == 0 && settable != 0)
+            uint channels = 0;
+            var count = *(uint*)p;
+            for (var i = 0; i < count && 8 + ((i + 1) * 16) <= size; i++)
             {
-                return element;
+                channels += *(uint*)(p + 8 + (i * 16));
+            }
+
+            return channels;
+        }
+    }
+
+    /// <summary>The device's control for all channels at once, or else the ones for each channel.</summary>
+    private static DeviceControl Control(uint device, uint selector)
+    {
+        if (IsSettable(device, selector, AudioObjectPropertyElementMain))
+        {
+            return new DeviceControl([AudioObjectPropertyElementMain], true);
+        }
+
+        var channels = Math.Max(InputChannels(device), 1);
+        var elements = new List<uint>();
+        for (uint channel = 1; channel <= channels; channel++)
+        {
+            if (IsSettable(device, selector, channel))
+            {
+                elements.Add(channel);
             }
         }
-        return null;
+
+        return new DeviceControl([.. elements], elements.Count == channels);
+    }
+
+    private static bool IsSettable(uint device, uint selector, uint element)
+    {
+        var address = Address(selector, AudioDevicePropertyScopeInput, element);
+        byte settable;
+        return AudioObjectHasProperty(device, &address) != 0
+            && AudioObjectIsPropertySettable(device, &address, &settable) == 0 && settable != 0;
+    }
+
+    /// <summary>The mute control, unless it leaves channels live that turning the volume down would silence.</summary>
+    private static DeviceControl MuteControl(uint device)
+    {
+        var mute = Control(device, AudioDevicePropertyMute);
+        return mute.CoversAllChannels || !Control(device, AudioDevicePropertyVolumeScalar).CoversAllChannels ? mute : default;
     }
 
     public bool TryGetMute(string deviceId, out bool muted)
@@ -185,23 +226,14 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
             return false;
         }
 
-        if (_softMuted.ContainsKey(deviceId))
+        if (MuteControl(id) is { Elements.Length: > 0 } control && ReadMute(id, control) is { } isMuted)
         {
-            muted = true;
+            // With a mute control, volume 0 is the user's own setting unless MicMute fell back to it.
+            muted = isMuted || (_softMutes.IsMuted(deviceId) && ReadVolume(id) == 0);
             return true;
         }
-        if (Settable(id, AudioDevicePropertyMute) is { } element)
-        {
-            var address = Address(AudioDevicePropertyMute, AudioDevicePropertyScopeInput, element);
-            uint value = 0;
-            var size = 4u;
-            if (AudioObjectGetPropertyData(id, &address, 0, null, &size, &value) == 0)
-            {
-                muted = value != 0;
-                return true;
-            }
-        }
-        muted = TryGetVolume(deviceId, out var volume) && volume == 0;
+
+        muted = ReadVolume(id) == 0;
         return true;
     }
 
@@ -212,80 +244,104 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
             return false;
         }
 
-        if (Settable(id, AudioDevicePropertyMute) is { } element)
+        if (MuteControl(id) is { Elements.Length: > 0 } control && WriteMute(id, control, muted)
+            && (muted || !_softMutes.IsMuted(deviceId)))
         {
-            var address = Address(AudioDevicePropertyMute, AudioDevicePropertyScopeInput, element);
-            var value = muted ? 1u : 0u;
-            if (AudioObjectSetPropertyData(id, &address, 0, null, 4, &value) == 0)
-            {
-                return true;
-            }
+            return true;
         }
 
         // Soft mute: volume 0 now, saved volume back on unmute.
-        if (Settable(id, AudioDevicePropertyVolumeScalar) is null)
+        if (!Control(id, AudioDevicePropertyVolumeScalar).Exists)
         {
             Log.Warn(Source, $"'{deviceId}' has no mute or volume control; macOS can't mute it");
             return false;
         }
+
+        var current = ReadVolume(id);
         if (muted)
         {
-            if (!_softMuted.ContainsKey(deviceId) && TryGetVolume(deviceId, out var current))
-            {
-                _softMuted[deviceId] = Math.Max(current, 1);
-                _persistedSoftMutes()[deviceId] = _softMuted[deviceId];
-            }
-            return SetVolumeRaw(id, 0);
+            _softMutes.Mute(deviceId, current);
+            return WriteVolume(id, 0);
         }
-        var restore = _softMuted.Remove(deviceId, out var saved) ? saved : 100;
-        _persistedSoftMutes().Remove(deviceId);
-        return SetVolumeRaw(id, restore);
+
+        return _softMutes.Unmute(deviceId, current) is not { } restore || WriteVolume(id, restore);
     }
 
     public bool TryGetVolume(string deviceId, out int volume)
     {
-        volume = 0;
-        if (FindByUid(deviceId) is not { } id || Settable(id, AudioDevicePropertyVolumeScalar) is not { } element)
+        var current = FindByUid(deviceId) is { } id ? ReadVolume(id) : null;
+        volume = current ?? 0;
+        return current is not null;
+    }
+
+    public bool TrySetVolume(string deviceId, int volume) =>
+        FindByUid(deviceId) is { } id && (_softMutes.TryDefer(deviceId, volume, ReadVolume(id)) || WriteVolume(id, volume));
+
+    /// <summary>Muted only if every channel is; null if it can't be read.</summary>
+    private static bool? ReadMute(uint id, DeviceControl control)
+    {
+        foreach (var element in control.Elements)
         {
-            return false;
+            var address = Address(AudioDevicePropertyMute, AudioDevicePropertyScopeInput, element);
+            uint value = 0;
+            var size = 4u;
+            if (AudioObjectGetPropertyData(id, &address, 0, null, &size, &value) != 0)
+            {
+                return null;
+            }
+
+            if (value == 0)
+            {
+                return false;
+            }
         }
 
-        var address = Address(AudioDevicePropertyVolumeScalar, AudioDevicePropertyScopeInput, element);
-        float value = 0;
-        var size = 4u;
-        if (AudioObjectGetPropertyData(id, &address, 0, null, &size, &value) != 0)
-        {
-            return false;
-        }
-
-        volume = (int)Math.Round(value * 100);
         return true;
     }
 
-    public bool TrySetVolume(string deviceId, int volume)
+    private static bool WriteMute(uint id, DeviceControl control, bool muted)
     {
-        if (_softMuted.ContainsKey(deviceId))
+        var ok = true;
+        var value = muted ? 1u : 0u;
+        foreach (var element in control.Elements)
         {
-            _softMuted[deviceId] = volume; // applied on unmute
-            return true;
+            var address = Address(AudioDevicePropertyMute, AudioDevicePropertyScopeInput, element);
+            ok &= AudioObjectSetPropertyData(id, &address, 0, null, 4, &value) == 0;
         }
-        return FindByUid(deviceId) is { } id && SetVolumeRaw(id, volume);
+
+        return ok;
     }
 
-    private static bool SetVolumeRaw(uint id, int volume)
+    /// <summary>The loudest channel's volume (0-100), so a device only counts as silent when all of it is.</summary>
+    private static int? ReadVolume(uint id)
     {
-        var ok = false;
-        foreach (var element in new uint[] { 0, 1, 2 })
+        int? volume = null;
+        foreach (var element in Control(id, AudioDevicePropertyVolumeScalar).Elements)
         {
             var address = Address(AudioDevicePropertyVolumeScalar, AudioDevicePropertyScopeInput, element);
-            if (AudioObjectHasProperty(id, &address) == 0)
+            float value = 0;
+            var size = 4u;
+            if (AudioObjectGetPropertyData(id, &address, 0, null, &size, &value) == 0)
             {
-                continue;
+                // A volume just above 0 still lets sound through, so it doesn't round down to muted.
+                volume = Math.Max(volume ?? 0, value > 0 ? Math.Max(1, (int)Math.Round(value * 100)) : 0);
             }
-
-            var value = Math.Clamp(volume, 0, 100) / 100f;
-            ok |= AudioObjectSetPropertyData(id, &address, 0, null, 4, &value) == 0;
         }
+
+        return volume;
+    }
+
+    private static bool WriteVolume(uint id, int volume)
+    {
+        var control = Control(id, AudioDevicePropertyVolumeScalar);
+        var ok = control.Exists;
+        var value = Math.Clamp(volume, 0, 100) / 100f;
+        foreach (var element in control.Elements)
+        {
+            var address = Address(AudioDevicePropertyVolumeScalar, AudioDevicePropertyScopeInput, element);
+            ok &= AudioObjectSetPropertyData(id, &address, 0, null, 4, &value) == 0;
+        }
+
         return ok;
     }
 
@@ -301,9 +357,11 @@ public sealed unsafe partial class MacCoreAudioBackend : IAudioBackend
                 return;
             }
         }
+
+        var channels = InputChannels(id);
         foreach (var selector in new[] { AudioDevicePropertyMute, AudioDevicePropertyVolumeScalar })
         {
-            foreach (var element in new uint[] { 0, 1 })
+            for (uint element = 0; element <= channels; element++)
             {
                 var address = Address(selector, AudioDevicePropertyScopeInput, element);
                 if (AudioObjectHasProperty(id, &address) != 0)
