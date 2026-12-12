@@ -78,13 +78,20 @@ public static class CliClient
     /// <summary>Starts the given executable detached with --background (and the same config).</summary>
     public static void StartDetached(string executable, AppPaths paths, string? configOverride)
     {
-        var info = new ProcessStartInfo(executable) { UseShellExecute = false };
-        info.ArgumentList.Add("--background");
-        if (configOverride is not null)
-        {
-            info.ArgumentList.Add("--config");
-            info.ArgumentList.Add(configOverride);
-        }
-        Process.Start(info)?.Dispose();
+        var (file, args) = DetachedCommand(executable, configOverride, OperatingSystem.IsMacOS());
+        Process.Start(new ProcessStartInfo(file, args) { UseShellExecute = false })?.Dispose();
+    }
+
+    /// <summary>
+    /// On macOS an app goes through "open": started directly, it would count as part of the terminal,
+    /// and macOS would ask for (and check) the terminal's permissions instead of MicMute's.
+    /// </summary>
+    public static (string File, IReadOnlyList<string> Args) DetachedCommand(string executable, string? configOverride, bool isMacOS)
+    {
+        string[] args = configOverride is null ? ["--background"] : ["--background", "--config", configOverride];
+        var bundleEnd = executable.LastIndexOf(".app/Contents/MacOS/", StringComparison.Ordinal);
+        return isMacOS && bundleEnd > 0
+            ? ("/usr/bin/open", ["-g", "-a", executable[..(bundleEnd + ".app".Length)], "--args", .. args])
+            : (executable, args);
     }
 }
