@@ -1,0 +1,215 @@
+---
+import { mdiApple, mdiDownload, mdiLinux, mdiMicrosoftWindows, mdiPuzzleOutline } from '@mdi/js';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { downloads, getRelease, ReleasesUrl } from '../lib/release';
+
+const release = await getRelease();
+const all = downloads(release);
+const date = release.date ? new Date(release.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+const systems = [
+  { os: 'windows', name: 'Windows', detail: 'Windows 10 and 11, x64', icon: mdiMicrosoftWindows, guide: '/docs/install/#windows' },
+  { os: 'macos', name: 'macOS', detail: 'macOS 13 or later', icon: mdiApple, guide: '/docs/install/#macos' },
+  { os: 'linux', name: 'Linux', detail: 'x64, X11 and Wayland', icon: mdiLinux, guide: '/docs/install/#linux' },
+  { os: 'gnome', name: 'GNOME extension', detail: 'Optional', icon: mdiPuzzleOutline, guide: '/docs/linux/#gnome-extension' },
+] as const;
+---
+<Base title="Download" description="Download MicMute for Windows, macOS and Linux: installer, portable zip, universal macOS app, AppImage, .deb, .rpm and tar.gz.">
+  <div class="wrap download">
+    <header class="section-head">
+      <h1>Download MicMute</h1>
+      <p>
+        {release.version ? <>Version <strong>{release.version}</strong>{date && <>, released {date}</>}. </> : null}
+        Free and open source. Pick the file for your system; the <a href="/docs/install/">install guide</a> covers the first start.
+      </p>
+    </header>
+
+    <div class="systems">
+      {systems.map((s) => (
+        <section class="system" data-os={s.os} aria-labelledby={`os-${s.os}`}>
+          <div class="system-head">
+            <Icon path={s.icon} size={24} />
+            <div>
+              <h2 id={`os-${s.os}`}>{s.name}</h2>
+              <p>{s.detail}</p>
+            </div>
+            <span class="yours" hidden>Your system</span>
+          </div>
+          <ul>
+            {all.filter((d) => d.os === s.os).map((d) => (
+              <li>
+                <a href={d.href}>
+                  <Icon path={mdiDownload} size={18} />
+                  <span class="file-label">{d.label}</span>
+                  <span class="file-note">{d.note}</span>
+                  {d.file && <code>{d.file}</code>}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a class="system-guide" href={s.guide}>Installation notes</a>
+        </section>
+      ))}
+    </div>
+
+    <div class="notes">
+      <p>
+        <strong>Updates.</strong> The Windows installer and the AppImage update automatically. Every other download notifies
+        you when a new version is out. Scoop, winget, Homebrew and AUR packages will follow with the first stable release.
+      </p>
+      <p>
+        <strong>Older versions and checksums</strong> are on the <a href={ReleasesUrl}>releases page</a>. Each archive
+        has a <code>.sha256</code> file next to it.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { keyStyle } from '../scripts/keys';
+  const os = keyStyle();
+  const section = document.querySelector<HTMLElement>(`.system[data-os="${os}"]`);
+  if (section && !/android|iphone|ipad/i.test(navigator.userAgent)) {
+    section.dataset.yours = '';
+    section.querySelector<HTMLElement>('.yours')!.hidden = false;
+  }
+</script>
+
+<style>
+  .download {
+    padding-block: clamp(48px, 7vw, 88px) 96px;
+
+    & h1 {
+      font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+      letter-spacing: -0.03em;
+    }
+
+    & .section-head a {
+      color: var(--accent-text);
+    }
+  }
+
+  .systems {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+  }
+
+  .system {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+
+    &[data-yours] {
+      border-color: var(--accent);
+    }
+
+    & ul {
+      display: grid;
+      align-content: start;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    & ul a {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 0 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-m);
+      text-decoration: none;
+      transition: background-color var(--fast) var(--ease);
+
+      &:hover {
+        background: var(--raised-hover);
+      }
+
+      & :global(svg) {
+        grid-row: 1 / span 3;
+        margin-block-start: 3px;
+        fill: var(--accent-text);
+      }
+    }
+  }
+
+  .system-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    & :global(svg) {
+      fill: var(--text);
+    }
+
+    & h2 {
+      font-size: 1.25rem;
+    }
+
+    & p {
+      color: var(--text-2);
+      font-size: 0.875rem;
+    }
+  }
+
+  .yours {
+    margin-inline-start: auto;
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .file-label {
+    font-weight: 500;
+  }
+
+  .file-note {
+    color: var(--text-2);
+    font-size: 0.875rem;
+  }
+
+  code {
+    color: var(--text-3);
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .system-guide {
+    justify-self: start;
+    color: var(--text-2);
+    font-size: 0.875rem;
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  .notes {
+    display: grid;
+    gap: 12px;
+    max-inline-size: 72ch;
+    margin-block-start: 48px;
+    color: var(--text-2);
+
+    & strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    & a {
+      color: var(--accent-text);
+    }
+
+    & code {
+      font-size: 0.875em;
+    }
+  }
+</style>

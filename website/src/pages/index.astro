@@ -1,0 +1,939 @@
+---
+import {
+  mdiApplicationOutline,
+  mdiArrowRight,
+  mdiDownload,
+  mdiGamepadVariant,
+  mdiHeadset,
+  mdiKeyboardOffOutline,
+  mdiLockOutline,
+  mdiMicrophone,
+  mdiMicrophoneOff,
+  mdiMonitor,
+  mdiPlay,
+  mdiTimerSandComplete,
+  mdiTune,
+  mdiVideo,
+  mdiVolumeHigh,
+  mdiWeb,
+} from '@mdi/js';
+import Base from '../layouts/Base.astro';
+import AppWindow from '../components/AppWindow.astro';
+import HeroDeck from '../components/HeroDeck.astro';
+import ModeDemo from '../components/ModeDemo.astro';
+import Terminal from '../components/Terminal.astro';
+import Icon from '../components/Icon.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import { getRelease } from '../lib/release';
+
+const release = await getRelease();
+
+const apps = [
+  { id: 'desktop', label: 'Desktop', process: 'No app in front', icon: mdiMonitor, profile: 'Default' },
+  { id: 'browser', label: 'Web browser', process: 'browser', icon: mdiWeb, profile: 'Default' },
+  { id: 'game', label: 'Game', process: 'game.exe', icon: mdiGamepadVariant, profile: 'Gaming' },
+  { id: 'call', label: 'Video call', process: 'meetings', icon: mdiVideo, profile: 'Meetings' },
+];
+const profiles = [
+  { name: 'Default', detail: 'Auto on / · sound and pop-up', apps: 'Used when no linked app is open' },
+  { name: 'Gaming', detail: 'Push to talk on Mouse 4 · indicator over fullscreen', apps: 'game.exe' },
+  { name: 'Meetings', detail: 'Toggle on Ctrl + Alt + M · mutes after 5 idle minutes', apps: 'meetings' },
+];
+const sounds = [
+  { id: 'mute', label: 'Mute' },
+  { id: 'unmute', label: 'Unmute' },
+  { id: 'ptt_on', label: 'Push-to-talk pressed' },
+  { id: 'ptt_off', label: 'Push-to-talk released' },
+];
+const extras = [
+  { icon: mdiTimerSandComplete, title: 'Mutes when you step away', text: 'After a set time without keyboard, mouse or voice activity, with a countdown on the indicator.' },
+  { icon: mdiVolumeHigh, title: 'Keeps the volume where you put it', text: 'Stops other apps and their auto-gain from changing your microphone level.' },
+  { icon: mdiLockOutline, title: 'Locks the mute state', text: 'Undoes mute changes made by other apps, so only you decide.' },
+  { icon: mdiHeadset, title: 'One microphone, several, or all', text: 'Each with its own hotkeys and mode. On Windows, Voicemeeter strips and buses too.' },
+  { icon: mdiKeyboardOffOutline, title: 'Steps aside for games', text: 'Turns hotkeys off in the apps you pick, or exits for games whose anti-cheat blocks hotkey tools.' },
+  { icon: mdiTune, title: 'Brings your 1.x settings', text: 'Profiles, hotkeys, sounds, linked apps and actions from MicMute 1.x are imported on first start.' },
+];
+const platforms: Array<[string, string, string, string]> = [
+  ['Any key as the hotkey, including Right Shift and mouse buttons', 'Yes', 'Yes', 'Yes, on Wayland with Direct input'],
+  ['Floating indicator', 'Yes', 'Yes', 'Yes, GNOME with the extension'],
+  ['On-screen pop-up', 'Yes', 'Yes', 'Yes (native OSD on KDE Plasma and GNOME)'],
+  ['Voice activity dot', 'Yes', 'Not yet', 'Yes'],
+  ['Voicemeeter strips and buses', 'Yes', '–', '–'],
+  ['RGB lighting', 'OpenRGB, Aura Sync', 'OpenRGB', 'OpenRGB'],
+  ['Command line', 'Yes', 'Yes', 'Yes, plus D-Bus'],
+  ['Updates', 'Automatic with the installer', 'Notifies you about new versions', 'Automatic with the AppImage'],
+];
+const languages = ['English', 'العربية', 'Deutsch', 'Español', 'Français', 'Italiano', '日本語', '한국어', 'Português (Brasil)', 'Русский', 'Türkçe', '简体中文'];
+
+// A US layout, 60%: each row is a list of key widths in units.
+const keyboard = [
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
+  [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5],
+  [1.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.25],
+  [2.25, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.75],
+  [1.25, 1.25, 1.25, 6.25, 1.25, 1.25, 1.25, 1.25],
+];
+const unit = 40;
+const gap = 4;
+---
+<Base title="MicMute" description="Mute your microphone with one key on Windows, macOS and Linux. Toggle, push-to-talk or both, with a sound, a pop-up and a floating indicator so you always know when you're live.">
+  <section class="hero">
+    <div class="wrap hero-top">
+      <div class="hero-copy">
+        <h1>The mute key your keyboard is missing</h1>
+        <p class="lede">
+          MicMute puts your microphone on a hotkey that works in every app, with a sound, a pop-up and an on-screen
+          overlay so you always know if you're live. Windows, macOS and Linux. Free, forever.
+        </p>
+        <div class="hero-actions">
+          <DownloadButton release={release} />
+          <a class="button button-quiet" href="/docs/">Read the docs</a>
+        </div>
+      </div>
+
+      <HeroDeck />
+    </div>
+
+    <div class="wrap hero-demo">
+      <AppWindow version={release.version || undefined} />
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>Tap to toggle, hold to talk, or both on one key</h2>
+        <p>
+          Auto mode is the default: a quick tap mutes or unmutes and stays that way, while holding the key only
+          lasts until you let go. A single modifier like Right Shift, a mouse side button or any combination
+          can be the hotkey.
+        </p>
+      </header>
+      <ModeDemo />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap feedback">
+      <header class="section-head">
+        <h2>Never wonder whether they can hear you</h2>
+        <p>
+          Each change plays a short sound, shows a pop-up and updates a small indicator that stays on top of
+          everything, fullscreen games included. Use all three or only the ones you like.
+        </p>
+      </header>
+
+      <div class="feedback-grid">
+        <figure class="scene" data-scene data-own-osd aria-label="A video call with MicMute's pop-up and floating indicator">
+          <div class="scene-tiles">
+            {['Dana', 'Omar', 'Lee'].map((name, i) => (
+              <div class="scene-tile"><span class="avatar" style={`--hue:${[24, 200, 140][i]}`}>{name[0]}</span><span class="tile-name">{name}</span></div>
+            ))}
+            <div class="scene-tile scene-you">
+              <span class="avatar" style="--hue:0">Y</span>
+              <span class="tile-name">
+                <Icon path={mdiMicrophoneOff} size={14} class="you-muted" />
+                <Icon path={mdiMicrophone} size={14} class="you-live" />
+                You
+              </span>
+            </div>
+          </div>
+          <div class="scene-overlay" aria-hidden="true">
+            <Icon path={mdiMicrophoneOff} size={30} class="you-muted" />
+            <Icon path={mdiMicrophone} size={30} class="you-live" />
+          </div>
+          <div class="scene-osd" data-scene-osd role="status">
+            <span class="scene-osd-icon" aria-hidden="true">
+              <Icon path={mdiMicrophoneOff} size={14} class="you-muted" />
+              <Icon path={mdiMicrophone} size={14} class="you-live" />
+            </span>
+            <span data-scene-osd-text>Microphone Muted</span>
+          </div>
+        </figure>
+
+        <ul class="feedback-list">
+          <li>
+            <h3>A sound you'll learn in a day</h3>
+            <p>Distinct sounds for mute, unmute and push-to-talk, on the output device you choose. Or use your own.</p>
+            <div class="sound-buttons">
+              {sounds.map((s) => (
+                <button type="button" class="sound-button" data-play={s.id}>
+                  <Icon path={mdiPlay} size={16} />{s.label}
+                </button>
+              ))}
+            </div>
+          </li>
+          <li>
+            <h3>A pop-up where you look</h3>
+            <p>A small pop-up you can place anywhere on screen.</p>
+          </li>
+          <li>
+            <h3>An icon that never leaves the screen</h3>
+            <p>A small mic icon above every window, games included, that shows a green dot while it hears you.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>A profile for every situation</h2>
+        <p>
+          Give gaming and meetings their own microphones, hotkeys and feedback. MicMute switches profiles when
+          a linked app comes to the front, and switches back when it closes.
+        </p>
+      </header>
+
+      <div class="profiles-demo" data-profiles-demo>
+        <fieldset class="app-picker">
+          <legend>App in front</legend>
+          {apps.map((app, i) => (
+            <label>
+              <input type="radio" name="focused-app" value={app.profile} checked={i === 0} />
+              <Icon path={app.icon} size={20} />
+              <span class="app-name">{app.label}</span>
+              <code>{app.process}</code>
+            </label>
+          ))}
+        </fieldset>
+        <div class="profile-arrow" aria-hidden="true"><Icon path={mdiArrowRight} size={20} /></div>
+        <ol class="profile-list" aria-label="Profiles">
+          {profiles.map((p) => (
+            <li data-profile-row={p.name} aria-current={p.name === 'Default' ? 'true' : undefined}>
+              <div class="profile-row-head">
+                <strong>{p.name}</strong>
+                <span class="in-use">In use</span>
+              </div>
+              <p>{p.detail}</p>
+              <p class="profile-apps"><Icon path={mdiApplicationOutline} size={14} />{p.apps}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap automate">
+      <header class="section-head">
+        <h2>Script it, bind it, light it up</h2>
+        <p>
+          Every action has a command, so desktop shortcuts, a Stream Deck, status bars and scripts can drive
+          MicMute. Profiles can also run programs and scripts, or recolor your RGB keyboard, when the microphone changes.
+        </p>
+      </header>
+      <div class="automate-grid">
+        <Terminal />
+        <figure class="rgb">
+          <svg class="keyboard" viewBox={`0 0 ${15 * unit + 2 * gap + 8} ${5 * unit + 2 * gap + 8}`} role="img" aria-label="An RGB keyboard lit to match the microphone">
+            <rect x="0" y="0" width={15 * unit + 2 * gap + 8} height={5 * unit + 2 * gap + 8} rx="14" class="kb-body" />
+            {keyboard.map((row, r) => {
+              let x = 4 + gap;
+              return row.map((w) => {
+                const key = <rect x={x} y={4 + gap + r * unit} width={w * unit - gap} height={unit - gap} rx="5" class="kb-key" />;
+                x += w * unit;
+                return key;
+              });
+            })}
+          </svg>
+          <figcaption>
+            OpenRGB and ASUS Aura Sync lighting, red while muted and blue while live. Pick the colors in{' '}
+            <a href="#main" data-open-actions>Actions</a>.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>The details, handled</h2>
+      </header>
+      <ul class="extras">
+        {extras.map((e) => (
+          <li>
+            <Icon path={e.icon} size={20} />
+            <div>
+              <h3>{e.title}</h3>
+              <p>{e.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>At home on Windows, macOS and Linux</h2>
+        <p>One app, built natively for each system, with the parts each desktop does best.</p>
+      </header>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Features by system">
+        <table class="platforms">
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col">Windows</th><th scope="col">macOS 13+</th><th scope="col">Linux</th></tr>
+          </thead>
+          <tbody>
+            {platforms.map(([feature, ...cells]) => (
+              <tr>
+                <th scope="row">{feature}</th>
+                {cells.map((c) => <td class:list={{ none: c === '–' || c === 'Not yet' }}>{c}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="languages">
+        <span>In 12 languages:</span>
+        {languages.map((l) => <span lang={{ العربية: 'ar', Deutsch: 'de', Español: 'es', Français: 'fr', Italiano: 'it', 日本語: 'ja', 한국어: 'ko', 'Português (Brasil)': 'pt-BR', Русский: 'ru', Türkçe: 'tr', 简体中文: 'zh-CN' }[l] ?? 'en'}>{l}</span>)}
+      </p>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Get MicMute</h2>
+        <p>
+          Free, no account, no tracking. {release.version && <>Version {release.version}.</>} Coming from
+          MicMute 1.x? <a href="/docs/migrating-from-1x/">Your settings carry over</a>.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <DownloadButton release={release} />
+        <a class="button button-quiet" href="/download/"><Icon path={mdiDownload} />All downloads</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { mic, play } from '../scripts/mic';
+
+  /* Sound buttons */
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-play]')) {
+    button.addEventListener('click', () => play(button.dataset.play!, Math.max(mic.settings.volume, 0.6)));
+  }
+
+  /* The call scene mirrors the page microphone */
+  const scene = document.querySelector<HTMLElement>('[data-scene]')!;
+  const sceneOsd = scene.querySelector<HTMLElement>('[data-scene-osd]')!;
+  let sceneTimer: number | undefined;
+  new IntersectionObserver(([entry]) => scene.toggleAttribute('data-in-view', entry.isIntersecting), { threshold: 0.5 }).observe(scene);
+  mic.addEventListener('change', () => {
+    scene.dataset.live = String(!mic.muted);
+    scene.querySelector('[data-scene-osd-text]')!.textContent = mic.muted ? 'Microphone Muted' : 'Microphone Online';
+    sceneOsd.dataset.open = '';
+    window.clearTimeout(sceneTimer);
+    sceneTimer = window.setTimeout(() => delete sceneOsd.dataset.open, 1100);
+  });
+
+  /* Profiles follow the app in front */
+  const demo = document.querySelector<HTMLElement>('[data-profiles-demo]')!;
+  const renderProfiles = () => {
+    for (const row of demo.querySelectorAll<HTMLElement>('[data-profile-row]')) {
+      row.toggleAttribute('aria-current', row.dataset.profileRow === mic.profile);
+      if (row.dataset.profileRow === mic.profile) {
+        row.setAttribute('aria-current', 'true');
+      }
+    }
+  };
+  for (const radio of demo.querySelectorAll<HTMLInputElement>('input[name="focused-app"]')) {
+    radio.addEventListener('change', () => mic.setProfile(radio.value));
+  }
+  mic.addEventListener('profile', renderProfiles);
+
+  /* "Actions" link opens that tab in the window */
+  document.querySelector('[data-open-actions]')?.addEventListener('click', () => {
+    document.querySelector<HTMLButtonElement>('[data-mm-go="profile"][data-profile="Default"]')?.click();
+    document.querySelector<HTMLButtonElement>('[data-mm-tab="actions"]')?.click();
+  });
+</script>
+
+<style>
+  /* Hero */
+
+  .hero {
+    padding-block: clamp(56px, 9vw, 104px) 0;
+    overflow: clip;
+  }
+
+  .hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 5vw, 72px);
+    align-items: center;
+
+    @media (width < 960px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+
+    & h1 {
+      max-inline-size: 12ch;
+      font-size: clamp(2.375rem, 4.6vw, 3.75rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  .lede {
+    max-inline-size: 46ch;
+    color: var(--text-2);
+    font-size: clamp(1.0625rem, 1.3vw, 1.125rem);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-start: 8px;
+  }
+
+  .hero-demo {
+    /* The next section's own top padding is the gap below */
+    margin-block-start: clamp(40px, 6vw, 64px);
+  }
+
+  /* Feedback */
+
+  .feedback-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+
+    @media (width < 880px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .scene {
+    position: relative;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: #0d0d10;
+    color: #f4f4f6;
+    color-scheme: dark;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .scene-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px;
+    block-size: 100%;
+  }
+
+  .scene-tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #1c1c21;
+
+    & .tile-name {
+      position: absolute;
+      inset-inline-start: 10px;
+      inset-block-end: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgb(0 0 0 / 0.5);
+      font-size: 0.75rem;
+    }
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    inline-size: clamp(40px, 7vw, 64px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: oklch(0.42 0.06 var(--hue));
+    color: oklch(0.92 0.04 var(--hue));
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 600;
+  }
+
+  .scene-you {
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    transition: outline-color var(--fast) var(--ease);
+
+    [data-live="true"] & {
+      outline-color: var(--live);
+    }
+  }
+
+  .you-muted {
+    fill: var(--muted);
+  }
+
+  .you-live {
+    display: none;
+  }
+
+  [data-live="true"] {
+    & .you-muted {
+      display: none;
+    }
+    & .you-live {
+      display: block;
+    }
+  }
+
+  .scene-overlay {
+    position: absolute;
+    inset-block-start: 20px;
+    inset-inline-end: 20px;
+
+    & svg {
+      fill: var(--muted);
+      filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.9));
+    }
+
+    & .you-live {
+      fill: #fff;
+    }
+  }
+
+  .scene-osd {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-end: 9%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px 5px 5px;
+    border: 1px solid rgb(255 255 255 / 0.13);
+    border-radius: 20px;
+    background: rgb(31 31 35 / 0.95);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    translate: -50% 4px;
+    transition:
+      opacity var(--fast) var(--ease),
+      translate var(--fast) var(--ease);
+
+    &[data-open] {
+      opacity: 1;
+      translate: -50% 0;
+    }
+  }
+
+  .scene-osd-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    border-radius: 50%;
+    background: var(--muted);
+
+    & svg {
+      fill: #fff !important;
+    }
+
+    [data-live="true"] & {
+      background: var(--live);
+    }
+  }
+
+  .feedback-list {
+    display: grid;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      display: grid;
+      gap: 6px;
+      padding-block-start: 20px;
+      border-block-start: 1px solid var(--line);
+    }
+
+    & h3 {
+      font-size: 1.125rem;
+      letter-spacing: -0.01em;
+    }
+
+    & p {
+      color: var(--text-2);
+    }
+  }
+
+  .sound-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block-start: 8px;
+  }
+
+  .sound-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 36px;
+    padding: 0 12px 0 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    background: var(--surface);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color var(--fast) var(--ease);
+
+    &:hover {
+      background: var(--raised-hover);
+    }
+
+    & svg {
+      fill: var(--accent-text);
+    }
+  }
+
+  /* Profiles */
+
+  .profiles-demo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) auto minmax(0, 6fr);
+    gap: clamp(16px, 3vw, 32px);
+    align-items: center;
+
+    @media (width < 880px) {
+      grid-template-columns: minmax(0, 1fr);
+
+      & .profile-arrow {
+        rotate: 90deg;
+        justify-self: center;
+      }
+    }
+  }
+
+  .app-picker {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    & legend {
+      margin-block-end: 12px;
+      padding: 0;
+      color: var(--text-2);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    & label {
+      display: grid;
+      grid-template-columns: 20px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      min-block-size: 52px;
+      padding: 0 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-m);
+      background: var(--surface);
+      cursor: pointer;
+      transition:
+        background-color var(--fast) var(--ease),
+        border-color var(--fast) var(--ease);
+
+      &:hover {
+        background: var(--raised-hover);
+      }
+
+      &:has(:checked) {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      &:has(:focus-visible) {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      & svg {
+        fill: var(--text-2);
+      }
+
+      & code {
+        color: var(--text-3);
+        font-size: 0.8125rem;
+      }
+    }
+
+    & input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .app-name {
+    font-weight: 500;
+  }
+
+  .profile-arrow svg {
+    fill: var(--text-3);
+  }
+
+  .profile-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      display: grid;
+      gap: 4px;
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-l);
+      background: var(--surface);
+      transition:
+        border-color var(--slow) var(--ease),
+        background-color var(--slow) var(--ease);
+
+      &[aria-current] {
+        border-color: rgb(48 164 108 / 0.45);
+        background: light-dark(rgb(48 164 108 / 0.06), rgb(48 164 108 / 0.08));
+      }
+    }
+
+    & p {
+      color: var(--text-2);
+      font-size: 0.9375rem;
+    }
+  }
+
+  .profile-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .in-use {
+    padding: 1px 9px;
+    border-radius: 10px;
+    background: var(--live-soft);
+    color: var(--live-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity var(--fast) var(--ease);
+
+    [aria-current] & {
+      opacity: 1;
+    }
+  }
+
+  .profile-apps {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-3) !important;
+    font-family: var(--mono);
+    font-size: 0.8125rem !important;
+
+    & svg {
+      fill: currentColor;
+    }
+  }
+
+  /* Automate */
+
+  .automate-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+
+    @media (width < 880px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .rgb {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+
+    & figcaption {
+      color: var(--text-2);
+      font-size: 0.9375rem;
+
+      & a {
+        color: var(--accent-text);
+      }
+    }
+  }
+
+  .keyboard {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .kb-body {
+    fill: light-dark(#e6e6ec, #0b0b0e);
+    stroke: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.08));
+  }
+
+  .kb-key {
+    --rgb: var(--rgb-muted, #e5484d);
+    fill: color-mix(in oklab, var(--rgb) 20%, light-dark(#fbfbfd, #18181c));
+    stroke: color-mix(in oklab, var(--rgb) 70%, transparent);
+    stroke-width: 1.5;
+    transition:
+      fill var(--slow) var(--ease),
+      stroke var(--slow) var(--ease);
+
+    :root[data-mic="live"] & {
+      --rgb: var(--rgb-live, #007bff);
+    }
+  }
+
+  /* Extras */
+
+  .extras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 32px 48px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 16px;
+      padding-block-start: 20px;
+      border-block-start: 1px solid var(--line);
+    }
+
+    & svg {
+      margin-block-start: 3px;
+      fill: var(--accent-text);
+    }
+
+    & h3 {
+      margin-block-end: 4px;
+      font-size: 1.0625rem;
+      letter-spacing: -0.01em;
+    }
+
+    & p {
+      color: var(--text-2);
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* Platforms */
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  .platforms {
+    inline-size: 100%;
+    min-inline-size: 640px;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+
+    & th,
+    & td {
+      padding: 14px 16px 14px 0;
+      border-block-end: 1px solid var(--line);
+      text-align: start;
+      vertical-align: top;
+    }
+
+    & thead th {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    & tbody th {
+      inline-size: 38%;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    & td {
+      color: var(--text-2);
+    }
+
+    & td.none {
+      color: var(--text-3);
+    }
+  }
+
+  .languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-block-start: 32px;
+    color: var(--text-2);
+    font-size: 0.9375rem;
+
+    & span:first-child {
+      color: var(--text);
+      font-weight: 500;
+    }
+  }
+
+  /* Download */
+
+  .cta {
+    background: var(--surface);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+
+    & h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      letter-spacing: -0.025em;
+    }
+
+    & p {
+      margin-block-start: 12px;
+      max-inline-size: 52ch;
+      color: var(--text-2);
+      font-size: 1.0625rem;
+
+      & a {
+        color: var(--accent-text);
+      }
+    }
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

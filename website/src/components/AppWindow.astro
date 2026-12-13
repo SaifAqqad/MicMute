@@ -1,0 +1,595 @@
+---
+/**
+ * MicMute's settings window, rebuilt for the page from the app's own pages
+ * (src/MicMute.App/Settings). The controls that make sense in a browser work: hotkey mode,
+ * recording a hotkey, sounds, the pop-up, the floating indicator and the window theme.
+ */
+import {
+  mdiAccount,
+  mdiApplicationOutline,
+  mdiBell,
+  mdiChevronDown,
+  mdiClose,
+  mdiCodeBraces,
+  mdiConsole,
+  mdiContentCopy,
+  mdiDelete,
+  mdiDotsGrid,
+  mdiExitToApp,
+  mdiFlash,
+  mdiInformation,
+  mdiKeyboard,
+  mdiLightbulb,
+  mdiMicrophone,
+  mdiMicrophoneOff,
+  mdiMonitor,
+  mdiPalette,
+  mdiPlus,
+  mdiRocketLaunch,
+  mdiShieldCheck,
+  mdiShieldLock,
+  mdiStar,
+  mdiTimer,
+  mdiTranslate,
+  mdiTuneVariant,
+  mdiVolumeHigh,
+} from '@mdi/js';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Icon from './Icon.astro';
+import { RepoUrl } from '../lib/release';
+import '../styles/app-window.css';
+
+interface Props {
+  /** The latest release's version; without one (GitHub unreachable at build time), the repo's own version. */
+  version?: string;
+}
+const { version = repoVersion() } = Astro.props;
+
+function repoVersion() {
+  try {
+    const props = readFileSync(join(process.cwd(), '..', 'Directory.Build.props'), 'utf8');
+    return /<Version>([^<]+)<\/Version>/.exec(props)?.[1] ?? '2.0.0';
+  } catch {
+    return '2.0.0';
+  }
+}
+
+const modes = [
+  { value: 'toggle', label: 'Toggle', desc: 'Press once to mute, press again to unmute.' },
+  { value: 'pushToTalk', label: 'Push to talk', desc: 'Muted until you hold the hotkey.' },
+  { value: 'pushToMute', label: 'Push to mute', desc: 'Live until you hold the hotkey.' },
+  { value: 'auto', label: 'Auto', desc: 'A quick tap mutes or unmutes and stays that way. Holding the hotkey only lasts until you let go.' },
+  { value: 'separate', label: 'Separate mute and unmute', desc: 'One hotkey mutes, another unmutes.' },
+];
+const languages = ['Match system', 'English', 'العربية', 'Deutsch', 'Español', 'Français', 'Italiano', '日本語', '한국어', 'Português (Brasil)', 'Русский', 'Türkçe', '简体中文'];
+const swatches = ['#E5484D', '#F97316', '#FACC15', '#22C55E', '#14B8A6', '#007BFF', '#8B5CF6', '#EC4899', '#FFFFFF', '#000000'];
+
+const Chevron = mdiChevronDown;
+---
+<div class="mm" data-mm data-theme="system" role="group" aria-label="MicMute settings window (interactive demo)">
+  <aside class="mm-side">
+    <div class="mm-brand">
+      <img src="/favicon.svg" alt="" width="44" height="44" />
+      <div>
+        <strong>MicMute</strong>
+        <span class="mm-pill">Version {version}</span>
+      </div>
+    </div>
+
+    <button class="mm-status" type="button" data-mm-status aria-pressed="true">
+      <span class="mm-status-icon" aria-hidden="true">
+        <Icon path={mdiMicrophoneOff} class="when-muted" />
+        <Icon path={mdiMicrophone} class="when-live" />
+      </span>
+      <span class="mm-status-text">
+        <strong data-mm-status-title>Muted</strong>
+        <span data-mm-status-sub>Click to unmute</span>
+      </span>
+    </button>
+
+    <div class="mm-side-label">
+      <span>Profiles</span>
+      <span class="mm-icon-button" aria-hidden="true"><Icon path={mdiPlus} /></span>
+    </div>
+    <ul class="mm-nav" data-mm-profiles>
+      {['Default', 'Gaming', 'Meetings'].map((name, i) => (
+        <li>
+          <button type="button" class="mm-nav-item" data-mm-go="profile" data-profile={name} aria-current={i === 0 ? 'page' : undefined}>
+            <Icon path={mdiAccount} />
+            <span>{name}</span>
+            {i === 0 && <Icon path={mdiStar} class="mm-star" label="Default profile" />}
+            <span class="mm-in-use" data-in-use={name} hidden={i !== 0} title="In use"></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="mm-nav mm-nav-bottom">
+      <li><button type="button" class="mm-nav-item" data-mm-go="general"><Icon path={mdiTuneVariant} /><span>App settings</span></button></li>
+      <li><button type="button" class="mm-nav-item" data-mm-go="permissions"><Icon path={mdiShieldCheck} /><span>Permissions</span></button></li>
+      <li><button type="button" class="mm-nav-item" data-mm-go="about"><Icon path={mdiInformation} /><span>About</span></button></li>
+    </ul>
+  </aside>
+
+  <div class="mm-main">
+    <!-- Profile page -->
+    <section class="mm-page" data-mm-page="profile">
+      <div class="mm-head">
+        <h3 class="mm-title" data-mm-title>Default</h3>
+        <span class="mm-icon-button mm-head-action" aria-hidden="true"><Icon path={mdiContentCopy} /></span>
+      </div>
+      <div class="mm-badges">
+        <span class="mm-badge mm-badge-live" data-mm-badge-use>In use</span>
+        <span class="mm-badge" data-mm-badge-default>Default profile</span>
+      </div>
+
+      <div class="mm-tabs" role="tablist" aria-label="Profile settings">
+        <button type="button" role="tab" id="mm-tab-hotkeys" aria-selected="true" data-mm-tab="hotkeys">Hotkeys</button>
+        <button type="button" role="tab" id="mm-tab-sound" aria-selected="false" tabindex="-1" data-mm-tab="sound">Sound &amp; display</button>
+        <button type="button" role="tab" id="mm-tab-behavior" aria-selected="false" tabindex="-1" data-mm-tab="behavior">Behavior</button>
+        <button type="button" role="tab" id="mm-tab-apps" aria-selected="false" tabindex="-1" data-mm-tab="apps">Apps</button>
+        <button type="button" role="tab" id="mm-tab-actions" aria-selected="false" tabindex="-1" data-mm-tab="actions">Actions</button>
+      </div>
+
+      <!-- Hotkeys -->
+      <div role="tabpanel" aria-labelledby="mm-tab-hotkeys" data-mm-panel="hotkeys">
+        <p class="mm-section">Default microphone</p>
+        <div class="mm-stack">
+          <div class="mm-card mm-row">
+            <Icon path={mdiMicrophone} class="mm-row-icon" />
+            <div class="mm-row-text">
+              <label for="mm-device">Microphone</label>
+              <p>“Default microphone” follows your system's input setting.</p>
+            </div>
+            <select id="mm-device" class="mm-select mm-select-wide">
+              <button><selectedcontent></selectedcontent></button>
+              <option selected>Default microphone</option>
+              <option>All microphones</option>
+              <option>Headset Microphone (USB Audio)</option>
+              <option>Microphone (Logitech BRIO)</option>
+            </select>
+          </div>
+
+          <div class="mm-card mm-row">
+            <Icon path={mdiTuneVariant} class="mm-row-icon" />
+            <div class="mm-row-text">
+              <label for="mm-mode">Hotkey mode</label>
+              <p data-mode-desc>{modes[3].desc}</p>
+            </div>
+            <select id="mm-mode" class="mm-select" data-setting="mode">
+              <button><selectedcontent></selectedcontent></button>
+              {modes.map((m) => <option value={m.value} data-desc={m.desc} selected={m.value === 'auto'}>{m.label}</option>)}
+            </select>
+          </div>
+
+          <div class="mm-card mm-row" data-show-for="auto">
+            <Icon path={mdiTimer} class="mm-row-icon" />
+            <div class="mm-row-text">
+              <label for="mm-hold">When held</label>
+              <p data-hold-desc>Starts muted. Hold the hotkey to talk and it mutes again when you let go; tap it to stay live until the next tap.</p>
+            </div>
+            <select id="mm-hold" class="mm-select" data-setting="holdAction">
+              <button><selectedcontent></selectedcontent></button>
+              <option value="unmute" selected data-desc="Starts muted. Hold the hotkey to talk and it mutes again when you let go; tap it to stay live until the next tap.">Unmute</option>
+              <option value="mute" data-desc="Starts live. Hold the hotkey to mute and it goes live again when you let go; tap it to stay muted until the next tap.">Mute</option>
+            </select>
+          </div>
+
+          <div class="mm-card mm-row" data-show-for="auto pushToTalk pushToMute">
+            <Icon path={mdiTimer} class="mm-row-icon" />
+            <div class="mm-row-text">
+              <label for="mm-delay">Delay after releasing</label>
+              <p data-delay-desc>Keeps the microphone live a moment after you let go of the hotkey, so your last word isn't cut off.</p>
+            </div>
+            <div class="mm-slider">
+              <input id="mm-delay" type="range" min="0" max="1000" step="50" value="100" data-setting="releaseDelay" />
+              <output for="mm-delay" data-out="releaseDelay">100 ms</output>
+            </div>
+          </div>
+
+          {[
+            { id: 'main', label: 'Mute / unmute hotkey', show: 'toggle pushToTalk pushToMute auto' },
+            { id: 'mute', label: 'Mute hotkey', show: 'separate' },
+            { id: 'unmute', label: 'Unmute hotkey', show: 'separate' },
+          ].map((row) => (
+            <div class="mm-card mm-hotkey" data-hotkey-row={row.id} data-show-for={row.show}>
+              <div class="mm-row">
+                <Icon path={mdiKeyboard} class="mm-row-icon" />
+                <div class="mm-row-text">
+                  <span class="mm-row-title" data-hotkey-label>{row.label}</span>
+                  <p data-hotkey-help>Press Record, then the keys you want. Enter saves, Esc cancels.</p>
+                </div>
+                <div class="mm-hotkey-actions">
+                  <button type="button" class="mm-button mm-record" data-record>
+                    <span class="mm-record-dot" aria-hidden="true"></span>
+                    <span data-record-label>Record</span>
+                  </button>
+                  <button type="button" class="mm-icon-button" data-clear aria-label="Remove hotkey"><Icon path={mdiDelete} /></button>
+                </div>
+              </div>
+              <div class="mm-keys" data-caps aria-live="polite">
+                {row.id === 'main' ? <kbd class="mm-kbd">/</kbd> : <span class="mm-keys-empty">Not set</span>}
+              </div>
+              <p class="mm-error" data-hotkey-error hidden></p>
+              {row.id !== 'unmute' && (
+                <div class="mm-checks">
+                  <label class="mm-check"><input type="checkbox" data-setting="blockKeys" checked /> Block keys from other apps</label>
+                  <label class="mm-check"><input type="checkbox" data-setting="wildcard" /> Work with Ctrl/Alt/Shift held</label>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Sound & display -->
+      <div role="tabpanel" aria-labelledby="mm-tab-sound" data-mm-panel="sound" hidden>
+        <p class="mm-section">Sound</p>
+        <div class="mm-stack">
+          <label class="mm-card mm-row">
+            <Icon path={mdiVolumeHigh} class="mm-row-icon" />
+            <span class="mm-row-text">
+              <span class="mm-row-title">Sound effects</span>
+              <span class="mm-desc">Play a short sound when the microphone mutes or goes live.</span>
+            </span>
+            <input type="checkbox" class="mm-switch" role="switch" data-setting="sounds" checked />
+          </label>
+          <div class="mm-card mm-group">
+            <div class="mm-row">
+              <div class="mm-row-text"><label for="mm-device-out">Play through</label></div>
+              <select id="mm-device-out" class="mm-select">
+                <button><selectedcontent></selectedcontent></button>
+                <option selected>System default</option>
+                <option>Headphones (USB Audio)</option>
+                <option>Speakers (Realtek Audio)</option>
+              </select>
+            </div>
+            <div class="mm-row">
+              <div class="mm-row-text"><label for="mm-volume">Volume</label></div>
+              <div class="mm-slider">
+                <input id="mm-volume" type="range" min="0" max="100" step="5" value="80" data-setting="volume" />
+                <output for="mm-volume" data-out="volume">80%</output>
+              </div>
+            </div>
+            <div class="mm-row">
+              <div class="mm-row-text">
+                <label for="mm-sound-style">Sounds</label>
+                <p data-style-desc>Push-to-talk and push-to-mute hotkeys play the push-to-talk sounds; the others play the mute and unmute sounds.</p>
+              </div>
+              <select id="mm-sound-style" class="mm-select" data-setting="soundStyle">
+                <button><selectedcontent></selectedcontent></button>
+                <option value="match" selected data-desc="Push-to-talk and push-to-mute hotkeys play the push-to-talk sounds; the others play the mute and unmute sounds.">Match the hotkey</option>
+                <option value="muteUnmute" data-desc="Every hotkey plays the mute and unmute sounds, push-to-talk too.">Mute and unmute sounds</option>
+                <option value="pushToTalk" data-desc="Every hotkey plays the push-to-talk sounds, toggles too.">Push-to-talk sounds</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p class="mm-section">On-screen status</p>
+        <div class="mm-stack">
+          <label class="mm-card mm-row">
+            <Icon path={mdiBell} class="mm-row-icon" />
+            <span class="mm-row-text">
+              <span class="mm-row-title">Show status on screen</span>
+              <span class="mm-desc">Briefly shows “Microphone muted” or “Microphone live” when it changes.</span>
+            </span>
+            <input type="checkbox" class="mm-switch" role="switch" data-setting="osd" checked />
+          </label>
+          <div class="mm-card mm-group">
+            <div class="mm-row">
+              <div class="mm-row-text">
+                <label for="mm-popup">Pop-up</label>
+                <p data-popup-desc>MicMute's own pop-up, which you can place anywhere.</p>
+              </div>
+              <select id="mm-popup" class="mm-select" data-popup>
+                <button><selectedcontent></selectedcontent></button>
+                <option value="system" data-desc="Your desktop's own pop-up. Always shown in the same spot.">System</option>
+                <option value="micmute" selected data-desc="MicMute's own pop-up, which you can place anywhere.">MicMute</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p class="mm-section">Floating indicator</p>
+        <div class="mm-stack">
+          <label class="mm-card mm-row">
+            <Icon path={mdiMonitor} class="mm-row-icon" />
+            <span class="mm-row-text">
+              <span class="mm-row-title">Floating mic indicator</span>
+              <span class="mm-desc">A small always-on-top icon that shows at a glance whether you're muted.</span>
+            </span>
+            <input type="checkbox" class="mm-switch" role="switch" data-setting="overlay" checked />
+          </label>
+          <div class="mm-card mm-group">
+            <div class="mm-row mm-overlay-preview">
+              <div class="mm-overlay-icons">
+                <figure><span class="mm-overlay-tile"><Icon path={mdiMicrophoneOff} class="is-muted" size={34} /></span><figcaption>Muted</figcaption></figure>
+                <figure><span class="mm-overlay-tile"><Icon path={mdiMicrophone} size={34} /><i></i></span><figcaption>Live</figcaption></figure>
+              </div>
+              <dl class="mm-shortcuts">
+                <div><dt><kbd class="mm-kbd">Ctrl</kbd><kbd class="mm-kbd">Alt</kbd><kbd class="mm-kbd">F9</kbd></dt><dd>show or hide</dd></div>
+                <div><dt><kbd class="mm-kbd">Ctrl</kbd><kbd class="mm-kbd">Alt</kbd><kbd class="mm-kbd">F10</kbd></dt><dd>unlock to drag</dd></div>
+              </dl>
+            </div>
+            <div class="mm-row">
+              <div class="mm-row-text"><label for="mm-overlay-show">Show</label></div>
+              <select id="mm-overlay-show" class="mm-select" data-setting="overlayShow">
+                <button><selectedcontent></selectedcontent></button>
+                <option value="always" selected>Always</option>
+                <option value="muted">Only when muted</option>
+                <option value="live">Only when live</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Behavior -->
+      <div role="tabpanel" aria-labelledby="mm-tab-behavior" data-mm-panel="behavior" hidden>
+        <p class="mm-section">When you're away</p>
+        <div class="mm-stack">
+          <label class="mm-card mm-row">
+            <Icon path={mdiTimer} class="mm-row-icon" />
+            <span class="mm-row-text">
+              <span class="mm-row-title">Mute automatically on idle</span>
+              <span class="mm-desc">Mutes the microphone after a period of inactivity.</span>
+            </span>
+            <input type="checkbox" class="mm-switch" role="switch" data-idle />
+          </label>
+          <div class="mm-card mm-group">
+            <div class="mm-row">
+              <div class="mm-row-text">
+                <label for="mm-idle-watch">Activity to watch</label>
+                <p>Mutes once none of this has happened for the time below.</p>
+              </div>
+              <select id="mm-idle-watch" class="mm-select">
+                <button><selectedcontent></selectedcontent></button>
+                <option>Keyboard and mouse</option>
+                <option>Voice</option>
+                <option selected>Keyboard, mouse and voice</option>
+              </select>
+            </div>
+            <div class="mm-row">
+              <div class="mm-row-text">
+                <label for="mm-idle-after">Mute after</label>
+                <p>How long without activity before muting.</p>
+              </div>
+              <div class="mm-number">
+                <input id="mm-idle-after" type="number" min="5" max="3600" value="20" data-idle-after />
+                <span>seconds</span>
+              </div>
+            </div>
+            <label class="mm-row">
+              <span class="mm-row-text">
+                <span class="mm-row-title">Show a countdown</span>
+                <span class="mm-desc">Counts down the last 10 seconds on the floating indicator, if it's turned on.</span>
+              </span>
+              <input type="checkbox" class="mm-switch" role="switch" data-idle-countdown checked />
+            </label>
+          </div>
+        </div>
+        <p class="mm-section">Microphone volume</p>
+        <label class="mm-card mm-row">
+          <Icon path={mdiVolumeHigh} class="mm-row-icon" />
+          <span class="mm-row-text">
+            <span class="mm-row-title">Keep microphone volume fixed</span>
+            <span class="mm-desc">Stops other apps (and their auto-gain) from changing your microphone volume.</span>
+          </span>
+          <input type="checkbox" class="mm-switch" role="switch" />
+        </label>
+      </div>
+
+      <!-- Apps -->
+      <div role="tabpanel" aria-labelledby="mm-tab-apps" data-mm-panel="apps" hidden>
+        <p class="mm-section">Switch profiles automatically</p>
+        <div class="mm-stack">
+          <div class="mm-card mm-group">
+            <div class="mm-row">
+              <span class="mm-tile-icon"><Icon path={mdiDotsGrid} /></span>
+              <div class="mm-row-text">
+                <span class="mm-row-title">Apps that switch to this profile</span>
+                <p>Opening one of these apps switches to this profile. Closing it switches back to the default profile.</p>
+              </div>
+            </div>
+            <div class="mm-row mm-chips" data-chips="Default">
+              <span class="mm-chip"><Icon path={mdiApplicationOutline} size={16} />firefox<button type="button" aria-label="Remove firefox"><Icon path={mdiClose} size={16} /></button></span>
+              <span class="mm-chip mm-chip-add"><Icon path={mdiPlus} size={16} />Add app</span>
+            </div>
+            <label class="mm-row">
+              <span class="mm-row-text">
+                <span class="mm-row-title">Only count apps with a visible window</span>
+                <span class="mm-desc">Minimized and background apps won't switch the profile.</span>
+              </span>
+              <input type="checkbox" class="mm-switch" role="switch" checked />
+            </label>
+          </div>
+        </div>
+        <p class="mm-section">Games and anti-cheat</p>
+        <div class="mm-stack">
+          <div class="mm-card mm-group">
+            <div class="mm-row">
+              <span class="mm-tile-icon"><Icon path={mdiKeyboard} /></span>
+              <div class="mm-row-text">
+                <span class="mm-row-title">Apps that turn off hotkeys</span>
+                <p>Hotkeys do nothing while one of these apps is focused.</p>
+              </div>
+            </div>
+            <div class="mm-row mm-chips"><span class="mm-chip mm-chip-add"><Icon path={mdiPlus} size={16} />Add app</span></div>
+          </div>
+          <div class="mm-card mm-group">
+            <div class="mm-row">
+              <span class="mm-tile-icon"><Icon path={mdiExitToApp} /></span>
+              <div class="mm-row-text">
+                <span class="mm-row-title">Apps that close MicMute</span>
+                <p>For games whose anti-cheat blocks hotkey tools: MicMute exits when one of these apps is focused.</p>
+              </div>
+            </div>
+            <div class="mm-row mm-chips">
+              <span class="mm-chip"><Icon path={mdiApplicationOutline} size={16} />VALORANT-Win64-Shipping.exe<button type="button" aria-label="Remove VALORANT-Win64-Shipping.exe"><Icon path={mdiClose} size={16} /></button></span>
+              <span class="mm-chip mm-chip-add"><Icon path={mdiPlus} size={16} />Add app</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div role="tabpanel" aria-labelledby="mm-tab-actions" data-mm-panel="actions" hidden>
+        <div class="mm-stack">
+          <div class="mm-card mm-row mm-row-top">
+            <span class="mm-tile-icon"><Icon path={mdiFlash} /></span>
+            <div class="mm-row-text">
+              <span class="mm-row-title">Run something when the microphone changes</span>
+              <p>Actions run every time this profile's microphone is muted or goes live: start a program, run a script, or change your RGB lighting.</p>
+            </div>
+          </div>
+          <div class="mm-card mm-row">
+            <span class="mm-tile-icon"><Icon path={mdiConsole} /></span>
+            <div class="mm-row-text">
+              <span class="mm-row-title">Script</span>
+              <p class="mm-mono">bash · notify-send "Mic $MICMUTE_MIC_STATE"</p>
+            </div>
+            <Icon path={Chevron} class="mm-chevron" />
+          </div>
+          <div class="mm-card mm-group">
+            <div class="mm-row">
+              <span class="mm-tile-icon"><Icon path={mdiLightbulb} /></span>
+              <div class="mm-row-text">
+                <span class="mm-row-title">OpenRGB lighting</span>
+                <p>Corsair K70 RGB PRO, Logitech G502 HERO</p>
+              </div>
+              <span class="mm-rgb-pair" aria-hidden="true"><i data-rgb-dot="muted"></i><i data-rgb-dot="live"></i></span>
+            </div>
+            {[
+              { state: 'muted', label: 'When muted', icon: mdiMicrophoneOff, color: '#E5484D' },
+              { state: 'live', label: 'When live', icon: mdiMicrophone, color: '#007BFF' },
+            ].map((row) => (
+              <div class="mm-row mm-colors" role="radiogroup" aria-label={row.label} data-rgb={row.state}>
+                <span class={`mm-color-label is-${row.state}`}><Icon path={row.icon} size={16} />{row.label}</span>
+                <span class="mm-swatches">
+                  {swatches.map((c) => (
+                    <button type="button" role="radio" aria-checked={c === row.color ? 'true' : 'false'} aria-label={c} style={`--c:${c}`} data-color={c}></button>
+                  ))}
+                </span>
+                <code class="mm-hex" data-hex>{row.color}</code>
+              </div>
+            ))}
+          </div>
+          <p class="mm-section">Add an action</p>
+          <div class="mm-tiles">
+            <div class="mm-card mm-tile"><span class="mm-tile-icon"><Icon path={mdiApplicationOutline} /></span><strong>Run a program</strong><span>Start an app or command with arguments.</span></div>
+            <div class="mm-card mm-tile"><span class="mm-tile-icon"><Icon path={mdiConsole} /></span><strong>Script</strong><span>A few lines for sh or another shell.</span></div>
+            <div class="mm-card mm-tile"><span class="mm-tile-icon"><Icon path={mdiLightbulb} /></span><strong>OpenRGB lighting</strong><span>Color your RGB devices by microphone state.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App settings -->
+    <section class="mm-page" data-mm-page="general" hidden>
+      <div class="mm-head"><h3 class="mm-title">App settings</h3></div>
+      <p class="mm-subtitle">These apply to MicMute as a whole, whichever profile is in use.</p>
+      <p class="mm-section">Startup</p>
+      <div class="mm-stack">
+        <label class="mm-card mm-row">
+          <Icon path={mdiRocketLaunch} class="mm-row-icon" />
+          <span class="mm-row-text"><span class="mm-row-title">Launch at login</span><span class="mm-desc">Starts MicMute in the background when you log in.</span></span>
+          <input type="checkbox" class="mm-switch" role="switch" checked />
+        </label>
+        <label class="mm-card mm-row">
+          <Icon path={mdiMicrophoneOff} class="mm-row-icon" />
+          <span class="mm-row-text"><span class="mm-row-title">Start muted</span><span class="mm-desc">Mutes the microphone when MicMute starts and whenever the profile changes.</span></span>
+          <input type="checkbox" class="mm-switch" role="switch" />
+        </label>
+      </div>
+      <p class="mm-section">Behavior</p>
+      <div class="mm-stack">
+        <label class="mm-card mm-row">
+          <Icon path={mdiBell} class="mm-row-icon" />
+          <span class="mm-row-text"><span class="mm-row-title">Show profile switches on screen</span><span class="mm-desc">Briefly shows the new profile's name when the profile changes.</span></span>
+          <input type="checkbox" class="mm-switch" role="switch" checked />
+        </label>
+        <label class="mm-card mm-row">
+          <Icon path={mdiShieldLock} class="mm-row-icon" />
+          <span class="mm-row-text"><span class="mm-row-title">Lock the mute state</span><span class="mm-desc">Undoes mute and unmute changes made by other apps. Their own mute buttons will stop working.</span></span>
+          <input type="checkbox" class="mm-switch" role="switch" />
+        </label>
+      </div>
+      <p class="mm-section">Appearance</p>
+      <div class="mm-stack">
+        <div class="mm-card mm-row">
+          <Icon path={mdiTranslate} class="mm-row-icon" />
+          <div class="mm-row-text"><label for="mm-language">Language</label><p>For MicMute's windows, menus and on-screen pop-ups.</p></div>
+          <select id="mm-language" class="mm-select">
+            <button><selectedcontent></selectedcontent></button>
+            {languages.map((l, i) => <option selected={i === 0}>{l}</option>)}
+          </select>
+        </div>
+        <div class="mm-card mm-row">
+          <Icon path={mdiPalette} class="mm-row-icon" />
+          <div class="mm-row-text"><label for="mm-theme">Theme</label><p>For this window and MicMute's on-screen pop-ups.</p></div>
+          <select id="mm-theme" class="mm-select" data-mm-theme>
+            <button><selectedcontent></selectedcontent></button>
+            <option value="system" selected>Match system</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Permissions -->
+    <section class="mm-page" data-mm-page="permissions" hidden>
+      <div class="mm-head">
+        <h3 class="mm-title">Permissions</h3>
+        <button type="button" class="mm-button" data-perms-refresh>Refresh</button>
+      </div>
+      <p class="mm-subtitle">What MicMute is allowed to do on this computer, and how to allow the rest.</p>
+      <div class="mm-stack mm-perms" data-perms></div>
+    </section>
+
+    <!-- About -->
+    <section class="mm-page" data-mm-page="about" hidden>
+      <div class="mm-stack mm-about">
+        <div class="mm-card mm-about-hero">
+          <img src="/favicon.svg" alt="" width="72" height="72" />
+          <div class="mm-about-text">
+            <h3 class="mm-title">MicMute</h3>
+            <p class="mm-desc">Version <span data-version>{version}</span><span data-about-os></span></p>
+            <p class="mm-desc">Super simple mic control with all the tweaks you could ever want.</p>
+          </div>
+        </div>
+        <div class="mm-card mm-row">
+          <Icon path={mdiRocketLaunch} class="mm-row-icon" />
+          <span class="mm-row-text">
+            <span class="mm-row-title">Updates</span>
+            <span class="mm-desc" data-update-text role="status"></span>
+          </span>
+          <button type="button" class="mm-button" data-check-updates>Check for updates</button>
+        </div>
+        <div class="mm-card mm-row">
+          <Icon path={mdiInformation} class="mm-row-icon" />
+          <span class="mm-row-text"><span class="mm-row-title">Help and documentation</span></span>
+          <span class="mm-actions">
+            <span class="mm-button">View logs</span>
+            <a class="mm-button" href="/docs/">Open</a>
+          </span>
+        </div>
+        <div class="mm-card mm-row">
+          <Icon path={mdiCodeBraces} class="mm-row-icon" />
+          <span class="mm-row-text">
+            <span class="mm-row-title">Source code and bug reports</span>
+            <span class="mm-desc">Released into the public domain (Unlicense).</span>
+          </span>
+          <a class="mm-button" href={RepoUrl}>GitHub</a>
+        </div>
+        <p class="mm-credits">Icons: Material Design Icons (Apache 2.0). Built with Avalonia. Thanks to everyone who used and improved MicMute 1.x.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  import './../scripts/app-window';
+</script>

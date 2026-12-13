@@ -1,0 +1,120 @@
+---
+import { mdiArrowRight } from '@mdi/js';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { Groups, docHref, sortedDocs } from '../../lib/docs';
+
+const docs = await sortedDocs();
+---
+<Base title="Documentation" description="How to install MicMute and use every feature: hotkeys, sounds and pop-ups, profiles, actions, the command line and Linux setup.">
+  <div class="wrap docs-home">
+    <header class="section-head">
+      <h1>Documentation</h1>
+      <p>Install MicMute, set up your hotkey and get the most out of every setting. Each page matches a part of the settings window.</p>
+    </header>
+    {Groups.map((group) => (
+      <section aria-labelledby={`group-${group}`}>
+        <h2 id={`group-${group}`}>{group}</h2>
+        <ul>
+          {docs.filter((d) => d.data.group === group).map((d) => (
+            <li>
+              <a href={docHref(d.id)}>
+                <strong>{d.data.title}</strong>
+                <span>{d.data.description}</span>
+                <Icon path={mdiArrowRight} size={18} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .docs-home {
+    display: grid;
+    gap: 48px;
+    padding-block: clamp(48px, 7vw, 88px) 96px;
+
+    & h1 {
+      font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+      letter-spacing: -0.03em;
+    }
+
+    & .section-head {
+      margin: 0;
+    }
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 24px;
+    padding-block-start: 24px;
+    border-block-start: 1px solid var(--line);
+
+    @media (width < 760px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    & h2 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+  }
+
+  ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    border-block-start: 1px solid var(--line);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: minmax(160px, 240px) minmax(0, 1fr) 18px;
+    gap: 4px 24px;
+    align-items: baseline;
+    padding: 14px 8px;
+    border-radius: var(--radius-m);
+    text-decoration: none;
+    transition: background-color var(--fast) var(--ease);
+
+    @media (width < 760px) {
+      grid-template-columns: minmax(0, 1fr) 18px;
+
+      & span {
+        grid-row: 2;
+      }
+    }
+
+    &:hover {
+      background: var(--raised-hover);
+
+      & :global(svg) {
+        translate: 2px 0;
+      }
+    }
+
+    & strong {
+      font-weight: 500;
+    }
+
+    & span {
+      color: var(--text-2);
+      font-size: 0.9375rem;
+    }
+
+    & :global(svg) {
+      align-self: center;
+      fill: var(--text-3);
+      transition: translate var(--fast) var(--ease);
+    }
+  }
+</style>

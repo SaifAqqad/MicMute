@@ -1,0 +1,42 @@
+---
+/**
+ * The main download button. It links to the download page, and once the script knows the visitor's
+ * system it points straight at the file for it.
+ */
+import { mdiDownload } from '@mdi/js';
+import Icon from './Icon.astro';
+import { downloads, type Release } from '../lib/release';
+
+interface Props {
+  release: Release;
+}
+const { release } = Astro.props;
+const all = downloads(release);
+const pick = (id: string) => all.find((d) => d.id === id && d.file)?.href ?? '';
+const targets = {
+  windows: pick('win-setup'),
+  macos: pick('mac'),
+  linux: pick('appimage'),
+};
+---
+<a class="button button-primary" href="/download/" data-download data-windows={targets.windows} data-macos={targets.macos} data-linux={targets.linux}>
+  <Icon path={mdiDownload} />
+  <span data-download-label>Download</span>
+</a>
+
+<script>
+  import { keyStyle } from '../scripts/keys';
+
+  const mobile = /android|iphone|ipad/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /mac/i.test(navigator.platform);
+  const names = { windows: 'Windows', macos: 'macOS', linux: 'Linux' } as const;
+  if (!mobile) {
+    const os = keyStyle();
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-download]')) {
+      const href = link.dataset[os];
+      if (href) {
+        link.href = href;
+        link.querySelector('[data-download-label]')!.textContent = `Download for ${names[os]}`;
+      }
+    }
+  }
+</script>

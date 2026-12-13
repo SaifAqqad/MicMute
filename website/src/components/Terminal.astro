@@ -1,0 +1,197 @@
+---
+/**
+ * A terminal that runs real micmute commands against the page's microphone and prints what the
+ * app prints (Core/MicMuteService.commands.cs).
+ */
+const commands = [
+  'micmute toggle',
+  'micmute status',
+  'micmute osd "Back in 5"',
+  'micmute profile next',
+  'micmute overlay toggle',
+  'micmute devices',
+];
+---
+<div class="terminal" data-terminal>
+  <div class="terminal-bar">
+    <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="terminal-title">Terminal</span>
+  </div>
+  <div class="terminal-body" data-terminal-log role="log" aria-live="polite" aria-label="Command output" tabindex="0">
+    <p class="line"><span class="prompt">$</span> micmute status --watch &amp;</p>
+    <p class="line out" data-watch-line>Headset Microphone (USB Audio): muted</p>
+  </div>
+  <div class="terminal-commands" role="group" aria-label="Run a command">
+    {commands.map((c) => (
+      <button type="button" data-command={c}><span aria-hidden="true">$ </span>{c}</button>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { mic, renderOverlay, showOsd } from '../scripts/mic';
+
+  const root = document.querySelector<HTMLElement>('[data-terminal]')!;
+  const log = root.querySelector<HTMLElement>('[data-terminal-log]')!;
+  const Device = 'Headset Microphone (USB Audio)';
+  const profiles = ['Default', 'Gaming', 'Meetings'];
+  const state = () => (mic.muted ? 'muted' : 'unmuted');
+
+  const print = (text: string, kind: 'cmd' | 'out' | 'meta' = 'out') => {
+    const line = document.createElement('p');
+    line.className = `line ${kind}`;
+    if (kind === 'cmd') {
+      const prompt = document.createElement('span');
+      prompt.className = 'prompt';
+      prompt.textContent = '$';
+      line.append(prompt, ` ${text}`);
+    } else {
+      line.textContent = text;
+    }
+    log.append(line);
+    while (log.children.length > 40) {
+      log.firstElementChild?.remove();
+    }
+    log.scrollTop = log.scrollHeight;
+  };
+
+  // "status --watch" prints a line on every change, like a status bar would see it.
+  mic.addEventListener('change', () => print(`${Device}: ${state()}`, 'meta'));
+
+  const run = (command: string) => {
+    print(command, 'cmd');
+    const [, verb, arg] = command.split(' ');
+    switch (verb) {
+      case 'toggle':
+        mic.toggle('command');
+        break;
+      case 'status':
+        print(`${Device}: ${state()}`);
+        print(`exit code ${mic.muted ? 1 : 0}`, 'meta');
+        break;
+      case 'osd': {
+        const text = command.match(/"(.*)"/)?.[1] ?? '';
+        showOsd(text, 'info');
+        break;
+      }
+      case 'profile': {
+        const next = profiles[(profiles.indexOf(mic.profile) + 1) % profiles.length];
+        mic.setProfile(next);
+        print(`Profile: ${next}`);
+        break;
+      }
+      case 'overlay':
+        if (arg === 'toggle') {
+          mic.touched = true;
+          mic.overlayHidden = !mic.overlayHidden;
+          renderOverlay();
+        }
+        break;
+      case 'devices':
+        print(`* ${Device}  [${state()}, 85%]  alsa_input.usb-headset.mono-fallback`);
+        print(`  Microphone (Logitech BRIO)  [unmuted, 100%]  alsa_input.usb-brio.analog-stereo`);
+        break;
+    }
+  };
+
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-command]')) {
+    button.addEventListener('click', () => run(button.dataset.command!));
+  }
+</script>
+
+<style>
+  .terminal {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: var(--radius-l);
+    background: #121215;
+    color: #e4e4ea;
+    color-scheme: dark;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 36px;
+    padding: 0 12px;
+    border-block-end: 1px solid rgb(255 255 255 / 0.06);
+    background: #18181c;
+  }
+
+  .terminal-dots {
+    display: flex;
+    gap: 6px;
+
+    & i {
+      inline-size: 10px;
+      block-size: 10px;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 0.14);
+    }
+  }
+
+  .terminal-title {
+    color: #8b8b96;
+    font-family: var(--font);
+    font-size: 0.8125rem;
+  }
+
+  .terminal-body {
+    block-size: 236px;
+    padding: 14px 16px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+
+    & :global(.line) {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.7;
+    }
+
+    & :global(.prompt) {
+      color: #ff8a65;
+    }
+
+    & :global(.meta) {
+      color: #8b8b96;
+    }
+  }
+
+  .terminal-commands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px;
+    border-block-start: 1px solid rgb(255 255 255 / 0.06);
+
+    & button {
+      min-block-size: 32px;
+      padding: 0 10px;
+      border: 1px solid rgb(255 255 255 / 0.1);
+      border-radius: 6px;
+      background: rgb(255 255 255 / 0.04);
+      color: #e4e4ea;
+      font: inherit;
+      cursor: pointer;
+      transition:
+        background-color var(--fast) var(--ease),
+        border-color var(--fast) var(--ease);
+
+      &:hover {
+        border-color: rgb(255 255 255 / 0.2);
+        background: rgb(255 255 255 / 0.08);
+      }
+
+      & span {
+        color: #8b8b96;
+      }
+    }
+  }
+</style>

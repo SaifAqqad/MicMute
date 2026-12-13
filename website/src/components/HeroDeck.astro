@@ -1,0 +1,514 @@
+---
+/**
+ * The hero's object: a slice of a real keyboard. The page hotkey's keys are picked out, the trigger key
+ * carries a tally LED (red muted, green live), clicking them presses the hotkey, and every key pressed
+ * on the physical keyboard goes down here too.
+ */
+interface Cap {
+  code: string;
+  label?: string;
+  /** Neutral modifier whose name depends on the system (Ctrl/Control, Alt/Option, Win/Super/Command). */
+  mod?: 'Control' | 'Alt' | 'Meta';
+  w?: number;
+}
+
+const letters = (keys: string): Cap[] => keys.split('').map((c) => ({ code: `Key${c}`, label: c }));
+const rows: Cap[][] = [
+  [
+    { code: 'Backquote', label: '`' },
+    ...'1234567890'.split('').map((d) => ({ code: `Digit${d}`, label: d })),
+    { code: 'Minus', label: '-' },
+    { code: 'Equal', label: '=' },
+    { code: 'Backspace', label: 'Backspace', w: 2 },
+  ],
+  [
+    { code: 'Tab', label: 'Tab', w: 1.5 },
+    ...letters('QWERTYUIOP'),
+    { code: 'BracketLeft', label: '[' },
+    { code: 'BracketRight', label: ']' },
+    { code: 'Backslash', label: '\\', w: 1.5 },
+  ],
+  [
+    { code: 'CapsLock', label: 'Caps Lock', w: 1.75 },
+    ...letters('ASDFGHJKL'),
+    { code: 'Semicolon', label: ';' },
+    { code: 'Quote', label: "'" },
+    { code: 'Enter', label: 'Enter', w: 2.25 },
+  ],
+  [
+    { code: 'ShiftLeft', label: 'Shift', w: 2.25 },
+    ...letters('ZXCVBNM'),
+    { code: 'Comma', label: ',' },
+    { code: 'Period', label: '.' },
+    { code: 'Slash', label: '/' },
+    { code: 'ShiftRight', label: 'Shift', w: 2.75 },
+  ],
+  [
+    { code: 'ControlLeft', mod: 'Control', w: 1.25 },
+    { code: 'MetaLeft', mod: 'Meta', w: 1.25 },
+    { code: 'AltLeft', mod: 'Alt', w: 1.25 },
+    { code: 'Space', w: 6.25 },
+    { code: 'AltRight', mod: 'Alt', w: 1.25 },
+    { code: 'MetaRight', mod: 'Meta', w: 1.25 },
+    { code: 'ContextMenu', label: 'Menu', w: 1.25 },
+    { code: 'ControlRight', mod: 'Control', w: 1.25 },
+  ],
+];
+const fallback = { Control: 'Ctrl', Alt: 'Alt', Meta: 'Win' };
+
+const caps = rows.flatMap((row, y) => {
+  let x = 0;
+  return row.map((cap) => {
+    const placed = { ...cap, x, y, w: cap.w ?? 1 };
+    x += placed.w;
+    return placed;
+  });
+});
+---
+<div class="rig">
+  <div class="rig-bar" aria-hidden="true">
+    <span class="rig-state"><i class="rig-dot"></i><span data-rig-state>Muted</span><span class="rig-timer" data-rig-timer></span></span>
+    <span class="rig-mode" data-rig-mode>Auto</span>
+  </div>
+
+  <button type="button" class="deck" data-deck aria-label="Press the hotkey, /" aria-describedby="deck-help">
+    <span class="deck-face" aria-hidden="true"><span class="deck-keys" data-deck-keys>
+      {caps.map((cap) => (
+        <span
+          class="cap"
+          data-code={cap.code}
+          data-mod={cap.mod}
+          style={`--x:${cap.x};--y:${cap.y};--w:${cap.w}`}
+        >
+          {cap.code === 'Slash' ? (
+            <span class="cap-legend short stack"><span>?</span><span>/</span></span>
+          ) : (
+            <span class:list={['cap-legend', { short: !cap.mod && (cap.label?.length ?? 0) === 1 }]}>{cap.mod ? fallback[cap.mod] : cap.label}</span>
+          )}
+        </span>
+      ))}
+      <span class="deck-light"></span>
+    </span></span>
+  </button>
+
+  <p id="deck-help" class="rig-help">
+    <span class="on-keyboard">Press <kbd class="kbd" data-deck-name>/</kbd> or click the lit <span data-deck-noun>key</span>.</span>{' '}
+    <span class="on-touch">Tap or hold the lit key.</span>{' '}
+    Tap to toggle, hold to talk.
+  </p>
+</div>
+
+<script>
+  import { mic, type Mode } from '../scripts/mic';
+  import { displayName, isModifier, toNeutral } from '../scripts/keys';
+
+  const deck = document.querySelector<HTMLButtonElement>('[data-deck]')!;
+  const caps = [...deck.querySelectorAll<HTMLElement>('.cap')];
+  const nameOut = document.querySelector('[data-deck-name]')!;
+  const stateOut = document.querySelector('[data-rig-state]')!;
+  const timerOut = document.querySelector<HTMLElement>('[data-rig-timer]')!;
+  const modeOut = document.querySelector('[data-rig-mode]')!;
+
+  const modeNames: Record<Mode, string> = {
+    auto: 'Auto: tap to toggle, hold to talk',
+    toggle: 'Toggle',
+    pushToTalk: 'Push to talk',
+    pushToMute: 'Push to mute',
+    separate: 'Separate mute and unmute',
+  };
+
+  for (const cap of caps) {
+    if (cap.dataset.mod) {
+      cap.querySelector('.cap-legend')!.textContent = displayName(cap.dataset.mod);
+    }
+  }
+
+  /* Pick out the hotkey's keys; a modifier in a combination works from either side */
+  const syncHotkey = () => {
+    const hotkey = mic.settings.mode === 'separate' ? mic.settings.muteHotkey : mic.settings.hotkey;
+    const keys = hotkey?.keys ?? [];
+    const combo = keys.length > 1;
+    const matches = (cap: HTMLElement, key: string) =>
+      cap.dataset.code === key || (combo && isModifier(key) && toNeutral(cap.dataset.code!) === toNeutral(key));
+    for (const cap of caps) {
+      cap.toggleAttribute('data-hot', keys.some((k) => matches(cap, k)));
+      cap.toggleAttribute('data-led', keys.length > 0 && matches(cap, keys.at(-1)!) && !isModifier(cap.dataset.code!));
+    }
+    // A lone modifier, or a trigger off the slice: the LED goes on the first lit key instead
+    if (!caps.some((c) => c.hasAttribute('data-led'))) {
+      caps.find((c) => c.hasAttribute('data-hot'))?.toggleAttribute('data-led', true);
+    }
+    const led = caps.find((c) => c.hasAttribute('data-led'));
+    const keysBox = deck.querySelector<HTMLElement>('[data-deck-keys]')!;
+    keysBox.toggleAttribute('data-has-led', Boolean(led));
+    if (led) {
+      keysBox.style.setProperty('--lx', `calc(${led.style.getPropertyValue('--x')} + ${led.style.getPropertyValue('--w')} - 0.32)`);
+      keysBox.style.setProperty('--ly', led.style.getPropertyValue('--y'));
+    }
+    const name = hotkey ? keys.map((k) => displayName(k)).join(' + ') : 'your hotkey';
+    nameOut.textContent = name;
+    document.querySelector('[data-deck-noun]')!.textContent = keys.length > 1 ? 'keys' : 'key';
+    deck.setAttribute('aria-label', `Press the hotkey, ${name}`);
+    modeOut.textContent = modeNames[mic.settings.mode];
+  };
+  mic.addEventListener('settings', syncHotkey);
+  syncHotkey();
+
+  /* State and an on-air timer while live */
+  let liveSince = 0;
+  let tick = 0;
+  const showTimer = () => {
+    const s = Math.floor((Date.now() - liveSince) / 1000);
+    timerOut.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  };
+  const syncState = () => {
+    stateOut.textContent = mic.muted ? 'Muted' : 'Live';
+    clearInterval(tick);
+    if (mic.muted) {
+      timerOut.textContent = '';
+    } else {
+      liveSince = Date.now();
+      showTimer();
+      tick = window.setInterval(showTimer, 1000);
+    }
+  };
+  mic.addEventListener('change', syncState);
+  syncState();
+
+  /* Clicking a lit key presses the whole hotkey; other keys only go down */
+  const hot = () => caps.filter((c) => c.hasAttribute('data-hot'));
+  let held = false;
+  const press = () => {
+    if (held) {
+      return;
+    }
+    held = true;
+    hot().forEach((c) => c.toggleAttribute('data-down', true));
+    if (mic.settings.mode === 'toggle' || mic.settings.mode === 'separate') {
+      mic.toggle('hotkey');
+    } else {
+      mic.press();
+    }
+  };
+  const release = () => {
+    if (!held) {
+      return;
+    }
+    held = false;
+    hot().forEach((c) => c.removeAttribute('data-down'));
+    if (mic.settings.mode !== 'toggle' && mic.settings.mode !== 'separate') {
+      mic.release();
+    }
+  };
+
+  let tapped: HTMLElement | null = null;
+  deck.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) {
+      return;
+    }
+    const cap = (event.target as Element).closest<HTMLElement>('.cap');
+    deck.setPointerCapture(event.pointerId);
+    if (cap?.hasAttribute('data-hot') || !cap) {
+      press();
+    } else {
+      tapped = cap;
+      cap.toggleAttribute('data-down', true);
+    }
+  });
+  const pointerUp = () => {
+    tapped?.removeAttribute('data-down');
+    tapped = null;
+    release();
+  };
+  deck.addEventListener('pointerup', pointerUp);
+  deck.addEventListener('lostpointercapture', pointerUp);
+  deck.addEventListener('keydown', (event) => {
+    if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) {
+      event.preventDefault();
+      event.stopPropagation();
+      press();
+    }
+  });
+  deck.addEventListener('keyup', (event) => {
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.stopPropagation();
+      release();
+    }
+  });
+  deck.addEventListener('blur', release);
+
+  /* The physical keyboard, mirrored */
+  const capFor = (code: string) => caps.find((c) => c.dataset.code === code);
+  window.addEventListener('keydown', (event) => capFor(event.code)?.toggleAttribute('data-down', true));
+  window.addEventListener('keyup', (event) => {
+    if (!held || !capFor(event.code)?.hasAttribute('data-hot')) {
+      capFor(event.code)?.removeAttribute('data-down');
+    }
+  });
+  window.addEventListener('blur', () => {
+    if (!held) {
+      caps.forEach((c) => c.removeAttribute('data-down'));
+    }
+  });
+</script>
+
+<style>
+  .rig {
+    display: grid;
+    gap: 16px;
+  }
+
+  .rig-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+
+  .rig-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted-text);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+
+    :root[data-mic='live'] & {
+      color: var(--live-text);
+    }
+  }
+
+  .rig-dot {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .rig-timer {
+    color: var(--text-3);
+
+    &:not(:empty)::before {
+      content: '· ';
+    }
+  }
+
+  .rig-mode {
+    color: var(--text-3);
+  }
+
+  /* The keyboard slice */
+
+  .deck {
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    background: none;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .deck {
+    perspective: 1100px;
+  }
+
+  .deck-face {
+    --gap: 0.13;
+    /* The slice shows the right-hand keys, from about T to the keyboard's right edge */
+    --ox: 4.6;
+    --span: 10.7;
+
+    @media (width < 640px) {
+      --ox: 6.6;
+      --span: 8.7;
+    }
+    container-type: inline-size;
+    display: block;
+    overflow: clip;
+    transform: rotateX(16deg);
+    transform-origin: 50% 100%;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background:
+      linear-gradient(light-dark(#ececf1, #19191d), light-dark(#e2e2e8, #121215));
+    box-shadow:
+      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.05)),
+      0 24px 48px -24px light-dark(rgb(24 24 27 / 0.28), rgb(0 0 0 / 0.7));
+    /* Fade out where the keyboard runs on past the slice */
+    mask-image: linear-gradient(to right, transparent, #000 24%);
+  }
+
+  .deck-keys {
+    --u: calc(100cqi / var(--span));
+    position: relative;
+    display: block;
+    block-size: calc(5 * var(--u));
+    margin-block: calc(var(--u) * 0.36) calc(var(--u) * 0.42);
+    margin-inline-start: calc(var(--u) * var(--ox) * -1);
+  }
+
+  .cap {
+    position: absolute;
+    inset-inline-start: calc(var(--x) * var(--u));
+    inset-block-start: calc(var(--y) * var(--u));
+    inline-size: calc((var(--w) - var(--gap)) * var(--u));
+    block-size: calc((1 - var(--gap)) * var(--u));
+    border-radius: calc(var(--u) * 0.16);
+    background: linear-gradient(light-dark(#ffffff, #303036), light-dark(#f0f0f4, #25252a));
+    box-shadow:
+      inset 0 1px 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.07)),
+      0 calc(var(--u) * 0.07) 0 light-dark(#c9c9d1, #0b0b0d),
+      0 calc(var(--u) * 0.12) calc(var(--u) * 0.2) light-dark(rgb(24 24 27 / 0.16), rgb(0 0 0 / 0.5));
+    transition:
+      translate var(--fast) var(--ease),
+      box-shadow var(--fast) var(--ease),
+      background-color var(--fast) var(--ease);
+
+    /* The dished top face */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc(var(--u) * 0.06) calc(var(--u) * 0.09) calc(var(--u) * 0.14);
+      border-radius: calc(var(--u) * 0.11);
+      background: linear-gradient(light-dark(#f6f6f9, #35353c), light-dark(#ffffff, #2b2b31));
+    }
+
+    &[data-down] {
+      translate: 0 calc(var(--u) * 0.06);
+      box-shadow:
+        inset 0 1px 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.05)),
+        0 calc(var(--u) * 0.015) 0 light-dark(#c9c9d1, #0b0b0d),
+        0 calc(var(--u) * 0.04) calc(var(--u) * 0.08) light-dark(rgb(24 24 27 / 0.12), rgb(0 0 0 / 0.4));
+    }
+  }
+
+  /* The LED's light on the keys around it */
+  .deck-light {
+    position: absolute;
+    inset: calc(var(--u) * -1);
+    background: radial-gradient(
+      circle calc(var(--u) * 1.6) at calc((var(--lx) + 1) * var(--u)) calc((var(--ly) + 1.2) * var(--u)),
+      color-mix(in oklab, var(--muted) 22%, transparent),
+      transparent
+    );
+    pointer-events: none;
+    transition: opacity var(--slow) var(--ease);
+    opacity: 0;
+
+    [data-has-led] > & {
+      opacity: 1;
+    }
+
+    :root[data-mic='live'] & {
+      background: radial-gradient(
+        circle calc(var(--u) * 1.6) at calc((var(--lx) + 1) * var(--u)) calc((var(--ly) + 1.2) * var(--u)),
+        color-mix(in oklab, var(--live) 26%, transparent),
+        transparent
+      );
+    }
+  }
+
+  .cap-legend {
+    position: absolute;
+    inset-block-start: calc(var(--u) * 0.16);
+    inset-inline-start: calc(var(--u) * 0.2);
+    color: var(--text-3);
+    font-size: max(11px, calc(var(--u) * 0.24));
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+
+    &.short {
+      font-size: max(12px, calc(var(--u) * 0.3));
+    }
+
+    &.stack {
+      display: grid;
+      inset-block-start: calc(var(--u) * 0.1);
+      line-height: 0.95;
+    }
+
+    [data-hot] > & {
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+
+  /* The hotkey wears an accent keycap */
+  .cap[data-hot] {
+    background: linear-gradient(#ff6a43, #e8461d);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 calc(var(--u) * 0.07) 0 #a92e0e,
+      0 calc(var(--u) * 0.12) calc(var(--u) * 0.2) light-dark(rgb(169 46 14 / 0.3), rgb(0 0 0 / 0.5));
+
+    &::before {
+      background: linear-gradient(#ff5f36, #ff7650);
+    }
+
+    &[data-down] {
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.25),
+        0 calc(var(--u) * 0.015) 0 #a92e0e,
+        0 calc(var(--u) * 0.04) calc(var(--u) * 0.08) rgb(0 0 0 / 0.3);
+    }
+  }
+
+  /* Tally LED on the trigger key */
+  .cap[data-led]::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(var(--u) * 0.18);
+    inset-inline-end: calc(var(--u) * 0.2);
+    inline-size: calc(var(--u) * 0.13);
+    block-size: calc(var(--u) * 0.13);
+    border-radius: 50%;
+    background: var(--muted);
+    box-shadow:
+      0 0 0 calc(var(--u) * 0.03) rgb(0 0 0 / 0.45),
+      0 0 calc(var(--u) * 0.16) color-mix(in oklab, var(--muted) 70%, transparent);
+    transition:
+      background-color var(--fast) var(--ease),
+      box-shadow var(--fast) var(--ease);
+
+    :root[data-mic='live'] & {
+      background: var(--live);
+      box-shadow:
+        0 0 0 calc(var(--u) * 0.03) rgb(0 0 0 / 0.45),
+        0 0 calc(var(--u) * 0.16) color-mix(in oklab, var(--live) 70%, transparent);
+    }
+  }
+
+  .rig-help {
+    color: var(--text-2);
+    font-size: 0.9375rem;
+
+    & .on-touch {
+      display: none;
+    }
+
+    @media (pointer: coarse) and (hover: none) {
+      & .on-keyboard {
+        display: none;
+      }
+
+      & .on-touch {
+        display: inline;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cap,
+    .cap::after {
+      transition: none;
+    }
+  }
+</style>

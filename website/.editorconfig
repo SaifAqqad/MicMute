@@ -1,0 +1,6 @@
+# The website is a Node project: plain UTF-8 and LF, unlike the .NET sources.
+[*]
+charset = utf-8
+end_of_line = lf
+indent_size = 2
+insert_final_newline = true

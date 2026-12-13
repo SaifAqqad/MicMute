@@ -1,0 +1,78 @@
+---
+/**
+ * The site's mark: the mic glyph on a small accent keycap, the same cap the hero's hotkey wears, beside
+ * the name. The cap presses down on hover.
+ */
+import { mdiMicrophone } from '@mdi/js';
+
+interface Props {
+  size?: 'm' | 's';
+}
+const { size = 'm' } = Astro.props;
+---
+<a class:list={['brand', `brand-${size}`]} href="/">
+  <span class="brand-key" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d={mdiMicrophone} /></svg>
+  </span>
+  <span class="brand-name">MicMute</span>
+</a>
+
+<style>
+  .brand {
+    --cap: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .brand-s {
+    --cap: 24px;
+  }
+
+  .brand-key {
+    display: grid;
+    place-items: center;
+    inline-size: var(--cap);
+    block-size: var(--cap);
+    border-radius: calc(var(--cap) * 0.26);
+    background: linear-gradient(#ff6a43, #e8461d);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.32),
+      0 2px 0 #a92e0e;
+    transition:
+      translate var(--fast) var(--ease),
+      box-shadow var(--fast) var(--ease);
+
+    & svg {
+      inline-size: 62%;
+      block-size: 62%;
+      fill: #fff;
+    }
+
+    .brand:hover &,
+    .brand:active & {
+      translate: 0 1.5px;
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.25),
+        0 0.5px 0 #a92e0e;
+    }
+  }
+
+  .brand-name {
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+
+    .brand-s & {
+      font-size: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-key {
+      transition: none;
+    }
+  }
+</style>

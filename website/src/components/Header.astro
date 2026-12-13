@@ -1,0 +1,272 @@
+---
+import { mdiGithub, mdiMenu } from '@mdi/js';
+import Icon from './Icon.astro';
+import Brand from './Brand.astro';
+import { RepoUrl } from '../lib/release';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/#features', label: 'Features', match: null },
+  { href: '/docs/', label: 'Docs', match: '/docs' },
+  { href: '/download/', label: 'Download', match: '/download' },
+];
+---
+<header class="site-header" data-header>
+  <div class="header-inner wrap">
+    <Brand />
+
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">
+        <Icon path={mdiMenu} />
+        <span>Menu</span>
+      </button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={link.match && path.startsWith(link.match) ? 'page' : undefined}>{link.label}</a>
+          </li>
+        ))}
+        <li>
+          <a href={RepoUrl} class="github">
+            <Icon path={mdiGithub} />
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="tally" type="button" data-tally aria-pressed="true" title="This page's pretend microphone. Click, or press your hotkey.">
+      <span class="tally-dot" aria-hidden="true"></span>
+      <span class="visually-hidden">Demo microphone:</span>
+      <span class="tally-label" data-tally-label>Muted</span>
+    </button>
+  </div>
+</header>
+
+<script>
+  import { mic, startHotkeys } from '../scripts/mic';
+
+  startHotkeys();
+
+  const tally = document.querySelector<HTMLButtonElement>('[data-tally]')!;
+  const label = tally.querySelector('[data-tally-label]')!;
+  const render = () => {
+    tally.setAttribute('aria-pressed', String(mic.muted));
+    label.textContent = mic.muted ? 'Muted' : 'Live';
+  };
+  tally.addEventListener('click', () => mic.toggle('click'));
+  mic.addEventListener('change', render);
+  render();
+
+  // Navigation: inline when everything fits, a popover menu otherwise (no fixed breakpoint).
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const inner = header.querySelector<HTMLElement>('.header-inner')!;
+  const menu = header.querySelector<HTMLElement>('.site-menu')!;
+  let lastWidth = 0;
+  const layout = () => {
+    const wide = header.classList.contains('is-wide');
+    const width = header.clientWidth;
+    if (!wide && width <= lastWidth) {
+      lastWidth = width;
+      return;
+    }
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    const fits = inner.scrollWidth <= inner.clientWidth;
+    if (!fits) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) {
+        menu.showPopover();
+      }
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const observer = new ResizeObserver(layout);
+  observer.observe(header);
+  observer.observe(menu);
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    border-block-end: 1px solid var(--line);
+    background: light-dark(rgb(246 246 249 / 0.88), rgb(15 15 18 / 0.85));
+    backdrop-filter: saturate(1.4) blur(12px);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    block-size: var(--header);
+
+    & > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+  }
+
+  .is-measuring * {
+    transition: none !important;
+  }
+
+  .site-nav {
+    margin-inline-start: auto;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    background: transparent;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    anchor-name: --menu-button;
+
+    & :global(svg) {
+      fill: currentColor;
+    }
+  }
+
+  .site-menu {
+    position: fixed;
+    inset: auto;
+    inset-block-start: calc(var(--header) + 4px);
+    inset-block-start: anchor(--menu-button bottom);
+    inset-inline-end: var(--gutter);
+    inline-size: min(80dvw, 18rem);
+    margin: 8px 0 0;
+    padding: 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    background: var(--raised);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
+    list-style: none;
+
+    & a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-block-size: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-m);
+      color: var(--text-2);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+
+      &:hover {
+        color: var(--text);
+        background: var(--raised-hover);
+      }
+
+      &[aria-current="page"] {
+        color: var(--text);
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 6px;
+      }
+
+      & :global(svg) {
+        fill: currentColor;
+      }
+    }
+  }
+
+  @supports not selector(:popover-open) {
+    .site-menu[popover]:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  .site-header:global(.is-wide) {
+    .menu-button {
+      display: none;
+    }
+
+    .site-menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      inline-size: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+
+      & a {
+        min-block-size: 36px;
+      }
+    }
+
+    .github span {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  /* The signature: the page has a microphone, and this is its tally light. */
+  .tally {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    /* Wide enough for "Muted", so the header doesn't shift; "Live" centers in it */
+    min-inline-size: 84px;
+    min-block-size: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--muted-soft);
+    border-radius: 16px;
+    background: var(--muted-soft);
+    color: var(--muted-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition:
+      background-color var(--fast) var(--ease),
+      border-color var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+
+    &[aria-pressed="false"] {
+      border-color: var(--live-soft);
+      background: var(--live-soft);
+      color: var(--live-text);
+    }
+  }
+
+  .tally-dot {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    box-shadow: 0 0 0 3px light-dark(rgb(229 72 77 / 0.18), rgb(229 72 77 / 0.22));
+
+    [aria-pressed="false"] > & {
+      background: var(--live);
+      box-shadow: 0 0 0 3px light-dark(rgb(48 164 108 / 0.2), rgb(48 164 108 / 0.25));
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tally-dot {
+      background: CanvasText;
+    }
+  }
+</style>

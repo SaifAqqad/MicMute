@@ -1,0 +1,113 @@
+---
+import { RepoUrl, ReleasesUrl } from '../lib/release';
+const groups = [
+  {
+    title: 'Get started',
+    links: [
+      { href: '/download/', label: 'Download' },
+      { href: '/docs/install/', label: 'Install' },
+      { href: '/docs/getting-started/', label: 'First steps' },
+      { href: '/docs/migrating-from-1x/', label: 'Coming from 1.x' },
+    ],
+  },
+  {
+    title: 'Docs',
+    links: [
+      { href: '/docs/hotkeys/', label: 'Hotkeys' },
+      { href: '/docs/feedback/', label: 'Sound and display' },
+      { href: '/docs/profiles/', label: 'Profiles and apps' },
+      { href: '/docs/cli/', label: 'Command line' },
+    ],
+  },
+  {
+    title: 'Project',
+    links: [
+      { href: RepoUrl, label: 'Source code' },
+      { href: `${RepoUrl}/issues`, label: 'Report a bug' },
+      { href: ReleasesUrl, label: 'Releases' },
+      { href: `${RepoUrl}/blob/main/CONTRIBUTING.md`, label: 'Translate or contribute' },
+    ],
+  },
+];
+import Brand from './Brand.astro';
+---
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <Brand size="s" />
+      <p>Free and open source, released into the public domain under the Unlicense.</p>
+      <p class="credit">Icons from Material Design Icons (Apache 2.0).</p>
+    </div>
+    {groups.map((group) => (
+      <nav aria-label={group.title}>
+        <h2>{group.title}</h2>
+        <ul>
+          {group.links.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-block-start: 1px solid var(--line);
+    background: var(--sunken);
+    padding-block: 56px 64px;
+    font-size: 0.9375rem;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 40px 32px;
+
+    @media (width < 760px) {
+      grid-template-columns: 1fr 1fr;
+
+      & .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  .footer-brand {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    max-inline-size: 36ch;
+    color: var(--text-2);
+  }
+
+  .credit {
+    color: var(--text-3);
+    font-size: 0.875rem;
+  }
+
+  h2 {
+    margin-block-end: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a:not(.brand) {
+    color: var(--text-2);
+    text-decoration: none;
+    transition: color var(--fast) var(--ease);
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+</style>

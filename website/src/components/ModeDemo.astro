@@ -1,0 +1,439 @@
+---
+/**
+ * Hotkey modes, played out: hold the key and watch the microphone's state on a timeline. Uses the
+ * page microphone, so a mode picked here is also the mode of the settings window above.
+ */
+const modes = [
+  { value: 'toggle', label: 'Toggle', desc: 'Press once to mute, press again to unmute.' },
+  { value: 'pushToTalk', label: 'Push to talk', desc: 'Muted until you hold the hotkey.' },
+  { value: 'pushToMute', label: 'Push to mute', desc: 'Live until you hold the hotkey.' },
+  { value: 'auto', label: 'Auto', desc: 'A quick tap mutes or unmutes and stays that way. Holding the hotkey only lasts until you let go.' },
+];
+---
+<div class="mode-demo" data-mode-demo>
+  <div class="mode-controls">
+    <fieldset class="segments">
+      <legend class="visually-hidden">Hotkey mode</legend>
+      {modes.map((m) => (
+        <label>
+          <input type="radio" name="demo-mode" value={m.value} data-desc={m.desc} checked={m.value === 'auto'} />
+          <span>{m.label}</span>
+        </label>
+      ))}
+    </fieldset>
+    <p class="mode-desc" data-mode-desc>{modes[3].desc}</p>
+  </div>
+
+  <div class="mode-stage">
+    <button type="button" class="big-key" data-big-key aria-describedby="big-key-help">
+      <span class="big-key-cap" data-big-key-label>/</span>
+    </button>
+    <p id="big-key-help" class="big-key-help">Hold or tap this key, or press <kbd class="kbd" data-hotkey-name>/</kbd> on your keyboard</p>
+
+    <figure class="timeline">
+      <canvas data-timeline height="132" aria-hidden="true"></canvas>
+      <figcaption class="timeline-legend">
+        <span><i class="swatch swatch-live"></i>Live</span>
+        <span><i class="swatch swatch-muted"></i>Muted</span>
+        <span><i class="swatch swatch-key"></i>Key held</span>
+        <span class="timeline-scale">last 8 seconds</span>
+      </figcaption>
+    </figure>
+  </div>
+</div>
+
+<script>
+  import { mic } from '../scripts/mic';
+  import { displayName } from '../scripts/keys';
+
+  const root = document.querySelector<HTMLElement>('[data-mode-demo]')!;
+  const radios = [...root.querySelectorAll<HTMLInputElement>('input[name="demo-mode"]')];
+  const desc = root.querySelector('[data-mode-desc]')!;
+  const key = root.querySelector<HTMLButtonElement>('[data-big-key]')!;
+  const keyLabel = root.querySelector('[data-big-key-label]')!;
+  const hotkeyName = root.querySelector('[data-hotkey-name]')!;
+  const canvas = root.querySelector<HTMLCanvasElement>('[data-timeline]')!;
+
+  const sync = () => {
+    const mode = mic.settings.mode;
+    for (const radio of radios) {
+      radio.checked = radio.value === mode;
+      if (radio.checked) {
+        desc.textContent = radio.dataset.desc ?? '';
+      }
+    }
+    if (mode === 'separate') {
+      desc.textContent = 'One hotkey mutes, another unmutes. Pick a mode here to try the others.';
+    }
+    const hotkey = mic.settings.hotkey;
+    const name = hotkey ? hotkey.keys.map((k) => displayName(k)).join(' + ') : 'Not set';
+    keyLabel.textContent = hotkey ? name : 'Hotkey';
+    hotkeyName.textContent = name;
+  };
+  for (const radio of radios) {
+    radio.addEventListener('change', () => mic.update({ mode: radio.value as typeof mic.settings.mode }));
+  }
+  mic.addEventListener('settings', sync);
+  sync();
+
+  /* The on-screen key: pointer and Space/Enter */
+
+  let held = false;
+  const down = () => {
+    if (held) {
+      return;
+    }
+    held = true;
+    key.dataset.held = '';
+    record('key', true);
+    if (mic.settings.mode === 'toggle' || mic.settings.mode === 'separate') {
+      mic.toggle('hotkey');
+    } else {
+      mic.press();
+    }
+  };
+  const up = () => {
+    if (!held) {
+      return;
+    }
+    held = false;
+    delete key.dataset.held;
+    record('key', false);
+    if (mic.settings.mode !== 'toggle' && mic.settings.mode !== 'separate') {
+      mic.release();
+    }
+  };
+  key.addEventListener('pointerdown', (event) => {
+    if (event.button === 0) {
+      key.setPointerCapture(event.pointerId);
+      down();
+    }
+  });
+  key.addEventListener('pointerup', up);
+  key.addEventListener('pointercancel', up);
+  key.addEventListener('lostpointercapture', up);
+  key.addEventListener('keydown', (event) => {
+    if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) {
+      event.preventDefault();
+      event.stopPropagation();
+      down();
+    }
+  });
+  key.addEventListener('keyup', (event) => {
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      up();
+    }
+  });
+  key.addEventListener('blur', up);
+  key.addEventListener('contextmenu', (event) => event.preventDefault());
+
+  /* Physical hotkey presses show on the timeline too */
+
+  const isHotkey = (code: string) => mic.settings.hotkey?.keys.some((k) => k === code || code.startsWith(k)) ?? false;
+  window.addEventListener('keydown', (event) => {
+    if (!event.repeat && !mic.recording && isHotkey(event.code) && document.activeElement !== key) {
+      record('key', true);
+      key.dataset.held = '';
+    }
+  });
+  window.addEventListener('keyup', (event) => {
+    if (isHotkey(event.code) && document.activeElement !== key) {
+      record('key', false);
+      delete key.dataset.held;
+    }
+  });
+
+  /* Timeline */
+
+  const Window = 8000;
+  type Mark = { t: number; on: boolean };
+  const lanes: Record<'mic' | 'key', Mark[]> = { mic: [{ t: 0, on: !mic.muted }], key: [{ t: 0, on: false }] };
+  function record(lane: 'mic' | 'key', on: boolean) {
+    const marks = lanes[lane];
+    if (marks[marks.length - 1].on !== on) {
+      marks.push({ t: performance.now(), on });
+    }
+    wake();
+  }
+  mic.addEventListener('change', () => record('mic', !mic.muted));
+
+  const ctx = canvas.getContext('2d')!;
+  let frame = 0;
+  let visible = false;
+  let idleSince = 0;
+
+  // Canvas can't read light-dark(), so let the browser resolve each token on a probe element.
+  const probe = document.createElement('span');
+  probe.hidden = true;
+  root.append(probe);
+  const resolve = (token: string) => {
+    probe.style.color = `var(${token})`;
+    return getComputedStyle(probe).color;
+  };
+  const colors = () => ({
+    live: resolve('--live'),
+    muted: resolve('--muted'),
+    key: resolve('--text-2'),
+    grid: resolve('--line-strong'),
+    label: resolve('--text-3'),
+  });
+
+  let palette: ReturnType<typeof colors> | undefined;
+
+  function draw(now: number) {
+    const dpr = window.devicePixelRatio || 1;
+    const width = canvas.clientWidth;
+    const height = 132;
+    if (canvas.width !== Math.round(width * dpr)) {
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    const c = (palette ??= colors());
+    const labelWidth = 88;
+    const plot = width - labelWidth;
+    const x = (t: number) => labelWidth + plot - ((now - t) / Window) * plot;
+
+    // Grid: one line a second
+    ctx.strokeStyle = c.grid;
+    ctx.lineWidth = 1;
+    for (let s = 0; s <= 8; s++) {
+      const gx = Math.round(labelWidth + (s / 8) * plot) + 0.5;
+      ctx.beginPath();
+      ctx.setLineDash([2, 4]);
+      ctx.moveTo(gx, 8);
+      ctx.lineTo(gx, height - 8);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = c.label;
+    ctx.font = '500 12px "JetBrains Mono Variable", ui-monospace, monospace';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Microphone', 0, 40);
+    ctx.fillText('Key', 0, 100);
+
+    const lane = (marks: Mark[], y: number, h: number, fill: (on: boolean) => string | null) => {
+      for (let i = 0; i < marks.length; i++) {
+        const start = Math.max(x(marks[i].t), labelWidth);
+        const end = i + 1 < marks.length ? x(marks[i + 1].t) : labelWidth + plot;
+        if (end <= labelWidth) {
+          continue;
+        }
+        const color = fill(marks[i].on);
+        if (!color) {
+          continue;
+        }
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.roundRect(start, y, Math.max(end - start - 2, 1), h, 4);
+        ctx.fill();
+      }
+    };
+    lane(lanes.mic, 22, 36, (on) => (on ? c.live : c.muted));
+    lane(lanes.key, 90, 20, (on) => (on ? c.key : null));
+
+    // Drop marks that scrolled off, keeping the one that is still showing
+    for (const marks of Object.values(lanes)) {
+      while (marks.length > 1 && x(marks[1].t) < labelWidth) {
+        marks.shift();
+      }
+    }
+  }
+
+  function loop(now: number) {
+    draw(now);
+    const settled = lanes.mic.length === 1 && lanes.key.length === 1 && !held;
+    if (settled) {
+      idleSince ||= now;
+    } else {
+      idleSince = 0;
+    }
+    // Keep scrolling while something is on screen; stop once only one state remains.
+    if (visible && !(settled && now - idleSince > 500)) {
+      frame = requestAnimationFrame(loop);
+    } else {
+      frame = 0;
+    }
+  }
+
+  function wake() {
+    if (!frame && visible) {
+      frame = requestAnimationFrame(loop);
+    }
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) {
+      wake();
+    }
+  }).observe(canvas);
+  new ResizeObserver(() => draw(performance.now())).observe(canvas);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    palette = undefined;
+    draw(performance.now());
+  });
+</script>
+
+<style>
+  .mode-demo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+
+    @media (width < 880px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .mode-controls {
+    display: grid;
+    gap: 20px;
+  }
+
+  .segments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    & label {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-block-size: 48px;
+      padding: 0 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-m);
+      background: var(--surface);
+      font-weight: 500;
+      cursor: pointer;
+      transition:
+        background-color var(--fast) var(--ease),
+        border-color var(--fast) var(--ease);
+
+      &:hover {
+        background: var(--raised-hover);
+      }
+
+      &:has(:checked) {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent-text);
+      }
+
+      &:has(:focus-visible) {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+    }
+
+    & input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .mode-desc {
+    min-block-size: 3.2em;
+    color: var(--text-2);
+    font-size: 1.0625rem;
+  }
+
+  .mode-stage {
+    display: grid;
+    gap: 16px;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+  }
+
+  .big-key {
+    justify-self: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .big-key-cap {
+    display: grid;
+    place-items: center;
+    min-inline-size: 220px;
+    min-block-size: 72px;
+    padding: 0 28px;
+    border: 1px solid light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.16));
+    border-block-end-width: 6px;
+    border-radius: 12px;
+    background: light-dark(#ffffff, #2a2a30);
+    font-size: 1.25rem;
+    font-weight: 600;
+    transition:
+      border-block-end-width var(--fast) var(--ease),
+      translate var(--fast) var(--ease),
+      background-color var(--fast) var(--ease);
+
+    [data-held] > & {
+      translate: 0 4px;
+      border-block-end-width: 2px;
+      background: light-dark(#f2f2f5, #24242a);
+    }
+  }
+
+  .big-key-help {
+    color: var(--text-3);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .timeline {
+    margin: 8px 0 0;
+
+    & canvas {
+      display: block;
+      inline-size: 100%;
+      block-size: 132px;
+    }
+  }
+
+  .timeline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-block-start: 8px;
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+
+    & span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  .timeline-scale {
+    margin-inline-start: auto;
+  }
+
+  .swatch {
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: 3px;
+  }
+  .swatch-live { background: var(--live); }
+  .swatch-muted { background: var(--muted); }
+  .swatch-key { background: var(--text-2); }
+</style>

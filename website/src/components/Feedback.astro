@@ -1,0 +1,143 @@
+---
+/**
+ * The app's own feedback, drawn on the page: the on-screen pop-up (OsdWindow) and the floating
+ * indicator (OverlayView). src/scripts/mic.ts drives both.
+ */
+import { mdiMicrophone, mdiMicrophoneOff } from '@mdi/js';
+---
+<div id="osd" class="osd" role="status" aria-live="polite" data-accent="muted">
+  <span class="osd-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" class="osd-off"><path d={mdiMicrophoneOff} /></svg>
+    <svg viewBox="0 0 24 24" class="osd-on"><path d={mdiMicrophone} /></svg>
+  </span>
+  <span data-osd-text>Microphone Muted</span>
+</div>
+
+<div id="overlay" class="overlay" role="img" aria-label="Microphone muted" data-state="muted" hidden>
+  <svg viewBox="0 0 24 24" class="overlay-off"><path d={mdiMicrophoneOff} /></svg>
+  <svg viewBox="0 0 24 24" class="overlay-on"><path d={mdiMicrophone} /></svg>
+  <span class="overlay-dot"></span>
+  <span class="overlay-count" hidden></span>
+</div>
+
+<style>
+  .osd {
+    position: fixed;
+    inset-inline-start: 50%;
+    inset-block-end: 10vh;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-inline-size: 200px;
+    padding: 8px 22px 8px 8px;
+    border: 1px solid light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.13));
+    border-radius: 26px;
+    background: light-dark(rgb(251 251 253 / 0.97), rgb(31 31 35 / 0.94));
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.25);
+    color: light-dark(#1b1b1f, #ffffff);
+    font-size: 15px;
+    font-weight: 600;
+    pointer-events: none;
+    opacity: 0;
+    translate: -50% 6px;
+    transition:
+      opacity var(--fast) var(--ease),
+      translate var(--fast) var(--ease);
+
+    &[data-open] {
+      opacity: 1;
+      translate: -50% 0;
+    }
+  }
+
+  .osd-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 34px;
+    block-size: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+
+    & svg {
+      inline-size: 18px;
+      block-size: 18px;
+      fill: #fff;
+    }
+  }
+
+  .osd[data-accent="muted"] .osd-icon { background: var(--muted); }
+  .osd[data-accent="live"] .osd-icon { background: var(--live); }
+  .osd:not([data-accent="muted"]) .osd-off,
+  .osd[data-accent="muted"] .osd-on { display: none; }
+
+  .overlay {
+    position: fixed;
+    inset-block-start: calc(var(--header) + 20px);
+    inset-inline-end: 24px;
+    z-index: 55;
+    display: grid;
+    padding: 5px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    pointer-events: none;
+
+    &[hidden] {
+      display: none;
+    }
+
+    & > svg {
+      grid-area: 1 / 1;
+      inline-size: 44px;
+      block-size: 44px;
+      filter: drop-shadow(0 0 4px rgb(0 0 0 / 0.85));
+    }
+
+    &[data-unlocked] {
+      border-color: light-dark(rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.4));
+      background: light-dark(rgb(255 255 255 / 0.6), rgb(0 0 0 / 0.35));
+      pointer-events: auto;
+      cursor: move;
+      touch-action: none;
+    }
+  }
+
+  .overlay-off { fill: var(--muted); }
+  /* A halo in the opposite tone keeps the icon readable on any background, as in the app. */
+  .overlay > .overlay-on {
+    fill: light-dark(#1b1b1f, #ffffff);
+    filter: drop-shadow(0 0 4px light-dark(rgb(255 255 255 / 0.9), rgb(0 0 0 / 0.85)));
+  }
+
+  .overlay-dot {
+    grid-area: 1 / 1;
+    place-self: start end;
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+  }
+
+  .overlay-count {
+    grid-area: 1 / 1;
+    place-self: end end;
+    min-inline-size: 20px;
+    padding: 0 5px;
+    border: 1px solid rgb(0 0 0 / 0.35);
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1b1b1f;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 19px;
+    text-align: center;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .overlay[data-state="muted"] :is(.overlay-on, .overlay-dot),
+  .overlay[data-state="live"] .overlay-off { display: none; }
+</style>

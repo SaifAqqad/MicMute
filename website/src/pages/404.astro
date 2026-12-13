@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page doesn't exist.">
+  <div class="wrap missing">
+    <p class="eyebrow">404</p>
+    <h1>Nothing on this channel</h1>
+    <p>The page you're looking for isn't here. It may have moved when the docs were reorganized.</p>
+    <div>
+      <a class="button button-primary" href="/">Go to the home page</a>
+      <a class="button button-quiet" href="/docs/">Browse the docs</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .missing {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+    padding-block: 120px;
+
+    & h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.03em;
+    }
+
+    & p:not(.eyebrow) {
+      max-inline-size: 52ch;
+      color: var(--text-2);
+    }
+
+    & div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-block-start: 8px;
+    }
+  }
+</style>
