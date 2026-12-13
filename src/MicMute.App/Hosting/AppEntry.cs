@@ -4,6 +4,7 @@ using MicMute.Core.Commands;
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Ipc;
+using MicMute.Platform.MacOS.Shell;
 using System.Reflection;
 
 namespace MicMute.App.Hosting;
@@ -60,6 +61,11 @@ internal static class AppEntry
         foreach (var ignored in options.Ignored)
         {
             Log.Info("Main", $"Ignoring launch option {ignored}");
+        }
+
+        if (OperatingSystem.IsMacOS())
+        {
+            MacDisplays.WaitUntilActive();
         }
 
         App.Startup = app => AppHost.StartAsync(app, options, paths);
