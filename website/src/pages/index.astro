@@ -83,10 +83,11 @@ const gap = 4;
         <h1>The mute key your keyboard is missing</h1>
         <p class="lede">
           MicMute puts your microphone on a hotkey that works in every app, with a sound, a pop-up and an on-screen
-          overlay so you always know if you're live. Windows, macOS and Linux. Free, forever.
+          overlay so you always know if you're live.
+          <br />Windows, macOS and Linux. Free, forever.
         </p>
         <div class="hero-actions">
-          <DownloadButton release={release} />
+          <DownloadButton release={release} others />
           <a class="button button-quiet" href="/docs/">Read the docs</a>
         </div>
       </div>
@@ -395,6 +396,7 @@ const gap = 4;
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: start;
     gap: 12px;
     margin-block-start: 8px;
   }

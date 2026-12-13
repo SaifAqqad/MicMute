@@ -34,29 +34,14 @@ const links = [
         </li>
       </ul>
     </nav>
-
-    <button class="tally" type="button" data-tally aria-pressed="true" title="This page's pretend microphone. Click, or press your hotkey.">
-      <span class="tally-dot" aria-hidden="true"></span>
-      <span class="visually-hidden">Demo microphone:</span>
-      <span class="tally-label" data-tally-label>Muted</span>
-    </button>
   </div>
 </header>
 
 <script>
-  import { mic, startHotkeys } from '../scripts/mic';
+  // The hotkey that drives the page's demos works on every page
+  import { startHotkeys } from '../scripts/mic';
 
   startHotkeys();
-
-  const tally = document.querySelector<HTMLButtonElement>('[data-tally]')!;
-  const label = tally.querySelector('[data-tally-label]')!;
-  const render = () => {
-    tally.setAttribute('aria-pressed', String(mic.muted));
-    label.textContent = mic.muted ? 'Muted' : 'Live';
-  };
-  tally.addEventListener('click', () => mic.toggle('click'));
-  mic.addEventListener('change', render);
-  render();
 
   // Navigation: inline when everything fits, a popover menu otherwise (no fixed breakpoint).
   const header = document.querySelector<HTMLElement>('[data-header]')!;
@@ -218,55 +203,6 @@ const links = [
       block-size: 1px;
       overflow: hidden;
       clip-path: inset(50%);
-    }
-  }
-
-  /* The signature: the page has a microphone, and this is its tally light. */
-  .tally {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    /* Wide enough for "Muted", so the header doesn't shift; "Live" centers in it */
-    min-inline-size: 84px;
-    min-block-size: 32px;
-    padding: 0 12px;
-    border: 1px solid var(--muted-soft);
-    border-radius: 16px;
-    background: var(--muted-soft);
-    color: var(--muted-text);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    cursor: pointer;
-    transition:
-      background-color var(--fast) var(--ease),
-      border-color var(--fast) var(--ease),
-      color var(--fast) var(--ease);
-
-    &[aria-pressed="false"] {
-      border-color: var(--live-soft);
-      background: var(--live-soft);
-      color: var(--live-text);
-    }
-  }
-
-  .tally-dot {
-    inline-size: 8px;
-    block-size: 8px;
-    border-radius: 50%;
-    background: var(--muted);
-    box-shadow: 0 0 0 3px light-dark(rgb(229 72 77 / 0.18), rgb(229 72 77 / 0.22));
-
-    [aria-pressed="false"] > & {
-      background: var(--live);
-      box-shadow: 0 0 0 3px light-dark(rgb(48 164 108 / 0.2), rgb(48 164 108 / 0.25));
-    }
-  }
-
-  @media (forced-colors: active) {
-    .tally-dot {
-      background: CanvasText;
     }
   }
 </style>

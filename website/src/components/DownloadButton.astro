@@ -1,7 +1,8 @@
 ---
 /**
  * The main download button. It links to the download page, and once the script knows the visitor's
- * system it points straight at the file for it.
+ * system it points straight at the file for it. With `others`, a small link to the rest of the
+ * downloads sits under it once the button points at a file.
  */
 import { mdiDownload } from '@mdi/js';
 import Icon from './Icon.astro';
@@ -9,8 +10,9 @@ import { downloads, type Release } from '../lib/release';
 
 interface Props {
   release: Release;
+  others?: boolean;
 }
-const { release } = Astro.props;
+const { release, others = false } = Astro.props;
 const all = downloads(release);
 const pick = (id: string) => all.find((d) => d.id === id && d.file)?.href ?? '';
 const targets = {
@@ -19,10 +21,22 @@ const targets = {
   linux: pick('appimage'),
 };
 ---
-<a class="button button-primary" href="/download/" data-download data-windows={targets.windows} data-macos={targets.macos} data-linux={targets.linux}>
-  <Icon path={mdiDownload} />
-  <span data-download-label>Download</span>
-</a>
+{
+  others ? (
+    <div class="download-stack">
+      <a class="button button-primary" href="/download/" data-download data-windows={targets.windows} data-macos={targets.macos} data-linux={targets.linux}>
+        <Icon path={mdiDownload} />
+        <span data-download-label>Download</span>
+      </a>
+      <a class="other-downloads" href="/download/" data-other-downloads hidden>Other downloads</a>
+    </div>
+  ) : (
+    <a class="button button-primary" href="/download/" data-download data-windows={targets.windows} data-macos={targets.macos} data-linux={targets.linux}>
+      <Icon path={mdiDownload} />
+      <span data-download-label>Download</span>
+    </a>
+  )
+}
 
 <script>
   import { keyStyle } from '../scripts/keys';
@@ -36,7 +50,32 @@ const targets = {
       if (href) {
         link.href = href;
         link.querySelector('[data-download-label]')!.textContent = `Download for ${names[os]}`;
+        const other = link.parentElement?.querySelector<HTMLElement>('[data-other-downloads]');
+        if (other) {
+          other.hidden = false;
+        }
       }
     }
   }
 </script>
+
+<style>
+  .download-stack {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+  }
+
+  .other-downloads {
+    color: var(--text-3);
+    font-size: 0.8125rem;
+    text-decoration: none;
+    transition: color var(--fast) var(--ease);
+
+    &:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+</style>

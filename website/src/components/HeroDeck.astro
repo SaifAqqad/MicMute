@@ -66,11 +66,6 @@ const caps = rows.flatMap((row, y) => {
 });
 ---
 <div class="rig">
-  <div class="rig-bar" aria-hidden="true">
-    <span class="rig-state"><i class="rig-dot"></i><span data-rig-state>Muted</span><span class="rig-timer" data-rig-timer></span></span>
-    <span class="rig-mode" data-rig-mode>Auto</span>
-  </div>
-
   <button type="button" class="deck" data-deck aria-label="Press the hotkey, /" aria-describedby="deck-help">
     <span class="deck-face" aria-hidden="true"><span class="deck-keys" data-deck-keys>
       {caps.map((cap) => (
@@ -99,23 +94,12 @@ const caps = rows.flatMap((row, y) => {
 </div>
 
 <script>
-  import { mic, type Mode } from '../scripts/mic';
+  import { mic } from '../scripts/mic';
   import { displayName, isModifier, toNeutral } from '../scripts/keys';
 
   const deck = document.querySelector<HTMLButtonElement>('[data-deck]')!;
   const caps = [...deck.querySelectorAll<HTMLElement>('.cap')];
   const nameOut = document.querySelector('[data-deck-name]')!;
-  const stateOut = document.querySelector('[data-rig-state]')!;
-  const timerOut = document.querySelector<HTMLElement>('[data-rig-timer]')!;
-  const modeOut = document.querySelector('[data-rig-mode]')!;
-
-  const modeNames: Record<Mode, string> = {
-    auto: 'Auto: tap to toggle, hold to talk',
-    toggle: 'Toggle',
-    pushToTalk: 'Push to talk',
-    pushToMute: 'Push to mute',
-    separate: 'Separate mute and unmute',
-  };
 
   for (const cap of caps) {
     if (cap.dataset.mod) {
@@ -149,31 +133,9 @@ const caps = rows.flatMap((row, y) => {
     nameOut.textContent = name;
     document.querySelector('[data-deck-noun]')!.textContent = keys.length > 1 ? 'keys' : 'key';
     deck.setAttribute('aria-label', `Press the hotkey, ${name}`);
-    modeOut.textContent = modeNames[mic.settings.mode];
   };
   mic.addEventListener('settings', syncHotkey);
   syncHotkey();
-
-  /* State and an on-air timer while live */
-  let liveSince = 0;
-  let tick = 0;
-  const showTimer = () => {
-    const s = Math.floor((Date.now() - liveSince) / 1000);
-    timerOut.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-  };
-  const syncState = () => {
-    stateOut.textContent = mic.muted ? 'Muted' : 'Live';
-    clearInterval(tick);
-    if (mic.muted) {
-      timerOut.textContent = '';
-    } else {
-      liveSince = Date.now();
-      showTimer();
-      tick = window.setInterval(showTimer, 1000);
-    }
-  };
-  mic.addEventListener('change', syncState);
-  syncState();
 
   /* Clicking a lit key presses the whole hotkey; other keys only go down */
   const hot = () => caps.filter((c) => c.hasAttribute('data-hot'));
@@ -256,48 +218,6 @@ const caps = rows.flatMap((row, y) => {
   .rig {
     display: grid;
     gap: 16px;
-  }
-
-  .rig-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
-    font-family: var(--mono);
-    font-size: 0.8125rem;
-  }
-
-  .rig-state {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted-text);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-
-    :root[data-mic='live'] & {
-      color: var(--live-text);
-    }
-  }
-
-  .rig-dot {
-    inline-size: 8px;
-    block-size: 8px;
-    border-radius: 50%;
-    background: currentColor;
-  }
-
-  .rig-timer {
-    color: var(--text-3);
-
-    &:not(:empty)::before {
-      content: '· ';
-    }
-  }
-
-  .rig-mode {
-    color: var(--text-3);
   }
 
   /* The keyboard slice */
@@ -489,6 +409,11 @@ const caps = rows.flatMap((row, y) => {
   .rig-help {
     color: var(--text-2);
     font-size: 0.9375rem;
+
+    /* Beside the headline it ends under the keyboard's solid right side; stacked, it lines up with the text above */
+    @media (width >= 960px) {
+      text-align: end;
+    }
 
     & .on-touch {
       display: none;
