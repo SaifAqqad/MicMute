@@ -1,13 +1,14 @@
 ﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
+using MicMute.Core.Hotkeys;
 using MicMute.Core.Microphones;
 using MicMute.Core.Platform.Audio;
 
 namespace MicMute.Core;
 
 /// <summary>
-/// Idle mute: muting after a while without keyboard or mouse input, without sound on the
-/// microphone, or both, with the last seconds counted down on the overlay.
+/// Idle mute: muting after a while without keyboard, mouse or controller input, without sound on
+/// the microphone, or both, with the last seconds counted down on the overlay.
 /// </summary>
 public sealed partial class MicMuteService
 {
@@ -23,6 +24,14 @@ public sealed partial class MicMuteService
 
     /// <summary>Set to 1 by the level meters' threads when they hear something; taken on the core thread.</summary>
     private int _soundHeard;
+
+    /// <summary>
+    /// Set to 1 by controller readers' threads on every button; taken on the core thread. Desktops
+    /// don't count controllers in their idle time, so someone playing with one would seem away.
+    /// </summary>
+    private int _gamepadUsed;
+
+    private long? _lastGamepadMs;
 
     /// <summary>No microphone of the profile has a level meter, so only input can tell.</summary>
     private bool _silenceUnknown;
@@ -82,6 +91,11 @@ public sealed partial class MicMuteService
             _lastSoundMs = now;
         }
 
+        if (Interlocked.Exchange(ref _gamepadUsed, 0) == 1)
+        {
+            _lastGamepadMs = now;
+        }
+
         if (now < _nextIdleCheckMs || AwayFor(profile, now) is not { } away)
         {
             return;
@@ -134,9 +148,29 @@ public sealed partial class MicMuteService
         return (_silenceUnknown ? AfkTrigger.NoInput : profile.AfkTrigger) switch
         {
             AfkTrigger.Silence => silent,
-            AfkTrigger.NoInputAndSilence => _platform.Idle?.GetIdleTime() is { } idle && idle < silent ? idle : silent,
-            _ => _platform.Idle?.GetIdleTime(),
+            AfkTrigger.NoInputAndSilence => InputIdle(now) is { } idle && idle < silent ? idle : silent,
+            _ => InputIdle(now),
         };
+    }
+
+    /// <summary>Time since the last keyboard, mouse or controller input; null if the desktop can't tell.</summary>
+    private TimeSpan? InputIdle(long now)
+    {
+        if (_platform.Idle?.GetIdleTime() is not { } idle)
+        {
+            return null;
+        }
+
+        var sinceGamepad = _lastGamepadMs is { } last ? TimeSpan.FromMilliseconds(now - last) : TimeSpan.MaxValue;
+        return sinceGamepad < idle ? sinceGamepad : idle;
+    }
+
+    private void OnRawInput(InputEvent e)
+    {
+        if (KeyInfo.IsGamepad(e.Key))
+        {
+            Volatile.Write(ref _gamepadUsed, 1);
+        }
     }
 
     private void SetCountdown(int? seconds)

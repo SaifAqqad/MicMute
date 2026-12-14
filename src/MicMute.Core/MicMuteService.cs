@@ -98,6 +98,13 @@ public sealed partial class MicMuteService : IDisposable
         }
 
         _platform.Input.Start(_engine);
+        _engine.RawInput += OnRawInput;
+        if (_platform.Gamepads is { } gamepads)
+        {
+            gamepads.DevicesChanged += () => _dispatcher.Post(OnGamepadsChanged);
+        }
+
+        UpdateGamepads();
         RegisterGlobalHotkeys();
         _globalResources.Add(_dispatcher.Every(TimeSpan.FromSeconds(3), CheckLinkedApps));
 
@@ -110,6 +117,7 @@ public sealed partial class MicMuteService : IDisposable
         var current = ActiveProfile;
         var updated = current is null ? null : FindUpdatedProfile(Config, config, current);
         Config = config;
+        UpdateGamepads();
         RegisterGlobalHotkeys();
         _linkedProfile = null;
         if (current is not null && updated is not null)
@@ -405,6 +413,7 @@ public sealed partial class MicMuteService : IDisposable
         _started = false;
         Log.Info(Source, "Exiting MicMute");
         _platform.Input.Stop();
+        _platform.Gamepads?.Stop();
         TearDownProfile(_ => true);
         foreach (var resource in _globalResources.Concat(_globalHotkeys))
         {

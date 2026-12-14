@@ -17,6 +17,9 @@ public sealed class PlatformServices
 
     public required IInputBackend Input { get; set; }
 
+    /// <summary>Game controllers, read beside <see cref="Input"/>.</summary>
+    public IGamepadService? Gamepads { get; init; }
+
     public ITrayService? Tray { get; init; }
 
     public IOsdService? Osd { get; init; }

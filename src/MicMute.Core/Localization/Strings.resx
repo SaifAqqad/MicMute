@@ -1556,4 +1556,58 @@
   <data name="setup.import.failed" xml:space="preserve">
     <value>Couldn't import it: {0}</value>
   </data>
+  <data name="hotkey.error.gamepadMixed" xml:space="preserve">
+    <value>Controller buttons can't be combined with keyboard keys.</value>
+  </data>
+  <data name="nav.controllers" xml:space="preserve">
+    <value>Controllers</value>
+  </data>
+  <data name="gamepads.subtitle" xml:space="preserve">
+    <value>Use buttons on a game controller as hotkeys, and switch profiles when a controller connects.</value>
+  </data>
+  <data name="gamepads.enable" xml:space="preserve">
+    <value>Use game controllers</value>
+  </data>
+  <data name="gamepads.enable.desc" xml:space="preserve">
+    <value>Reads Xbox, PlayStation and other controllers so their buttons can be hotkeys. Games still get every button.</value>
+  </data>
+  <data name="gamepads.section" xml:space="preserve">
+    <value>Your controllers</value>
+  </data>
+  <data name="gamepads.none" xml:space="preserve">
+    <value>No controller connected</value>
+  </data>
+  <data name="gamepads.none.desc" xml:space="preserve">
+    <value>Connect a controller over USB or Bluetooth and it shows up here.</value>
+  </data>
+  <data name="gamepads.connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="gamepads.notConnected" xml:space="preserve">
+    <value>Not connected</value>
+  </data>
+  <data name="gamepads.tryButtons" xml:space="preserve">
+    <value>Press a button to see it light up.</value>
+  </data>
+  <data name="gamepads.switchTo" xml:space="preserve">
+    <value>When it connects, switch to</value>
+  </data>
+  <data name="gamepads.noSwitch" xml:space="preserve">
+    <value>Don't switch profile</value>
+  </data>
+  <data name="gamepads.howTo" xml:space="preserve">
+    <value>To use a controller as a hotkey, click a hotkey box and hold up to four buttons together.</value>
+  </data>
+  <data name="gamepads.unsupported" xml:space="preserve">
+    <value>Controllers aren't supported on this system.</value>
+  </data>
+  <data name="gamepads.turnedOff" xml:space="preserve">
+    <value>Controllers are turned off. Turn them on under Controllers.</value>
+  </data>
+  <data name="hotkey.gamepadNote" xml:space="preserve">
+    <value>Controller buttons still reach games, and the hotkey works on any connected controller.</value>
+  </data>
+  <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
+    <value>Press keys or controller buttons…</value>
+  </data>
 </root>

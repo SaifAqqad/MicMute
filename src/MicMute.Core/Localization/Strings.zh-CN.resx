@@ -1553,4 +1553,58 @@
   <data name="setup.import.failed" xml:space="preserve">
     <value>无法导入：{0}</value>
   </data>
+  <data name="hotkey.error.gamepadMixed" xml:space="preserve">
+    <value>手柄按键不能与键盘按键组合。</value>
+  </data>
+  <data name="nav.controllers" xml:space="preserve">
+    <value>手柄</value>
+  </data>
+  <data name="gamepads.subtitle" xml:space="preserve">
+    <value>将游戏手柄的按键用作快捷键，并在手柄连接时切换配置文件。</value>
+  </data>
+  <data name="gamepads.enable" xml:space="preserve">
+    <value>使用游戏手柄</value>
+  </data>
+  <data name="gamepads.enable.desc" xml:space="preserve">
+    <value>读取 Xbox、PlayStation 等手柄，让它们的按键可以用作快捷键。游戏仍会收到每个按键。</value>
+  </data>
+  <data name="gamepads.section" xml:space="preserve">
+    <value>你的手柄</value>
+  </data>
+  <data name="gamepads.none" xml:space="preserve">
+    <value>未连接手柄</value>
+  </data>
+  <data name="gamepads.none.desc" xml:space="preserve">
+    <value>通过 USB 或蓝牙连接手柄后，它会显示在这里。</value>
+  </data>
+  <data name="gamepads.connected" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="gamepads.notConnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="gamepads.tryButtons" xml:space="preserve">
+    <value>按下按键即可看到它亮起。</value>
+  </data>
+  <data name="gamepads.switchTo" xml:space="preserve">
+    <value>连接时切换到</value>
+  </data>
+  <data name="gamepads.noSwitch" xml:space="preserve">
+    <value>不切换配置文件</value>
+  </data>
+  <data name="gamepads.howTo" xml:space="preserve">
+    <value>要把手柄用作快捷键，请点击快捷键框并同时按住最多四个按键。</value>
+  </data>
+  <data name="gamepads.unsupported" xml:space="preserve">
+    <value>此系统不支持手柄。</value>
+  </data>
+  <data name="gamepads.turnedOff" xml:space="preserve">
+    <value>手柄已关闭。请在“手柄”中开启。</value>
+  </data>
+  <data name="hotkey.gamepadNote" xml:space="preserve">
+    <value>手柄按键仍会传给游戏，快捷键在任何已连接的手柄上都有效。</value>
+  </data>
+  <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
+    <value>请按下按键或手柄按键…</value>
+  </data>
 </root>

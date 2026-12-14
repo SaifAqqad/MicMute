@@ -1551,4 +1551,58 @@
   <data name="setup.import.failed" xml:space="preserve">
     <value>İçe aktarılamadı: {0}</value>
   </data>
+  <data name="hotkey.error.gamepadMixed" xml:space="preserve">
+    <value>Kumanda düğmeleri klavye tuşlarıyla birleştirilemez.</value>
+  </data>
+  <data name="nav.controllers" xml:space="preserve">
+    <value>Oyun kumandaları</value>
+  </data>
+  <data name="gamepads.subtitle" xml:space="preserve">
+    <value>Oyun kumandasının düğmelerini kısayol olarak kullanın ve bir kumanda bağlandığında profil değiştirin.</value>
+  </data>
+  <data name="gamepads.enable" xml:space="preserve">
+    <value>Oyun kumandalarını kullan</value>
+  </data>
+  <data name="gamepads.enable.desc" xml:space="preserve">
+    <value>Xbox, PlayStation ve diğer kumandaları okur, böylece düğmeleri kısayol olabilir. Oyunlar yine her düğmeyi alır.</value>
+  </data>
+  <data name="gamepads.section" xml:space="preserve">
+    <value>Kumandalarınız</value>
+  </data>
+  <data name="gamepads.none" xml:space="preserve">
+    <value>Bağlı kumanda yok</value>
+  </data>
+  <data name="gamepads.none.desc" xml:space="preserve">
+    <value>USB veya Bluetooth ile bir kumanda bağlayın, burada görünür.</value>
+  </data>
+  <data name="gamepads.connected" xml:space="preserve">
+    <value>Bağlı</value>
+  </data>
+  <data name="gamepads.notConnected" xml:space="preserve">
+    <value>Bağlı değil</value>
+  </data>
+  <data name="gamepads.tryButtons" xml:space="preserve">
+    <value>Yandığını görmek için bir düğmeye basın.</value>
+  </data>
+  <data name="gamepads.switchTo" xml:space="preserve">
+    <value>Bağlandığında şuna geç</value>
+  </data>
+  <data name="gamepads.noSwitch" xml:space="preserve">
+    <value>Profil değiştirme</value>
+  </data>
+  <data name="gamepads.howTo" xml:space="preserve">
+    <value>Kumandayı kısayol olarak kullanmak için bir kısayol kutusuna tıklayın ve en fazla dört düğmeyi birlikte basılı tutun.</value>
+  </data>
+  <data name="gamepads.unsupported" xml:space="preserve">
+    <value>Bu sistemde kumandalar desteklenmiyor.</value>
+  </data>
+  <data name="gamepads.turnedOff" xml:space="preserve">
+    <value>Kumandalar kapalı. Oyun kumandaları bölümünden açın.</value>
+  </data>
+  <data name="hotkey.gamepadNote" xml:space="preserve">
+    <value>Kumanda düğmeleri oyunlara ulaşmaya devam eder ve kısayol bağlı her kumandada çalışır.</value>
+  </data>
+  <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
+    <value>Tuşlara veya kumanda düğmelerine basın…</value>
+  </data>
 </root>

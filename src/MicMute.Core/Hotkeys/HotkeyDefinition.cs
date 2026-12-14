@@ -5,7 +5,8 @@ namespace MicMute.Core.Hotkeys;
 /// <summary>
 /// A platform-neutral hotkey. <see cref="Keys"/> lists the required modifiers first and the
 /// trigger key last. For custom combinations (<see cref="Combo"/>, AHK "A &amp; B") the list is
-/// <c>[modifiers..., prefix, trigger]</c>.
+/// <c>[modifiers..., prefix, trigger]</c>. A controller hotkey (<see cref="IsGamepad"/>) is a chord of
+/// up to four buttons held on one controller, in any order.
 /// </summary>
 public sealed class HotkeyDefinition : IEquatable<HotkeyDefinition>
 {
@@ -26,6 +27,17 @@ public sealed class HotkeyDefinition : IEquatable<HotkeyDefinition>
     /// <summary>The original v1 (AutoHotkey) hotkey string, kept for diagnostics only.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Legacy { get; set; }
+
+    /// <summary>
+    /// The kind of controller a controller hotkey was recorded with, so it's shown with that
+    /// controller's names ("R1 + Cross" rather than "RB + A"). It doesn't change what it matches.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GamepadLayout? Gamepad { get; set; }
+
+    /// <summary>All of the keys are controller buttons.</summary>
+    [JsonIgnore]
+    public bool IsGamepad => Keys.Count > 0 && Keys.TrueForAll(KeyInfo.IsGamepad);
 
     [JsonIgnore]
     public bool IsEmpty => Keys.Count == 0;
@@ -62,10 +74,11 @@ public sealed class HotkeyDefinition : IEquatable<HotkeyDefinition>
         Combo = Combo,
         Trigger = Trigger,
         Legacy = Legacy,
+        Gamepad = Gamepad,
     };
 
     public string ToDisplayString(KeyDisplayStyle style = KeyDisplayStyle.Default) =>
-        string.Join(" + ", Keys.Select(k => KeyInfo.DisplayName(k, style)));
+        string.Join(" + ", Keys.Select(k => KeyInfo.IsGamepad(k) ? GamepadLabels.Label(k, Gamepad ?? GamepadLayout.Generic) : KeyInfo.DisplayName(k, style)));
 
     public override string ToString() => ToDisplayString();
 

@@ -1551,4 +1551,58 @@
   <data name="setup.import.failed" xml:space="preserve">
     <value>Übernahme fehlgeschlagen: {0}</value>
   </data>
+  <data name="hotkey.error.gamepadMixed" xml:space="preserve">
+    <value>Controller-Tasten lassen sich nicht mit Tastaturtasten kombinieren.</value>
+  </data>
+  <data name="nav.controllers" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="gamepads.subtitle" xml:space="preserve">
+    <value>Nutze Tasten eines Game-Controllers als Kürzel und wechsle das Profil, wenn ein Controller verbunden wird.</value>
+  </data>
+  <data name="gamepads.enable" xml:space="preserve">
+    <value>Game-Controller verwenden</value>
+  </data>
+  <data name="gamepads.enable.desc" xml:space="preserve">
+    <value>Liest Xbox-, PlayStation- und andere Controller, damit ihre Tasten Kürzel sein können. Spiele bekommen weiterhin jede Taste.</value>
+  </data>
+  <data name="gamepads.section" xml:space="preserve">
+    <value>Deine Controller</value>
+  </data>
+  <data name="gamepads.none" xml:space="preserve">
+    <value>Kein Controller verbunden</value>
+  </data>
+  <data name="gamepads.none.desc" xml:space="preserve">
+    <value>Verbinde einen Controller per USB oder Bluetooth, dann erscheint er hier.</value>
+  </data>
+  <data name="gamepads.connected" xml:space="preserve">
+    <value>Verbunden</value>
+  </data>
+  <data name="gamepads.notConnected" xml:space="preserve">
+    <value>Nicht verbunden</value>
+  </data>
+  <data name="gamepads.tryButtons" xml:space="preserve">
+    <value>Drück eine Taste, um sie aufleuchten zu sehen.</value>
+  </data>
+  <data name="gamepads.switchTo" xml:space="preserve">
+    <value>Beim Verbinden wechseln zu</value>
+  </data>
+  <data name="gamepads.noSwitch" xml:space="preserve">
+    <value>Profil nicht wechseln</value>
+  </data>
+  <data name="gamepads.howTo" xml:space="preserve">
+    <value>Um einen Controller als Kürzel zu nutzen, klick auf ein Kürzelfeld und halte bis zu vier Tasten gleichzeitig.</value>
+  </data>
+  <data name="gamepads.unsupported" xml:space="preserve">
+    <value>Controller werden auf diesem System nicht unterstützt.</value>
+  </data>
+  <data name="gamepads.turnedOff" xml:space="preserve">
+    <value>Controller sind ausgeschaltet. Schalte sie unter Controller ein.</value>
+  </data>
+  <data name="hotkey.gamepadNote" xml:space="preserve">
+    <value>Controller-Tasten kommen weiterhin im Spiel an, und das Kürzel funktioniert mit jedem verbundenen Controller.</value>
+  </data>
+  <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
+    <value>Tasten oder Controller-Tasten drücken…</value>
+  </data>
 </root>

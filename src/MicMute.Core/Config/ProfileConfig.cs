@@ -43,6 +43,9 @@ public sealed class ProfileConfig
     /// <summary>Switch to this profile while one of these apps is running/visible.</summary>
     public List<AppMatcher> LinkedApps { get; set; } = [];
 
+    /// <summary>Switch to this profile while one of these game controllers is connected.</summary>
+    public List<GamepadMatcher> LinkedGamepads { get; set; } = [];
+
     /// <summary>Only visible (not minimized/hidden) windows activate the linked profile.</summary>
     public bool LinkedAppsForegroundOnly { get; set; } = true;
 

@@ -1551,4 +1551,58 @@
   <data name="setup.import.failed" xml:space="preserve">
     <value>No se pudo importar: {0}</value>
   </data>
+  <data name="hotkey.error.gamepadMixed" xml:space="preserve">
+    <value>Los botones del mando no se pueden combinar con teclas del teclado.</value>
+  </data>
+  <data name="nav.controllers" xml:space="preserve">
+    <value>Mandos</value>
+  </data>
+  <data name="gamepads.subtitle" xml:space="preserve">
+    <value>Usa los botones de un mando como atajos y cambia de perfil cuando se conecta un mando.</value>
+  </data>
+  <data name="gamepads.enable" xml:space="preserve">
+    <value>Usar mandos</value>
+  </data>
+  <data name="gamepads.enable.desc" xml:space="preserve">
+    <value>Lee mandos de Xbox, PlayStation y otros para que sus botones sirvan como atajos. Los juegos siguen recibiendo todos los botones.</value>
+  </data>
+  <data name="gamepads.section" xml:space="preserve">
+    <value>Tus mandos</value>
+  </data>
+  <data name="gamepads.none" xml:space="preserve">
+    <value>No hay ningún mando conectado</value>
+  </data>
+  <data name="gamepads.none.desc" xml:space="preserve">
+    <value>Conecta un mando por USB o Bluetooth y aparecerá aquí.</value>
+  </data>
+  <data name="gamepads.connected" xml:space="preserve">
+    <value>Conectado</value>
+  </data>
+  <data name="gamepads.notConnected" xml:space="preserve">
+    <value>No conectado</value>
+  </data>
+  <data name="gamepads.tryButtons" xml:space="preserve">
+    <value>Pulsa un botón para verlo iluminarse.</value>
+  </data>
+  <data name="gamepads.switchTo" xml:space="preserve">
+    <value>Al conectarse, cambiar a</value>
+  </data>
+  <data name="gamepads.noSwitch" xml:space="preserve">
+    <value>No cambiar de perfil</value>
+  </data>
+  <data name="gamepads.howTo" xml:space="preserve">
+    <value>Para usar un mando como atajo, haz clic en un cuadro de atajo y mantén pulsados hasta cuatro botones a la vez.</value>
+  </data>
+  <data name="gamepads.unsupported" xml:space="preserve">
+    <value>Los mandos no son compatibles con este sistema.</value>
+  </data>
+  <data name="gamepads.turnedOff" xml:space="preserve">
+    <value>Los mandos están desactivados. Actívalos en Mandos.</value>
+  </data>
+  <data name="hotkey.gamepadNote" xml:space="preserve">
+    <value>Los botones del mando siguen llegando a los juegos, y el atajo funciona con cualquier mando conectado.</value>
+  </data>
+  <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
+    <value>Pulsa teclas o botones del mando…</value>
+  </data>
 </root>

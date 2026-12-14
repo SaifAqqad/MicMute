@@ -1551,4 +1551,58 @@
   <data name="setup.import.failed" xml:space="preserve">
     <value>Não foi possível importar: {0}</value>
   </data>
+  <data name="hotkey.error.gamepadMixed" xml:space="preserve">
+    <value>Botões do controle não podem ser combinados com teclas do teclado.</value>
+  </data>
+  <data name="nav.controllers" xml:space="preserve">
+    <value>Controles</value>
+  </data>
+  <data name="gamepads.subtitle" xml:space="preserve">
+    <value>Use os botões de um controle como atalhos e troque de perfil quando um controle se conectar.</value>
+  </data>
+  <data name="gamepads.enable" xml:space="preserve">
+    <value>Usar controles</value>
+  </data>
+  <data name="gamepads.enable.desc" xml:space="preserve">
+    <value>Lê controles de Xbox, PlayStation e outros para que os botões possam ser atalhos. Os jogos continuam recebendo todos os botões.</value>
+  </data>
+  <data name="gamepads.section" xml:space="preserve">
+    <value>Seus controles</value>
+  </data>
+  <data name="gamepads.none" xml:space="preserve">
+    <value>Nenhum controle conectado</value>
+  </data>
+  <data name="gamepads.none.desc" xml:space="preserve">
+    <value>Conecte um controle por USB ou Bluetooth e ele aparece aqui.</value>
+  </data>
+  <data name="gamepads.connected" xml:space="preserve">
+    <value>Conectado</value>
+  </data>
+  <data name="gamepads.notConnected" xml:space="preserve">
+    <value>Desconectado</value>
+  </data>
+  <data name="gamepads.tryButtons" xml:space="preserve">
+    <value>Aperte um botão para vê-lo acender.</value>
+  </data>
+  <data name="gamepads.switchTo" xml:space="preserve">
+    <value>Ao conectar, trocar para</value>
+  </data>
+  <data name="gamepads.noSwitch" xml:space="preserve">
+    <value>Não trocar de perfil</value>
+  </data>
+  <data name="gamepads.howTo" xml:space="preserve">
+    <value>Para usar um controle como atalho, clique em um campo de atalho e segure até quatro botões juntos.</value>
+  </data>
+  <data name="gamepads.unsupported" xml:space="preserve">
+    <value>Controles não são compatíveis com este sistema.</value>
+  </data>
+  <data name="gamepads.turnedOff" xml:space="preserve">
+    <value>Os controles estão desativados. Ative-os em Controles.</value>
+  </data>
+  <data name="hotkey.gamepadNote" xml:space="preserve">
+    <value>Os botões do controle continuam chegando aos jogos, e o atalho funciona em qualquer controle conectado.</value>
+  </data>
+  <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
+    <value>Pressione teclas ou botões do controle…</value>
+  </data>
 </root>

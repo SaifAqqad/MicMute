@@ -26,6 +26,11 @@ public interface IInputBackend : IDisposable
     /// <summary>Why a hotkey can't work with this backend, or null if it can.</summary>
     string? ExplainUnsupported(HotkeyDefinition hotkey)
     {
+        if (hotkey.IsGamepad)
+        {
+            return null; // read by IGamepadService, not by this backend
+        }
+
         if (hotkey.IsModifierOnly && !Capabilities.HasFlag(InputCapabilities.ModifierOnly))
         {
             return Localizer.Current.Get(StringsKeys.hotkey_unsupported_modifierOnly);

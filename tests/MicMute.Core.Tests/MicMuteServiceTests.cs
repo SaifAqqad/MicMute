@@ -4,6 +4,7 @@ using MicMute.Core.Hotkeys;
 using MicMute.Core.Platform;
 using MicMute.Core.Platform.Audio;
 using MicMute.Core.Platform.Feedback;
+using MicMute.Core.Platform.Input;
 using MicMute.Core.Platform.Shell;
 using MicMute.Core.Runtime;
 using MicMute.Core.Tests.Fakes;
@@ -26,6 +27,7 @@ public sealed class MicMuteServiceTests : IDisposable
     private readonly FakeShell _shell = new();
     private readonly FakeOverlay _overlay = new();
     private readonly FakeLighting _lighting = new("OpenRGB");
+    private readonly FakeGamepads _gamepads = new();
     private MicMuteService? _service;
 
     public void Dispose() => _service?.Dispose();
@@ -49,7 +51,7 @@ public sealed class MicMuteServiceTests : IDisposable
         var platform = new PlatformServices
         {
             Name = "Fake", Audio = _audio, Input = _input, Tray = _tray, Osd = _osd, Sound = _sound, Windows = _windows, Idle = _idle,
-            Overlay = _overlay,
+            Overlay = _overlay, Gamepads = _gamepads,
         };
         platform.Lighting.Add(_lighting);
         _service = new MicMuteService(platform, _dispatcher, new HotkeyEngine(), config) { Shell = _shell };
@@ -164,6 +166,77 @@ public sealed class MicMuteServiceTests : IDisposable
 
         Assert.True(_audio.IsMuted("headset"));
         Assert.Empty(_sound.Played);
+    }
+
+    [Fact]
+    public void ControllerChordWorksAsPushToTalk()
+    {
+        var mic = new MicrophoneConfig
+        {
+            Device = DeviceSelector.Named("Headset"),
+            Mode = HotkeyMode.PushToTalk,
+            ReleaseDelayMs = 0,
+            MuteHotkey = new HotkeyDefinition { Keys = [Key.GamepadRightShoulder, Key.GamepadSouth], Passthrough = true },
+        };
+        Start(new AppConfig { Profiles = [Profile("Default", mic)] });
+        Assert.True(_audio.IsMuted("headset"));
+
+        var pad = _gamepads.Connect("DualSense", "054c:0ce6", GamepadLayout.PlayStation);
+        pad.Set(Key.GamepadRightShoulder, true);
+        pad.Set(Key.GamepadSouth, true);
+        Assert.False(_audio.IsMuted("headset"));
+
+        pad.Set(Key.GamepadRightShoulder, false);
+        _dispatcher.Advance(50);
+        Assert.True(_audio.IsMuted("headset"));
+    }
+
+    [Fact]
+    public void LinkedControllersSwitchProfilesAndBack()
+    {
+        var couch = Profile("Couch", Mic("Webcam", "^W"));
+        couch.LinkedGamepads = [new GamepadMatcher { Name = "DualSense", Id = "054c:0ce6" }];
+        var service = Start(new AppConfig { DefaultProfile = "Default", Profiles = [Profile("Default", Mic("Headset", "^M")), couch] });
+
+        var other = _gamepads.Connect("Xbox Controller", "045e:0b12", GamepadLayout.Xbox);
+        Assert.Equal("Default", service.ActiveProfile!.Name);
+
+        var pad = _gamepads.Connect("Wireless Controller", "054c:0ce6", GamepadLayout.PlayStation);
+        Assert.Equal("Couch", service.ActiveProfile!.Name);
+
+        _gamepads.Disconnect(pad);
+        Assert.Equal("Default", service.ActiveProfile!.Name);
+        _gamepads.Disconnect(other);
+    }
+
+    [Fact]
+    public void TurningControllersOffStopsReadingThem()
+    {
+        var config = new AppConfig { Profiles = [Profile("Default", Mic("Headset", "^M"))] };
+        var service = Start(config);
+        Assert.True(_gamepads.IsRunning);
+
+        var updated = ConfigStore.Deserialize(ConfigStore.Serialize(config));
+        updated.Hotkeys.Gamepads = false;
+        service.ApplyConfig(updated);
+
+        Assert.False(_gamepads.IsRunning);
+        Assert.Empty(service.ConnectedGamepads);
+    }
+
+    [Fact]
+    public void ControllerInputCountsAsActivityForTheIdleMute()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"));
+        profile.AfkTimeoutMs = 60_000;
+        Start(new AppConfig { Profiles = [profile] });
+        var pad = _gamepads.Connect("Pad", null);
+
+        _idle.Idle = TimeSpan.FromMinutes(5);
+        pad.Set(Key.GamepadSouth, true);
+        _dispatcher.Advance(1000);
+
+        Assert.False(_audio.IsMuted("headset"));
     }
 
     [Fact]

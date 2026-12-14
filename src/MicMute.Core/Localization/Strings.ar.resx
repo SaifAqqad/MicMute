@@ -1551,4 +1551,58 @@
   <data name="setup.import.failed" xml:space="preserve">
     <value>تعذّر الاستيراد: {0}</value>
   </data>
+  <data name="hotkey.error.gamepadMixed" xml:space="preserve">
+    <value>لا يمكن الجمع بين أزرار وحدة التحكم ومفاتيح لوحة المفاتيح.</value>
+  </data>
+  <data name="nav.controllers" xml:space="preserve">
+    <value>وحدات التحكم</value>
+  </data>
+  <data name="gamepads.subtitle" xml:space="preserve">
+    <value>استخدم أزرار وحدة تحكم الألعاب كاختصارات، وبدّل ملف الإعدادات عند توصيل وحدة تحكم.</value>
+  </data>
+  <data name="gamepads.enable" xml:space="preserve">
+    <value>استخدام وحدات تحكم الألعاب</value>
+  </data>
+  <data name="gamepads.enable.desc" xml:space="preserve">
+    <value>يقرأ وحدات تحكم Xbox وPlayStation وغيرها لتصبح أزرارها اختصارات. تبقى الألعاب تستقبل كل الأزرار.</value>
+  </data>
+  <data name="gamepads.section" xml:space="preserve">
+    <value>وحدات التحكم لديك</value>
+  </data>
+  <data name="gamepads.none" xml:space="preserve">
+    <value>لا توجد وحدة تحكم موصولة</value>
+  </data>
+  <data name="gamepads.none.desc" xml:space="preserve">
+    <value>وصّل وحدة تحكم عبر USB أو Bluetooth وستظهر هنا.</value>
+  </data>
+  <data name="gamepads.connected" xml:space="preserve">
+    <value>موصولة</value>
+  </data>
+  <data name="gamepads.notConnected" xml:space="preserve">
+    <value>غير موصولة</value>
+  </data>
+  <data name="gamepads.tryButtons" xml:space="preserve">
+    <value>اضغط زرًا لتراه يضيء.</value>
+  </data>
+  <data name="gamepads.switchTo" xml:space="preserve">
+    <value>عند توصيلها، التبديل إلى</value>
+  </data>
+  <data name="gamepads.noSwitch" xml:space="preserve">
+    <value>عدم تبديل ملف الإعدادات</value>
+  </data>
+  <data name="gamepads.howTo" xml:space="preserve">
+    <value>لاستخدام وحدة التحكم كاختصار، انقر مربع اختصار واضغط حتى أربعة أزرار معًا.</value>
+  </data>
+  <data name="gamepads.unsupported" xml:space="preserve">
+    <value>وحدات التحكم غير مدعومة على هذا النظام.</value>
+  </data>
+  <data name="gamepads.turnedOff" xml:space="preserve">
+    <value>وحدات التحكم متوقفة. شغّلها من قسم وحدات التحكم.</value>
+  </data>
+  <data name="hotkey.gamepadNote" xml:space="preserve">
+    <value>تبقى أزرار وحدة التحكم تصل إلى الألعاب، ويعمل الاختصار على أي وحدة تحكم موصولة.</value>
+  </data>
+  <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
+    <value>اضغط المفاتيح أو أزرار وحدة التحكم…</value>
+  </data>
 </root>

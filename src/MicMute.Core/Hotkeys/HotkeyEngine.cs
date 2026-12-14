@@ -6,6 +6,11 @@
 /// prefix keys, key-up hotkeys, neutral modifier-only hotkeys firing on release when used alone,
 /// and the menu-mask key for suppressed hotkeys held with Alt/Win.
 /// <para>
+/// Controller hotkeys are chords instead: they fire when one controller holds all of their buttons,
+/// in any order, and release when any of them is let go. Controllers can't hide buttons from games,
+/// so those events always pass.
+/// </para>
+/// <para>
 /// <see cref="Process"/> is called synchronously from the input hook thread and must stay fast;
 /// callbacks are posted to the dispatcher.
 /// </para>
@@ -19,6 +24,11 @@ public sealed class HotkeyEngine
     private readonly HashSet<Key> _suppressed = [];
     private readonly Dictionary<Key, HotkeyGroup> _active = [];
     private readonly HashSet<Key> _prefixesUsed = [];
+    private readonly Dictionary<int, HashSet<Key>> _padDown = [];
+
+    // Chords being held, with the controllers holding them. Steam Input and similar tools mirror a
+    // controller as a second, virtual one: the chord then fires once, and releases with the last.
+    private readonly Dictionary<HotkeyGroup, HashSet<int>> _padActive = [];
     private ArmedHotkey? _armed;
     private bool _maskPending;
     private bool _paused;
@@ -170,6 +180,8 @@ public sealed class HotkeyEngine
                     _active.Remove(key);
                 }
 
+                _padActive.Remove(group);
+
                 if (_armed?.Group == group)
                 {
                     _armed = null;
@@ -189,10 +201,39 @@ public sealed class HotkeyEngine
             _down.Clear();
             _suppressed.Clear();
             _prefixesUsed.Clear();
+            _padDown.Clear();
             _armed = null;
             _maskPending = false;
         }
         Run(callbacks);
+    }
+
+    /// <summary>A controller was disconnected: lets go of everything it held.</summary>
+    public void ReleaseDevice(int device, long timestampMs = 0)
+    {
+        List<Action>? callbacks = null;
+        lock (_lock)
+        {
+            _padDown.Remove(device);
+            foreach (var (group, devices) in _padActive.ToList())
+            {
+                if (devices.Remove(device) && devices.Count == 0)
+                {
+                    _padActive.Remove(group);
+                    Fire(group, HotkeyEventKind.Released, timestampMs, ref callbacks);
+                }
+            }
+        }
+        Run(callbacks);
+    }
+
+    /// <summary>The buttons a controller holds now.</summary>
+    public IReadOnlyCollection<Key> HeldButtons(int device)
+    {
+        lock (_lock)
+        {
+            return _padDown.TryGetValue(device, out var held) ? [.. held] : [];
+        }
     }
 
     public InputResult Process(in InputEvent e)
@@ -203,6 +244,12 @@ public sealed class HotkeyEngine
         }
 
         RawInput?.Invoke(e);
+        if (KeyInfo.IsGamepad(e.Key))
+        {
+            ProcessGamepad(e);
+            return InputResult.Pass;
+        }
+
         if (Recording)
         {
             return new InputResult(Suppress: !KeyInfo.IsMouseButton(e.Key) || e.Key is Key.MouseX1 or Key.MouseX2);
@@ -218,6 +265,72 @@ public sealed class HotkeyEngine
         }
         Run(callbacks);
         return result;
+    }
+
+    private void ProcessGamepad(in InputEvent e)
+    {
+        List<Action>? callbacks = null;
+        lock (_lock)
+        {
+            if (!_padDown.TryGetValue(e.Device, out var held))
+            {
+                _padDown[e.Device] = held = [];
+            }
+
+            if (e.IsDown)
+            {
+                // Held buttons are tracked while recording too, so a chord held across the end of a
+                // recording still counts afterwards.
+                if (held.Add(e.Key) && !_paused && !Recording && FindChord(e.Key, held) is { } group)
+                {
+                    if (!_padActive.TryGetValue(group, out var devices))
+                    {
+                        _padActive[group] = devices = [];
+                    }
+
+                    if (devices.Add(e.Device) && devices.Count == 1)
+                    {
+                        Fire(group, HotkeyEventKind.Pressed, e.TimestampMs, ref callbacks);
+                    }
+                }
+            }
+            else if (held.Remove(e.Key))
+            {
+                foreach (var (group, devices) in _padActive.ToList())
+                {
+                    if (group.Definition.Keys.Contains(e.Key) && devices.Remove(e.Device) && devices.Count == 0)
+                    {
+                        _padActive.Remove(group);
+                        Fire(group, HotkeyEventKind.Released, e.TimestampMs, ref callbacks);
+                    }
+                }
+            }
+        }
+        Run(callbacks);
+    }
+
+    /// <summary>
+    /// The chord that <paramref name="pressed"/> just completed: the one with the most buttons, so
+    /// R1 + Cross wins over Cross alone. Other held buttons don't matter (a trigger held to aim).
+    /// </summary>
+    private HotkeyGroup? FindChord(Key pressed, HashSet<Key> held)
+    {
+        HotkeyGroup? best = null;
+        foreach (var group in _groups.Values)
+        {
+            var def = group.Definition;
+            if (!def.IsGamepad || !def.Keys.Contains(pressed) || !def.Keys.TrueForAll(held.Contains))
+            {
+                continue;
+            }
+
+            if (best is null || def.Keys.Count > best.Definition.Keys.Count
+                || (def.Keys.Count == best.Definition.Keys.Count && group.Order < best.Order))
+            {
+                best = group;
+            }
+        }
+        return best;
     }
 
     private InputResult ProcessWheel(in InputEvent e, ref List<Action>? callbacks)
@@ -467,12 +580,13 @@ public sealed class HotkeyEngine
     private List<Action> ReleaseActiveLocked(long timestamp)
     {
         List<Action>? callbacks = null;
-        foreach (var group in _active.Values.Distinct())
+        foreach (var group in _active.Values.Distinct().Concat(_padActive.Keys))
         {
             Fire(group, HotkeyEventKind.Released, timestamp, ref callbacks);
         }
 
         _active.Clear();
+        _padActive.Clear();
         _armed = null;
         return callbacks ?? [];
     }

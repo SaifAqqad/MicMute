@@ -1551,4 +1551,58 @@
   <data name="setup.import.failed" xml:space="preserve">
     <value>가져오지 못했습니다: {0}</value>
   </data>
+  <data name="hotkey.error.gamepadMixed" xml:space="preserve">
+    <value>컨트롤러 버튼은 키보드 키와 함께 쓸 수 없습니다.</value>
+  </data>
+  <data name="nav.controllers" xml:space="preserve">
+    <value>컨트롤러</value>
+  </data>
+  <data name="gamepads.subtitle" xml:space="preserve">
+    <value>게임 컨트롤러 버튼을 단축키로 쓰고, 컨트롤러가 연결되면 프로필을 전환합니다.</value>
+  </data>
+  <data name="gamepads.enable" xml:space="preserve">
+    <value>게임 컨트롤러 사용</value>
+  </data>
+  <data name="gamepads.enable.desc" xml:space="preserve">
+    <value>Xbox, PlayStation 등의 컨트롤러를 읽어 버튼을 단축키로 쓸 수 있게 합니다. 게임은 여전히 모든 버튼을 받습니다.</value>
+  </data>
+  <data name="gamepads.section" xml:space="preserve">
+    <value>내 컨트롤러</value>
+  </data>
+  <data name="gamepads.none" xml:space="preserve">
+    <value>연결된 컨트롤러 없음</value>
+  </data>
+  <data name="gamepads.none.desc" xml:space="preserve">
+    <value>USB나 Bluetooth로 컨트롤러를 연결하면 여기에 표시됩니다.</value>
+  </data>
+  <data name="gamepads.connected" xml:space="preserve">
+    <value>연결됨</value>
+  </data>
+  <data name="gamepads.notConnected" xml:space="preserve">
+    <value>연결 안 됨</value>
+  </data>
+  <data name="gamepads.tryButtons" xml:space="preserve">
+    <value>버튼을 누르면 불이 들어옵니다.</value>
+  </data>
+  <data name="gamepads.switchTo" xml:space="preserve">
+    <value>연결되면 다음으로 전환</value>
+  </data>
+  <data name="gamepads.noSwitch" xml:space="preserve">
+    <value>프로필 전환 안 함</value>
+  </data>
+  <data name="gamepads.howTo" xml:space="preserve">
+    <value>컨트롤러를 단축키로 쓰려면 단축키 칸을 클릭하고 버튼을 최대 네 개까지 함께 누르세요.</value>
+  </data>
+  <data name="gamepads.unsupported" xml:space="preserve">
+    <value>이 시스템에서는 컨트롤러를 지원하지 않습니다.</value>
+  </data>
+  <data name="gamepads.turnedOff" xml:space="preserve">
+    <value>컨트롤러가 꺼져 있습니다. 컨트롤러에서 켜세요.</value>
+  </data>
+  <data name="hotkey.gamepadNote" xml:space="preserve">
+    <value>컨트롤러 버튼은 게임에도 그대로 전달되며, 단축키는 연결된 모든 컨트롤러에서 작동합니다.</value>
+  </data>
+  <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
+    <value>키나 컨트롤러 버튼을 누르세요…</value>
+  </data>
 </root>

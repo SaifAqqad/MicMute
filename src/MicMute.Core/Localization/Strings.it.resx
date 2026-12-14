@@ -1551,4 +1551,58 @@
   <data name="setup.import.failed" xml:space="preserve">
     <value>Impossibile importare: {0}</value>
   </data>
+  <data name="hotkey.error.gamepadMixed" xml:space="preserve">
+    <value>I pulsanti del controller non si possono combinare con i tasti della tastiera.</value>
+  </data>
+  <data name="nav.controllers" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="gamepads.subtitle" xml:space="preserve">
+    <value>Usa i pulsanti di un controller come scorciatoie e cambia profilo quando si collega un controller.</value>
+  </data>
+  <data name="gamepads.enable" xml:space="preserve">
+    <value>Usa i controller</value>
+  </data>
+  <data name="gamepads.enable.desc" xml:space="preserve">
+    <value>Legge controller Xbox, PlayStation e altri così i loro pulsanti possono essere scorciatoie. I giochi ricevono comunque ogni pulsante.</value>
+  </data>
+  <data name="gamepads.section" xml:space="preserve">
+    <value>I tuoi controller</value>
+  </data>
+  <data name="gamepads.none" xml:space="preserve">
+    <value>Nessun controller collegato</value>
+  </data>
+  <data name="gamepads.none.desc" xml:space="preserve">
+    <value>Collega un controller via USB o Bluetooth e apparirà qui.</value>
+  </data>
+  <data name="gamepads.connected" xml:space="preserve">
+    <value>Collegato</value>
+  </data>
+  <data name="gamepads.notConnected" xml:space="preserve">
+    <value>Non collegato</value>
+  </data>
+  <data name="gamepads.tryButtons" xml:space="preserve">
+    <value>Premi un pulsante per vederlo illuminarsi.</value>
+  </data>
+  <data name="gamepads.switchTo" xml:space="preserve">
+    <value>Quando si collega, passa a</value>
+  </data>
+  <data name="gamepads.noSwitch" xml:space="preserve">
+    <value>Non cambiare profilo</value>
+  </data>
+  <data name="gamepads.howTo" xml:space="preserve">
+    <value>Per usare un controller come scorciatoia, fai clic su un campo scorciatoia e tieni premuti fino a quattro pulsanti insieme.</value>
+  </data>
+  <data name="gamepads.unsupported" xml:space="preserve">
+    <value>I controller non sono supportati su questo sistema.</value>
+  </data>
+  <data name="gamepads.turnedOff" xml:space="preserve">
+    <value>I controller sono disattivati. Attivali in Controller.</value>
+  </data>
+  <data name="hotkey.gamepadNote" xml:space="preserve">
+    <value>I pulsanti del controller arrivano comunque ai giochi, e la scorciatoia funziona con qualsiasi controller collegato.</value>
+  </data>
+  <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
+    <value>Premi tasti o pulsanti del controller…</value>
+  </data>
 </root>

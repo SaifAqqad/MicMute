@@ -53,4 +53,14 @@ public enum Key
 
     // Mouse wheel (no key-up event)
     WheelUp, WheelDown, WheelLeft, WheelRight,
+
+    // Game controller buttons, named by position so one hotkey works on every brand of controller:
+    // South is Xbox A, PlayStation Cross and Nintendo B. See GamepadLabels for each brand's names.
+    GamepadSouth, GamepadEast, GamepadWest, GamepadNorth,
+    GamepadLeftShoulder, GamepadRightShoulder, GamepadLeftTrigger, GamepadRightTrigger,
+    GamepadLeftStick, GamepadRightStick,
+    GamepadBack, GamepadStart, GamepadGuide,
+    GamepadDpadUp, GamepadDpadDown, GamepadDpadLeft, GamepadDpadRight,
+    GamepadTouchpad, GamepadMisc,
+    GamepadPaddle1, GamepadPaddle2, GamepadPaddle3, GamepadPaddle4,
 }

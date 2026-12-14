@@ -19,6 +19,25 @@ public static class KeyInfo
 
     public static bool IsWheel(Key key) => key is >= Key.WheelUp and <= Key.WheelRight;
 
+    public static bool IsGamepad(Key key) => key is >= Key.GamepadSouth and <= Key.GamepadPaddle4;
+
+    /// <summary>
+    /// Order of buttons in a controller hotkey, so it reads like the way it's pressed: held buttons
+    /// (shoulders, triggers) first, then the one that's tapped, "R1 + Cross".
+    /// </summary>
+    public static int GamepadOrder(Key key) => key switch
+    {
+        Key.GamepadLeftShoulder => 0,
+        Key.GamepadRightShoulder => 1,
+        Key.GamepadLeftTrigger => 2,
+        Key.GamepadRightTrigger => 3,
+        Key.GamepadBack or Key.GamepadStart or Key.GamepadGuide or Key.GamepadTouchpad or Key.GamepadMisc => 4,
+        >= Key.GamepadPaddle1 and <= Key.GamepadPaddle4 => 5,
+        Key.GamepadLeftStick or Key.GamepadRightStick => 6,
+        >= Key.GamepadDpadUp and <= Key.GamepadDpadRight => 7,
+        _ => 8,
+    };
+
     /// <summary>Returns the neutral modifier for a sided modifier (or the key itself).</summary>
     public static Key ToNeutral(Key key) => FamilyOf(key) switch
     {
@@ -56,6 +75,7 @@ public static class KeyInfo
         var mac = style == KeyDisplayStyle.MacOS;
         return key switch
         {
+            >= Key.GamepadSouth and <= Key.GamepadPaddle4 => GamepadLabels.Label(key, GamepadLayout.Generic),
             >= Key.KeyA and <= Key.KeyZ => ((char)('A' + (key - Key.KeyA))).ToString(),
             >= Key.Digit0 and <= Key.Digit9 => ((char)('0' + (key - Key.Digit0))).ToString(),
             >= Key.F1 and <= Key.F24 => "F" + (key - Key.F1 + 1),

@@ -266,7 +266,30 @@
                           "WheelUp",
                           "WheelDown",
                           "WheelLeft",
-                          "WheelRight"
+                          "WheelRight",
+                          "GamepadSouth",
+                          "GamepadEast",
+                          "GamepadWest",
+                          "GamepadNorth",
+                          "GamepadLeftShoulder",
+                          "GamepadRightShoulder",
+                          "GamepadLeftTrigger",
+                          "GamepadRightTrigger",
+                          "GamepadLeftStick",
+                          "GamepadRightStick",
+                          "GamepadBack",
+                          "GamepadStart",
+                          "GamepadGuide",
+                          "GamepadDpadUp",
+                          "GamepadDpadDown",
+                          "GamepadDpadLeft",
+                          "GamepadDpadRight",
+                          "GamepadTouchpad",
+                          "GamepadMisc",
+                          "GamepadPaddle1",
+                          "GamepadPaddle2",
+                          "GamepadPaddle3",
+                          "GamepadPaddle4"
                         ]
                       }
                     },
@@ -289,6 +312,15 @@
                       "type": [
                         "string",
                         "null"
+                      ]
+                    },
+                    "Gamepad": {
+                      "enum": [
+                        "Generic",
+                        "Xbox",
+                        "PlayStation",
+                        "Nintendo",
+                        null
                       ]
                     }
                   }
@@ -321,6 +353,15 @@
                       "type": [
                         "string",
                         "null"
+                      ]
+                    },
+                    "Gamepad": {
+                      "enum": [
+                        "Generic",
+                        "Xbox",
+                        "PlayStation",
+                        "Nintendo",
+                        null
                       ]
                     }
                   }
@@ -653,6 +694,23 @@
               }
             }
           },
+          "LinkedGamepads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "Name": {
+                  "type": "string"
+                },
+                "Id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
           "LinkedAppsForegroundOnly": {
             "type": "boolean"
           },
@@ -715,6 +773,9 @@
             "None"
           ]
         },
+        "Gamepads": {
+          "type": "boolean"
+        },
         "OverlayToggle": {
           "type": [
             "object",
@@ -743,6 +804,15 @@
               "type": [
                 "string",
                 "null"
+              ]
+            },
+            "Gamepad": {
+              "enum": [
+                "Generic",
+                "Xbox",
+                "PlayStation",
+                "Nintendo",
+                null
               ]
             }
           }
@@ -775,6 +845,15 @@
               "type": [
                 "string",
                 "null"
+              ]
+            },
+            "Gamepad": {
+              "enum": [
+                "Generic",
+                "Xbox",
+                "PlayStation",
+                "Nintendo",
+                null
               ]
             }
           }

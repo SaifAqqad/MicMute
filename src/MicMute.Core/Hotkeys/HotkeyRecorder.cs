@@ -9,7 +9,8 @@ namespace MicMute.Core.Hotkeys;
 /// 2 modifiers (+ at most 1 key), or 3–4 modifiers + exactly 1 key. Modifier-only hotkeys are allowed
 /// (e.g. Right Shift alone, or Ctrl + Alt). A lone modifier keeps its side, since Right Shift is
 /// picked so that Left Shift still works normally; in a combination, modifiers match either side,
-/// like other apps' shortcuts.
+/// like other apps' shortcuts. Controller buttons make a chord of up to four buttons instead, which
+/// can't be mixed with keys.
 /// </summary>
 public static class HotkeyRecorder
 {
@@ -27,6 +28,11 @@ public static class HotkeyRecorder
         {
             error = Localizer.Current.Get(StringsKeys.hotkey_error_noKeys);
             return null;
+        }
+
+        if (unique.Any(KeyInfo.IsGamepad))
+        {
+            return BuildGamepad(unique, options, out error);
         }
 
         var modifiers = unique.Where(KeyInfo.IsModifier).Select(k => KeepsSides(unique) ? k : KeyInfo.ToNeutral(k)).Distinct().OrderBy(KeyInfo.RecorderOrder).ToList();
@@ -79,6 +85,27 @@ public static class HotkeyRecorder
         return definition;
     }
 
+    /// <summary>The most buttons a controller hotkey can have: more can't be held comfortably.</summary>
+    public const int MaxGamepadButtons = 4;
+
+    private static HotkeyDefinition? BuildGamepad(List<Key> unique, RecorderOptions options, out string? error)
+    {
+        error = null;
+        if (!unique.TrueForAll(KeyInfo.IsGamepad))
+        {
+            error = Localizer.Current.Get(StringsKeys.hotkey_error_gamepadMixed);
+            return null;
+        }
+
+        // Controllers can't hide a button from games, so these always pass through.
+        return new HotkeyDefinition
+        {
+            Keys = [.. unique.Take(MaxGamepadButtons).OrderBy(KeyInfo.GamepadOrder)],
+            Passthrough = true,
+            Gamepad = options.Gamepad,
+        };
+    }
+
     /// <summary>Whether the recorded keys keep their left/right side: only a lone key does.</summary>
     public static bool KeepsSides(IReadOnlyCollection<Key> pressed) => pressed.Count == 1;
 
@@ -86,6 +113,11 @@ public static class HotkeyRecorder
     public static HotkeyDefinition WithOptions(HotkeyDefinition hotkey, bool passthrough, bool wildcard)
     {
         var clone = hotkey.Clone();
+        if (clone.IsGamepad)
+        {
+            return clone;
+        }
+
         clone.Passthrough = passthrough;
         clone.Wildcard = !clone.Combo && wildcard;
         clone.Legacy = null;

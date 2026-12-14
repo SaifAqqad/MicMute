@@ -8,6 +8,9 @@ public sealed class HotkeySettings
 {
     public LinuxHotkeyBackend LinuxBackend { get; set; } = LinuxHotkeyBackend.Auto;
 
+    /// <summary>Read game controllers, for controller hotkeys and controller-linked profiles.</summary>
+    public bool Gamepads { get; set; } = true;
+
     /// <summary>Overlay show/hide hotkey (v1: Ctrl+Alt+F9).</summary>
     public HotkeyDefinition? OverlayToggle { get; set; } = new() { Keys = [Key.Control, Key.Alt, Key.F9] };
 

@@ -6,4 +6,8 @@
 /// <param name="IsRepeat">OS auto-repeat of a held key.</param>
 /// <param name="IsInjected">Synthesized input (ours or another app's); passed through and not matched.</param>
 /// <param name="TimestampMs">Monotonic milliseconds.</param>
-public readonly record struct InputEvent(Key Key, bool IsDown, bool IsRepeat = false, bool IsInjected = false, long TimestampMs = 0);
+/// <param name="Device">
+/// Which game controller a gamepad button came from, so a chord counts only when one controller
+/// holds all of its buttons. Zero for keyboards and mice.
+/// </param>
+public readonly record struct InputEvent(Key Key, bool IsDown, bool IsRepeat = false, bool IsInjected = false, long TimestampMs = 0, int Device = 0);

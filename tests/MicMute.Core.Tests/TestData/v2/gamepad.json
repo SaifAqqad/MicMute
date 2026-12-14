@@ -1,0 +1,22 @@
+﻿{
+  "SchemaVersion": 2,
+  "DefaultProfile": "Default",
+  "Hotkeys": { "Gamepads": false },
+  "Profiles": [
+    {
+      "Name": "Default",
+      "Microphones": [
+        {
+          "Device": { "Kind": "Default" },
+          "Mode": "PushToTalk",
+          "MuteHotkey": { "Keys": [ "GamepadRightShoulder", "GamepadSouth" ], "Passthrough": true, "Gamepad": "PlayStation" }
+        }
+      ]
+    },
+    {
+      "Name": "Couch",
+      "Microphones": [ { "Device": { "Kind": "Default" }, "MuteHotkey": { "Keys": [ "GamepadBack", "GamepadStart" ] } } ],
+      "LinkedGamepads": [ { "Name": "DualSense", "Id": "054c:0ce6" }, { "Name": "8BitDo Pro 2" } ]
+    }
+  ]
+}

@@ -1551,4 +1551,58 @@
   <data name="setup.import.failed" xml:space="preserve">
     <value>Import impossible : {0}</value>
   </data>
+  <data name="hotkey.error.gamepadMixed" xml:space="preserve">
+    <value>Les boutons de manette ne peuvent pas être combinés avec des touches du clavier.</value>
+  </data>
+  <data name="nav.controllers" xml:space="preserve">
+    <value>Manettes</value>
+  </data>
+  <data name="gamepads.subtitle" xml:space="preserve">
+    <value>Utilisez les boutons d'une manette comme raccourcis et changez de profil quand une manette se connecte.</value>
+  </data>
+  <data name="gamepads.enable" xml:space="preserve">
+    <value>Utiliser les manettes</value>
+  </data>
+  <data name="gamepads.enable.desc" xml:space="preserve">
+    <value>Lit les manettes Xbox, PlayStation et autres pour que leurs boutons servent de raccourcis. Les jeux reçoivent toujours chaque bouton.</value>
+  </data>
+  <data name="gamepads.section" xml:space="preserve">
+    <value>Vos manettes</value>
+  </data>
+  <data name="gamepads.none" xml:space="preserve">
+    <value>Aucune manette connectée</value>
+  </data>
+  <data name="gamepads.none.desc" xml:space="preserve">
+    <value>Connectez une manette en USB ou Bluetooth et elle apparaîtra ici.</value>
+  </data>
+  <data name="gamepads.connected" xml:space="preserve">
+    <value>Connectée</value>
+  </data>
+  <data name="gamepads.notConnected" xml:space="preserve">
+    <value>Non connectée</value>
+  </data>
+  <data name="gamepads.tryButtons" xml:space="preserve">
+    <value>Appuyez sur un bouton pour le voir s'allumer.</value>
+  </data>
+  <data name="gamepads.switchTo" xml:space="preserve">
+    <value>À la connexion, passer à</value>
+  </data>
+  <data name="gamepads.noSwitch" xml:space="preserve">
+    <value>Ne pas changer de profil</value>
+  </data>
+  <data name="gamepads.howTo" xml:space="preserve">
+    <value>Pour utiliser une manette comme raccourci, cliquez sur une case de raccourci et maintenez jusqu'à quatre boutons ensemble.</value>
+  </data>
+  <data name="gamepads.unsupported" xml:space="preserve">
+    <value>Les manettes ne sont pas prises en charge sur ce système.</value>
+  </data>
+  <data name="gamepads.turnedOff" xml:space="preserve">
+    <value>Les manettes sont désactivées. Activez-les dans Manettes.</value>
+  </data>
+  <data name="hotkey.gamepadNote" xml:space="preserve">
+    <value>Les boutons de la manette arrivent toujours aux jeux, et le raccourci fonctionne avec toute manette connectée.</value>
+  </data>
+  <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
+    <value>Appuyez sur des touches ou des boutons de manette…</value>
+  </data>
 </root>
