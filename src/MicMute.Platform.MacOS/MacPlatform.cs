@@ -21,6 +21,7 @@ public static class MacPlatform
             Name = "macOS",
             Audio = audio,
             Input = input,
+            Gamepads = new MacGamepadService(),
             Tray = new StatusBarTray(),
             Osd = osd,
             Overlay = overlay,

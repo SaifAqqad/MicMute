@@ -33,6 +33,15 @@ internal static unsafe partial class LibC
     public const int KEY_SPACE = 57;
     public const int BTN_LEFT = 0x110;
     public const int BTN_SIDE = 0x113;
+    public const int BTN_JOYSTICK = 0x120;
+    public const int BTN_GAMEPAD = 0x130;
+    public const int ABS_MAX = 0x3f;
+    public const ushort ABS_Z = 0x02;
+    public const ushort ABS_RZ = 0x05;
+    public const ushort ABS_HAT0X = 0x10;
+    public const ushort ABS_HAT0Y = 0x11;
+    public const ushort ABS_GAS = 0x09;
+    public const ushort ABS_BRAKE = 0x0a;
 
     public const ulong EVIOCGRAB = 0x40044590;
     public const ulong UI_SET_EVBIT = 0x40045564;
@@ -44,6 +53,15 @@ internal static unsafe partial class LibC
 
     /// <summary>EVIOCGBIT(ev, len): read the event-type/code capability bitmask.</summary>
     public static ulong EVIOCGBIT(int ev, int len) => (2UL << 30) | ((ulong)(uint)len << 16) | ((ulong)'E' << 8) | (ulong)(uint)(0x20 + ev);
+
+    /// <summary>EVIOCGID: bus type, vendor, product and version (struct input_id).</summary>
+    public const ulong EVIOCGID = 0x80084502;
+
+    /// <summary>EVIOCGABS(abs): an absolute axis's range (struct input_absinfo).</summary>
+    public static ulong EVIOCGABS(int abs) => (2UL << 30) | (24UL << 16) | ((ulong)'E' << 8) | (ulong)(uint)(0x40 + abs);
+
+    /// <summary>EVIOCGKEY(len): which keys are held now.</summary>
+    public static ulong EVIOCGKEY(int len) => (2UL << 30) | ((ulong)(uint)len << 16) | ((ulong)'E' << 8) | 0x18;
 
     /// <summary>EVIOCGNAME(len): device name.</summary>
     public static ulong EVIOCGNAME(int len) => (2UL << 30) | ((ulong)(uint)len << 16) | ((ulong)'E' << 8) | 0x06;

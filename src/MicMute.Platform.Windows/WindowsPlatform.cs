@@ -29,6 +29,7 @@ public static unsafe partial class WindowsPlatform
             Name = "Windows",
             Audio = new CoreAudioBackend(),
             Input = input,
+            Gamepads = new WindowsGamepadService(),
             Tray = tray,
             Osd = osd,
             Overlay = overlay,

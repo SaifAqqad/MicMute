@@ -52,6 +52,7 @@ public static class LinuxPlatform
             Name = "Linux",
             Audio = audio,
             Input = input,
+            Gamepads = new EvdevGamepadService(),
             Tray = tray,
             Osd = new LinuxOsd(notifications, options.CustomOsd),
             Overlay = overlay,

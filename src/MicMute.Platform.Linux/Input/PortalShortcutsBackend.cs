@@ -115,7 +115,8 @@ public sealed class PortalShortcutsBackend : IInputBackend
         await _bindLock.WaitAsync().ConfigureAwait(false);
         try
         {
-            var definitions = _engine.Definitions;
+            // Controller hotkeys are read by MicMute itself, never bound by the desktop.
+            var definitions = _engine.Definitions.Where(d => !d.IsGamepad).ToList();
             lock (_byId)
             {
                 _byId.Clear();
