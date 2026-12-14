@@ -100,6 +100,53 @@ public sealed class MicMuteServiceTests : IDisposable
     }
 
     [Fact]
+    public void SeveralEntriesForAllMicrophonesEachKeepTheirHotkey()
+    {
+        MicrophoneConfig All(HotkeyDefinition hotkey) => new() { Device = DeviceSelector.All, Mode = HotkeyMode.Auto, MuteHotkey = hotkey };
+        var chord = new HotkeyDefinition { Keys = [Key.GamepadLeftTrigger, Key.GamepadStart], Passthrough = true };
+        var service = Start(new AppConfig
+        {
+            ForceMicrophoneState = true,
+            Profiles = [Profile("Default", All(chord), All(Hk("p")), Mic("Webcam", "^W"))],
+        });
+        Assert.Single(service.Controllers); // one microphone, two hotkeys; "All" still replaces the webcam
+        Assert.True(_audio.IsMuted("headset"));
+
+        _input.Press(Key.KeyP);
+        Assert.False(_audio.IsMuted("headset"));
+        Assert.False(_audio.IsMuted("webcam"));
+
+        var pad = _gamepads.Connect("GameSir", "3537:1093");
+        pad.Set(Key.GamepadLeftTrigger, true);
+        pad.Set(Key.GamepadStart, true);
+        pad.Set(Key.GamepadStart, false);
+        pad.Set(Key.GamepadLeftTrigger, false);
+        Assert.True(_audio.IsMuted("headset"));
+        Assert.True(_audio.IsMuted("webcam"));
+        Assert.Equal(MicState.Muted, _tray.Last!.State); // still a single microphone to the tray
+    }
+
+    [Fact]
+    public void EachHotkeyOfAMicrophoneUsesItsOwnMode()
+    {
+        var profile = Profile("Default", Mic("Headset", "^M"), Mic("Headset", "F13", HotkeyMode.PushToTalk));
+        var service = Start(new AppConfig { Profiles = [profile] });
+        Assert.Single(service.Controllers);
+
+        _input.Press(Key.ControlLeft, Key.KeyM);
+        Assert.True(_audio.IsMuted("headset"));
+
+        _input.Down(Key.F13);
+        Assert.False(_audio.IsMuted("headset"));
+        _input.Up(Key.F13);
+        _dispatcher.Advance(100);
+        Assert.True(_audio.IsMuted("headset"));
+
+        Assert.Equal([SoundKind.Mute, SoundKind.PttOn, SoundKind.PttOff], _sound.Played);
+        Assert.Equal("Microphone Muted", _osd.Shown[^1].Text); // one microphone: not named
+    }
+
+    [Fact]
     public void PushToTalkPlaysPttSounds()
     {
         Start(new AppConfig { Profiles = [Profile("Default", Mic("Headset", "*RShift", HotkeyMode.PushToTalk))] });

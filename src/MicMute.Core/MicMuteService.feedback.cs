@@ -41,7 +41,7 @@ public sealed partial class MicMuteService
                 {
                     SoundStyle.MuteUnmute => false,
                     SoundStyle.PushToTalk => true,
-                    _ => controller.IsPushMode,
+                    _ => controller.ActingBinding.IsPushMode,
                 };
                 var kind = pttSounds
                     ? (change.State == MicState.Muted ? SoundKind.PttOff : SoundKind.PttOn)

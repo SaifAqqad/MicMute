@@ -64,6 +64,19 @@ public sealed class ProfileConfig
         Microphones = [new MicrophoneConfig()],
     };
 
+    /// <summary>
+    /// The microphones the profile controls, each with every entry that names it: several entries
+    /// for one microphone give it several hotkeys. "All Microphones" replaces every other
+    /// microphone (v1), so when it's there it's the only one.
+    /// </summary>
+    public IReadOnlyList<IReadOnlyList<MicrophoneConfig>> GroupMicrophones()
+    {
+        var entries = Microphones.Any(m => m.Device.Kind == DeviceKind.All)
+            ? Microphones.Where(m => m.Device.Kind == DeviceKind.All)
+            : Microphones;
+        return [.. entries.GroupBy(m => m.Device).Select(g => (IReadOnlyList<MicrophoneConfig>)[.. g])];
+    }
+
     public void Normalize()
     {
         if (Microphones.Count == 0)

@@ -89,7 +89,8 @@ public sealed partial class ProfileViewModel : ObservableObject
     /// <summary>What a new script runs with, named on its "Add an action" tile.</summary>
     public string DefaultScriptShell => _host.IsWindows ? "PowerShell" : "sh";
 
-    public bool OverlayAvailable => Microphones.Count == 1;
+    /// <summary>One microphone, though it may have several entries (one per hotkey).</summary>
+    public bool OverlayAvailable => Config.GroupMicrophones().Count == 1;
 
     /// <summary>
     /// Why the desktop can't show the overlay (GNOME without the MicMute extension), or how it falls

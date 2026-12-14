@@ -229,8 +229,9 @@ public sealed partial class MicMuteService : IDisposable
 
     private void CreateControllers(ProfileConfig profile)
     {
-        foreach (var micConfig in profile.Microphones)
+        foreach (var bindings in profile.GroupMicrophones())
         {
+            var micConfig = bindings[0];
             IMicrophoneTarget target;
             try
             {
@@ -248,21 +249,8 @@ public sealed partial class MicMuteService : IDisposable
                 ForceState = Config.ForceMicrophoneState,
                 VolumeLock = profile.VolumeLock,
             };
-            var controller = new MicrophoneController(micConfig, target, options, _dispatcher);
+            var controller = new MicrophoneController(bindings, target, options, _dispatcher);
             controller.StateChanged += OnControllerStateChanged;
-
-            // "All Microphones" replaces every other microphone in the profile (v1).
-            if (micConfig.Device.Kind == DeviceKind.All)
-            {
-                foreach (var other in _controllers)
-                {
-                    other.Dispose();
-                }
-
-                _controllers.Clear();
-                _controllers.Add(controller);
-                break;
-            }
             _controllers.Add(controller);
         }
     }
@@ -292,10 +280,13 @@ public sealed partial class MicMuteService : IDisposable
         _sharedHotkey.Clear();
         foreach (var controller in _controllers)
         {
-            Register(controller, controller.Config.MuteHotkey, HotkeyRole.Mute);
-            if (controller.Config.Mode == HotkeyMode.Separate)
+            foreach (var binding in controller.Bindings)
             {
-                Register(controller, controller.Config.UnmuteHotkey, HotkeyRole.Unmute);
+                Register(controller, binding, binding.MuteHotkey, HotkeyRole.Mute);
+                if (binding.Mode == HotkeyMode.Separate)
+                {
+                    Register(controller, binding, binding.UnmuteHotkey, HotkeyRole.Unmute);
+                }
             }
         }
 
@@ -308,7 +299,7 @@ public sealed partial class MicMuteService : IDisposable
             }
         }
 
-        void Register(MicrophoneController controller, HotkeyDefinition? hotkey, HotkeyRole role)
+        void Register(MicrophoneController controller, MicrophoneConfig binding, HotkeyDefinition? hotkey, HotkeyRole role)
         {
             if (hotkey is null || hotkey.IsEmpty)
             {
@@ -324,7 +315,7 @@ public sealed partial class MicMuteService : IDisposable
             if (!isFirst)
             {
                 _sharedHotkey[controller] = true;
-                foreach (var other in _controllers.Where(c => Equals(c.Config.MuteHotkey, hotkey) || Equals(c.Config.UnmuteHotkey, hotkey)))
+                foreach (var other in _controllers.Where(c => c.Bindings.Any(b => Equals(b.MuteHotkey, hotkey) || Equals(b.UnmuteHotkey, hotkey))))
                 {
                     _sharedHotkey[other] = true;
                 }
@@ -334,7 +325,7 @@ public sealed partial class MicMuteService : IDisposable
                 _sharedHotkey.TryAdd(controller, false);
             }
 
-            var registration = _engine.Register(hotkey, (kind, ts) => controller.OnHotkey(role, kind, ts, feedback: isFirst));
+            var registration = _engine.Register(hotkey, (kind, ts) => controller.OnHotkey(binding, role, kind, ts, feedback: isFirst));
             _profileResources.Add(registration);
         }
     }

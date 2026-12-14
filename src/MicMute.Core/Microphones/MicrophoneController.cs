@@ -9,8 +9,10 @@ using RentADeveloper.ResXLocalization;
 namespace MicMute.Core.Microphones;
 
 /// <summary>
-/// Mute logic for one configured microphone: toggle, separate, push-to-talk/mute, auto,
-/// force state, volume lock and unavailable-device recovery. All methods run on the core dispatcher.
+/// Mute logic for one microphone: toggle, separate, push-to-talk/mute, auto, force state, volume
+/// lock and unavailable-device recovery. A microphone with several entries in the profile has one
+/// controller, where each entry is a binding: its hotkeys act with its own mode, hold action and
+/// release delay. All methods run on the core dispatcher.
 /// </summary>
 public sealed class MicrophoneController : IDisposable
 {
@@ -19,12 +21,21 @@ public sealed class MicrophoneController : IDisposable
     private readonly IDispatcher _dispatcher;
     private IDisposable? _pendingRelease;
     private long _pressedAt;
-    private bool _autoHolding;
+    private MicrophoneConfig? _autoHolding;
     private bool _enabled;
 
     public MicrophoneController(MicrophoneConfig config, IMicrophoneTarget target, ControllerOptions options, IDispatcher dispatcher)
+        : this([config], target, options, dispatcher)
     {
-        Config = config;
+    }
+
+    /// <param name="bindings">Every entry for this microphone; the first one decides the microphone's own behavior.</param>
+    public MicrophoneController(IReadOnlyList<MicrophoneConfig> bindings, IMicrophoneTarget target, ControllerOptions options, IDispatcher dispatcher)
+    {
+        ArgumentOutOfRangeException.ThrowIfZero(bindings.Count);
+        Bindings = bindings;
+        Config = bindings[0];
+        ActingBinding = Config;
         _target = target;
         Options = options;
         _dispatcher = dispatcher;
@@ -32,7 +43,20 @@ public sealed class MicrophoneController : IDisposable
         _target.DevicesChanged += OnDevicesChanged;
     }
 
+    /// <summary>
+    /// The first entry: its mode decides the microphone's idle state at start, the tray, the idle
+    /// mute and CLI commands.
+    /// </summary>
     public MicrophoneConfig Config { get; }
+
+    /// <summary>Every entry for this microphone, each with its own hotkeys.</summary>
+    public IReadOnlyList<MicrophoneConfig> Bindings { get; }
+
+    /// <summary>
+    /// The entry whose hotkey made the change being reported (<see cref="Config"/> for anything but
+    /// a hotkey), so "match hotkey" sounds follow the hotkey that was used.
+    /// </summary>
+    public MicrophoneConfig ActingBinding { get; private set; }
 
     public ControllerOptions Options { get; }
 
@@ -45,10 +69,12 @@ public sealed class MicrophoneController : IDisposable
     public bool IsAuto => Config.Mode == HotkeyMode.Auto;
 
     /// <summary>Auto: the hotkey is held down to talk (or to mute) for now, and its release puts the state back.</summary>
-    public bool IsHolding => _autoHolding;
+    public bool IsHolding => _autoHolding is not null;
 
     /// <summary>The state while the hotkey is not held (PTT: muted, PTM: unmuted; Auto by its hold action).</summary>
-    public bool IdleMuted => !Config.MutesWhileHeld;
+    public bool IdleMuted => IdleMutedFor(Config);
+
+    private static bool IdleMutedFor(MicrophoneConfig binding) => !binding.MutesWhileHeld;
 
     public string ShortName => _target.ShortName;
 
@@ -131,15 +157,32 @@ public sealed class MicrophoneController : IDisposable
         StateChanged?.Invoke(this, new MicStateChange(State, false, false));
     }
 
-    /// <summary>Handles a hotkey event for this microphone.</summary>
-    public void OnHotkey(HotkeyRole role, HotkeyEventKind kind, long timestampMs, bool feedback = true)
+    /// <summary>Handles a hotkey event of the first entry.</summary>
+    public void OnHotkey(HotkeyRole role, HotkeyEventKind kind, long timestampMs, bool feedback = true) =>
+        OnHotkey(Config, role, kind, timestampMs, feedback);
+
+    /// <summary>Handles a hotkey event of one of <see cref="Bindings"/>.</summary>
+    public void OnHotkey(MicrophoneConfig binding, HotkeyRole role, HotkeyEventKind kind, long timestampMs, bool feedback = true)
     {
         if (!_enabled)
         {
             return;
         }
 
-        switch (Config.Mode)
+        ActingBinding = binding;
+        try
+        {
+            Handle(binding, role, kind, timestampMs, feedback);
+        }
+        finally
+        {
+            ActingBinding = Config;
+        }
+    }
+
+    private void Handle(MicrophoneConfig binding, HotkeyRole role, HotkeyEventKind kind, long timestampMs, bool feedback)
+    {
+        switch (binding.Mode)
         {
             case HotkeyMode.Separate:
                 if (kind == HotkeyEventKind.Pressed)
@@ -158,11 +201,11 @@ public sealed class MicrophoneController : IDisposable
             default:
                 if (kind == HotkeyEventKind.Pressed)
                 {
-                    PushPressed(timestampMs, feedback);
+                    PushPressed(binding, timestampMs, feedback);
                 }
                 else
                 {
-                    PushReleased(timestampMs, feedback);
+                    PushReleased(binding, timestampMs, feedback);
                 }
 
                 break;
@@ -188,33 +231,38 @@ public sealed class MicrophoneController : IDisposable
     }
 
     /// <summary>Push-to-talk/mute key went down (also used by "micmute ptt press").</summary>
-    public void PushPressed(long timestampMs, bool feedback = true)
+    public void PushPressed(long timestampMs, bool feedback = true) => PushPressed(Config, timestampMs, feedback);
+
+    private void PushPressed(MicrophoneConfig binding, long timestampMs, bool feedback)
     {
         _pendingRelease?.Dispose();
         _pendingRelease = null;
         _pressedAt = timestampMs;
+        _autoHolding = null; // another hotkey took over: its release is the one that counts
 
-        if (!IsAuto)
+        if (binding.Mode != HotkeyMode.Auto)
         {
-            Apply(!IdleMuted, true, feedback, notifyIfUnchanged: false);
+            Apply(!IdleMutedFor(binding), true, feedback, notifyIfUnchanged: false);
             return;
         }
 
         // Auto: toggle now; if that returned to idle, we're done. Otherwise decide on release.
         Toggle(true, feedback);
-        _autoHolding = State != MicState.Unavailable && (State == MicState.Muted) != IdleMuted;
+        _autoHolding = State != MicState.Unavailable && (State == MicState.Muted) != IdleMutedFor(binding) ? binding : null;
     }
 
-    public void PushReleased(long timestampMs, bool feedback = true)
+    public void PushReleased(long timestampMs, bool feedback = true) => PushReleased(Config, timestampMs, feedback);
+
+    private void PushReleased(MicrophoneConfig binding, long timestampMs, bool feedback)
     {
-        if (IsAuto)
+        if (binding.Mode == HotkeyMode.Auto)
         {
-            if (!_autoHolding)
+            if (_autoHolding != binding)
             {
                 return;
             }
 
-            _autoHolding = false;
+            _autoHolding = null;
             if (timestampMs - _pressedAt < Options.TapThresholdMs)
             {
                 return; // short press: stays toggled
@@ -226,14 +274,24 @@ public sealed class MicrophoneController : IDisposable
             _pendingRelease = null;
             if (_enabled)
             {
-                Apply(IdleMuted, true, feedback, notifyIfUnchanged: false);
+                ActingBinding = binding;
+                try
+                {
+                    Apply(IdleMutedFor(binding), true, feedback, notifyIfUnchanged: false);
+                }
+                finally
+                {
+                    ActingBinding = Config;
+                }
             }
         }
 
+        // The options carry the first entry's delay (and what tests set); other entries bring their own.
+        var delayMs = binding == Config ? Options.ReleaseDelayMs : binding.ReleaseDelayMs;
         _pendingRelease?.Dispose();
-        if (Options.ReleaseDelayMs > 0)
+        if (delayMs > 0)
         {
-            _pendingRelease = _dispatcher.Schedule(TimeSpan.FromMilliseconds(Options.ReleaseDelayMs), Release);
+            _pendingRelease = _dispatcher.Schedule(TimeSpan.FromMilliseconds(delayMs), Release);
         }
         else
         {

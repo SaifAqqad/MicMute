@@ -56,7 +56,9 @@ Modifiers are shown with your system's names: *Win* on Windows, *Super* on Linux
 
 **Add another microphone** at the bottom of the Hotkeys tab controls a second device in the same profile, with its own mode and hotkey. A headset could use Auto on <kbd>Right Shift</kbd> while a desk mic toggles on <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd>.
 
-Pick **All microphones** as the device to mute every input at once. On Windows, Voicemeeter strips and buses can be controlled like microphones; see [App settings](/docs/app-settings/#integrations).
+To give one microphone a second hotkey, add it again and pick the same device: each entry keeps its own mode and hotkey, so a keyboard key can toggle the microphone while a controller button works as push-to-talk.
+
+Pick **All microphones** as the device to mute every input at once. It takes the place of every other device in the profile. On Windows, Voicemeeter strips and buses can be controlled like microphones; see [App settings](/docs/app-settings/#integrations).
 
 ## Pausing hotkeys
 

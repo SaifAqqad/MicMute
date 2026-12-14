@@ -836,6 +836,11 @@ label.mm-row {
   margin-block-start: 18px;
 }
 
+/* The app leaves 20px between the Controllers subtitle and its first card */
+.mm-controllers {
+  margin-block-start: 20px;
+}
+
 .mm-record-dot {
   inline-size: 9px;
   block-size: 9px;
