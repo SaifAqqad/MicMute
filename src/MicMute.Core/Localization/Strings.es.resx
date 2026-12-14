@@ -1590,9 +1590,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>No cambiar de perfil</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>Para usar un mando como atajo, haz clic en un cuadro de atajo y mantén pulsados hasta cuatro botones a la vez.</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>Los mandos no son compatibles con este sistema.</value>
   </data>
@@ -1604,5 +1601,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>Pulsa teclas o botones del mando…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>Los botones del mando funcionan en cualquier campo de atajo</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>En la pestaña Atajos de un perfil, pulsa Grabar y luego un botón del mando en lugar de una tecla, o mantén hasta cuatro a la vez, como R1 + ✕.</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>Abrir atajos</value>
   </data>
 </root>

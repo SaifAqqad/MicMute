@@ -1590,9 +1590,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>Profil değiştirme</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>Kumandayı kısayol olarak kullanmak için bir kısayol kutusuna tıklayın ve en fazla dört düğmeyi birlikte basılı tutun.</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>Bu sistemde kumandalar desteklenmiyor.</value>
   </data>
@@ -1604,5 +1601,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>Tuşlara veya kumanda düğmelerine basın…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>Kumanda düğmeleri her kısayol kutusunda çalışır</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>Bir profilin Kısayollar sekmesinde Kaydet'e basın, ardından tuş yerine bir kumanda düğmesine basın ya da R1 + ✕ gibi en fazla dördünü birlikte basılı tutun.</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>Kısayolları aç</value>
   </data>
 </root>

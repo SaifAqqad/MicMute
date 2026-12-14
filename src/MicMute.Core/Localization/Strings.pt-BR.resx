@@ -1590,9 +1590,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>Não trocar de perfil</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>Para usar um controle como atalho, clique em um campo de atalho e segure até quatro botões juntos.</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>Controles não são compatíveis com este sistema.</value>
   </data>
@@ -1604,5 +1601,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>Pressione teclas ou botões do controle…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>Os botões do controle funcionam em qualquer campo de atalho</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>Na aba Atalhos de um perfil, clique em Gravar e depois aperte um botão do controle em vez de uma tecla, ou segure até quatro juntos, como R1 + ✕.</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>Abrir atalhos</value>
   </data>
 </root>

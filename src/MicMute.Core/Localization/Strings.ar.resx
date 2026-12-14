@@ -1590,9 +1590,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>عدم تبديل ملف الإعدادات</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>لاستخدام وحدة التحكم كاختصار، انقر مربع اختصار واضغط حتى أربعة أزرار معًا.</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>وحدات التحكم غير مدعومة على هذا النظام.</value>
   </data>
@@ -1604,5 +1601,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>اضغط المفاتيح أو أزرار وحدة التحكم…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>تعمل أزرار وحدة التحكم في أي خانة اختصار</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>في تبويب الاختصارات لأي ملف شخصي، اضغط تسجيل ثم اضغط زرًا في وحدة التحكم بدلًا من مفتاح، أو اضغط حتى أربعة أزرار معًا، مثل R1 + ✕.</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>فتح الاختصارات</value>
   </data>
 </root>

@@ -1590,9 +1590,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>Не переключать профиль</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>Чтобы назначить геймпад горячей клавишей, щёлкните поле горячей клавиши и зажмите до четырёх кнопок вместе.</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>Геймпады не поддерживаются в этой системе.</value>
   </data>
@@ -1604,5 +1601,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>Нажмите клавиши или кнопки геймпада…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>Кнопки контроллера работают в любом поле горячей клавиши</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>На вкладке «Горячие клавиши» профиля нажмите «Записать», а затем кнопку контроллера вместо клавиши или удерживайте до четырёх сразу, например R1 + ✕.</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>Открыть горячие клавиши</value>
   </data>
 </root>

@@ -42,7 +42,7 @@
       </StackPanel>
     </Grid>
 
-    <TabControl Classes="sections" Margin="0,12,0,0">
+    <TabControl x:Name="Sections" Classes="sections" Margin="0,12,0,0">
       <!-- ============ Hotkeys ============ -->
       <TabItem Header="{l:Localize {x:Static res:StringsKeys.profile_tab_hotkeys}}">
         <StackPanel>

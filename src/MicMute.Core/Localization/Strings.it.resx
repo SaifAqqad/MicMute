@@ -1590,9 +1590,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>Non cambiare profilo</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>Per usare un controller come scorciatoia, fai clic su un campo scorciatoia e tieni premuti fino a quattro pulsanti insieme.</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>I controller non sono supportati su questo sistema.</value>
   </data>
@@ -1604,5 +1601,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>Premi tasti o pulsanti del controller…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>I pulsanti del controller funzionano in qualsiasi campo scorciatoia</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>Nella scheda Scorciatoie di un profilo, premi Registra e poi un pulsante del controller invece di un tasto, oppure tienine premuti fino a quattro, come R1 + ✕.</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>Apri scorciatoie</value>
   </data>
 </root>

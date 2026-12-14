@@ -1590,9 +1590,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>Profil nicht wechseln</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>Um einen Controller als Kürzel zu nutzen, klick auf ein Kürzelfeld und halte bis zu vier Tasten gleichzeitig.</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>Controller werden auf diesem System nicht unterstützt.</value>
   </data>
@@ -1604,5 +1601,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>Tasten oder Controller-Tasten drücken…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>Controller-Tasten funktionieren in jedem Tastenkürzel-Feld</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>Drücke auf dem Tab „Tastenkürzel“ eines Profils auf Aufnehmen und dann statt einer Taste einen Controller-Knopf, oder halte bis zu vier zusammen, etwa R1 + ✕.</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>Tastenkürzel öffnen</value>
   </data>
 </root>

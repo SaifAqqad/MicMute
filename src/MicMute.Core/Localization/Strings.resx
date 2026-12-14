@@ -1595,9 +1595,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>Don't switch profile</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>To use a controller as a hotkey, click a hotkey box and hold up to four buttons together.</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>Controllers aren't supported on this system.</value>
   </data>
@@ -1609,5 +1606,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>Press keys or controller buttons…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>Controller buttons work in any hotkey box</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>On a profile's Hotkeys tab, press Record, then press a controller button instead of a key, or hold up to four together, like R1 + ✕.</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>Open hotkeys</value>
   </data>
 </root>

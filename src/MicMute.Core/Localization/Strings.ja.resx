@@ -1590,9 +1590,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>切り替えない</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>コントローラーをホットキーにするには、ホットキー欄をクリックして最大 4 つのボタンを同時に押します。</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>このシステムではコントローラーを使えません。</value>
   </data>
@@ -1604,5 +1601,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>キーまたはコントローラーのボタンを押してください…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>コントローラーのボタンはどのホットキー欄でも使えます</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>プロファイルの「ホットキー」タブで「記録」を押し、キーの代わりにコントローラーのボタンを押します。R1 + ✕ のように最大4つの同時押しもできます。</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>ホットキーを開く</value>
   </data>
 </root>

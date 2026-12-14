@@ -1590,9 +1590,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>프로필 전환 안 함</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>컨트롤러를 단축키로 쓰려면 단축키 칸을 클릭하고 버튼을 최대 네 개까지 함께 누르세요.</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>이 시스템에서는 컨트롤러를 지원하지 않습니다.</value>
   </data>
@@ -1604,5 +1601,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>키나 컨트롤러 버튼을 누르세요…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>컨트롤러 버튼은 모든 단축키 칸에서 사용할 수 있습니다</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>프로필의 단축키 탭에서 녹화를 누른 다음 키 대신 컨트롤러 버튼을 누르세요. R1 + ✕처럼 최대 네 개를 함께 누를 수도 있습니다.</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>단축키 열기</value>
   </data>
 </root>

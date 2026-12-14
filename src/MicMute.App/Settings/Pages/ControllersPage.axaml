@@ -4,7 +4,6 @@
              xmlns:res="using:MicMute.Core.Localization"
              xmlns:vm="using:MicMute.App.ViewModels"
              xmlns:c="using:MicMute.App.Controls"
-             xmlns:hk="using:MicMute.Core.Hotkeys"
              x:Class="MicMute.App.Settings.Pages.ControllersPage"
              x:DataType="vm:SettingsViewModel">
   <StackPanel>
@@ -14,6 +13,13 @@
     <c:SettingCard Icon="{StaticResource Icon.Gamepad}" Margin="0,20,0,0" Header="{l:Localize {x:Static res:StringsKeys.gamepads_enable}}"
                    Description="{l:Localize {x:Static res:StringsKeys.gamepads_enable_desc}}">
       <ToggleSwitch IsChecked="{Binding GamepadsEnabled}" />
+    </c:SettingCard>
+
+    <!-- Controller hotkeys are recorded in the profile's own hotkey boxes, not here -->
+    <c:SettingCard Icon="{StaticResource Icon.Keyboard}" IsVisible="{Binding GamepadsEnabled}"
+                   Header="{l:Localize {x:Static res:StringsKeys.gamepads_hotkeys}}"
+                   Description="{l:Localize {x:Static res:StringsKeys.gamepads_hotkeys_desc}}">
+      <Button Content="{l:Localize {x:Static res:StringsKeys.gamepads_openHotkeys}}" Click="OnOpenHotkeys" />
     </c:SettingCard>
 
     <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.gamepads_section}}" IsVisible="{Binding GamepadsEnabled}" />
@@ -88,25 +94,5 @@
       </ItemsControl.ItemTemplate>
     </ItemsControl>
 
-    <!-- How to make a controller hotkey -->
-    <Border Classes="banner" Margin="0,10,0,0" IsVisible="{Binding GamepadsEnabled}">
-      <Grid ColumnDefinitions="Auto,*">
-        <PathIcon Data="{StaticResource Icon.Lightbulb}" Width="18" Height="18" Margin="0,1,12,0" VerticalAlignment="Top" />
-        <StackPanel Grid.Column="1" Spacing="10">
-          <TextBlock TextWrapping="Wrap" FontSize="13" Text="{l:Localize {x:Static res:StringsKeys.gamepads_howTo}}" />
-          <StackPanel Orientation="Horizontal" Spacing="6">
-            <c:GamepadGlyph Button="GamepadRightShoulder" Layout="PlayStation" />
-            <TextBlock Text="+" VerticalAlignment="Center" Classes="caption" />
-            <c:GamepadGlyph Button="GamepadSouth" Layout="PlayStation" />
-            <TextBlock Text="·" VerticalAlignment="Center" Margin="6,0" Classes="caption" />
-            <c:GamepadGlyph Button="GamepadLeftShoulder" Layout="Xbox" />
-            <TextBlock Text="+" VerticalAlignment="Center" Classes="caption" />
-            <c:GamepadGlyph Button="GamepadNorth" Layout="Xbox" />
-            <TextBlock Text="·" VerticalAlignment="Center" Margin="6,0" Classes="caption" />
-            <c:GamepadGlyph Button="GamepadDpadDown" Layout="Generic" />
-          </StackPanel>
-        </StackPanel>
-      </Grid>
-    </Border>
   </StackPanel>
 </UserControl>

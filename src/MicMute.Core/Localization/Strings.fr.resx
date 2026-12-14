@@ -1590,9 +1590,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>Ne pas changer de profil</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>Pour utiliser une manette comme raccourci, cliquez sur une case de raccourci et maintenez jusqu'à quatre boutons ensemble.</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>Les manettes ne sont pas prises en charge sur ce système.</value>
   </data>
@@ -1604,5 +1601,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>Appuyez sur des touches ou des boutons de manette…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>Les boutons de manette fonctionnent dans n'importe quel champ de raccourci</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>Dans l'onglet Raccourcis d'un profil, cliquez sur Enregistrer, puis appuyez sur un bouton de la manette au lieu d'une touche, ou maintenez-en jusqu'à quatre, comme R1 + ✕.</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>Ouvrir les raccourcis</value>
   </data>
 </root>

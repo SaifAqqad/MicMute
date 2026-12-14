@@ -1592,9 +1592,6 @@
   <data name="gamepads.noSwitch" xml:space="preserve">
     <value>不切换配置文件</value>
   </data>
-  <data name="gamepads.howTo" xml:space="preserve">
-    <value>要把手柄用作快捷键，请点击快捷键框并同时按住最多四个按键。</value>
-  </data>
   <data name="gamepads.unsupported" xml:space="preserve">
     <value>此系统不支持手柄。</value>
   </data>
@@ -1606,5 +1603,14 @@
   </data>
   <data name="hotkey.pressKeysOrButtons" xml:space="preserve">
     <value>请按下按键或手柄按键…</value>
+  </data>
+  <data name="gamepads.hotkeys" xml:space="preserve">
+    <value>手柄按键可用于任意快捷键框</value>
+  </data>
+  <data name="gamepads.hotkeys.desc" xml:space="preserve">
+    <value>在配置文件的“快捷键”标签页中点击“录制”，然后按手柄按键代替键盘按键，也可同时按住最多四个，例如 R1 + ✕。</value>
+  </data>
+  <data name="gamepads.openHotkeys" xml:space="preserve">
+    <value>打开快捷键</value>
   </data>
 </root>
