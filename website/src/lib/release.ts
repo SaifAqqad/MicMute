@@ -87,11 +87,11 @@ export function downloads(release: Release): Download[] {
   return [
     entry('win-setup', 'windows', 'Installer', 'Updates automatically', find((n) => n.endsWith('-win-Setup.exe'))),
     entry('win-zip', 'windows', 'Portable zip', 'Notifies you when there’s a new version', find((n) => /^micmute-.*-win-x64\.zip$/.test(n))),
-    entry('mac', 'macos', 'Universal app', 'Intel and Apple silicon, macOS 13 or later', find((n) => /^micmute-.*-osx-universal\.zip$/.test(n))),
+    entry('mac', 'macos', 'Universal app', 'Intel and Apple silicon', find((n) => /^micmute-.*-osx-universal\.zip$/.test(n))),
     entry('appimage', 'linux', 'AppImage', 'Updates automatically', find((n) => n.endsWith('.AppImage'))),
     entry('deb', 'linux', '.deb', 'Debian, Ubuntu, Mint, Pop!_OS', find((n) => n.endsWith('_amd64.deb'))),
     entry('rpm', 'linux', '.rpm', 'Fedora, openSUSE, RHEL', find((n) => n.endsWith('.x86_64.rpm'))),
     entry('tar', 'linux', 'tar.gz', 'Any distribution', find((n) => /^micmute-.*-linux-x64\.tar\.gz$/.test(n))),
-    entry('gnome', 'gnome', 'GNOME Shell extension', 'Optional, for GNOME on Wayland', find((n) => n.endsWith('.shell-extension.zip'))),
+    entry('gnome', 'gnome', 'GNOME Shell extension', 'For GNOME on Wayland', find((n) => n.endsWith('.shell-extension.zip'))),
   ];
 }

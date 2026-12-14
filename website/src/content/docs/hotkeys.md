@@ -63,10 +63,4 @@ Pick **All microphones** as the device to mute every input at once. On Windows, 
 
 To turn hotkeys off only while certain apps are focused, add them to **Apps that turn off hotkeys** in the profile's *Apps* tab. See [Games and anti-cheat](/docs/profiles/#games-and-anti-cheat).
 
-## When hotkeys don't fire
-
-- **Windows:** apps running as administrator don't pass keys to MicMute unless it runs as administrator too. MicMute warns you when one is focused. Turn on **Settings ▸ App settings ▸ Run as administrator** if you need it.
-- **macOS:** check **Settings ▸ Permissions**. Input Monitoring must be on, and macOS turns it off after each update.
-- **Linux:** check **Settings ▸ Permissions** and [How hotkeys are read](/docs/linux/#how-hotkeys-are-read).
-
-More in [Troubleshooting](/docs/troubleshooting/).
+If a hotkey doesn't fire, see [Troubleshooting](/docs/troubleshooting/#the-hotkey-does-nothing).

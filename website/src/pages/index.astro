@@ -48,7 +48,7 @@ const sounds = [
 const extras = [
   { icon: mdiTimerSandComplete, title: 'Mutes when you step away', text: 'After a set time without keyboard, mouse or voice activity, with a countdown on the indicator.' },
   { icon: mdiVolumeHigh, title: 'Keeps the volume where you put it', text: 'Stops other apps and their auto-gain from changing your microphone level.' },
-  { icon: mdiLockOutline, title: 'Locks the mute state', text: 'Undoes mute changes made by other apps, so only you decide.' },
+  { icon: mdiLockOutline, title: 'Locks the mute state', text: 'Undoes mute changes made by other apps.' },
   { icon: mdiHeadset, title: 'One microphone, several, or all', text: 'Each with its own hotkeys and mode. On Windows, Voicemeeter strips and buses too.' },
   { icon: mdiKeyboardOffOutline, title: 'Steps aside for games', text: 'Turns hotkeys off in the apps you pick, or exits for games whose anti-cheat blocks hotkey tools.' },
   { icon: mdiTune, title: 'Brings your 1.x settings', text: 'Profiles, hotkeys, sounds, linked apps and actions from MicMute 1.x are imported on first start.' },
@@ -82,9 +82,7 @@ const gap = 4;
       <div class="hero-copy">
         <h1>The mute key your keyboard is missing</h1>
         <p class="lede">
-          MicMute puts your microphone on a hotkey that works in every app, with a sound, a pop-up and an on-screen
-          overlay so you always know if you're live.
-          <br />Windows, macOS and Linux. Free, forever.
+          One hotkey mutes your microphone in every app, on Windows, macOS and Linux.
         </p>
         <div class="hero-actions">
           <DownloadButton release={release} others />
@@ -105,9 +103,7 @@ const gap = 4;
       <header class="section-head">
         <h2>Tap to toggle, hold to talk, or both on one key</h2>
         <p>
-          Auto mode is the default: a quick tap mutes or unmutes and stays that way, while holding the key only
-          lasts until you let go. A single modifier like Right Shift, a mouse side button or any combination
-          can be the hotkey.
+          Any key can be the hotkey, even Right Shift or a mouse side button. Try each mode below.
         </p>
       </header>
       <ModeDemo />
@@ -119,8 +115,7 @@ const gap = 4;
       <header class="section-head">
         <h2>Never wonder whether they can hear you</h2>
         <p>
-          Each change plays a short sound, shows a pop-up and updates a small indicator that stays on top of
-          everything, fullscreen games included. Use all three or only the ones you like.
+          Use all three, or only the ones you like.
         </p>
       </header>
 
@@ -154,7 +149,7 @@ const gap = 4;
 
         <ul class="feedback-list">
           <li>
-            <h3>A sound you'll learn in a day</h3>
+            <h3>Sounds</h3>
             <p>Distinct sounds for mute, unmute and push-to-talk, on the output device you choose. Or use your own.</p>
             <div class="sound-buttons">
               {sounds.map((s) => (
@@ -165,11 +160,11 @@ const gap = 4;
             </div>
           </li>
           <li>
-            <h3>A pop-up where you look</h3>
+            <h3>Pop-up</h3>
             <p>A small pop-up you can place anywhere on screen.</p>
           </li>
           <li>
-            <h3>An icon that never leaves the screen</h3>
+            <h3>Floating indicator</h3>
             <p>A small mic icon above every window, games included, that shows a green dot while it hears you.</p>
           </li>
         </ul>
@@ -221,8 +216,8 @@ const gap = 4;
       <header class="section-head">
         <h2>Script it, bind it, light it up</h2>
         <p>
-          Every action has a command, so desktop shortcuts, a Stream Deck, status bars and scripts can drive
-          MicMute. Profiles can also run programs and scripts, or recolor your RGB keyboard, when the microphone changes.
+          Every action has a command for shortcuts, Stream Deck, status bars and scripts. Profiles can also run
+          programs or recolor your RGB lighting when the microphone changes.
         </p>
       </header>
       <div class="automate-grid">
@@ -251,7 +246,7 @@ const gap = 4;
   <section class="section">
     <div class="wrap">
       <header class="section-head">
-        <h2>The details, handled</h2>
+        <h2>Also in MicMute</h2>
       </header>
       <ul class="extras">
         {extras.map((e) => (
@@ -270,8 +265,7 @@ const gap = 4;
   <section class="section">
     <div class="wrap">
       <header class="section-head">
-        <h2>At home on Windows, macOS and Linux</h2>
-        <p>One app, built natively for each system, with the parts each desktop does best.</p>
+        <h2>Windows, macOS and Linux</h2>
       </header>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Features by system">
         <table class="platforms">
@@ -300,8 +294,7 @@ const gap = 4;
       <div>
         <h2>Get MicMute</h2>
         <p>
-          Free, no account, no tracking. {release.version && <>Version {release.version}.</>} Coming from
-          MicMute 1.x? <a href="/docs/migrating-from-1x/">Your settings carry over</a>.
+          Free, no account, no tracking. {release.version && <>Version {release.version}.</>}
         </p>
       </div>
       <div class="cta-actions">

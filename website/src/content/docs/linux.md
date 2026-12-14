@@ -5,7 +5,7 @@ group: Reference
 order: 2
 ---
 
-MicMute works on X11 and Wayland, with PipeWire or PulseAudio. Most of it needs no setup; this page covers the parts where your desktop has a say.
+Most of MicMute needs no setup on Linux. This page covers the parts that depend on your desktop.
 
 ## How hotkeys are read
 
@@ -36,8 +36,6 @@ How the always-on-top [floating indicator](/docs/feedback/#floating-indicator) i
 | **Wayland: GNOME** | Drawn by the [GNOME extension](#gnome-extension). |
 | **Other Wayland compositors** | An X11 window through XWayland. It can end up behind fullscreen games or on the wrong screen; the settings say so. |
 
-To move it, unlock it with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F10</kbd> (or `micmute overlay unlock`), drag it, and lock it again. Dropping it on another display moves it there.
-
 ## GNOME extension
 
 GNOME on Wayland doesn't let apps draw always-on-top windows, show the system pop-up or see which window is focused. The optional MicMute GNOME Shell extension fills those gaps:
@@ -50,7 +48,7 @@ GNOME on Wayland doesn't let apps draw always-on-top windows, show the system po
 Install it from **Settings ▸ Permissions**, which offers two ways:
 
 - **Install** gets it from GNOME Extensions. It starts right away and GNOME keeps it updated.
-- **Install directly** uses the copy that comes with MicMute, so it always matches your version and needs nothing from extensions.gnome.org. GNOME only picks up new extensions at login, so it starts after you log out and back in. MicMute updates this copy when MicMute itself updates, and each update also takes effect at the next login.
+- **Install directly** uses the copy that comes with MicMute, which updates along with it. It starts after you log out and back in, and so does each update.
 
 You can also download `micmute@saifaqqad.github.io.shell-extension.zip` from the [download page](/download/#os-gnome) and install it yourself, then log out and back in:
 
@@ -81,7 +79,7 @@ With hotkeys set to **Off**, or to add extra keys, bind [`micmute` commands](/do
 
 ## Status bars
 
-`micmute status --watch` prints a line every time the state changes. For Waybar, add a `custom/mic` module:
+For Waybar, add a `custom/mic` module. `micmute status --watch` prints a line on every change:
 
 ```json
 "custom/mic": {

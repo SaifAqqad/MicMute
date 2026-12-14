@@ -28,9 +28,8 @@ In a profile's **Apps** tab, add the apps that should switch to it under **Apps 
 
 - The tray menu's **Profile** submenu.
 - `micmute profile <name>`, `micmute profile next` or `micmute profile previous` from a script or a desktop shortcut. See [Command line](/docs/cli/).
-- `micmute --profile <name>` starts MicMute with that profile.
 
-Turn on **Settings ▸ App settings ▸ Show profile switches on screen** to see *Profile: Gaming* pop up when it changes, and **Start muted** to mute whenever the profile changes.
+[App settings](/docs/app-settings/) can show each switch on screen, and mute on every switch with **Start muted**.
 
 ## Games and anti-cheat
 

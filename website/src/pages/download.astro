@@ -20,7 +20,7 @@ const systems = [
       <h1>Download MicMute</h1>
       <p>
         {release.version ? <>Version <strong>{release.version}</strong>{date && <>, released {date}</>}. </> : null}
-        Free and open source. Pick the file for your system; the <a href="/docs/install/">install guide</a> covers the first start.
+        Pick the file for your system; the <a href="/docs/install/">install guide</a> covers the rest.
       </p>
     </header>
 
@@ -54,8 +54,7 @@ const systems = [
 
     <div class="notes">
       <p>
-        <strong>Updates.</strong> The Windows installer and the AppImage update automatically. Every other download notifies
-        you when a new version is out. Scoop, winget, Homebrew and AUR packages will follow with the first stable release.
+        <strong>Package managers.</strong> Scoop, winget, Homebrew and AUR packages will follow with the first stable release.
       </p>
       <p>
         <strong>Older versions and checksums</strong> are on the <a href={ReleasesUrl}>releases page</a>. Each archive

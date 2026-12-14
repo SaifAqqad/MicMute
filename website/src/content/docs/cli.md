@@ -5,7 +5,7 @@ group: Reference
 order: 1
 ---
 
-Everything MicMute does can be triggered from a terminal, a script, a desktop keybinding, a stream controller button or a status bar. Commands go to the running MicMute; if it isn't running, it's started in the background first. Add `--no-start` to skip that.
+Every MicMute action has a command, for scripts, desktop shortcuts, stream controllers and status bars. Commands go to the running MicMute; if it isn't running, it's started in the background first. Add `--no-start` to skip that.
 
 | System | Command |
 |---|---|

@@ -6,7 +6,7 @@ group: Features
 order: 2
 ---
 
-MicMute has three ways to tell you the microphone changed. Use any of them, all three, or none. They're set per profile in **Settings ▸ (profile) ▸ Sound & display**.
+Three ways to tell you the microphone changed, set per profile in **Settings ▸ (profile) ▸ Sound & display**. Use any of them, or none.
 
 ## Sound effects
 
@@ -31,8 +31,6 @@ A small pop-up shows *Microphone Muted* or *Microphone Online* for about a secon
 - **Position.** Choose **Move…**, drag the pop-up where you want it, and press **Enter** to save or **Esc** to cancel.
 - **Hide over fullscreen apps.** Some games lose focus or minimize when a window appears on top. Turn this on and the pop-up stays away while a fullscreen app is in front.
 
-Profile switches can show a pop-up too: **Settings ▸ App settings ▸ Show profile switches on screen**.
-
 ## Floating indicator
 
 A small always-on-top icon that shows at a glance whether you're muted.
@@ -52,7 +50,7 @@ A small always-on-top icon that shows at a glance whether you're muted.
 
 Unlock it, drag it, then lock it again with the same shortcut. Dropping it on another display moves it there. The tray menu has both too.
 
-Clicks go through the indicator while it's locked, so it never gets in the way of a game.
+Clicks go through the indicator while it's locked.
 
 > On Linux, where the indicator can go depends on your desktop. GNOME needs the extension; most other Wayland desktops are fully supported. See [Linux setup](/docs/linux/#overlay).
 

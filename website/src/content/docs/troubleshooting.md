@@ -5,7 +5,7 @@ group: Reference
 order: 3
 ---
 
-Start with **Settings ▸ Permissions**. It checks what MicMute is allowed to do on this computer and offers a button for whatever's missing.
+Start with **Settings ▸ Permissions**: it shows what's missing, with a button to fix it.
 
 ## The hotkey does nothing
 
@@ -25,18 +25,17 @@ Some anti-cheat systems block tools that read the keyboard. Add the game to **Ap
 
 ## The floating indicator is hidden or in the wrong place
 
-- <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F9</kbd> shows or hides it. Check **Show** too: *Only when muted* hides it while you're live.
-- To move it, unlock it with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F10</kbd>, drag it, and press the shortcut again.
+- <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F9</kbd> shows or hides it, and <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F10</kbd> unlocks it to drag. Check **Show** too: *Only when muted* hides it while you're live.
 - **Behind a fullscreen game:** turn on **Show over fullscreen games**. On Linux, some Wayland desktops can't keep it on top; see [Overlay](/docs/linux/#overlay).
 - **On a solid square on Linux X11:** turn on your desktop's compositing (desktop effects).
 
 ## Other apps unmute my microphone
 
-Turn on **Settings ▸ App settings ▸ Lock the mute state**. MicMute then undoes mute changes made by other apps, so their own mute buttons stop working.
+Turn on **Settings ▸ App settings ▸ Lock the mute state**. Other apps' mute buttons stop working then.
 
 ## My microphone volume keeps changing
 
-Turn on **Keep microphone volume fixed** in the profile's **Behavior** tab. It stops other apps, and their automatic gain, from moving it.
+Turn on **Keep microphone volume fixed** in the profile's **Behavior** tab.
 
 ## "Microphone unavailable"
 

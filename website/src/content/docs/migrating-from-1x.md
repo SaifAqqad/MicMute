@@ -6,7 +6,7 @@ group: Get started
 order: 3
 ---
 
-MicMute 2 is a rewrite of MicMute 1.x, and it picks up your 1.x settings on its own. You don't need to set anything up again.
+MicMute 2 replaces MicMute 1.x and imports its settings on the first start.
 
 ## What happens on the first start
 
@@ -26,19 +26,11 @@ If MicMute 2 didn't find your settings, open the setup assistant (**Settings ▸
 
 ## Bringing a 1.x config to macOS or Linux
 
-Copy your `config.json` to the settings folder below before you start MicMute 2 for the first time. It's converted the same way.
-
-| System | Folder |
-|---|---|
-| Windows | `%APPDATA%\MicMute`, or next to `MicMute.exe` for the portable zip and Scoop |
-| macOS | `~/Library/Application Support/MicMute` |
-| Linux | `~/.config/micmute` |
-
-`micmute config path` prints the exact file.
+Copy your `config.json` to MicMute 2's [settings folder](/docs/app-settings/#where-settings-are-kept) before you start it for the first time. It's converted the same way.
 
 ## What's different
 
 - **Hotkey modes have new names.** *Hybrid* is now *Auto*, and it can hold to mute as well as hold to talk.
 - **Settings save as you go.** There's no Save button.
-- **Command line.** `micmute-cli` replaces the old command-line switches, and does much more. The 1.x options `/profile=<name>`, `/debug` and `/logFile=<path>` still work. See [Command line](/docs/cli/).
+- **Command line.** [`micmute` commands](/docs/cli/) replace the old switches, which still work.
 - **New things to try:** [auto-mute when you're away](/docs/behavior/), [scripts and RGB lighting](/docs/actions/) on every change, and profiles that follow the app you're using on macOS and Linux too.
