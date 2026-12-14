@@ -278,7 +278,7 @@ public sealed unsafe class EvdevInputBackend : IInputBackend, IIdleService
         }
 
         // Game controllers are read on their own (EvdevGamepadService), and never grabbed.
-        if (TestBit(keyBits, BTN_JOYSTICK) || TestBit(keyBits, BTN_GAMEPAD))
+        if (EvdevGamepadService.IsController(keyBits))
         {
             return EvdevDeviceKind.None;
         }

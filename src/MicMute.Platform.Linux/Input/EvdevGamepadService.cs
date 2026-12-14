@@ -150,6 +150,14 @@ public sealed unsafe class EvdevGamepadService : IGamepadService
     }
 
     /// <summary>
+    /// Whether a device with these key bits is a game controller: it has joystick or gamepad buttons
+    /// and no letter keys. Virtual keyboards (MicMute's own, remappers') declare every key code,
+    /// controller buttons included, and are still keyboards.
+    /// </summary>
+    public static bool IsController(ReadOnlySpan<byte> keyBits) =>
+        (TestBit(keyBits, BTN_GAMEPAD) || TestBit(keyBits, BTN_JOYSTICK)) && !(TestBit(keyBits, KEY_A) && TestBit(keyBits, KEY_SPACE));
+
+    /// <summary>
     /// Name, IDs and analog trigger ranges of a controller, or null for anything else. Controllers
     /// have the joystick or gamepad buttons; their motion-sensor and touchpad devices don't.
     /// </summary>
@@ -164,11 +172,12 @@ public sealed unsafe class EvdevGamepadService : IGamepadService
             }
         }
 
-        var gamepad = TestBit(keyBits, BTN_GAMEPAD);
-        if (!gamepad && !TestBit(keyBits, BTN_JOYSTICK))
+        if (!IsController(keyBits))
         {
             return null;
         }
+
+        var gamepad = TestBit(keyBits, BTN_GAMEPAD);
 
         var id = stackalloc ushort[4]; // bustype, vendor, product, version
         var vendor = 0;
