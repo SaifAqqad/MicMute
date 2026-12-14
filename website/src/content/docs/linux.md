@@ -27,14 +27,12 @@ If MicMute says the rule is installed but access isn't active yet, log out and b
 
 ## Overlay
 
-How the always-on-top [floating indicator](/docs/feedback/#floating-indicator) is drawn depends on the session:
+How the always-on-top [floating indicator](/docs/feedback/#floating-indicator) is drawn depends on your desktop:
 
-| Session | Overlay |
-|---|---|
-| **X11** | A window kept above the others. It needs a compositor to be see-through. |
-| **Wayland: KDE Plasma, niri, Hyprland, Sway, COSMIC, labwc, Wayfire, …** | A layer-shell surface: it stays on top and lets clicks through, on the display it was dragged to. With **Show over fullscreen games** off, it goes below fullscreen windows instead. |
-| **Wayland: GNOME** | Drawn by the [GNOME extension](#gnome-extension). |
-| **Other Wayland compositors** | An X11 window through XWayland. It can end up behind fullscreen games or on the wrong screen; the settings say so. |
+- **X11:** a window kept above the others. It needs a compositor to be see-through.
+- **GNOME on Wayland:** the [GNOME extension](#gnome-extension) draws it.
+- **KDE Plasma, Hyprland, Sway, niri, COSMIC, labwc, Wayfire** and other Wayland desktops with layer-shell: it stays on top of everything and lets clicks through, on the display you dragged it to. With **Show over fullscreen games** off, it goes below fullscreen windows instead.
+- **Other Wayland desktops:** an X11 window through XWayland. It can end up behind fullscreen games or on the wrong screen, and the settings warn you when that's the case.
 
 ## GNOME extension
 

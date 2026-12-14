@@ -121,7 +121,8 @@
     white-space: nowrap;
   }
 
-  & td:first-child {
+  /* Commands, placeholders and file names in the first column stay whole; the text around them wraps */
+  & td:first-child > code {
     white-space: nowrap;
   }
 
