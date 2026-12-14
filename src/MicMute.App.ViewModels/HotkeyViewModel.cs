@@ -7,7 +7,10 @@ using System.Collections.ObjectModel;
 
 namespace MicMute.App.ViewModels;
 
-/// <summary>A recordable hotkey: keycap display, Record/Stop with a 3-second window, option toggles.</summary>
+/// <summary>
+/// A recordable hotkey: keycap display, Record/Stop with a 3-second window, option toggles. Keys
+/// or controller buttons, whichever comes first; the other kind is ignored until the next recording.
+/// </summary>
 public sealed partial class HotkeyViewModel : ObservableObject
 {
     private const int RecordSeconds = 3;
@@ -32,7 +35,7 @@ public sealed partial class HotkeyViewModel : ObservableObject
 
     public HotkeyDefinition? Hotkey { get; private set; }
 
-    public ObservableCollection<string> Keycaps { get; } = [];
+    public ObservableCollection<Keycap> Keycaps { get; } = [];
 
     [ObservableProperty]
     public partial bool IsRecording { get; set; }
@@ -55,10 +58,16 @@ public sealed partial class HotkeyViewModel : ObservableObject
 
     public bool HasHotkey => Hotkey is { IsEmpty: false };
 
+    /// <summary>A controller hotkey: blocking and modifier options don't apply to it.</summary>
+    public bool IsGamepad => IsRecording ? _recorded.Count > 0 && KeyInfo.IsGamepad(_recorded[0]) : Hotkey?.IsGamepad == true;
+
     /// <summary>A v1 hotkey that couldn't be converted and must be recorded again.</summary>
     public string? LegacyToReRecord => Hotkey is { IsEmpty: true, Legacy: { } legacy } ? legacy : null;
 
-    public string Placeholder => Localizer.Current.Get(IsRecording ? StringsKeys.hotkey_pressKeys : StringsKeys.hotkey_notSet);
+    public string Placeholder => Localizer.Current.Get(
+        !IsRecording ? StringsKeys.hotkey_notSet
+        : _host.GetGamepads().Count > 0 ? StringsKeys.hotkey_pressKeysOrButtons
+        : StringsKeys.hotkey_pressKeys);
 
     private bool _suppressApply;
 
@@ -70,13 +79,14 @@ public sealed partial class HotkeyViewModel : ObservableObject
         {
             foreach (var key in hk.Keys)
             {
-                Keycaps.Add(KeyInfo.DisplayName(key, _host.KeyStyle));
+                Keycaps.Add(Keycap.For(key, hk.Gamepad ?? GamepadLayout.Generic, _host.KeyStyle));
             }
         }
         BlockKeys = !(Hotkey?.Passthrough ?? false);
         Wildcard = Hotkey?.Wildcard ?? false;
         Warning = Hotkey is { IsEmpty: false } h ? _host.ExplainUnsupported(h) : null;
         OnPropertyChanged(nameof(HasHotkey));
+        OnPropertyChanged(nameof(IsGamepad));
         OnPropertyChanged(nameof(LegacyToReRecord));
         _suppressApply = false;
     }
@@ -122,6 +132,7 @@ public sealed partial class HotkeyViewModel : ObservableObject
         Keycaps.Clear();
         IsRecording = true;
         OnPropertyChanged(nameof(Placeholder));
+        OnPropertyChanged(nameof(IsGamepad));
         SecondsLeft = RecordSeconds;
 
         // Keys arrive from two sources (the global listener and the window), so a late copy of the
@@ -141,7 +152,10 @@ public sealed partial class HotkeyViewModel : ObservableObject
                 return;
             }
 
-            if (_recorded.Contains(key) || _recorded.Count >= 5)
+            var gamepad = KeyInfo.IsGamepad(key);
+            if (_recorded.Contains(key)
+                || (_recorded.Count > 0 && gamepad != KeyInfo.IsGamepad(_recorded[0]))
+                || _recorded.Count >= (gamepad ? HotkeyRecorder.MaxGamepadButtons : 5))
             {
                 return;
             }
@@ -151,10 +165,13 @@ public sealed partial class HotkeyViewModel : ObservableObject
 
             // Show sides the way they'll be saved: "Right Shift" alone, "Ctrl" in a combination.
             Keycaps.Clear();
+            var layout = _host.RecordedGamepadLayout;
             foreach (var pressed in _recorded)
             {
-                Keycaps.Add(KeyInfo.DisplayName(HotkeyRecorder.KeepsSides(_recorded) ? pressed : KeyInfo.ToNeutral(pressed), _host.KeyStyle));
+                Keycaps.Add(Keycap.For(HotkeyRecorder.KeepsSides(_recorded) ? pressed : KeyInfo.ToNeutral(pressed), layout, _host.KeyStyle));
             }
+
+            OnPropertyChanged(nameof(IsGamepad));
         });
 
         _countdown = new CancellationTokenSource();
@@ -196,7 +213,7 @@ public sealed partial class HotkeyViewModel : ObservableObject
             return;
         }
 
-        var hotkey = HotkeyRecorder.TryBuild(_recorded, new RecorderOptions(!BlockKeys, Wildcard), out var error);
+        var hotkey = HotkeyRecorder.TryBuild(_recorded, new RecorderOptions(!BlockKeys, Wildcard, _host.RecordedGamepadLayout), out var error);
         if (hotkey is null)
         {
             Error = error;

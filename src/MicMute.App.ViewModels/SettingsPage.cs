@@ -10,6 +10,7 @@ public enum SettingsPage
 {
     Profile,
     General,
+    Controllers,
     Permissions,
     About,
 }

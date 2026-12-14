@@ -34,6 +34,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         Permissions = new ObservableCollection<PermissionItem>(host.GetPermissions());
         MigrationReport = host.TakeMigrationReport();
         host.StatusChanged += OnStatusChanged;
+        host.GamepadsChanged += OnGamepadsChanged;
     }
 
     public string Version => _host.Version;
@@ -134,7 +135,9 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(IsGeneralPage));
         OnPropertyChanged(nameof(IsPermissionsPage));
         OnPropertyChanged(nameof(IsAboutPage));
+        OnPropertyChanged(nameof(IsControllersPage));
         OnPropertyChanged(nameof(SidebarProfile));
+        UpdateGamepadWatch();
         if (value == SettingsPage.Permissions)
             RefreshPermissions();
     }
@@ -225,6 +228,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
         copy.Name = name;
         copy.LinkedApps.Clear();
+        copy.LinkedGamepads.Clear();
         _config.Profiles.Add(copy);
         var vm = CreateProfile(copy);
         Profiles.Add(vm);
@@ -526,6 +530,8 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     public void Dispose()
     {
         _host.StatusChanged -= OnStatusChanged;
+        _host.GamepadsChanged -= OnGamepadsChanged;
+        _gamepadWatch?.Dispose();
         _saveTimer.Dispose();
     }
 }

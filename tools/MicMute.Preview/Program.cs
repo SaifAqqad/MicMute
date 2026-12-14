@@ -45,14 +45,20 @@ foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
     {
         ("hotkeys", SettingsPage.Profile, 0), ("sound", SettingsPage.Profile, 1), ("behavior", SettingsPage.Profile, 2),
         ("apps", SettingsPage.Profile, 3), ("actions", SettingsPage.Profile, 4), ("actions-full", SettingsPage.Profile, 4), ("sounds-dialog", SettingsPage.Profile, 1), ("sound-full", SettingsPage.Profile, 1), ("icons-dialog", SettingsPage.Profile, 1),
+        ("controller-hotkey", SettingsPage.Profile, 0), ("controllers", SettingsPage.Controllers, 0), ("controllers-empty", SettingsPage.Controllers, 0),
         ("general", SettingsPage.General, 0), ("permissions", SettingsPage.Permissions, 0), ("about", SettingsPage.About, 0),
     };
     foreach (var (name, page, tab) in readme ? pages[..1] : pages)
     {
-        var vm = new SettingsViewModel(new PreviewHost(), config) { Page = page };
+        var vm = new SettingsViewModel(new PreviewHost { NoGamepads = name == "controllers-empty" }, config) { Page = page };
         if (name == "sounds-dialog")
         {
             vm.SelectedProfile.OpenSoundsCommand.Execute(null);
+        }
+
+        if (name == "controller-hotkey")
+        {
+            vm.SelectedProfile = vm.Profiles[1];
         }
 
         if (name == "icons-dialog")
@@ -242,8 +248,12 @@ static AppConfig SampleConfig()
         Devices = [new() { Name = "Corsair K70 RGB PRO", Zones = ["Keyboard", "Logo"] }, new() { Name = "Logitech G502 HERO" }, new() { Name = "SteelSeries QcK Prism" }],
     }];
     var gaming = ProfileConfig.CreateDefault("Gaming");
-    gaming.Microphones[0].MuteHotkey = AhkHotkeyParser.Parse("<^>!m");
+    gaming.Microphones[0].Mode = HotkeyMode.PushToTalk;
+    gaming.Microphones[0].MuteHotkey = new HotkeyDefinition { Keys = [Key.GamepadRightShoulder, Key.GamepadSouth], Passthrough = true, Gamepad = GamepadLayout.PlayStation };
+    gaming.LinkedGamepads = [new GamepadMatcher { Name = "DualSense Wireless Controller", Id = "054c:0ce6" }];
     config.Profiles.Add(gaming);
-    config.Profiles.Add(ProfileConfig.CreateDefault("Meetings"));
+    var meetings = ProfileConfig.CreateDefault("Meetings");
+    meetings.LinkedGamepads = [new GamepadMatcher { Name = "Pro Controller", Id = "057e:2009" }];
+    config.Profiles.Add(meetings);
     return config;
 }

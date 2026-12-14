@@ -97,13 +97,15 @@ internal sealed partial class SettingsHost(AppHost host) : ISettingsHost
         }
     }
 
-    public string? ExplainUnsupported(HotkeyDefinition hotkey) => host.Services.Input.ExplainUnsupported(hotkey);
+    public string? ExplainUnsupported(HotkeyDefinition hotkey) =>
+        hotkey.IsGamepad ? ExplainGamepadUnsupported() : host.Services.Input.ExplainUnsupported(hotkey);
 
     /// <summary>Raw keys from the global input backend, plus keys typed into MicMute's own windows.</summary>
     public IDisposable StartRecording(Action<Key, bool> onKey)
     {
         void OnRaw(InputEvent e)
         {
+            NoteRecordedGamepad(e);
             if (!e.IsRepeat)
             {
                 Dispatcher.UIThread.Post(() => onKey(e.Key, e.IsDown));

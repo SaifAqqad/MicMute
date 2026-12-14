@@ -1,0 +1,112 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:RentADeveloper.ResXLocalization.Avalonia;assembly=ResXLocalization.Avalonia"
+             xmlns:res="using:MicMute.Core.Localization"
+             xmlns:vm="using:MicMute.App.ViewModels"
+             xmlns:c="using:MicMute.App.Controls"
+             xmlns:hk="using:MicMute.Core.Hotkeys"
+             x:Class="MicMute.App.Settings.Pages.ControllersPage"
+             x:DataType="vm:SettingsViewModel">
+  <StackPanel>
+    <TextBlock Classes="title" Text="{l:Localize {x:Static res:StringsKeys.nav_controllers}}" />
+    <TextBlock Classes="caption" FontSize="13" Margin="0,4,0,0" TextWrapping="Wrap" Text="{l:Localize {x:Static res:StringsKeys.gamepads_subtitle}}" />
+
+    <c:SettingCard Icon="{StaticResource Icon.Gamepad}" Margin="0,20,0,0" Header="{l:Localize {x:Static res:StringsKeys.gamepads_enable}}"
+                   Description="{l:Localize {x:Static res:StringsKeys.gamepads_enable_desc}}">
+      <ToggleSwitch IsChecked="{Binding GamepadsEnabled}" />
+    </c:SettingCard>
+
+    <TextBlock Classes="section" Text="{l:Localize {x:Static res:StringsKeys.gamepads_section}}" IsVisible="{Binding GamepadsEnabled}" />
+
+    <!-- Nothing connected: an outline of a controller and how to connect one -->
+    <Border Classes="card gamepadEmpty" IsVisible="{Binding ShowNoGamepads}">
+      <StackPanel HorizontalAlignment="Center" Spacing="6">
+        <c:GamepadView Layout="Generic" IsDimmed="True" Width="150" Margin="0,4,0,8" />
+        <TextBlock HorizontalAlignment="Center" FontSize="14" FontWeight="SemiBold" Text="{l:Localize {x:Static res:StringsKeys.gamepads_none}}" />
+        <TextBlock Classes="caption" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420"
+                   Text="{l:Localize {x:Static res:StringsKeys.gamepads_none_desc}}" />
+      </StackPanel>
+    </Border>
+
+    <ItemsControl ItemsSource="{Binding Gamepads}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:GamepadCardViewModel">
+          <Border Classes="card gamepadCard">
+            <Grid ColumnDefinitions="Auto,*">
+              <!-- The controller, lighting up as it's used -->
+              <Border Classes="gamepadStage" Classes.live="{Binding HasPressed}">
+                <c:GamepadView Layout="{Binding Layout}" Pressed="{Binding PressedKeys}" IsDimmed="{Binding !IsConnected}" Width="196" />
+              </Border>
+
+              <StackPanel Grid.Column="1" Margin="20,2,0,0" Spacing="8">
+                <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <WrapPanel Orientation="Horizontal">
+                  <Border Classes="tag" Margin="0,0,6,4">
+                    <TextBlock Text="{Binding LayoutName}" />
+                  </Border>
+                  <Border Classes="tag live" Margin="0,0,6,4" IsVisible="{Binding IsConnected}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <Ellipse Width="6" Height="6" Fill="{StaticResource MM.Live}" />
+                      <TextBlock Text="{l:Localize {x:Static res:StringsKeys.gamepads_connected}}" />
+                    </StackPanel>
+                  </Border>
+                  <Border Classes="tag" Margin="0,0,6,4" IsVisible="{Binding !IsConnected}">
+                    <TextBlock Text="{l:Localize {x:Static res:StringsKeys.gamepads_notConnected}}" />
+                  </Border>
+                  <TextBlock Classes="caption mono" Text="{Binding HardwareId}" VerticalAlignment="Center" Margin="2,0,0,4"
+                             IsVisible="{Binding HardwareId, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </WrapPanel>
+
+                <!-- What's held now, the way a hotkey would show it -->
+                <Panel MinHeight="32" IsVisible="{Binding IsConnected}">
+                  <TextBlock Classes="caption" VerticalAlignment="Center" TextWrapping="Wrap" IsVisible="{Binding !HasPressed}"
+                             Text="{l:Localize {x:Static res:StringsKeys.gamepads_tryButtons}}" />
+                  <ItemsControl ItemsSource="{Binding Pressed}" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="6" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:Keycap">
+                        <c:GamepadGlyph Button="{Binding Key}" Layout="{Binding Layout}" ToolTip.Tip="{Binding Text}" AutomationProperties.Name="{Binding Text}" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </Panel>
+
+                <Border Classes="gamepadLink">
+                  <StackPanel Spacing="6">
+                    <TextBlock FontSize="13" Text="{l:Localize {x:Static res:StringsKeys.gamepads_switchTo}}" TextWrapping="Wrap" />
+                    <ComboBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding LinkedProfile}" MinWidth="220" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <!-- How to make a controller hotkey -->
+    <Border Classes="banner" Margin="0,10,0,0" IsVisible="{Binding GamepadsEnabled}">
+      <Grid ColumnDefinitions="Auto,*">
+        <PathIcon Data="{StaticResource Icon.Lightbulb}" Width="18" Height="18" Margin="0,1,12,0" VerticalAlignment="Top" />
+        <StackPanel Grid.Column="1" Spacing="10">
+          <TextBlock TextWrapping="Wrap" FontSize="13" Text="{l:Localize {x:Static res:StringsKeys.gamepads_howTo}}" />
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <c:GamepadGlyph Button="GamepadRightShoulder" Layout="PlayStation" />
+            <TextBlock Text="+" VerticalAlignment="Center" Classes="caption" />
+            <c:GamepadGlyph Button="GamepadSouth" Layout="PlayStation" />
+            <TextBlock Text="·" VerticalAlignment="Center" Margin="6,0" Classes="caption" />
+            <c:GamepadGlyph Button="GamepadLeftShoulder" Layout="Xbox" />
+            <TextBlock Text="+" VerticalAlignment="Center" Classes="caption" />
+            <c:GamepadGlyph Button="GamepadNorth" Layout="Xbox" />
+            <TextBlock Text="·" VerticalAlignment="Center" Margin="6,0" Classes="caption" />
+            <c:GamepadGlyph Button="GamepadDpadDown" Layout="Generic" />
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </StackPanel>
+</UserControl>

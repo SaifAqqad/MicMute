@@ -5,6 +5,7 @@ using MicMute.Core.Localization;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform.Audio;
 using MicMute.Core.Platform.Feedback;
+using MicMute.Core.Platform.Input;
 using MicMute.Core.Runtime;
 using RentADeveloper.ResXLocalization;
 
@@ -41,6 +42,22 @@ internal sealed class PreviewHost : ISettingsHost
     public IReadOnlyList<AppOption> GetRunningApps(bool includeBackground) => [new("discord", "Discord"), new("firefox", "Firefox"), new("steam", "Steam"), new("code", "Visual Studio Code")];
     public string? ExplainUnsupported(HotkeyDefinition hotkey) => null;
     public IDisposable StartRecording(Action<Key, bool> onKey) => new DisposableAction(() => { });
+    public GamepadLayout RecordedGamepadLayout => GamepadLayout.PlayStation;
+    public bool SupportsGamepads => true;
+    /// <summary>Renders the controllers page with nothing plugged in.</summary>
+    public bool NoGamepads { get; init; }
+    public IReadOnlyList<GamepadInfo> GetGamepads() => NoGamepads ? [] :
+        [new(1, "DualSense Wireless Controller", "054c:0ce6", GamepadLayout.PlayStation), new(2, "Xbox Wireless Controller", "045e:0b13", GamepadLayout.Xbox)];
+    public event Action? GamepadsChanged { add { } remove { } }
+
+    /// <summary>R1 + Cross held on the DualSense, so the page shows a chord lighting up.</summary>
+    public IDisposable WatchGamepadButtons(Action<int, Key, bool> onButton)
+    {
+        onButton(1, Key.GamepadRightShoulder, true);
+        onButton(1, Key.GamepadSouth, true);
+        return new DisposableAction(() => { });
+    }
+
     public void Save(AppConfig config) { }
     public void ToggleMicrophone() { }
 

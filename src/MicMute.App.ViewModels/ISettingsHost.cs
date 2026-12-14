@@ -3,6 +3,7 @@ using MicMute.Core.Hotkeys;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform.Audio;
 using MicMute.Core.Platform.Feedback;
+using MicMute.Core.Platform.Input;
 
 namespace MicMute.App.ViewModels;
 
@@ -35,6 +36,21 @@ public interface ISettingsHost
 
     /// <summary>Starts capturing raw keys (they're blocked from other apps). Dispose to stop.</summary>
     IDisposable StartRecording(Action<Key, bool> onKey);
+
+    /// <summary>The kind of controller whose button was recorded last, so a controller hotkey is shown with its names.</summary>
+    GamepadLayout RecordedGamepadLayout { get; }
+
+    /// <summary>MicMute can read game controllers on this system.</summary>
+    bool SupportsGamepads { get; }
+
+    /// <summary>Controllers connected now; none while reading them is turned off.</summary>
+    IReadOnlyList<GamepadInfo> GetGamepads();
+
+    /// <summary>Raised on the UI thread when a controller connects or disconnects.</summary>
+    event Action? GamepadsChanged;
+
+    /// <summary>Reports controller buttons (controller ID, button, down) on the UI thread until disposed.</summary>
+    IDisposable WatchGamepadButtons(Action<int, Key, bool> onButton);
 
     void Save(AppConfig config);
 

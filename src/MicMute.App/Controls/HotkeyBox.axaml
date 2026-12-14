@@ -9,7 +9,8 @@
   <Border Classes="card">
     <StackPanel Spacing="12">
       <Grid ColumnDefinitions="Auto,*,Auto">
-        <PathIcon Data="{StaticResource Icon.Keyboard}" Width="20" Height="20" Margin="0,0,16,0" VerticalAlignment="Center" />
+        <PathIcon Data="{StaticResource Icon.Keyboard}" Width="20" Height="20" Margin="0,0,16,0" VerticalAlignment="Center" IsVisible="{Binding !IsGamepad}" />
+        <PathIcon Data="{StaticResource Icon.Gamepad}" Width="20" Height="20" Margin="0,0,16,0" VerticalAlignment="Center" IsVisible="{Binding IsGamepad}" />
         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
           <TextBlock Text="{Binding Label}" FontSize="14" />
           <TextBlock Classes="caption" Text="{l:Localize {x:Static res:StringsKeys.hotkey_help}}" IsVisible="{Binding !$parent[c:HotkeyBox].IsCompact}" />
@@ -44,10 +45,14 @@
               </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="x:String">
-                <Border Classes="keycap">
-                  <TextBlock Text="{Binding}" />
-                </Border>
+              <DataTemplate x:DataType="vm:Keycap">
+                <Panel VerticalAlignment="Center">
+                  <Border Classes="keycap" IsVisible="{Binding !IsGamepad}">
+                    <TextBlock Text="{Binding Text}" />
+                  </Border>
+                  <c:GamepadGlyph Button="{Binding Key}" Layout="{Binding Layout}" IsVisible="{Binding IsGamepad}"
+                                  ToolTip.Tip="{Binding Text}" AutomationProperties.Name="{Binding Text}" />
+                </Panel>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
@@ -56,8 +61,22 @@
         </Panel>
       </Border>
 
-      <!-- Options -->
-      <WrapPanel Orientation="Horizontal" IsVisible="{Binding !$parent[c:HotkeyBox].IsCompact}">
+      <!-- Options: controllers can't hide buttons from games and have no modifiers -->
+      <TextBlock Classes="caption" TextWrapping="Wrap" Text="{l:Localize {x:Static res:StringsKeys.hotkey_gamepadNote}}">
+        <TextBlock.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="IsGamepad" />
+            <Binding Path="!$parent[c:HotkeyBox].IsCompact" />
+          </MultiBinding>
+        </TextBlock.IsVisible>
+      </TextBlock>
+      <WrapPanel Orientation="Horizontal">
+        <WrapPanel.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="!IsGamepad" />
+            <Binding Path="!$parent[c:HotkeyBox].IsCompact" />
+          </MultiBinding>
+        </WrapPanel.IsVisible>
         <CheckBox IsChecked="{Binding BlockKeys}" Margin="0,0,24,0"
                   ToolTip.Tip="{l:Localize {x:Static res:StringsKeys.hotkey_block_tip}}" Content="{l:Localize {x:Static res:StringsKeys.hotkey_block}}" />
         <CheckBox IsChecked="{Binding Wildcard}" Margin="0,0,24,0"

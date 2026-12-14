@@ -209,6 +209,55 @@
   <Style Selector="Border.banner.warning">
     <Setter Property="Background" Value="{DynamicResource MM.WarningBg}" />
   </Style>
+  <!-- Controllers: each controller on a stage that warms up while a button is held. -->
+  <Style Selector="Border.card.gamepadCard">
+    <Setter Property="Padding" Value="14" />
+    <Setter Property="Margin" Value="0,0,0,10" />
+  </Style>
+  <Style Selector="Border.card.gamepadEmpty">
+    <Setter Property="Padding" Value="18,20" />
+  </Style>
+  <Style Selector="Border.gamepadStage">
+    <Setter Property="Background" Value="{DynamicResource MM.Code}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="14,10" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Border.gamepadStage.live">
+    <Setter Property="BorderBrush" Value="{StaticResource MM.Accent}" />
+  </Style>
+  <Style Selector="Border.gamepadLink">
+    <Setter Property="BorderBrush" Value="{DynamicResource MM.CardStroke}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Padding" Value="0,10,0,0" />
+  </Style>
+  <Style Selector="Border.tag">
+    <Setter Property="CornerRadius" Value="99" />
+    <Setter Property="Padding" Value="10,3" />
+    <Setter Property="Background" Value="{DynamicResource MM.Subtle}" />
+  </Style>
+  <Style Selector="Border.tag TextBlock">
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="Border.tag.live">
+    <Setter Property="Background" Value="{StaticResource MM.LiveSoft}" />
+  </Style>
+  <Style Selector="Border.tag.live TextBlock">
+    <Setter Property="Foreground" Value="{StaticResource MM.Live}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.caption.mono">
+    <Setter Property="FontFamily" Value="Cascadia Code,JetBrains Mono,Menlo,Consolas,DejaVu Sans Mono,monospace" />
+    <Setter Property="FontSize" Value="11.5" />
+  </Style>
   <!-- Profile ▸ Overlay: the cost of staying over fullscreen games, under the switch. -->
   <Style Selector="Border.fullscreenNote">
     <Setter Property="CornerRadius" Value="10" />

@@ -63,6 +63,13 @@
                 <TextBlock Text="{l:Localize {x:Static res:StringsKeys.nav_appSettings}}" />
               </StackPanel>
             </Button>
+            <Button Classes="nav" Classes.selected="{Binding IsControllersPage}" Command="{Binding NavigateCommand}" CommandParameter="Controllers"
+                    IsVisible="{Binding SupportsGamepads}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <PathIcon Data="{StaticResource Icon.Gamepad}" Width="16" Height="16" />
+                <TextBlock Text="{l:Localize {x:Static res:StringsKeys.nav_controllers}}" />
+              </StackPanel>
+            </Button>
             <Button Classes="nav" Classes.selected="{Binding IsPermissionsPage}" Command="{Binding NavigateCommand}" CommandParameter="Permissions">
               <StackPanel Orientation="Horizontal" Spacing="12">
                 <PathIcon Data="{StaticResource Icon.Shield}" Width="16" Height="16" />
@@ -127,6 +134,7 @@
 
           <pages:ProfilePage x:Name="ProfilePage" DataContext="{Binding SelectedProfile}" IsVisible="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).IsProfilePage}" />
           <pages:GeneralPage x:Name="GeneralPage" IsVisible="{Binding IsGeneralPage}" />
+          <pages:ControllersPage x:Name="ControllersPage" IsVisible="{Binding IsControllersPage}" />
           <pages:PermissionsPage x:Name="PermissionsPage" IsVisible="{Binding IsPermissionsPage}" />
           <pages:AboutPage x:Name="AboutPage" IsVisible="{Binding IsAboutPage}" />
         </StackPanel>

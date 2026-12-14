@@ -488,10 +488,14 @@
                           </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
-                          <DataTemplate x:DataType="x:String">
-                            <Border Classes="keycap">
-                              <TextBlock Text="{Binding}" />
-                            </Border>
+                          <DataTemplate x:DataType="vm:Keycap">
+                            <Panel VerticalAlignment="Center">
+                              <Border Classes="keycap" IsVisible="{Binding !IsGamepad}">
+                                <TextBlock Text="{Binding Text}" />
+                              </Border>
+                              <c:GamepadGlyph Button="{Binding Key}" Layout="{Binding Layout}" IsVisible="{Binding IsGamepad}"
+                                              ToolTip.Tip="{Binding Text}" AutomationProperties.Name="{Binding Text}" />
+                            </Panel>
                           </DataTemplate>
                         </ItemsControl.ItemTemplate>
                       </ItemsControl>
