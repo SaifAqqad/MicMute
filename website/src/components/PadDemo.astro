@@ -1,0 +1,234 @@
+---
+/**
+ * A DualSense drawn like the app's Controllers page, holding a push-to-talk hotkey: R1, then ✕,
+ * and the microphone is live until they're let go.
+ */
+const face = [
+  { pos: 'north', x: 164, y: 45 },
+  { pos: 'east', x: 179, y: 60 },
+  { pos: 'south', x: 164, y: 75 },
+  { pos: 'west', x: 149, y: 60 },
+];
+---
+
+<figure class="pad-demo" data-pad-demo data-live="false">
+  <svg class="pad" viewBox="-4 -2 228 146" role="img" aria-label="A PlayStation controller with R1 and Cross held">
+    <g class="pad-cap"><rect x="38" y="1" width="42" height="15" rx="5" /><text class="pad-label" x="59" y="9">L2</text></g>
+    <g class="pad-cap"><rect x="140" y="1" width="42" height="15" rx="5" /><text class="pad-label" x="161" y="9">R2</text></g>
+    <g class="pad-cap"><rect x="28" y="15" width="60" height="17" rx="6" /><text class="pad-label" x="58" y="23">L1</text></g>
+    <g class="pad-cap" data-held="shoulder"><rect x="132" y="15" width="60" height="17" rx="6" /><text class="pad-label" x="162" y="23">R1</text></g>
+
+    <g transform="translate(0 6)">
+      <path
+        class="pad-body"
+        d="M62,24 H158 C186,24 200,36 208,60 L218,104 C222,124 210,136 194,134 C182,133 174,124 166,112 L156,99 H64 L54,112 C46,124 38,133 26,134 C10,136 -2,124 2,104 L12,60 C20,36 34,24 62,24 Z"
+      />
+      <rect class="pad-key" x="88" y="30" width="44" height="26" rx="5" />
+      <rect class="pad-key" x="76" y="32" width="6" height="13" rx="3" />
+      <rect class="pad-key" x="138" y="32" width="6" height="13" rx="3" />
+      <circle class="pad-key" cx="110" cy="70" r="5.5" />
+      <path class="pad-key" d="M51,45 h10 v10 h10 v10 h-10 v10 h-10 v-10 h-10 v-10 h10 z" />
+      {[84, 136].map((x) => (
+        <g transform={`translate(${x} 94)`}>
+          <circle class="pad-key" r="14" />
+          <circle class="pad-stick-top" r="9" />
+        </g>
+      ))}
+
+      {face.map((f) => (
+        <g class="pad-cap" transform={`translate(${f.x} ${f.y})`} data-held={f.pos === 'south' ? 'face' : undefined}>
+          <circle class="pad-halo" r="11" />
+          <circle r="7.5" />
+          <g class="pad-glyph" data-pos={f.pos}>
+            {f.pos === 'north' && <path d="M0,-3.6 L3.3,2.4 H-3.3 Z" />}
+            {f.pos === 'east' && <circle r="3.3" />}
+            {f.pos === 'south' && <path d="M-3,-3 L3,3 M3,-3 L-3,3" />}
+            {f.pos === 'west' && <rect x="-3" y="-3" width="6" height="6" />}
+          </g>
+        </g>
+      ))}
+    </g>
+  </svg>
+
+  <figcaption class="pad-status">
+    <span><kbd>R1</kbd> + <kbd>✕</kbd></span>
+    <span class="pad-mic" aria-live="polite"><span class="pad-dot"></span><span data-pad-mic>Muted</span></span>
+  </figcaption>
+</figure>
+
+<style>
+  .pad-demo {
+    --held: #ff572d;
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+    margin: 0;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: #0d0d10;
+    color: #f4f4f6;
+    color-scheme: dark;
+  }
+
+  .pad {
+    inline-size: min(100%, 480px);
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .pad-body {
+    fill: #2a2a30;
+    stroke: rgb(255 255 255 / 0.14);
+  }
+
+  .pad-key,
+  .pad-cap > rect,
+  .pad-cap > circle:not(.pad-halo) {
+    fill: #1e1e23;
+    stroke: rgb(255 255 255 / 0.14);
+  }
+
+  .pad-stick-top {
+    fill: #2a2a30;
+    stroke: rgb(255 255 255 / 0.1);
+  }
+
+  .pad-halo {
+    fill: none;
+  }
+
+  .pad-label {
+    fill: rgb(244 244 246 / 0.75);
+    font-size: 7px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .pad-glyph {
+    fill: none;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    &[data-pos='north'] {
+      stroke: #22b07d;
+    }
+    &[data-pos='east'] {
+      stroke: #e5484d;
+    }
+    &[data-pos='south'] {
+      stroke: #4a8fe7;
+    }
+    &[data-pos='west'] {
+      stroke: #d16ad1;
+    }
+  }
+
+  /* Held buttons, the way the app shows them: filled in the accent, face buttons with a halo */
+  .pad-cap[data-on] {
+    & > rect,
+    & > circle:not(.pad-halo) {
+      fill: var(--held);
+      stroke: var(--held);
+    }
+    & .pad-halo {
+      fill: rgb(255 87 45 / 0.28);
+    }
+    & .pad-label {
+      fill: #fff;
+    }
+    & .pad-glyph {
+      stroke: #fff;
+    }
+  }
+
+  .pad-status {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.9375rem;
+
+    & kbd {
+      display: inline-block;
+      min-inline-size: 2em;
+      padding: 2px 8px;
+      border: 1px solid rgb(255 255 255 / 0.14);
+      border-radius: 6px;
+      background: #1e1e23;
+      font: inherit;
+      font-weight: 600;
+      text-align: center;
+    }
+  }
+
+  .pad-mic {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 7em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgb(229 72 77 / 0.16);
+    color: #ff8f8f;
+    font-weight: 600;
+  }
+
+  .pad-dot {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .pad-demo[data-live='true'] .pad-mic {
+    background: rgb(48 164 108 / 0.18);
+    color: #5bd49a;
+  }
+
+</style>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-pad-demo]')) {
+    const shoulder = demo.querySelector<SVGGElement>('[data-held="shoulder"]')!;
+    const faceButton = demo.querySelector<SVGGElement>('[data-held="face"]')!;
+    const micText = demo.querySelector<HTMLElement>('[data-pad-mic]')!;
+
+    const show = (shoulderOn: boolean, faceOn: boolean) => {
+      shoulder.toggleAttribute('data-on', shoulderOn);
+      faceButton.toggleAttribute('data-on', faceOn);
+      // Push to talk: live only while both are down.
+      const live = shoulderOn && faceOn;
+      demo.dataset.live = String(live);
+      micText.textContent = live ? 'Talking' : 'Muted';
+    };
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      show(true, true);
+      continue;
+    }
+
+    // Press R1, then ✕, talk for a moment, let go; repeat while it's on screen.
+    const steps: Array<[boolean, boolean, number]> = [
+      [false, false, 1100],
+      [true, false, 450],
+      [true, true, 1900],
+    ];
+    let step = 0;
+    let timer: number | undefined;
+    const run = () => {
+      const [s, f, wait] = steps[step];
+      show(s, f);
+      step = (step + 1) % steps.length;
+      timer = window.setTimeout(run, wait);
+    };
+    new IntersectionObserver(([entry]) => {
+      window.clearTimeout(timer);
+      if (entry.isIntersecting) {
+        step = 0;
+        run();
+      }
+    }, { threshold: 0.4 }).observe(demo);
+  }
+</script>

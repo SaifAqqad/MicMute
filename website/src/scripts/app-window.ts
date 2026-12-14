@@ -75,6 +75,10 @@ function setup(root: HTMLElement) {
       }
     });
   });
+  $('[data-mm-open-hotkeys]')!.addEventListener('click', () => {
+    go('profile');
+    select(tabs.find((t) => t.dataset.mmTab === 'hotkeys')!);
+  });
 
   /* Status card */
 

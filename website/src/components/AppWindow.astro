@@ -551,6 +551,11 @@ const Chevron = mdiChevronDown;
           <span class="mm-row-text"><span class="mm-row-title">Use game controllers</span><span class="mm-desc">Reads Xbox, PlayStation and other controllers so their buttons can be hotkeys. Games still get every button.</span></span>
           <input type="checkbox" class="mm-switch" role="switch" checked />
         </label>
+        <div class="mm-card mm-row">
+          <Icon path={mdiKeyboard} class="mm-row-icon" />
+          <span class="mm-row-text"><span class="mm-row-title">Controller buttons work in any hotkey box</span><span class="mm-desc">On a profile's Hotkeys tab, press Record, then press a controller button instead of a key, or hold up to four together, like R1 + ✕.</span></span>
+          <button type="button" class="mm-button" data-mm-open-hotkeys>Open hotkeys</button>
+        </div>
       </div>
       <p class="mm-section">Your controllers</p>
       <div class="mm-card mm-empty">
@@ -601,7 +606,7 @@ const Chevron = mdiChevronDown;
           <Icon path={mdiCodeBraces} class="mm-row-icon" />
           <span class="mm-row-text">
             <span class="mm-row-title">Source code and bug reports</span>
-            <span class="mm-desc">Released into the public domain (Unlicense).</span>
+            <span class="mm-desc">Free and open source (Unlicense). Report a bug or read the code.</span>
           </span>
           <a class="mm-button" href={RepoUrl}>GitHub</a>
         </div>
