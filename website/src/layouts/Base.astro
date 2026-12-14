@@ -38,6 +38,14 @@ const image = new URL('/og.png', Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
+    {/* Cross-page transitions. The opt-in is inline, not in the bundled CSS: Chrome checks it as soon
+        as the page's module scripts run, which can be before that stylesheet has loaded, and then
+        skips the transition ("opt-in disabled"). The animations live in global.css. */}
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
     <slot name="head" />
   </head>
   <body>

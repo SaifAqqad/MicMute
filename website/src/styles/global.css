@@ -262,12 +262,8 @@ kbd.kbd {
     scroll-behavior: smooth;
   }
 
-  @view-transition {
-    navigation: auto;
-  }
-
-  /* Page changes: the header and the docs sidebar hold still, the content drifts up a few pixels
-     while it fades, and the new page rises in behind it. */
+  /* Page changes (opted into in Base.astro): the header and the docs sidebar hold still, the
+     content drifts up a few pixels while it fades, and the new page rises in behind it. */
   .site-header {
     view-transition-name: site-header;
   }
@@ -307,6 +303,12 @@ kbd.kbd {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
