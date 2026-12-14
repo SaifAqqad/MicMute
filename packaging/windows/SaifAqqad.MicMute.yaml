@@ -6,7 +6,7 @@ Publisher: Saif Alaqqad
 PackageName: MicMute
 License: Unlicense
 ShortDescription: Microphone mute control with hotkeys, push-to-talk, OSD and an overlay.
-PackageUrl: https://github.com/SaifAqqad/MicMute
+PackageUrl: https://micmute.app
 Installers:
   - Architecture: x64
     InstallerType: zip

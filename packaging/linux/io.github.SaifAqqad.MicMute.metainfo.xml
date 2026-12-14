@@ -18,7 +18,9 @@
     </ul>
   </description>
   <launchable type="desktop-id">io.github.SaifAqqad.MicMute.desktop</launchable>
-  <url type="homepage">https://github.com/SaifAqqad/MicMute</url>
+  <url type="homepage">https://micmute.app</url>
+  <url type="help">https://micmute.app/docs/</url>
+  <url type="vcs-browser">https://github.com/SaifAqqad/MicMute</url>
   <url type="bugtracker">https://github.com/SaifAqqad/MicMute/issues</url>
   <content_rating type="oars-1.1" />
   <releases>

@@ -7,7 +7,7 @@ section: sound
 priority: optional
 maintainer: Saif Alaqqad
 description: Microphone mute control with hotkeys, push-to-talk, OSD and an overlay.
-homepage: https://github.com/SaifAqqad/MicMute
+homepage: https://micmute.app
 license: Unlicense
 # Package names differ between Debian/Ubuntu and Fedora/openSUSE, so each format lists its own.
 overrides:

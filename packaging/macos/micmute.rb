@@ -7,7 +7,7 @@ cask "micmute" do
   url "https://github.com/SaifAqqad/MicMute/releases/download/v#{version}/micmute-#{version}-osx-universal.zip"
   name "MicMute"
   desc "Microphone mute control with hotkeys, push-to-talk, OSD and an overlay"
-  homepage "https://github.com/SaifAqqad/MicMute"
+  homepage "https://micmute.app"
 
   depends_on macos: ">= :ventura"
 

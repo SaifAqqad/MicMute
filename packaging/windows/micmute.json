@@ -1,7 +1,7 @@
 {
     "version": "2.0.0",
     "description": "Microphone mute control with hotkeys, push-to-talk, OSD and an overlay.",
-    "homepage": "https://github.com/SaifAqqad/MicMute",
+    "homepage": "https://micmute.app",
     "license": "Unlicense",
     "url": "https://github.com/SaifAqqad/MicMute/releases/download/v2.0.0/micmute-2.0.0-win-x64.zip",
     "hash": "",

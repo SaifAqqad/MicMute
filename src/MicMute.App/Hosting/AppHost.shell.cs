@@ -92,7 +92,7 @@ internal sealed partial class AppHost : IAppShell
 
     public void OpenConfigFile() => OpenPath(_paths.ConfigFile);
 
-    public void OpenHelp() => OpenPath("https://github.com/SaifAqqad/MicMute#readme");
+    public void OpenHelp() => OpenPath("https://micmute.app/docs/");
 
     public void Exit(int exitCode = 0)
     {
