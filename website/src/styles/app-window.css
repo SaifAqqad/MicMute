@@ -394,6 +394,20 @@ label.mm-row {
   cursor: pointer;
 }
 
+.mm-empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 24px 18px;
+  text-align: center;
+
+  & svg {
+    margin-block-end: 6px;
+    fill: var(--mm-text);
+    opacity: 0.3;
+  }
+}
+
 .mm-row {
   display: flex;
   align-items: center;

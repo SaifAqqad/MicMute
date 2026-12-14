@@ -4,6 +4,7 @@ import {
   mdiArrowRight,
   mdiDownload,
   mdiGamepadVariant,
+  mdiGamepadVariantOutline,
   mdiHeadset,
   mdiKeyboardOffOutline,
   mdiLockOutline,
@@ -14,7 +15,6 @@ import {
   mdiTimerSandComplete,
   mdiTune,
   mdiVideo,
-  mdiVolumeHigh,
   mdiWeb,
 } from '@mdi/js';
 import Base from '../layouts/Base.astro';
@@ -46,15 +46,16 @@ const sounds = [
   { id: 'ptt_off', label: 'Push-to-talk released' },
 ];
 const extras = [
-  { icon: mdiTimerSandComplete, title: 'Mutes when you step away', text: 'After a set time without keyboard, mouse or voice activity, with a countdown on the indicator.' },
-  { icon: mdiVolumeHigh, title: 'Keeps the volume where you put it', text: 'Stops other apps and their auto-gain from changing your microphone level.' },
-  { icon: mdiLockOutline, title: 'Locks the mute state', text: 'Undoes mute changes made by other apps.' },
+  { icon: mdiGamepadVariantOutline, title: 'Controller buttons as hotkeys', text: 'Hold R1 + ✕ or LB + Y on an Xbox, PlayStation or other controller, and switch profiles when one connects.' },
+  { icon: mdiTimerSandComplete, title: 'Mutes when you step away', text: 'After a set time without keyboard, mouse, controller or voice activity, with a countdown on the indicator.' },
+  { icon: mdiLockOutline, title: 'Keeps your volume and mute state', text: 'Stops other apps and their auto-gain from changing your microphone level, and undoes mute changes they make.' },
   { icon: mdiHeadset, title: 'One microphone, several, or all', text: 'Each with its own hotkeys and mode. On Windows, Voicemeeter strips and buses too.' },
   { icon: mdiKeyboardOffOutline, title: 'Steps aside for games', text: 'Turns hotkeys off in the apps you pick, or exits for games whose anti-cheat blocks hotkey tools.' },
   { icon: mdiTune, title: 'Brings your 1.x settings', text: 'Profiles, hotkeys, sounds, linked apps and actions from MicMute 1.x are imported on first start.' },
 ];
 const platforms: Array<[string, string, string, string]> = [
   ['Any key as the hotkey, including Right Shift and mouse buttons', 'Yes', 'Yes', 'Yes, on Wayland with Direct input'],
+  ['Game controller buttons as hotkeys', 'Yes', 'Yes', 'Yes'],
   ['Floating indicator', 'Yes', 'Yes', 'Yes, GNOME with the extension'],
   ['On-screen pop-up', 'Yes', 'Yes', 'Yes (native OSD on KDE Plasma and GNOME)'],
   ['Voice activity dot', 'Yes', 'Not yet', 'Yes'],

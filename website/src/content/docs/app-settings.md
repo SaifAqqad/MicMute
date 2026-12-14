@@ -2,7 +2,7 @@
 title: App settings
 description: Startup, language, theme, integrations and updates, which apply to MicMute as a whole.
 group: Features
-order: 6
+order: 7
 ---
 
 **Settings ▸ App settings** holds what applies to MicMute as a whole, whichever profile is in use.

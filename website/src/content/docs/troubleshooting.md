@@ -15,6 +15,12 @@ Start with **Settings ▸ Permissions**: it shows what's missing, with a button 
 - **Linux on Wayland.** Check **Settings ▸ App settings ▸ How hotkeys are read**. With *Desktop shortcuts*, single modifiers and mouse buttons can't be hotkeys, and your desktop may be waiting for you to confirm the keys. *Direct input* supports every key. See [Linux setup](/docs/linux/#how-hotkeys-are-read).
 - **Another app grabs the key first.** Try a different key, or turn on **Block keys from other apps** so only MicMute gets it.
 
+## A controller doesn't show up or its hotkey does nothing
+
+- Check that **Settings ▸ Controllers ▸ Use game controllers** is on, and that the controller is listed there. Press a button: it should light up.
+- A controller hotkey fires only when all its buttons are held on the same controller.
+- Controller buttons always reach the game too; MicMute can't block them. Pick buttons the game doesn't use.
+
 ## The hotkey also does something in my game
 
 Turn on **Block keys from other apps** for that hotkey. If you hold <kbd>Shift</kbd> or <kbd>Ctrl</kbd> while playing, also turn on **Work with Ctrl/Alt/Shift held**, or the hotkey won't fire while they're down.

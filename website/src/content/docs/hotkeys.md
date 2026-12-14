@@ -40,6 +40,7 @@ What a hotkey can be:
 - **Modifiers and a key**: <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd>. In a combination a modifier works from either side. Two modifiers can go with at most one other key; three or four modifiers need exactly one.
 - **Two plain keys**, the first held while you press the second, like <kbd>F1</kbd> + <kbd>F2</kbd>.
 - **Mouse buttons**: middle click and the side buttons (*Mouse 4*, *Mouse 5*), alone or with modifiers.
+- **Controller buttons**: up to four buttons held together, like <kbd>R1</kbd> + <kbd>✕</kbd> or <kbd>LB</kbd> + <kbd>Y</kbd>. See [Controllers](/docs/controllers/).
 
 Modifiers are shown with your system's names: *Win* on Windows, *Super* on Linux, *Command* and *Option* on macOS.
 

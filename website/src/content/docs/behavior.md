@@ -3,7 +3,7 @@ title: Auto-mute and volume
 nav: Auto-mute and volume
 description: Mute automatically when you step away, and stop other apps from changing your microphone volume.
 group: Features
-order: 4
+order: 5
 ---
 
 These are in **Settings ▸ (profile) ▸ Behavior**, so each profile can have its own.

@@ -2,7 +2,7 @@
 title: Profiles
 description: A different microphone, hotkey and feedback for each game or call app, switched automatically when you open it.
 group: Features
-order: 3
+order: 4
 ---
 
 A profile holds everything in the profile tabs: microphones and hotkeys, sounds, pop-up and indicator, auto-mute, linked apps and actions. Most people only need the one called *Default*. Make more when one setup doesn't fit everything: push to talk for a game, toggle and auto-mute for meetings.
@@ -21,6 +21,8 @@ In a profile's **Apps** tab, add the apps that should switch to it under **Apps 
 **Add app** lists the apps running now. If an app isn't running, type its process name (like `discord` or `steam`) and press **Enter**.
 
 **Only count apps with a visible window** ignores minimized and background apps, so a launcher sitting in the tray doesn't switch the profile.
+
+A game controller can switch profiles too: pick the profile under **When it connects, switch to** in *Settings ▸ Controllers*. See [Controllers](/docs/controllers/#switching-profiles-when-a-controller-connects).
 
 > On GNOME on Wayland, switching by app needs the [GNOME extension](/docs/linux/#gnome-extension), which tells MicMute which window is focused.
 

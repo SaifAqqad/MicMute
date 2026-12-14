@@ -17,6 +17,7 @@ import {
   mdiDotsGrid,
   mdiExitToApp,
   mdiFlash,
+  mdiGamepadVariant,
   mdiInformation,
   mdiKeyboard,
   mdiLightbulb,
@@ -107,6 +108,7 @@ const Chevron = mdiChevronDown;
 
     <ul class="mm-nav mm-nav-bottom">
       <li><button type="button" class="mm-nav-item" data-mm-go="general"><Icon path={mdiTuneVariant} /><span>App settings</span></button></li>
+      <li><button type="button" class="mm-nav-item" data-mm-go="controllers"><Icon path={mdiGamepadVariant} /><span>Controllers</span></button></li>
       <li><button type="button" class="mm-nav-item" data-mm-go="permissions"><Icon path={mdiShieldCheck} /><span>Permissions</span></button></li>
       <li><button type="button" class="mm-nav-item" data-mm-go="about"><Icon path={mdiInformation} /><span>About</span></button></li>
     </ul>
@@ -536,6 +538,25 @@ const Chevron = mdiChevronDown;
             <option value="dark">Dark</option>
           </select>
         </div>
+      </div>
+    </section>
+
+    <!-- Controllers -->
+    <section class="mm-page" data-mm-page="controllers" hidden>
+      <div class="mm-head"><h3 class="mm-title">Controllers</h3></div>
+      <p class="mm-subtitle">Use buttons on a game controller as hotkeys, and switch profiles when a controller connects.</p>
+      <div class="mm-stack">
+        <label class="mm-card mm-row">
+          <Icon path={mdiGamepadVariant} class="mm-row-icon" />
+          <span class="mm-row-text"><span class="mm-row-title">Use game controllers</span><span class="mm-desc">Reads Xbox, PlayStation and other controllers so their buttons can be hotkeys. Games still get every button.</span></span>
+          <input type="checkbox" class="mm-switch" role="switch" checked />
+        </label>
+      </div>
+      <p class="mm-section">Your controllers</p>
+      <div class="mm-card mm-empty">
+        <Icon path={mdiGamepadVariant} size={48} />
+        <span class="mm-row-title">No controller connected</span>
+        <span class="mm-desc">Connect a controller over USB or Bluetooth and it shows up here.</span>
       </div>
     </section>
 

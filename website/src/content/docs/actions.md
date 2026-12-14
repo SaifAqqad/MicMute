@@ -2,7 +2,7 @@
 title: Actions
 description: Run a program or script, or change your RGB lighting, every time the microphone mutes or goes live.
 group: Features
-order: 5
+order: 6
 ---
 
 Actions run every time a profile's microphone is muted or goes live. Add them in **Settings ▸ (profile) ▸ Actions** under **When muted** and **When live**. Each action can be turned off without deleting it.

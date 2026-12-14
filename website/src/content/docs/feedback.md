@@ -3,7 +3,7 @@ title: Sounds, pop-up and indicator
 nav: Sounds and indicator
 description: Hear it, see it briefly, or keep an icon on screen, so you know whether you're live without looking for it.
 group: Features
-order: 2
+order: 3
 ---
 
 Three ways to tell you the microphone changed, set per profile in **Settings ▸ (profile) ▸ Sound & display**. Use any of them, or none.
