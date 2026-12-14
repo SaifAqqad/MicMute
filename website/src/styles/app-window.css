@@ -85,6 +85,11 @@
   overflow-y: auto;
 }
 
+/* Until you click or tab into the window (data-engaged), the wheel scrolls the page, not its panes */
+.mm:not([data-engaged]) :is(.mm-side, .mm-main) {
+  overflow-y: hidden;
+}
+
 .mm-brand {
   display: flex;
   align-items: center;
@@ -281,7 +286,7 @@
 
 .mm-main {
   overflow-y: auto;
-  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--mm-control-stroke) transparent;
 }
@@ -1151,53 +1156,5 @@ label.mm-row {
 
   .mm-tiles {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (width < 720px) {
-  .mm {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    block-size: 640px;
-  }
-
-  .mm-side {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
-    padding: 12px;
-    border-inline-end: 0;
-    border-block-end: 1px solid var(--mm-stroke);
-    overflow: visible;
-  }
-
-  .mm-brand {
-    padding: 0;
-
-    & img {
-      inline-size: 32px;
-      block-size: 32px;
-    }
-
-    & .mm-pill {
-      display: none;
-    }
-  }
-
-  .mm-status {
-    flex: 1;
-    margin: 0;
-    padding: 8px 10px;
-  }
-
-  .mm-status-icon {
-    inline-size: 32px;
-    block-size: 32px;
-  }
-
-  .mm-side-label,
-  .mm-nav {
-    display: none;
   }
 }

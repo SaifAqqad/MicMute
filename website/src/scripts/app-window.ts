@@ -461,6 +461,18 @@ function setup(root: HTMLElement) {
   });
   $('[data-about-os]')!.textContent = ` · ${{ windows: 'Windows', macos: 'macOS', linux: 'Linux' }[style]}`;
 
+  /* The page scrolls first: the window's own panes scroll only once you click or tab into it */
+  const engage = (on: boolean) => root.toggleAttribute('data-engaged', on);
+  root.addEventListener('pointerdown', () => engage(true));
+  root.addEventListener('focusin', () => engage(true));
+  for (const type of ['pointerdown', 'focusin']) {
+    document.addEventListener(type, (event) => {
+      if (!root.contains(event.target as Node)) {
+        engage(false);
+      }
+    });
+  }
+
   renderOverlay();
 }
 

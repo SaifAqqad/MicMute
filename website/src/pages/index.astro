@@ -236,7 +236,7 @@ const gap = 4;
           </svg>
           <figcaption>
             OpenRGB and ASUS Aura Sync lighting, red while muted and blue while live. Pick the colors in{' '}
-            <a href="#main" data-open-actions>Actions</a>.
+            <a href="/docs/actions/#rgb-lighting" data-open-actions>Actions</a>.
           </figcaption>
         </figure>
       </div>
@@ -341,10 +341,16 @@ const gap = 4;
   }
   mic.addEventListener('profile', renderProfiles);
 
-  /* "Actions" link opens that tab in the window */
-  document.querySelector('[data-open-actions]')?.addEventListener('click', () => {
+  /* "Actions" link opens that tab in the window, or the docs where the window is hidden */
+  document.querySelector('[data-open-actions]')?.addEventListener('click', (event) => {
+    const replica = document.querySelector<HTMLElement>('.hero-demo');
+    if (!replica?.checkVisibility()) {
+      return;
+    }
+    event.preventDefault();
     document.querySelector<HTMLButtonElement>('[data-mm-go="profile"][data-profile="Default"]')?.click();
     document.querySelector<HTMLButtonElement>('[data-mm-tab="actions"]')?.click();
+    replica.scrollIntoView({ block: 'center' });
   });
 </script>
 
@@ -397,6 +403,11 @@ const gap = 4;
   .hero-demo {
     /* The next section's own top padding is the gap below */
     margin-block-start: clamp(40px, 6vw, 64px);
+
+    /* Too cramped to be useful on a phone */
+    @media (width < 720px) {
+      display: none;
+    }
   }
 
   /* Feedback */
