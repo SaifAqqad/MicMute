@@ -997,7 +997,7 @@
     <value>소스 코드 및 버그 신고</value>
   </data>
   <data name="about.license" xml:space="preserve">
-    <value>퍼블릭 도메인으로 공개(Unlicense).</value>
+    <value>무료 오픈 소스(Unlicense)입니다. 버그를 신고하거나 코드를 살펴보세요.</value>
   </data>
   <data name="about.credits" xml:space="preserve">
     <value>아이콘: Material Design Icons(Apache 2.0). Avalonia로 제작. MicMute 1.x를 사용하고 개선해 주신 모든 분께 감사드립니다.</value>

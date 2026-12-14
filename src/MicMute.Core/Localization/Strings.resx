@@ -1002,7 +1002,7 @@
     <value>Source code and bug reports</value>
   </data>
   <data name="about.license" xml:space="preserve">
-    <value>Released into the public domain (Unlicense).</value>
+    <value>Free and open source (Unlicense). Report a bug or read the code.</value>
   </data>
   <data name="about.credits" xml:space="preserve">
     <value>Icons: Material Design Icons (Apache 2.0). Built with Avalonia. Thanks to everyone who used and improved MicMute 1.x.</value>

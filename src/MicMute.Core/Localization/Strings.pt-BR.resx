@@ -997,7 +997,7 @@
     <value>Código-fonte e relatos de bugs</value>
   </data>
   <data name="about.license" xml:space="preserve">
-    <value>Publicado em domínio público (Unlicense).</value>
+    <value>Gratuito e de código aberto (Unlicense). Relate um bug ou leia o código.</value>
   </data>
   <data name="about.credits" xml:space="preserve">
     <value>Ícones: Material Design Icons (Apache 2.0). Feito com Avalonia. Obrigado a todos que usaram e melhoraram o MicMute 1.x.</value>

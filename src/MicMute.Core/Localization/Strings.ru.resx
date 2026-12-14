@@ -997,7 +997,7 @@
     <value>Исходный код и сообщения об ошибках</value>
   </data>
   <data name="about.license" xml:space="preserve">
-    <value>Передано в общественное достояние (Unlicense).</value>
+    <value>Бесплатно и с открытым исходным кодом (Unlicense). Сообщите об ошибке или посмотрите код.</value>
   </data>
   <data name="about.credits" xml:space="preserve">
     <value>Значки: Material Design Icons (Apache 2.0). Сделано на Avalonia. Спасибо всем, кто пользовался MicMute 1.x и улучшал его.</value>

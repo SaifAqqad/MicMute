@@ -997,7 +997,7 @@
     <value>Kaynak kod ve hata bildirimleri</value>
   </data>
   <data name="about.license" xml:space="preserve">
-    <value>Kamu malı olarak yayımlandı (Unlicense).</value>
+    <value>Ücretsiz ve açık kaynak (Unlicense). Bir hata bildirin ya da kodu inceleyin.</value>
   </data>
   <data name="about.credits" xml:space="preserve">
     <value>Simgeler: Material Design Icons (Apache 2.0). Avalonia ile geliştirildi. MicMute 1.x'i kullanan ve geliştiren herkese teşekkürler.</value>

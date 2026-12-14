@@ -997,7 +997,7 @@
     <value>الشيفرة المصدرية والإبلاغ عن الأخطاء</value>
   </data>
   <data name="about.license" xml:space="preserve">
-    <value>منشور في الملكية العامة (Unlicense).</value>
+    <value>مجاني ومفتوح المصدر (Unlicense). أبلغ عن مشكلة أو اطّلع على الشيفرة.</value>
   </data>
   <data name="about.credits" xml:space="preserve">
     <value>الأيقونات: Material Design Icons ‏(Apache 2.0). مبني باستخدام Avalonia. شكرًا لكل من استخدم MicMute 1.x وحسّنه.</value>

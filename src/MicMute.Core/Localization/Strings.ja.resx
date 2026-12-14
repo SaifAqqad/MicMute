@@ -997,7 +997,7 @@
     <value>ソースコードとバグ報告</value>
   </data>
   <data name="about.license" xml:space="preserve">
-    <value>パブリックドメインで公開（Unlicense）。</value>
+    <value>無料のオープンソース（Unlicense）。不具合の報告やコードの閲覧はこちら。</value>
   </data>
   <data name="about.credits" xml:space="preserve">
     <value>アイコン：Material Design Icons（Apache 2.0）。Avalonia で作成。MicMute 1.x を使い、改善してくださった皆さんに感謝します。</value>

@@ -999,7 +999,7 @@
     <value>源代码与错误报告</value>
   </data>
   <data name="about.license" xml:space="preserve">
-    <value>以公共领域发布（Unlicense）。</value>
+    <value>免费开源（Unlicense）。可在此报告问题或查看代码。</value>
   </data>
   <data name="about.credits" xml:space="preserve">
     <value>图标：Material Design Icons（Apache 2.0）。基于 Avalonia 构建。感谢所有使用并改进过 MicMute 1.x 的人。</value>

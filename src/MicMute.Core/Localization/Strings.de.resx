@@ -997,7 +997,7 @@
     <value>Quellcode und Fehlermeldungen</value>
   </data>
   <data name="about.license" xml:space="preserve">
-    <value>Gemeinfrei veröffentlicht (Unlicense).</value>
+    <value>Kostenlos und Open Source (Unlicense). Melde einen Fehler oder sieh dir den Code an.</value>
   </data>
   <data name="about.credits" xml:space="preserve">
     <value>Symbole: Material Design Icons (Apache 2.0). Erstellt mit Avalonia. Danke an alle, die MicMute 1.x genutzt und verbessert haben.</value>
