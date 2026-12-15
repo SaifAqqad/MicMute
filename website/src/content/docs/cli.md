@@ -1,11 +1,11 @@
 ---
 title: Command line
-description: Mute, push to talk, switch profiles and read the state from a terminal, a script, a desktop shortcut or a status bar.
+description: Control MicMute from a terminal, a script, a desktop shortcut or a status bar.
 group: Reference
 order: 1
 ---
 
-Every MicMute action has a command, for scripts, desktop shortcuts, stream controllers and status bars. Commands go to the running MicMute; if it isn't running, it's started in the background first. Add `--no-start` to skip that.
+Commands go to the MicMute that's running. If it isn't running, the command starts it in the background first. Add `--no-start` to stop that.
 
 | System | Command |
 |---|---|
@@ -13,7 +13,7 @@ Every MicMute action has a command, for scripts, desktop shortcuts, stream contr
 | macOS | `/Applications/MicMute.app/Contents/MacOS/MicMute` |
 | Linux | `micmute` |
 
-The examples below write `micmute`; use the command for your system.
+This page writes `micmute`. Use the command for your system.
 
 ## Commands
 
@@ -41,47 +41,47 @@ micmute reload | quit
 micmute toggle
 ```
 
-```
-Headset Microphone: muted
-```
+`--quiet` skips the sound and pop-up.
 
-`--quiet` skips the sound and pop-up for this change.
+### Push to talk
 
-### Push to talk from outside MicMute
+Run `micmute ptt press` when a key goes down and `micmute ptt release` when it comes up. Any tool that can run a command on key press and release can do this.
 
-`ptt press` and `ptt release` give you real hold-to-talk from any tool that can run one command on key down and another on key up. `--mode ptm` makes it push to mute. `--timeout <ms>` releases on its own if the release never arrives, and `--no-delay` skips the microphone's *Delay after releasing*.
+- `--mode ptm` makes it push to mute.
+- `--timeout <ms>` releases by itself if the release never comes.
+- `--no-delay` skips the microphone's **Delay after releasing**.
 
-`ptt auto press` and `ptt auto release` work like a hotkey in [Auto](/docs/hotkeys/#auto) mode: a quick tap mutes or unmutes, and holding does the microphone's *When held* action until the release.
+`micmute ptt auto press` and `release` work like a hotkey in [Auto](/docs/hotkeys/#auto) mode.
 
 ### Status
 
-`micmute status` prints the current state and sets its exit code, so scripts can branch on it:
+`micmute status` prints the state and exits with a code you can check in scripts:
 
 | Exit code | Meaning |
 |---|---|
-| 0 | Unmuted |
+| 0 | Live |
 | 1 | Muted |
-| 2 | No microphone available |
+| 2 | No microphone |
 | 3 | MicMute isn't running |
 
 ```bash
 if micmute status --no-start > /dev/null; then echo "You're live"; fi
 ```
 
-`--watch` keeps running and prints a line on every change, which suits status bars. `--json` prints machine-readable output.
+`--watch` keeps running and prints a line on every change. `--json` prints JSON.
 
-### Choosing microphones
+### Pick microphones
 
-`--mic` picks which microphones a command acts on. Repeat it to pick several.
+`--mic` chooses which microphones a command acts on. Repeat it to choose several.
 
 | Selector | Means |
 |---|---|
-| `default` | The system's default microphone |
+| `default` | Your system's default microphone |
 | `all` | Every microphone |
 | `1`, `2`, … | The profile's first, second, … microphone |
-| `name~<text>` | Any microphone whose name contains the text |
-| an exact name or ID | That device. `micmute devices` lists them. |
-| `vm:strip:0`, `vm:bus:1` | A Voicemeeter strip or bus (**Windows**) |
+| `name~<text>` | Microphones whose name contains the text |
+| A name or ID | That device. `micmute devices` lists them. |
+| `vm:strip:0`, `vm:bus:1` | A Voicemeeter strip or bus (Windows) |
 
 ```bash
 micmute mute --mic "name~USB" --mic 2
@@ -91,21 +91,21 @@ micmute mute --mic "name~USB" --mic 2
 
 ```bash
 micmute --profile <name>     # start with this profile
-micmute --background         # start without opening any window
-micmute --config <path>      # use a specific config file
+micmute --background         # start without opening a window
+micmute --config <path>      # use another settings file
 micmute --log-file <path>    # also write the log to a file
-micmute --debug              # debug menu and verbose log
+micmute --debug              # detailed log and a debug menu
 ```
 
 MicMute 1.x's `/profile=<name>`, `/debug` and `/logFile=<path>` still work.
 
 ## D-Bus (Linux)
 
-On Linux the same commands are available on the session bus as `io.github.SaifAqqad.MicMute`, with a `State` property and a `StateChanged` signal:
+The same commands are on the session bus as `io.github.SaifAqqad.MicMute`, with a `State` property and a `StateChanged` signal:
 
 ```bash
 busctl --user call io.github.SaifAqqad.MicMute /io/github/SaifAqqad/MicMute \
   io.github.SaifAqqad.MicMute Execute as 1 toggle
 ```
 
-For ready-made keybindings and status bar setups, see [Linux setup](/docs/linux/#bind-micmute-to-a-key-in-your-desktop).
+For key bindings and status bars, see [Linux setup](/docs/linux/#bind-micmute-to-a-key-in-your-desktop).

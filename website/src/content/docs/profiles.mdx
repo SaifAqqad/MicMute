@@ -1,0 +1,42 @@
+---
+title: Profiles
+description: Keep different settings for different apps, and switch between them automatically.
+group: Features
+order: 4
+---
+import Shot from '../../components/Shot.astro';
+
+A profile holds a set of settings: microphones, hotkeys, sounds and pop-ups, auto-mute, linked apps and actions. Most people only need the *Default* profile. Add more when you want different setups, like push to talk for games and toggle for meetings.
+
+## Add and edit profiles
+
+Your profiles are listed in the settings sidebar. The one in use has a green dot.
+
+- To add one, click **+** next to *Profiles*.
+- To rename one, click its name at the top of its page.
+- The buttons next to the name duplicate or delete the profile, or make it the default. The default profile is used when no linked app is open.
+
+## Switch automatically with apps
+
+<Shot name="apps-switch-profiles-automatically" alt="The Switch profiles automatically section on the Apps tab, with Discord added" />
+
+On the profile's **Apps** tab, click **Add app** under **Apps that switch to this profile** and pick an app. When you open that app, MicMute switches to this profile. When you close it, MicMute goes back to the default profile.
+
+If the app isn't running, type its process name (like `discord`) and press **Enter**.
+
+Leave **Only count apps with a visible window** on, so apps sitting in the tray don't switch profiles.
+
+A controller can switch profiles too; see [Controllers](/docs/controllers/#switch-profiles-when-a-controller-connects). On GNOME on Wayland, switching by app needs the [GNOME extension](/docs/linux/#gnome-extension).
+
+## Switch by hand
+
+Use the **Profile** submenu in the tray menu, or run `micmute profile <name>`.
+
+## Games and anti-cheat
+
+<Shot name="apps-games-and-anti-cheat" alt="The Games and anti-cheat section: Apps that turn off hotkeys and Apps that close MicMute" />
+
+Also on the **Apps** tab:
+
+- **Apps that turn off hotkeys**: your hotkeys do nothing while one of these apps is in front.
+- **Apps that close MicMute**: for games whose anti-cheat blocks tools like MicMute. MicMute quits when the game is in front. Start it again when you're done playing.

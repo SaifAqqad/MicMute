@@ -1,0 +1,93 @@
+---
+title: Linux setup
+description: Hotkeys on Wayland, the floating indicator, the GNOME extension, and keys bound in your desktop.
+group: Reference
+order: 2
+---
+import Shot from '../../components/Shot.astro';
+
+Most of MicMute works on Linux without any setup. This page covers what depends on your desktop.
+
+**Settings ▸ Permissions** shows what's missing, with a button to fix each one.
+
+<Shot name="permissions" alt="The Permissions page on Linux: hotkeys, direct input access, the GNOME extension, the tray icon and OpenRGB" />
+
+## How hotkeys are read
+
+Wayland doesn't let apps watch the keyboard, so MicMute has a few ways to get your hotkey. Pick one in **Settings ▸ App settings ▸ How hotkeys are read**.
+
+| Method | What you get |
+|---|---|
+| **Automatic** (default) | X11 on X11. On Wayland, Direct input if you've allowed it, otherwise Desktop shortcuts. |
+| **Direct input** | Every hotkey works, including <kbd>Right Shift</kbd> on its own and mouse buttons. Needs access to input devices once. |
+| **Desktop shortcuts** | No extra access. Your desktop asks you to confirm the keys. Works on KDE Plasma, GNOME 48 or later, Hyprland and others. A modifier on its own can't be a hotkey. |
+| **X11** | X11 only, no extra access. The keys also reach other apps. |
+| **Off** | MicMute doesn't listen for keys. [Bind `micmute` commands to keys](#bind-micmute-to-a-key-in-your-desktop) in your desktop instead. |
+
+### Direct input access
+
+Click **Grant access** next to **Direct input access** in **Settings ▸ Permissions**. It asks for your password once and installs a rule that lets you read your keyboard and mouse. As on X11, other apps you run could then read your keys too.
+
+If MicMute says access isn't active yet, log out and back in.
+
+## Floating indicator
+
+- **X11**: works on any desktop with a compositor. Without one, it shows on a solid square.
+- **KDE Plasma, Hyprland, Sway, niri, COSMIC, labwc, Wayfire** and other Wayland desktops with layer-shell: stays on top on the screen you dragged it to.
+- **GNOME on Wayland**: needs the [GNOME extension](#gnome-extension).
+- **Other Wayland desktops**: may end up behind fullscreen games or on the wrong screen. The settings warn you when that's the case.
+
+## GNOME extension
+
+On Wayland, GNOME doesn't let apps keep a window on top, show its pop-up, or see which app is in front. The MicMute GNOME extension adds:
+
+- a panel icon, since GNOME has no tray
+- GNOME's own pop-up for mute and unmute
+- the floating indicator, on top of fullscreen games too
+- switching profiles by app
+
+Install it from **Settings ▸ Permissions**:
+
+- **Install** gets it from GNOME Extensions. It starts right away, and GNOME keeps it updated.
+- **Install directly** uses the copy that comes with MicMute. It starts after you log out and back in, and so does each update.
+
+You can also download it from the [download page](/download/#os-gnome), install it, then log out and back in:
+
+```bash
+gnome-extensions install micmute@saifaqqad.github.io.shell-extension.zip
+```
+
+## Bind MicMute to a key in your desktop
+
+You can bind [`micmute` commands](/docs/cli/) to keys in your desktop's own shortcut settings, as well as or instead of MicMute's hotkeys.
+
+- **GNOME**: Settings ▸ Keyboard ▸ Keyboard Shortcuts ▸ Custom Shortcuts, with the command `micmute toggle`
+- **KDE Plasma**: System Settings ▸ Shortcuts ▸ Add New ▸ Command or Script, with `micmute toggle`
+- **Cinnamon**: Keyboard ▸ Shortcuts ▸ Custom Shortcuts, with `micmute toggle`
+
+For push to talk on Hyprland:
+
+```ini
+bind  = , F13, exec, micmute ptt press
+bindr = , F13, exec, micmute ptt release
+```
+
+On Sway or i3:
+
+```ini
+bindsym F13 exec micmute ptt press
+bindsym --release F13 exec micmute ptt release
+```
+
+## Status bars
+
+`micmute status --watch` prints a line each time the state changes. For Waybar:
+
+```json
+"custom/mic": {
+  "exec": "micmute status --watch",
+  "on-click": "micmute toggle"
+}
+```
+
+Other tools can listen for the `StateChanged` signal on [D-Bus](/docs/cli/#d-bus-linux) instead.

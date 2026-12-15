@@ -1,0 +1,77 @@
+---
+title: Hotkeys
+description: Choose how your hotkey works and which keys it uses.
+group: Features
+order: 1
+---
+import Shot from '../../components/Shot.astro';
+
+Hotkeys are set on a profile's **Hotkeys** tab. Each microphone has its own mode and its own keys.
+
+<Shot name="hotkeys-microphone" alt="A microphone on the Hotkeys tab: Microphone, Hotkey mode, When held, Delay after releasing, and the hotkey with its Record button" />
+
+## Hotkey modes
+
+| Mode | What it does |
+|---|---|
+| **Toggle** | Press once to mute, press again to unmute. |
+| **Push to talk** | You're muted until you hold the hotkey. |
+| **Push to mute** | You're live until you hold the hotkey. |
+| **Auto** | Tap to mute or unmute. Hold to switch only while you hold it. |
+| **Separate mute and unmute** | One hotkey mutes, another unmutes. |
+
+You can try them all on the [home page](/#features).
+
+### Auto
+
+A press shorter than a fifth of a second is a tap. Anything longer is a hold.
+
+**When held** sets what a hold does:
+
+- **Unmute** (the default): you start muted. Hold the hotkey to talk, or tap it to stay live.
+- **Mute**: you start live. Hold the hotkey to mute, or tap it to stay muted.
+
+### Delay after releasing
+
+With push to talk, push to mute and Auto, MicMute can wait a moment after you let go. That keeps the end of your last word from being cut off. 100 ms is a good place to start.
+
+## Record a hotkey
+
+1. Click **Record**.
+2. Press the keys you want.
+3. Press **Enter** to save, or **Esc** to cancel.
+
+Recording also stops 3 seconds after your last key. A hotkey can have up to 5 keys.
+
+A hotkey can be:
+
+- One key, like <kbd>F13</kbd> or <kbd>Pause</kbd>. A modifier works on its own too, and keeps its side: <kbd>Right Shift</kbd> doesn't fire on <kbd>Left Shift</kbd>.
+- Modifiers and a key, like <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd>. Here either <kbd>Ctrl</kbd> works.
+- Two keys, the first held while you press the second, like <kbd>F1</kbd> + <kbd>F2</kbd>.
+- The middle mouse button or a side button, alone or with modifiers.
+- Up to four [controller buttons](/docs/controllers/) held together.
+
+On Linux, some of these depend on how MicMute reads keys. See [Linux setup](/docs/linux/#how-hotkeys-are-read).
+
+### Hotkey options
+
+Under each hotkey:
+
+- **Block keys from other apps** keeps the keys to MicMute, so they don't also type or do something in the app you're using. Turn it off if the key should keep doing its normal job too.
+- **Work with Ctrl/Alt/Shift held** lets the hotkey fire while you hold other modifiers, like <kbd>Shift</kbd> to sprint in a game.
+
+On macOS, blocking keys needs Accessibility access.
+
+## More than one microphone
+
+Click **Add another microphone** at the bottom of the tab to control another device in the same profile, with its own mode and hotkey.
+
+You can also add the same microphone twice to give it two hotkeys. For example, a key on your keyboard can toggle it while a controller button works as push to talk.
+
+To mute every microphone at once, pick **All microphones** as the device.
+
+## Pause hotkeys
+
+Choose **Pause hotkeys** in the tray menu to stop every hotkey until you turn them back on. To turn them off only while certain apps are open, see [Games and anti-cheat](/docs/profiles/#games-and-anti-cheat).
+
+If a hotkey doesn't work, see [Troubleshooting](/docs/troubleshooting/#the-hotkey-does-nothing).

@@ -1,0 +1,45 @@
+---
+title: Sounds, pop-up and indicator
+nav: Sounds and indicator
+description: Hear a sound, see a pop-up, or keep an icon on screen when the microphone changes.
+group: Features
+order: 3
+---
+import Shot from '../../components/Shot.astro';
+
+These are on a profile's **Sound & display** tab. Use any of them, or none.
+
+## Sound
+
+<Shot name="sound-sound" alt="The Sound section: Sound effects, Play through, Volume, Sounds and Custom sounds" />
+
+Turn on **Sound effects** to hear a short sound when the microphone mutes or goes live.
+
+**Sounds** picks which set plays. MicMute has mute and unmute sounds, and a separate pair for push to talk. **Match the hotkey** uses the push-to-talk pair for push-to-talk and push-to-mute hotkeys, and the mute pair for the rest.
+
+To use your own sounds, click **Choose sounds…** and pick a WAV, MP3, OGG or FLAC file for any of the four. Your sounds are shared by all profiles.
+
+## On-screen status
+
+<Shot name="sound-on-screen-status" alt="The On-screen status section: Show status on screen, Pop-up and Hide over fullscreen apps" />
+
+Turn on **Show status on screen** to see "Microphone muted" or "Microphone live" for a second when it changes.
+
+MicMute's own pop-up can go anywhere: click **Move…**, drag it, then press **Enter**. On KDE Plasma, and on GNOME with the [extension](/docs/linux/#gnome-extension), you can set **Pop-up** to **System** to use your desktop's pop-up instead.
+
+If a game minimizes when the pop-up appears, turn on **Hide over fullscreen apps**.
+
+## Floating indicator
+
+<Shot name="sound-floating-indicator" alt="The Floating indicator section with previews of the muted and live icons and their settings" />
+
+Turn on **Floating mic indicator** to keep a small icon on screen that shows whether you're muted. Clicks go through it.
+
+To move it, press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F10</kbd>, drag it, and press the same keys again to lock it. <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F9</kbd> shows or hides it. Both are in the tray menu too.
+
+- **Show** can hide it while you're live, or while you're muted.
+- **Show over fullscreen games** keeps it above games. It can cost a little performance.
+- **Choose icons…** replaces the icons with your own PNG, ICO or JPEG images. Square images around 128 px look best.
+- **Voice activity dot** lights a green dot while your microphone picks up sound. Raise **Minimum sound level** if background noise lights it. MicMute shows as using your microphone while the dot is on. Not available on macOS yet.
+
+On Linux, where the indicator can go depends on your desktop. See [Linux setup](/docs/linux/#floating-indicator).

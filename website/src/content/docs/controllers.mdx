@@ -1,0 +1,38 @@
+---
+title: Controllers
+description: Use game controller buttons as a hotkey, and switch profiles when a controller connects.
+group: Features
+order: 2
+---
+import Shot from '../../components/Shot.astro';
+
+MicMute works with Xbox, PlayStation, Switch Pro and most other controllers, over USB or Bluetooth. It's on by default. You can turn it off in **Settings ▸ Controllers**.
+
+<Shot name="controllers-your-controllers" alt="Two connected controllers and one that isn't connected, each with a When it connects, switch to menu" />
+
+Press a button and it lights up on the controller's picture. That's an easy way to check MicMute sees the controller.
+
+MicMute only reads controllers. Your games still get every button, so pick buttons you don't use in the game.
+
+## Use buttons as a hotkey
+
+On a profile's **Hotkeys** tab, click **Record** and hold the buttons you want, up to four. The hotkey fires when all of them are held on the same controller.
+
+- Buttons are matched by position, not brand. A hotkey recorded as <kbd>RB</kbd> + <kbd>A</kbd> on an Xbox controller also works as <kbd>R1</kbd> + <kbd>✕</kbd> on a PlayStation one.
+- A hotkey can't mix keyboard keys and controller buttons.
+- If two hotkeys overlap, the one with more buttons wins. Holding <kbd>R1</kbd> + <kbd>✕</kbd> doesn't also fire a <kbd>✕</kbd> hotkey.
+
+Using a controller also counts as activity for [muting when you're away](/docs/behavior/).
+
+## Switch profiles when a controller connects
+
+Pick a profile under **When it connects, switch to**. MicMute switches to it when that kind of controller connects, and back to your default profile when it disconnects.
+
+Controllers are matched by model, so any DualSense switches to the same profile.
+
+To remove the link, pick **Don't switch profile**.
+
+## Good to know
+
+- With Steam Input on, Steam adds a copy of your controller. MicMute ignores the copy.
+- On Windows, the Game Bar may also react to the Xbox button.

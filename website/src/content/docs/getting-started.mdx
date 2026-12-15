@@ -1,0 +1,41 @@
+---
+title: First steps
+description: Set up MicMute and find your way around it.
+group: Get started
+order: 2
+---
+import Shot from '../../components/Shot.astro';
+
+## Setup
+
+The first time you open MicMute, a short setup asks for the basics: your microphone, a hotkey, and how you'd like to know when it mutes. You can skip any step and change everything later.
+
+<Shot name="setup" alt="MicMute setup on the hotkey step" />
+
+On macOS, setup also asks for the permission hotkeys need. On GNOME, it offers the MicMute GNOME extension.
+
+To go through it again, open **Settings ▸ App settings** and click **Run setup**.
+
+## The tray icon
+
+MicMute runs in the system tray, or the menu bar on macOS. The icon shows whether you're muted.
+
+Click the icon to mute or unmute. Right-click it to open the menu. On macOS, a click opens the menu.
+
+From the menu you can mute each microphone, switch profiles, pause hotkeys, hide or move the floating indicator, and open the settings.
+
+Closing the settings window leaves MicMute running. To stop it, choose **Quit MicMute** from the tray menu.
+
+GNOME doesn't have a tray. Install the MicMute GNOME extension or the AppIndicator extension to get one; see [Linux setup](/docs/linux/#gnome-extension).
+
+## The settings window
+
+To open it, choose **Settings…** from the tray menu, open MicMute again, or run `micmute settings`.
+
+<Shot name="sidebar" alt="The settings sidebar: the mute card, the profile list, and App settings, Controllers, Permissions and About" />
+
+- The card at the top shows whether you're muted. Click it to switch.
+- Below it are your [profiles](/docs/profiles/). Each one has its own microphone, hotkey and feedback settings.
+- At the bottom are [App settings](/docs/app-settings/), [Controllers](/docs/controllers/), **Permissions** and **About**.
+
+There's no Save button. Changes apply as you make them.
