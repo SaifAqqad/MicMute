@@ -19,7 +19,7 @@ These are in **Settings ▸ (profile) ▸ Behavior**, so each profile can have i
   - *Keyboard, mouse and voice*: either one counts.
 - **Show a countdown.** The [floating indicator](/docs/feedback/#floating-indicator) counts down the last 10 seconds before it mutes, so you can move the mouse or say something to stop it.
 
-*Voice* isn't available on macOS yet.
+*Voice* isn't available on macOS yet. MicMute shows up as using the microphone while it listens. On Windows, it hears a Bluetooth headset only while another app uses the microphone.
 
 ## Keep microphone volume fixed
 

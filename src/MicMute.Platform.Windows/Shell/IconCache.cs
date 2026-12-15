@@ -1,9 +1,5 @@
-﻿using MicMute.Core.Diagnostics;
-using MicMute.Core.Resources;
-using MicMute.Platform.Windows.Native;
-using System.Runtime.InteropServices;
+﻿using MicMute.Core.Resources;
 using System.Runtime.Versioning;
-using static MicMute.Platform.Windows.Native.Win32;
 
 namespace MicMute.Platform.Windows.Shell;
 

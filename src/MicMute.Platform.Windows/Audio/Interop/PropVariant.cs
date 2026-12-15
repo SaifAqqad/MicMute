@@ -1,6 +1,4 @@
 ﻿using System.Runtime.InteropServices;
-using System.Runtime.InteropServices.Marshalling;
-using System.Runtime.Versioning;
 
 namespace MicMute.Platform.Windows.Audio.Interop;
 
@@ -17,4 +15,5 @@ internal struct PropVariant
     public nint value2;
 
     public const ushort VT_LPWSTR = 31;
+    public const ushort VT_CLSID = 72;
 }

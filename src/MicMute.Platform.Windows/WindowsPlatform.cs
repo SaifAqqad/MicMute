@@ -1,6 +1,4 @@
-﻿using MicMute.Core.Config;
-using MicMute.Core.Diagnostics;
-using MicMute.Core.Hotkeys;
+﻿using MicMute.Core.Hotkeys;
 using MicMute.Core.Migration;
 using MicMute.Core.Platform;
 using MicMute.Core.Platform.Feedback;

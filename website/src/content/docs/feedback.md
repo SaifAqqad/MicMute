@@ -38,7 +38,7 @@ A small always-on-top icon that shows at a glance whether you're muted.
 - **Show.** *Always*, *Only when muted* or *Only when live*.
 - **Style.** *Dark* or *Light*.
 - **Size.** In pixels; 48 by default.
-- **Voice activity dot.** A green dot on the live icon lights up while your microphone picks up sound. **Minimum sound level** keeps background noise from lighting it. Not available on macOS yet.
+- **Voice activity dot.** A green dot on the live icon lights up while your microphone picks up sound. **Minimum sound level** keeps background noise from lighting it. Not available on macOS yet. MicMute shows up as using the microphone while the dot is on. On Windows, a Bluetooth headset lights it only while another app uses the microphone.
 - **Show over fullscreen games.** Keeps the indicator on top while a game fills the screen. This can cost a little performance: the desktop has to compose each frame instead of sending the game straight to the display.
 
 ### Moving and hiding it

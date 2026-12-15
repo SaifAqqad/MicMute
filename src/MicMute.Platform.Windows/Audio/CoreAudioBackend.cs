@@ -1,8 +1,6 @@
-﻿using MicMute.Core.Diagnostics;
-using MicMute.Core.Platform.Audio;
+﻿using MicMute.Core.Platform.Audio;
 using MicMute.Platform.Windows.Audio.Interop;
 using System.Runtime.InteropServices;
-using System.Runtime.InteropServices.Marshalling;
 using System.Runtime.Versioning;
 using static MicMute.Platform.Windows.Audio.Interop.ComNative;
 
@@ -60,6 +58,10 @@ public sealed partial class CoreAudioBackend : IAudioBackend
         return result;
     }
 
+    /// <summary>The default playback device, whose session Windows' own ducking sample opts out on.</summary>
+    internal IMMDevice? DefaultRenderDevice() =>
+        _enumerator.GetDefaultAudioEndpoint(EDataFlow.eRender, ERole.eConsole, out var device) == 0 ? device : null;
+
     private string? DefaultId(EDataFlow flow) =>
         _enumerator.GetDefaultAudioEndpoint(flow, ERole.eConsole, out var device) == 0 && device.GetId(out var id) == 0 ? id : null;
 
@@ -73,21 +75,29 @@ public sealed partial class CoreAudioBackend : IAudioBackend
         return new AudioDevice(id, FriendlyName(device) ?? id, true);
     }
 
-    private static string? FriendlyName(IMMDevice device)
+    private static string? FriendlyName(IMMDevice device) =>
+        ReadProperty(device, PropertyKey.FriendlyName, value => value.vt == PropVariant.VT_LPWSTR ? Marshal.PtrToStringUni(value.value) : null);
+
+    internal static Guid? ContainerId(IMMDevice device) =>
+        ReadProperty(device, PropertyKey.ContainerId, value => value.vt == PropVariant.VT_CLSID ? ReadGuid(value.value) : (Guid?)null);
+
+    private static unsafe Guid ReadGuid(nint pointer) => *(Guid*)pointer;
+
+    private static T? ReadProperty<T>(IMMDevice device, PropertyKey key, Func<PropVariant, T?> read)
     {
         if (device.OpenPropertyStore(0 /* STGM_READ */, out var store) != 0)
         {
-            return null;
+            return default;
         }
 
-        if (store.GetValue(PropertyKey.FriendlyName, out var value) != 0)
+        if (store.GetValue(key, out var value) != 0)
         {
-            return null;
+            return default;
         }
 
         try
         {
-            return value.vt == PropVariant.VT_LPWSTR ? Marshal.PtrToStringUni(value.value) : null;
+            return read(value);
         }
         finally
         {
@@ -191,7 +201,7 @@ public sealed partial class CoreAudioBackend : IAudioBackend
             return null;
         }
 
-        return new CoreAudioPeakMeter(Wrap<IAudioMeterInformation>(pointer));
+        return new CoreAudioPeakMeter(this, deviceId, device, Wrap<IAudioMeterInformation>(pointer));
     }
 
     public void Dispose()
