@@ -36,7 +36,7 @@ Check UI changes by rendering previews and looking at the PNGs. Check AOT/trim s
 | `tests/MicMute.Platform.Linux.Tests` | Linux-only; PulseAudio tests skip without a sound server. |
 | `tools/MicMute.Preview` | Headless renderer for the settings UI (`PreviewHost` fakes `ISettingsHost`). |
 | `gnome-extension/` | Optional GNOME Shell companion (OSD, overlay, focused-window tracking). |
-| `packaging/` | Linux (nfpm, desktop/metainfo, udev rule, hicolor icons, PKGBUILD), macOS (`build-app.sh`, `.icns`, cask), Windows (Scoop/winget), icon generator. |
+| `packaging/` | Linux (nfpm, desktop/metainfo, udev rule, hicolor icons), macOS (`build-app.sh`, `.icns`, cask), Windows (Scoop/winget), icon generator. |
 | `website/` | micmute.app: Astro static site with the homepage, download page and user docs (`src/content/docs/*.md`). Deployed to Cloudflare by `.github/workflows/website.yml`. |
 
 ## How it fits together
