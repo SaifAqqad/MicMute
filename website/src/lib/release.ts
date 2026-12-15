@@ -1,13 +1,13 @@
 /**
- * The latest release, read from GitHub when the site is built, so download links point straight at
- * the files. The deploy workflow rebuilds the site after each release. Without network access the
- * links fall back to the releases page.
+ * The latest release, read from GitHub when the site is built. Links built from it go through
+ * `releases/latest`, so they keep working until the deploy workflow rebuilds the site after the next
+ * release. The download page also asks GitHub again in the visitor's browser (see `parseRelease`).
+ * Without network access at build time the links fall back to the latest release's page.
  */
 export interface Release {
   tag: string;
   version: string;
   date: string | null;
-  prerelease: boolean;
   url: string;
   files: Record<string, string>;
 }
@@ -15,6 +15,43 @@ export interface Release {
 const Repo = 'SaifAqqad/MicMute';
 export const RepoUrl = `https://github.com/${Repo}`;
 export const ReleasesUrl = `${RepoUrl}/releases`;
+export const LatestReleaseUrl = `${ReleasesUrl}/latest`;
+export const LatestReleaseApi = `https://api.github.com/repos/${Repo}/releases/latest`;
+
+/** The fields of GitHub's release JSON this site reads. */
+interface ApiRelease {
+  tag_name: string;
+  draft: boolean;
+  published_at: string | null;
+  html_url: string;
+  assets: Array<{ name: string; browser_download_url: string }>;
+}
+
+/**
+ * Reads GitHub's answer for the latest release. `links` picks where file links go: `latest` builds
+ * `releases/latest/download/<file>` links (for the built site, which may outlive the release), and
+ * `direct` uses each file's own URL (for an answer fetched just now).
+ */
+export function parseRelease(json: unknown, links: 'latest' | 'direct'): Release | undefined {
+  const release = json as ApiRelease;
+  if (!release?.tag_name || release.draft || !release.assets?.length) {
+    return undefined;
+  }
+  const href = (asset: ApiRelease['assets'][number]) =>
+    links === 'latest' ? `${LatestReleaseUrl}/download/${encodeURIComponent(asset.name)}` : asset.browser_download_url;
+  return {
+    tag: release.tag_name,
+    version: release.tag_name.replace(/^v/, ''),
+    date: release.published_at,
+    url: links === 'latest' ? LatestReleaseUrl : release.html_url,
+    files: Object.fromEntries(release.assets.map((a) => [a.name, href(a)])),
+  };
+}
+
+/** A release date as the download page shows it, e.g. "14 December 2026". */
+export function formatDate(date: string): string {
+  return new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
 
 let cached: Promise<Release> | undefined;
 
@@ -24,40 +61,20 @@ export function getRelease(): Promise<Release> {
 }
 
 async function load(): Promise<Release> {
-  const fallback: Release = { tag: '', version: '', date: null, prerelease: false, url: ReleasesUrl, files: {} };
+  const fallback: Release = { tag: '', version: '', date: null, url: LatestReleaseUrl, files: {} };
   try {
     const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'User-Agent': 'micmute-website-build' };
     if (process.env.GITHUB_TOKEN) {
       headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     }
-    // /releases (not /releases/latest) so a pre-release still counts while 2.0 is in beta.
-    const response = await fetch(`https://api.github.com/repos/${Repo}/releases?per_page=5`, { headers });
+    const response = await fetch(LatestReleaseApi, { headers });
     if (!response.ok) {
-      console.warn(`[release] GitHub answered ${response.status}; using the releases page for downloads`);
+      console.warn(`[release] GitHub answered ${response.status}; using the latest release's page for downloads`);
       return fallback;
     }
-    const releases = (await response.json()) as Array<{
-      tag_name: string;
-      draft: boolean;
-      prerelease: boolean;
-      published_at: string | null;
-      html_url: string;
-      assets: Array<{ name: string; browser_download_url: string }>;
-    }>;
-    const latest = releases.find((r) => !r.draft && r.assets.length > 0);
-    if (!latest) {
-      return fallback;
-    }
-    return {
-      tag: latest.tag_name,
-      version: latest.tag_name.replace(/^v/, ''),
-      date: latest.published_at,
-      prerelease: latest.prerelease,
-      url: latest.html_url,
-      files: Object.fromEntries(latest.assets.map((a) => [a.name, a.browser_download_url])),
-    };
+    return parseRelease(await response.json(), 'latest') ?? fallback;
   } catch (error) {
-    console.warn(`[release] ${(error as Error).message}; using the releases page for downloads`);
+    console.warn(`[release] ${(error as Error).message}; using the latest release's page for downloads`);
     return fallback;
   }
 }

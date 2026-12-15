@@ -2,11 +2,11 @@
 import { mdiApple, mdiDownload, mdiLinux, mdiMicrosoftWindows, mdiPuzzleOutline } from '@mdi/js';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { downloads, getRelease, ReleasesUrl } from '../lib/release';
+import { downloads, formatDate, getRelease, ReleasesUrl } from '../lib/release';
 
 const release = await getRelease();
 const all = downloads(release);
-const date = release.date ? new Date(release.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+const date = release.date ? formatDate(release.date) : null;
 const systems = [
   { os: 'windows', name: 'Windows', detail: 'Windows 10 and 11, x64', icon: mdiMicrosoftWindows, guide: '/docs/install/#windows' },
   { os: 'macos', name: 'macOS', detail: 'macOS 13 or later', icon: mdiApple, guide: '/docs/install/#macos' },
@@ -19,7 +19,9 @@ const systems = [
     <header class="section-head">
       <h1>Download MicMute</h1>
       <p>
-        {release.version ? <>Version <strong>{release.version}</strong>{date && <>, released {date}</>}. </> : null}
+        <span class="release-info" data-release-info data-pending>
+          {release.version ? <>Version <strong>{release.version}</strong>{date && <>, released {date}</>}. </> : null}
+        </span>
         Pick the file for your system; the <a href="/docs/install/">install guide</a> covers the rest.
       </p>
     </header>
@@ -38,11 +40,11 @@ const systems = [
           <ul>
             {all.filter((d) => d.os === s.os).map((d) => (
               <li>
-                <a href={d.href}>
+                <a href={d.href} data-download-id={d.id}>
                   <Icon path={mdiDownload} size={18} />
                   <span class="file-label">{d.label}</span>
                   <span class="file-note">{d.note}</span>
-                  {d.file && <code>{d.file}</code>}
+                  <code hidden={!d.file}>{d.file}</code>
                 </a>
               </li>
             ))}
@@ -54,7 +56,7 @@ const systems = [
 
     <div class="notes">
       <p>
-        <strong>Package managers.</strong> Scoop, winget, Homebrew and AUR packages will follow with the first stable release.
+        <strong>Package managers.</strong> Scoop, winget and Homebrew packages will follow with the first stable release.
       </p>
       <p>
         <strong>Older versions and checksums</strong> are on the <a href={ReleasesUrl}>releases page</a>. Each archive
@@ -64,8 +66,54 @@ const systems = [
   </div>
 </Base>
 
+<noscript>
+  <style>
+    .release-info[data-pending] {
+      visibility: visible;
+    }
+  </style>
+</noscript>
+
 <script>
   import { keyStyle } from '../scripts/keys';
+  import { downloads, formatDate, LatestReleaseApi, parseRelease, type Release } from '../lib/release';
+
+  // The built page already names the version it was built with and links to the latest release.
+  // GitHub gets 500 ms to name a newer one (a release the site hasn't been rebuilt for yet); after
+  // that the built version shows, so a slow or rate-limited API never holds the page up.
+  const info = document.querySelector<HTMLElement>('[data-release-info]')!;
+  void (async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 500);
+    try {
+      const response = await fetch(LatestReleaseApi, { headers: { Accept: 'application/vnd.github+json' }, signal: controller.signal });
+      const release = response.ok ? parseRelease(await response.json(), 'direct') : undefined;
+      if (release) {
+        show(release);
+      }
+    } catch {
+      // Too slow, offline or blocked: keep what the page was built with.
+    } finally {
+      clearTimeout(timer);
+      delete info.dataset.pending;
+    }
+  })();
+
+  function show(release: Release) {
+    const strong = document.createElement('strong');
+    strong.textContent = release.version;
+    info.replaceChildren('Version ', strong, release.date ? `, released ${formatDate(release.date)}. ` : '. ');
+    for (const d of downloads(release)) {
+      const link = document.querySelector<HTMLAnchorElement>(`[data-download-id="${d.id}"]`);
+      const code = link?.querySelector('code');
+      if (link && code) {
+        link.href = d.href;
+        code.textContent = d.file ?? '';
+        code.hidden = !d.file;
+      }
+    }
+  }
+
   const os = keyStyle();
   const section = document.querySelector<HTMLElement>(`.system[data-os="${os}"]`);
   if (section && !/android|iphone|ipad/i.test(navigator.userAgent)) {
@@ -86,6 +134,10 @@ const systems = [
     & .section-head a {
       color: var(--accent-text);
     }
+  }
+
+  .release-info[data-pending] {
+    visibility: hidden;
   }
 
   .systems {
