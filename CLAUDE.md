@@ -14,6 +14,7 @@ dotnet format whitespace MicMute.slnx           # BOM + CRLF per .editorconfig
 dotnet run --project src/MicMute.App            # the app; `-- --help` lists CLI options
 dotnet run --project tools/MicMute.Preview -- <dir>   # renders every settings page (light/dark) to PNGs; add --lang ar etc.
 dotnet run --project tools/MicMute.Preview -- docs/images --readme   # regenerates the README screenshots
+dotnet run --project tools/MicMute.Preview -- website/src/assets/docs --docs   # regenerates the docs screenshots
 dotnet publish src/MicMute.App -c Release -r linux-x64 -o <dir>   # NativeAOT; must stay warning-free
 python3 packaging/icon/make_icon.py             # regenerates every app icon file from code
 ```

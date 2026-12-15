@@ -1,6 +1,7 @@
 ﻿// Renders MicMute's windows headlessly to PNG files for design review:
 //   dotnet run --project tools/MicMute.Preview -- <output-dir> [--lang <code>]
 // --lang renders in another interface language (e.g. "ar" to check the right-to-left layout).
+// --docs renders the website docs' screenshots (see DocShots) into the given folder.
 // --readme renders only the README screenshots (docs/images/settings-*.png): the Hotkeys page at 2x,
 // as a rounded window with a soft shadow on a transparent background.
 using Avalonia;
@@ -25,7 +26,8 @@ using MicMute.Preview;
 
 var language = args.SkipWhile(a => a != "--lang").Skip(1).FirstOrDefault();
 var readme = args.Contains("--readme");
-var output = args.Where((a, i) => a is not ("--lang" or "--readme") && (i == 0 || args[i - 1] != "--lang")).FirstOrDefault() ?? "preview";
+var docs = args.Contains("--docs");
+var output = args.Where((a, i) => a is not ("--lang" or "--readme" or "--docs") && (i == 0 || args[i - 1] != "--lang")).FirstOrDefault() ?? "preview";
 Directory.CreateDirectory(output);
 InterfaceLanguage.Set(language);
 
@@ -36,6 +38,12 @@ AppBuilder.Configure<App>()
     .With(new FontManagerOptions { DefaultFamilyName = "fonts:Inter#Inter" }) // the app's Linux font
     .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
     .SetupWithoutStarting();
+
+if (docs)
+{
+    DocShots.Render(output, SampleConfig, SetupConfig);
+    return;
+}
 
 var config = SampleConfig();
 foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })

@@ -27,7 +27,9 @@ internal sealed class PreviewHost : ISettingsHost
     public bool AutostartElevated => false;
     public bool SupportsElevatedAutostart => false;
     public bool HasSystemOsd => true;
-    public string? OverlayUnavailableReason => Localizer.Current.Get(StringsKeys.overlay_gnomeNeedsExtension);
+    /// <summary>For the website docs: leaves out notices that only apply to GNOME.</summary>
+    public bool Docs { get; init; }
+    public string? OverlayUnavailableReason => Docs ? null : Localizer.Current.Get(StringsKeys.overlay_gnomeNeedsExtension);
     public string? OverlayLimitation => null;
     public bool OverlayOverFullscreenIsOptional => true;
     public event Action? StatusChanged { add { } remove { } }
