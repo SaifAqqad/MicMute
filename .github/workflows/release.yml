@@ -40,7 +40,7 @@ jobs:
           # Previous release lets vpk build a delta package; there's none before the first release.
           vpk download github --repoUrl $env:REPO_URL --token $env:GITHUB_TOKEN --channel win --pre -o velopack --skip-updates -x
           if ($LASTEXITCODE -ne 0) { Write-Host "No previous release to diff against" }
-          vpk pack -u $env:PACK_ID -v $v -p publish/win-x64 -e MicMute.exe --packTitle MicMute --packAuthors SaifAqqad `
+          vpk pack -u $env:PACK_ID -v $v -p publish/win-x64 -e MicMute.exe --packTitle MicMute --packAuthors "Saif Alaqqad" `
             -i src/MicMute.App/Assets/micmute.ico --shortcuts StartMenuRoot -o velopack --skip-updates -x
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # Upload only this version's files and the feed, not the previous package fetched above.
@@ -96,7 +96,7 @@ jobs:
           packaging/linux/embed-update-info.sh "$runtime" "$APPIMAGE_UPDATE_INFO"
           vpk download github --repoUrl "$REPO_URL" --token "$GITHUB_TOKEN" --channel linux --pre -o velopack --skip-updates -x || echo "No previous release to diff against"
           packaging/linux/make-appdir.sh publish/linux-x64 "$v" appdir
-          vpk pack -u "$PACK_ID" -v "$v" -p appdir/MicMute.AppDir -e MicMute --packTitle MicMute --packAuthors SaifAqqad \
+          vpk pack -u "$PACK_ID" -v "$v" -p appdir/MicMute.AppDir -e MicMute --packTitle MicMute --packAuthors "Saif Alaqqad" \
             -o velopack --skip-updates -x
           packaging/velopack-stage.sh linux
           appimage="$PACK_ID.AppImage"
@@ -143,7 +143,7 @@ jobs:
           v="${GITHUB_REF_NAME#v}"
           dotnet tool install -g vpk --version "$VPK_VERSION"
           vpk download github --repoUrl "$REPO_URL" --token "$GITHUB_TOKEN" --channel osx --pre -o velopack --skip-updates -x || echo "No previous release to diff against"
-          vpk pack -u "$PACK_ID" -v "$v" -p out/MicMute.app -e MicMute --packTitle MicMute --packAuthors SaifAqqad \
+          vpk pack -u "$PACK_ID" -v "$v" -p out/MicMute.app -e MicMute --packTitle MicMute --packAuthors "Saif Alaqqad" \
             --noInst -o velopack --skip-updates -x
           packaging/velopack-stage.sh osx
       - uses: actions/upload-artifact@v4
