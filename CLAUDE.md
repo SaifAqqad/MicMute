@@ -128,7 +128,8 @@ Written for people using MicMute, not for developers. Build them from
   new permissions.
 - Download links point at the tag: `https://github.com/SaifAqqad/MicMute/releases/download/<tag>/<file>`.
   deb/rpm file names use the version with `-` replaced by `.` (`2.0.0-alpha.6` → `2.0.0.alpha.6`).
-  Leave out the Velopack `.nupkg`, `RELEASES*` and `releases.*.json` files: they're the update feed.
+  Leave out the Velopack `.nupkg`, `RELEASES*` and `releases.*.json` files and the AppImage's `.zsync`:
+  they're the update feeds.
 
 ```markdown
 > [!NOTE]
@@ -168,6 +169,9 @@ Drop the pre-release note for stable `vX.Y.Z` releases and mention the package m
 - Velopack pack ID is `SaifAqqad.MicMute`; the app updates itself from the `releases.<channel>.json`
   assets on GitHub. Pre-release builds also pick up pre-releases; stable builds only stable ones.
   Portable and package-manager installs only get a "new version" notice.
+- The AppImage also carries standard AppImage update information (`gh-releases-zsync|…|latest|…`)
+  for AppImageUpdate and Gear Lever, plus a `.zsync` asset. `packaging/linux/embed-update-info.sh`
+  writes it into vpk's AppImage runtime before `vpk pack`, so Velopack's update packages keep it.
 - Package managers are updated by hand for stable releases: Scoop (`packaging/windows/micmute.json`),
   winget (`packaging/windows/SaifAqqad.MicMute.yaml`, PR to `microsoft/winget-pkgs`) and Homebrew tap
   (`packaging/macos/micmute.rb`).

@@ -50,6 +50,8 @@ chmod +x SaifAqqad.MicMute.AppImage
 
 To give the AppImage an app menu entry and icon, open it with [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever). MicMute keeps updating itself either way.
 
+The AppImage also carries standard AppImage update information, so tools that update AppImages, such as Gear Lever or [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate), can update it too. They download only the parts that changed.
+
 For a package, install it with your package manager:
 
 ```bash

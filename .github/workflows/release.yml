@@ -82,14 +82,30 @@ jobs:
         # metadata.json must sit at the zip root for extensions.gnome.org and `gnome-extensions install`.
         run: cd gnome-extension/micmute@saifaqqad.github.io && zip -r ../../micmute@saifaqqad.github.io.shell-extension.zip .
       - name: Velopack AppImage and update feed
+        env:
+          # AppImage update information (AppImageSpec), read by AppImageUpdate, Gear Lever and other
+          # AppImage tools. `latest` is GitHub's latest release, which each beta is marked as.
+          APPIMAGE_UPDATE_INFO: gh-releases-zsync|${{ github.repository_owner }}|${{ github.event.repository.name }}|latest|${{ env.PACK_ID }}.AppImage.zsync
         run: |
           v="${GITHUB_REF_NAME#v}"
+          sudo apt-get install -y zsync
           dotnet tool install -g vpk --version "$VPK_VERSION"
+          # vpk prepends this runtime to the AppImage it ships and puts in its update packages, so the
+          # update information stays in the AppImage after MicMute updates itself too.
+          runtime="$(find "$HOME/.dotnet/tools/.store/vpk" -path '*/vendor/appimagekit-runtime-x86_64' | head -n1)"
+          packaging/linux/embed-update-info.sh "$runtime" "$APPIMAGE_UPDATE_INFO"
           vpk download github --repoUrl "$REPO_URL" --token "$GITHUB_TOKEN" --channel linux --pre -o velopack --skip-updates -x || echo "No previous release to diff against"
           packaging/linux/make-appdir.sh publish/linux-x64 "$v" appdir
           vpk pack -u "$PACK_ID" -v "$v" -p appdir/MicMute.AppDir -e MicMute --packTitle MicMute --packAuthors SaifAqqad \
             -o velopack --skip-updates -x
           packaging/velopack-stage.sh linux
+          appimage="$PACK_ID.AppImage"
+          chmod +x "velopack-upload/$appimage"
+          embedded="$("velopack-upload/$appimage" --appimage-updateinformation)"
+          [ "$embedded" = "$APPIMAGE_UPDATE_INFO" ] || { echo "AppImage update information is '$embedded'" >&2; exit 1; }
+          # The block checksums AppImage tools download only the changed parts with; the URL is
+          # relative to the .zsync file, so it follows each release.
+          (cd velopack-upload && zsyncmake -u "$appimage" -o "$appimage.zsync" "$appimage")
       - uses: actions/upload-artifact@v4
         with: { name: linux, path: "micmute*" }
       - uses: actions/upload-artifact@v4
