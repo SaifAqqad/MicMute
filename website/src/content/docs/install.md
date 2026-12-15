@@ -30,6 +30,14 @@ macOS 13 Ventura or later, on Apple silicon or Intel (one universal app).
 
 macOS turns Input Monitoring off again after each update; [Troubleshooting](/docs/troubleshooting/#the-hotkey-does-nothing) says how to turn it back on.
 
+### Homebrew
+
+```bash
+brew install --cask saifaqqad/tap/micmute
+```
+
+This also adds the `micmute` command. You still need **Open Anyway** the first time (step 3), or run `xattr -dr com.apple.quarantine /Applications/MicMute.app` once. Update with `brew upgrade`.
+
 ## Linux
 
 64-bit x86. Works on X11 and Wayland, with PipeWire or PulseAudio.
@@ -76,6 +84,7 @@ The portable zip, the tar.gz, the macOS app and the Linux packages tell you when
 | Windows installer | **Settings ▸ Apps ▸ Installed apps ▸ MicMute ▸ Uninstall** |
 | Portable zip, tar.gz, AppImage | Quit MicMute and delete its files |
 | macOS app | Quit MicMute and move it to the Bin |
+| Homebrew | `brew uninstall --cask micmute`; add `--zap` to delete your settings too |
 | .deb / .rpm | `sudo apt remove micmute` or `sudo dnf remove micmute` |
 
 Your settings stay behind in case you come back. [Where settings are kept](/docs/app-settings/#where-settings-are-kept) lists the folder to delete for a clean slate.

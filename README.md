@@ -60,6 +60,12 @@ Available in English, العربية, Deutsch, Español, Français, Italiano, �
 Get it from **[micmute.app/download](https://micmute.app/download/)** or the
 [releases page](https://github.com/SaifAqqad/MicMute/releases). Windows 10/11, macOS 13+ and Linux (x64).
 
+Or with Homebrew on macOS:
+
+```bash
+brew install --cask saifaqqad/tap/micmute
+```
+
 ## Documentation
 
 **[micmute.app/docs](https://micmute.app/docs/)** covers installing, every setting, the command line and
