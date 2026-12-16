@@ -146,7 +146,7 @@ internal sealed class CoreAudioPeakMeter : ILevelMeter
         }
         else if (_stream is null && now >= _retryAtMs)
         {
-            _stream = CoreAudioCaptureStream.TryOpen(_device, _backend.DefaultRenderDevice());
+            _stream = CoreAudioCaptureStream.TryOpen(_device);
             if (_stream is null)
             {
                 _retryAtMs = now + RetryMs;

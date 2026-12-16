@@ -15,7 +15,6 @@ internal static partial class ComNative
     public static readonly Guid IID_IAudioMeterInformation = new("C02216F6-8C67-4B5B-9D00-D008E73E0064");
     public static readonly Guid IID_IAudioClient = new("1CB9AD4C-DBFA-4C32-B178-C2F568A703B2");
     public static readonly Guid IID_IAudioCaptureClient = new("C8ADBD64-E71E-48A0-A4DE-185C395CD317");
-    public static readonly Guid IID_IAudioSessionManager = new("BFA971F1-4D5E-40BB-935E-967039BFBEE4");
     public const uint CLSCTX_ALL = 0x17;
     public const uint DEVICE_STATE_ACTIVE = 0x1;
     public const int AUDCLNT_SHAREMODE_SHARED = 0;

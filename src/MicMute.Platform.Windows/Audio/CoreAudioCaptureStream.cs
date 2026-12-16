@@ -10,7 +10,8 @@ namespace MicMute.Platform.Windows.Audio;
 /// throws the audio away. Windows only updates an endpoint's peak meter while some app records from
 /// it, so without one the level stays at 0 until a call, OBS or the Sound settings open the
 /// microphone. It must not change anything for other apps: <see cref="CoreAudioPeakMeter"/> decides
-/// when one may be open, and this opts out of the volume lowering Windows does for calls.
+/// when one may be open. It keeps the default stream category, like any recording app: Windows only
+/// turns other apps down for streams marked as communications.
 /// </summary>
 internal sealed class CoreAudioCaptureStream : IDisposable
 {
@@ -19,13 +20,11 @@ internal sealed class CoreAudioCaptureStream : IDisposable
     /// <summary>200 ms, in 100 ns units: room for several 30 ms polls if one is late.</summary>
     private const long BufferDuration = 2_000_000;
 
-    private readonly IAudioSessionControl2[] _sessions;
     private readonly IAudioClient _client;
     private readonly IAudioCaptureClient _capture;
 
-    private CoreAudioCaptureStream(IAudioSessionControl2[] sessions, IAudioClient client, IAudioCaptureClient capture)
+    private CoreAudioCaptureStream(IAudioClient client, IAudioCaptureClient capture)
     {
-        _sessions = sessions;
         _client = client;
         _capture = capture;
     }
@@ -35,27 +34,15 @@ internal sealed class CoreAudioCaptureStream : IDisposable
 
     /// <summary>
     /// Starts recording from <paramref name="device"/>; null if Windows won't let us (privacy
-    /// settings, another app using it exclusively) or if it can't be done without side effects.
+    /// settings, another app using it exclusively).
     /// </summary>
-    public static CoreAudioCaptureStream? TryOpen(IMMDevice device, IMMDevice? render)
+    public static CoreAudioCaptureStream? TryOpen(IMMDevice device)
     {
-        // Windows counts any stream on the communications device as a call and turns every other app
-        // down (by 80% by default). Opt out before the stream exists, on the microphone's session and
-        // on the default playback device's, where Windows' own sample does it for a recording app.
-        // Without the first, don't record at all.
-        if (OptOutOfDucking(device) is not { } session)
-        {
-            return null;
-        }
-
-        IAudioSessionControl2[] sessions = render is not null && OptOutOfDucking(render) is { } renderSession ? [session, renderSession] : [session];
-
         // 8 kHz mono 16-bit, converted by the audio engine, is plenty to keep the endpoint running.
         // Drivers that refuse the conversion get the engine's own format instead.
         var client = Initialize(device, useMixFormat: false) ?? Initialize(device, useMixFormat: true);
         if (client is null)
         {
-            ReleaseAll(sessions);
             return null;
         }
 
@@ -64,7 +51,6 @@ internal sealed class CoreAudioCaptureStream : IDisposable
         {
             Log.Debug(Source, $"Can't get the capture client: 0x{hr:X8}");
             Release(client);
-            ReleaseAll(sessions);
             return null;
         }
 
@@ -74,45 +60,10 @@ internal sealed class CoreAudioCaptureStream : IDisposable
             Log.Debug(Source, $"Can't start the capture stream: 0x{hr:X8}");
             Release(capture);
             Release(client);
-            ReleaseAll(sessions);
             return null;
         }
 
-        return new CoreAudioCaptureStream(sessions, client, capture);
-    }
-
-    private static IAudioSessionControl2? OptOutOfDucking(IMMDevice device)
-    {
-        int hr;
-        if ((hr = device.Activate(IID_IAudioSessionManager, CLSCTX_ALL, 0, out var pointer)) != 0)
-        {
-            Log.Debug(Source, $"Can't get the session manager: 0x{hr:X8}");
-            return null;
-        }
-
-        var manager = WrapUnique<IAudioSessionManager>(pointer);
-        try
-        {
-            if ((hr = manager.GetAudioSessionControl(0, 0, out var control)) != 0)
-            {
-                Log.Debug(Source, $"Can't get the audio session: 0x{hr:X8}");
-                return null;
-            }
-
-            var session = WrapUnique<IAudioSessionControl2>(control);
-            if ((hr = session.SetDuckingPreference(1)) != 0)
-            {
-                Log.Debug(Source, $"Can't opt out of lowering other apps' volume: 0x{hr:X8}");
-                Release(session);
-                return null;
-            }
-
-            return session;
-        }
-        finally
-        {
-            Release(manager);
-        }
+        return new CoreAudioCaptureStream(client, capture);
     }
 
     private static unsafe IAudioClient? Initialize(IMMDevice device, bool useMixFormat)
@@ -189,15 +140,6 @@ internal sealed class CoreAudioCaptureStream : IDisposable
         _client.Stop();
         Release(_capture);
         Release(_client);
-        ReleaseAll(_sessions);
-    }
-
-    private static void ReleaseAll(IAudioSessionControl2[] sessions)
-    {
-        foreach (var session in sessions)
-        {
-            Release(session);
-        }
     }
 
     /// <summary>Releases now rather than at the next GC, so Windows stops showing the microphone as in use.</summary>

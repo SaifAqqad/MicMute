@@ -58,10 +58,6 @@ public sealed partial class CoreAudioBackend : IAudioBackend
         return result;
     }
 
-    /// <summary>The default playback device, whose session Windows' own ducking sample opts out on.</summary>
-    internal IMMDevice? DefaultRenderDevice() =>
-        _enumerator.GetDefaultAudioEndpoint(EDataFlow.eRender, ERole.eConsole, out var device) == 0 ? device : null;
-
     private string? DefaultId(EDataFlow flow) =>
         _enumerator.GetDefaultAudioEndpoint(flow, ERole.eConsole, out var device) == 0 && device.GetId(out var id) == 0 ? id : null;
 
