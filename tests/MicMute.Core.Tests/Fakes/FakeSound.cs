@@ -10,7 +10,7 @@ public sealed class FakeSound : ISoundPlayer
 
     public void Play(SoundKind kind, string? customFile, string? device, int volume) => Played.Add(kind);
 
-    public void Prepare(string? device)
+    public void Prepare(string? device, int volume)
     {
     }
 

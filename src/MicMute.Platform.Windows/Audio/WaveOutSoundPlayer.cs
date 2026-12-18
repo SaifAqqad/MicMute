@@ -15,7 +15,7 @@ public sealed unsafe partial class WaveOutSoundPlayer : ISoundPlayer
     private readonly Lock _lock = new();
     private Playback? _current;
 
-    public void Prepare(string? device)
+    public void Prepare(string? device, int volume)
     {
         foreach (var kind in Enum.GetValues<SoundKind>())
         {

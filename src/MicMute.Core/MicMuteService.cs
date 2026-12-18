@@ -192,7 +192,7 @@ public sealed partial class MicMuteService : IDisposable
 
         if (profile.Sound.Enabled)
         {
-            _platform.Sound?.Prepare(profile.Sound.Device);
+            _platform.Sound?.Prepare(profile.Sound.Device, profile.Sound.Volume);
         }
 
         SetupOverlay(profile);

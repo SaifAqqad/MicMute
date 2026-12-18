@@ -12,28 +12,37 @@ namespace MicMute.Platform.Linux.Audio;
 /// Feedback sounds through the sound server's sample cache: WAVs are uploaded once and played with
 /// pa_context_play_sample on the chosen output, which starts in a few milliseconds. Other formats
 /// (custom MP3/OGG/FLAC) are played with pw-play/paplay.
+/// The volume is applied to the samples before uploading: PipeWire ignores the volume passed to
+/// pa_context_play_sample, so a sample is uploaded again when the volume changes. Sample names stay the
+/// same across volumes and runs, so each upload replaces the server's copy instead of adding one.
 /// </summary>
 public sealed unsafe class PulseSoundPlayer : ISoundPlayer
 {
     private const string Source = "Sound";
     private readonly PulseAudioBackend _backend;
-    private readonly Dictionary<string, string> _uploaded = []; // file key → sample name
+    private readonly Dictionary<string, (int Volume, string Name)> _uploaded = []; // file key → sample
     private readonly Lock _lock = new();
 
     public PulseSoundPlayer(PulseAudioBackend backend) => _backend = backend;
 
-    public void Prepare(string? device)
+    public void Prepare(string? device, int volume)
     {
         foreach (var kind in Enum.GetValues<SoundKind>())
         {
-            EnsureUploaded(kind, null);
+            EnsureUploaded(kind, null, volume);
         }
     }
 
     public void Play(SoundKind kind, string? customFile, string? device, int volume)
     {
+        volume = Math.Clamp(volume, 0, 100);
+        if (volume == 0)
+        {
+            return;
+        }
+
         var sink = ResolveSink(device);
-        var sample = EnsureUploaded(kind, customFile);
+        var sample = EnsureUploaded(kind, customFile, volume);
         if (sample is null)
         {
             if (customFile is not null)
@@ -44,11 +53,10 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
             return;
         }
 
-        var paVolume = (uint)Math.Round(Math.Clamp(volume, 0, 100) / 100.0 * PA_VOLUME_NORM);
         pa_threaded_mainloop_lock(_backend.Loop);
         try
         {
-            var op = pa_context_play_sample(_backend.Context, sample, sink, paVolume, null, 0);
+            var op = pa_context_play_sample(_backend.Context, sample, sink, PA_VOLUME_NORM, null, 0);
             if (op != 0)
             {
                 pa_operation_unref(op);
@@ -73,14 +81,14 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
             ?? sinks.FirstOrDefault(s => s.Id == device))?.Id;
     }
 
-    private string? EnsureUploaded(SoundKind kind, string? customFile)
+    private string? EnsureUploaded(SoundKind kind, string? customFile, int volume)
     {
         var key = customFile ?? "builtin:" + kind;
         lock (_lock)
         {
-            if (_uploaded.TryGetValue(key, out var existing))
+            if (_uploaded.TryGetValue(key, out var existing) && existing.Volume == volume)
             {
-                return existing;
+                return existing.Name;
             }
         }
 
@@ -94,11 +102,14 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
             var bytes = customFile is null ? BuiltInResources.ReadSound(kind) : File.ReadAllBytes(customFile);
             var wav = WavFile.Parse(bytes);
             var pcm = wav.ToPcm16();
-            var name = $"micmute-{BuiltInResources.SoundName(kind)}-{(uint)key.GetHashCode():x8}";
+            Scale(pcm, volume);
+            var name = customFile is null
+                ? $"micmute-{BuiltInResources.SoundName(kind)}"
+                : $"micmute-{BuiltInResources.SoundName(kind)}-{StableHash(customFile):x8}";
             Upload(name, wav.Channels, wav.SampleRate, pcm);
             lock (_lock)
             {
-                _uploaded[key] = name;
+                _uploaded[key] = (volume, name);
             }
 
             return name;
@@ -108,6 +119,33 @@ public sealed unsafe class PulseSoundPlayer : ISoundPlayer
             Log.Warn(Source, $"Can't load sound '{key}': {ex.Message}");
             return null;
         }
+    }
+
+    /// <summary>Scales the amplitude linearly, as the Windows player does.</summary>
+    private static void Scale(short[] pcm, int volume)
+    {
+        if (volume >= 100)
+        {
+            return;
+        }
+
+        var scale = volume / 100.0;
+        for (var i = 0; i < pcm.Length; i++)
+        {
+            pcm[i] = (short)(pcm[i] * scale);
+        }
+    }
+
+    /// <summary>FNV-1a: string.GetHashCode changes every run, which would leave old samples on the server.</summary>
+    private static uint StableHash(string text)
+    {
+        var hash = 2166136261u;
+        foreach (var c in text)
+        {
+            hash = (hash ^ c) * 16777619u;
+        }
+
+        return hash;
     }
 
     private void Upload(string name, int channels, int rate, short[] pcm)

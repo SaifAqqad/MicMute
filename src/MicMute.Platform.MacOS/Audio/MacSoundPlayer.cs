@@ -16,7 +16,7 @@ public sealed unsafe class MacSoundPlayer(Func<string?, string?> resolveDeviceUi
     private readonly Dictionary<string, byte[]> _cache = [];
     private nint _current;
 
-    public void Prepare(string? device)
+    public void Prepare(string? device, int volume)
     {
         foreach (var kind in Enum.GetValues<SoundKind>())
         {
