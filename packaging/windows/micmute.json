@@ -1,12 +1,19 @@
 {
     "version": "2.0.0",
-    "description": "Microphone mute control with hotkeys, push-to-talk, OSD and an overlay.",
+    "description": "Microphone mute control with hotkeys, push-to-talk, an on-screen display and an overlay",
     "homepage": "https://micmute.app",
     "license": "Unlicense",
-    "url": "https://github.com/SaifAqqad/MicMute/releases/download/v2.0.0/micmute-2.0.0-win-x64.zip",
-    "hash": "",
+    "notes": [
+        "MicMute 2 keeps its settings in %APPDATA%\\MicMute.",
+        "On first start it imports your MicMute 1.x config.json from Scoop's persist folder."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/SaifAqqad/MicMute/releases/download/v2.0.0/micmute-2.0.0-win-x64.zip",
+            "hash": "0c732b8d3e16512a4fa51f2993548a6f1d91197c71c1b662962098c61a9d2921"
+        }
+    },
     "bin": [
-        "MicMute.exe",
         [
             "micmute-cli.exe",
             "micmute"
@@ -18,11 +25,17 @@
             "MicMute"
         ]
     ],
-    "persist": "config.json",
-    "pre_install": "if (!(Test-Path \"$persist_dir\\config.json\")) { New-Item \"$dir\\config.json\" -ItemType File | Out-Null }",
-    "checkver": "github",
-    "autoupdate": {
-        "url": "https://github.com/SaifAqqad/MicMute/releases/download/v$version/micmute-$version-win-x64.zip"
+    "checkver": {
+        "github": "https://github.com/SaifAqqad/MicMute"
     },
-    "notes": "MicMute 2 imports your MicMute 1.x config.json automatically on first start (a backup is kept as config.v1.backup.json)."
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/SaifAqqad/MicMute/releases/download/v$version/micmute-$version-win-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
 }

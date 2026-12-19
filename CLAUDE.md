@@ -175,8 +175,11 @@ they're updated.
 - The AppImage also carries standard AppImage update information (`gh-releases-zsync|…|latest|…`)
   for AppImageUpdate and Gear Lever, plus a `.zsync` asset. `packaging/linux/embed-update-info.sh`
   writes it into vpk's AppImage runtime before `vpk pack`, so Velopack's update packages keep it.
-- Scoop and winget are updated by hand for stable releases: Scoop (`packaging/windows/micmute.json`),
-  winget (the three-file manifest in `packaging/windows/winget/`: Velopack setup by default, portable
+- Scoop: `micmute` in ScoopInstaller/Extras, mirrored in `packaging/windows/micmute.json`. Its bot follows
+  stable releases through `checkver`/`autoupdate`. No `persist`: the config is saved by replacing the file,
+  which breaks Scoop's hard link, so settings stay in `%APPDATA%\MicMute`.
+- winget is updated by hand for stable releases
+  (the three-file manifest in `packaging/windows/winget/`: Velopack setup by default, portable
   zip as an alternative; PR to `microsoft/winget-pkgs` with `wingetcreate`, which fills the hashes).
 - Homebrew: the cask is in `SaifAqqad/homebrew-tap`. Its hourly workflow follows the latest release,
   tests the cask and commits it, so releases need nothing. GitHub disables scheduled workflows after
