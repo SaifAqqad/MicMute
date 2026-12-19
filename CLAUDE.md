@@ -175,7 +175,8 @@ they're updated.
 - The AppImage also carries standard AppImage update information (`gh-releases-zsync|…|latest|…`)
   for AppImageUpdate and Gear Lever, plus a `.zsync` asset. `packaging/linux/embed-update-info.sh`
   writes it into vpk's AppImage runtime before `vpk pack`, so Velopack's update packages keep it.
-- Scoop: `micmute` in ScoopInstaller/Extras, mirrored in `packaging/windows/micmute.json`. Its bot follows
+- Scoop: `micmute2` in ScoopInstaller/Extras (`micmute` there is 1.x), mirrored in
+  `packaging/windows/micmute2.json`. Its bot follows
   stable releases through `checkver`/`autoupdate`. No `persist`: the config is saved by replacing the file,
   which breaks Scoop's hard link, so settings stay in `%APPDATA%\MicMute`.
 - winget is updated by hand for stable releases

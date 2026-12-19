@@ -2,13 +2,13 @@
 # InstallerSha256 is left empty here: fill it from the release assets (wingetcreate does this).
 PackageIdentifier: SaifAqqad.MicMute
 PackageVersion: 2.0.0
-Scope: user
 UpgradeBehavior: install
 Installers:
   # Default: the Velopack setup. Per-user install with a Start menu shortcut; MicMute then updates
   # itself and keeps its Apps & Features version current, so `winget upgrade` stays in step.
   - Architecture: x64
     InstallerType: exe
+    Scope: user
     InstallerUrl: https://github.com/SaifAqqad/MicMute/releases/download/v2.0.0/SaifAqqad.MicMute-win-Setup.exe
     InstallerSha256: ""
     InstallModes:
@@ -26,13 +26,13 @@ Installers:
       - DisplayName: MicMute
         Publisher: Saif Alaqqad
         ProductCode: SaifAqqad.MicMute
-  # Portable zip, for `--installer-type`: puts `micmute` (the CLI) on PATH, no self-updates.
+  # Portable zip, for `--installer-type`: puts `micmute` (the CLI) on PATH, no self-updates. Left out
+  # of 2.0.0, whose CLI can't start the app through winget's symlink. MicMute.exe gets no alias: run
+  # through a symlink, it can't find its native libraries.
   - Architecture: x64
     InstallerType: zip
     NestedInstallerType: portable
     NestedInstallerFiles:
-      - RelativeFilePath: MicMute.exe
-        PortableCommandAlias: micmute-app
       - RelativeFilePath: micmute-cli.exe
         PortableCommandAlias: micmute
     InstallerUrl: https://github.com/SaifAqqad/MicMute/releases/download/v2.0.0/micmute-2.0.0-win-x64.zip

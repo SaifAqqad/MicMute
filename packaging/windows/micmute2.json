@@ -5,7 +5,8 @@
     "license": "Unlicense",
     "notes": [
         "MicMute 2 keeps its settings in %APPDATA%\\MicMute.",
-        "On first start it imports your MicMute 1.x config.json from Scoop's persist folder."
+        "Coming from the 'micmute' (1.x) package? MicMute 2 imports its settings on first start;",
+        "you can then remove 1.x with 'scoop uninstall micmute'."
     ],
     "architecture": {
         "64bit": {
