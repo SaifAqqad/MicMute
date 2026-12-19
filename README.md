@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SaifAqqad/MicMute/releases"><img src="https://img.shields.io/github/v/release/SaifAqqad/MicMute?include_prereleases&label=release" alt="Latest release" /></a>
+  <a href="https://github.com/SaifAqqad/MicMute/releases"><img src="https://img.shields.io/github/v/release/SaifAqqad/MicMute?label=release" alt="Latest release" /></a>
   <a href="https://github.com/SaifAqqad/MicMute/releases"><img src="https://img.shields.io/github/downloads/SaifAqqad/MicMute/total" alt="Downloads" /></a>
   <a href="https://github.com/SaifAqqad/MicMute/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/SaifAqqad/MicMute/ci.yml?branch=main&label=build" alt="Build status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/SaifAqqad/MicMute" alt="License" /></a>
@@ -23,7 +23,7 @@
 </p>
 
 > [!NOTE]
-> MicMute 2 is in beta. It replaces [MicMute 1.x](https://github.com/SaifAqqad/AHK_MicMute) and
+> MicMute 2 replaces [MicMute 1.x](https://github.com/SaifAqqad/AHK_MicMute) and
 > [imports its settings](https://micmute.app/docs/migrating-from-1x/).
 
 ## Features

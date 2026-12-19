@@ -84,7 +84,7 @@ jobs:
       - name: Velopack AppImage and update feed
         env:
           # AppImage update information (AppImageSpec), read by AppImageUpdate, Gear Lever and other
-          # AppImage tools. `latest` is GitHub's latest release, which each beta is marked as.
+          # AppImage tools. `latest` is GitHub's latest release.
           APPIMAGE_UPDATE_INFO: gh-releases-zsync|${{ github.repository_owner }}|${{ github.event.repository.name }}|latest|${{ env.PACK_ID }}.AppImage.zsync
         run: |
           v="${GITHUB_REF_NAME#v}"
