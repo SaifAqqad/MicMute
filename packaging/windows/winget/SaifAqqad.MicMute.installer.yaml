@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.12.0.schema.json
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 # InstallerSha256 is left empty here: fill it from the release assets (wingetcreate does this).
 PackageIdentifier: SaifAqqad.MicMute
 PackageVersion: 2.0.1
@@ -37,4 +37,4 @@ Installers:
     InstallerUrl: https://github.com/SaifAqqad/MicMute/releases/download/v2.0.1/micmute-2.0.1-win-x64.zip
     InstallerSha256: ""
 ManifestType: installer
-ManifestVersion: 1.12.0
+ManifestVersion: 1.28.0
