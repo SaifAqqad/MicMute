@@ -176,9 +176,10 @@ they're updated.
   for AppImageUpdate and Gear Lever, plus a `.zsync` asset. `packaging/linux/embed-update-info.sh`
   writes it into vpk's AppImage runtime before `vpk pack`, so Velopack's update packages keep it.
 - Scoop: `micmute2` in ScoopInstaller/Extras (`micmute` there is 1.x), mirrored in
-  `packaging/windows/micmute2.json`. Its bot follows
-  stable releases through `checkver`/`autoupdate`. No `persist`: the config is saved by replacing the file,
-  which breaks Scoop's hard link, so settings stay in `%APPDATA%\MicMute`.
+  `packaging/windows/micmute2.json`. Its bot follows stable releases through `checkver`/`autoupdate`.
+  It persists `config.json` next to the exe, which Scoop keeps as a hard link: a portable config is
+  saved in place (`ConfigStore.WriteInPlace`), never replaced. 2.0.0 still replaced it, so its
+  manifest leaves `persist` out.
 - winget is updated by hand for stable releases
   (the three-file manifest in `packaging/windows/winget/`: Velopack setup by default, portable
   zip as an alternative; PR to `microsoft/winget-pkgs` with `wingetcreate`, which fills the hashes).
