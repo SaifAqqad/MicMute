@@ -2,7 +2,7 @@
 # winget manifest set for microsoft/winget-pkgs (manifests/s/SaifAqqad/MicMute/<version>/).
 # Bump PackageVersion, the URLs and the hashes in all three files for each stable release.
 PackageIdentifier: SaifAqqad.MicMute
-PackageVersion: 2.0.0
+PackageVersion: 2.0.1
 DefaultLocale: en-US
 ManifestType: version
 ManifestVersion: 1.12.0
