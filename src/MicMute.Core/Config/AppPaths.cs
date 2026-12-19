@@ -109,8 +109,9 @@ public sealed class AppPaths
     }
 
     /// <summary>Creates a set of paths rooted in one directory (tests, --config in a custom folder).</summary>
-    public static AppPaths InDirectory(string directory) => new()
+    public static AppPaths InDirectory(string directory, bool portable = false) => new()
     {
+        IsPortable = portable,
         ConfigDirectory = directory,
         ConfigFile = Path.Combine(directory, ConfigFileName),
         StateFile = Path.Combine(directory, "state.json"),

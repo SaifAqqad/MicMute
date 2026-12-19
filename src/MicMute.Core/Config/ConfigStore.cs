@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace MicMute.Core.Config;
 
-/// <summary>Loads, saves (atomically) and watches config.json.</summary>
+/// <summary>Loads, saves and watches config.json.</summary>
 public sealed class ConfigStore : IDisposable
 {
     private const string Source = "Config";
@@ -28,6 +28,7 @@ public sealed class ConfigStore : IDisposable
     public ConfigLoadResult Load()
     {
         var path = Paths.ConfigFile;
+        FinishInterruptedSave(path);
         if (!File.Exists(path) || new FileInfo(path).Length == 0)
         {
             var created = AppConfig.CreateDefault();
@@ -157,7 +158,10 @@ public sealed class ConfigStore : IDisposable
     public static string Serialize(AppConfig config) =>
         JsonSerializer.Serialize(config, ConfigJsonContext.Default.AppConfig);
 
-    /// <summary>Writes the config atomically (temp file + rename).</summary>
+    /// <summary>
+    /// Writes the config: atomically (temp file + rename), or in place for a portable install, where
+    /// config.json may be a hard link that Scoop keeps across updates. A rename would replace the link.
+    /// </summary>
     public void Save(AppConfig config)
     {
         var text = Serialize(config);
@@ -168,8 +172,73 @@ public sealed class ConfigStore : IDisposable
                 return;
             }
 
-            AtomicWrite(Paths.ConfigFile, text);
+            if (Paths.IsPortable)
+            {
+                WriteInPlace(Paths.ConfigFile, text);
+            }
+            else
+            {
+                AtomicWrite(Paths.ConfigFile, text);
+            }
             _lastWrittenText = text;
+        }
+    }
+
+    /// <summary>
+    /// Overwrites the file's contents instead of replacing the file, so hard links to it stay intact.
+    /// The text goes to a side file first: a save cut short leaves that behind, and
+    /// <see cref="FinishInterruptedSave"/> completes it on the next start.
+    /// </summary>
+    public static void WriteInPlace(string path, string text)
+    {
+        var bytes = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false).GetBytes(text);
+        var pending = PendingSavePath(path);
+        Directory.CreateDirectory(Path.GetDirectoryName(pending)!);
+        using (var stream = new FileStream(pending, FileMode.Create, FileAccess.Write, FileShare.None))
+        {
+            stream.Write(bytes);
+            stream.Flush(flushToDisk: true);
+        }
+
+        // FileShare.None keeps the watcher from reading a half-written file (it retries on IOException).
+        using (var stream = new FileStream(path, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None))
+        {
+            stream.Write(bytes);
+            stream.SetLength(bytes.Length);
+            stream.Flush(flushToDisk: true);
+        }
+        File.Delete(pending);
+    }
+
+    private static string PendingSavePath(string path) =>
+        Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, $".{Path.GetFileName(path)}.saving");
+
+    /// <summary>
+    /// Completes an in-place save that was cut short. A side file that parses was written in full
+    /// before the config was touched; one that doesn't was cut short itself, and the config is intact.
+    /// </summary>
+    private static void FinishInterruptedSave(string path)
+    {
+        var pending = PendingSavePath(path);
+        if (!File.Exists(pending))
+        {
+            return;
+        }
+
+        try
+        {
+            var text = File.ReadAllText(pending);
+            Deserialize(text);
+            WriteInPlace(path, text);
+            Log.Warn(Source, $"Finished an interrupted save of {path}");
+        }
+        catch (Exception ex) when (ex is JsonException or NotSupportedException or InvalidOperationException)
+        {
+            File.Delete(pending);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Log.Warn(Source, $"Can't finish an interrupted save of {path}: {ex.Message}");
         }
     }
 
