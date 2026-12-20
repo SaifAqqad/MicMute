@@ -31,6 +31,10 @@ public sealed class AppPaths
     /// <summary>Named pipe (Windows) for single-instance control.</summary>
     public static string ControlPipeName => WindowsAppId;
 
+    /// <summary>Where a Windows install that isn't portable or packaged keeps config.json.</summary>
+    public static string WindowsConfigDirectory =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), AppName);
+
     /// <summary>Folders searched for custom sounds/icons (config dir first, then the exe dir like v1).</summary>
     public IEnumerable<string> AssetSearchDirectories
     {
@@ -46,29 +50,21 @@ public sealed class AppPaths
         }
     }
 
-    public static AppPaths Resolve(string? configOverride = null)
+    /// <param name="configOverride">The --config path, if any.</param>
+    /// <param name="packagedDataDirectory">
+    /// Windows only: the package's own data folder when MicMute runs from its MSIX (the Store build),
+    /// which keeps everything there. Null for every other install, which then resolves as it always has.
+    /// </param>
+    public static AppPaths Resolve(string? configOverride = null, string? packagedDataDirectory = null)
     {
         var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
         if (OperatingSystem.IsWindows())
         {
-            var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            var portableDir = PortableRoot(AppContext.BaseDirectory);
-            var portable = configOverride is null
-                && (File.Exists(Path.Combine(portableDir, ConfigFileName)) || File.Exists(Path.Combine(portableDir, "portable")));
-            var configDir = configOverride is not null
-                ? Path.GetDirectoryName(Path.GetFullPath(configOverride))!
-                : portable ? portableDir : Path.Combine(appData, AppName);
-            return new AppPaths
-            {
-                ConfigDirectory = configDir,
-                ConfigFile = configOverride is not null ? Path.GetFullPath(configOverride) : Path.Combine(configDir, ConfigFileName),
-                StateFile = Path.Combine(portable ? configDir : Path.Combine(localAppData, AppName), "state.json"),
-                LogDirectory = Path.Combine(portable ? configDir : Path.Combine(localAppData, AppName), "logs"),
-                RuntimeDirectory = Path.Combine(localAppData, AppName),
-                IsPortable = portable,
-            };
+            return ForWindows(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                AppContext.BaseDirectory, configOverride, packagedDataDirectory);
         }
 
         if (OperatingSystem.IsMacOS())
@@ -105,6 +101,32 @@ public sealed class AppPaths
             StateFile = Path.Combine(stateHome, "micmute", "state.json"),
             LogDirectory = Path.Combine(stateHome, "micmute", "logs"),
             RuntimeDirectory = Path.Combine(runtime, "micmute"),
+        };
+    }
+
+    /// <summary>
+    /// The Windows locations, from the user's AppData folders and the exe's folder (separate so tests
+    /// can pin them on any OS). In order: --config, a portable install (config.json or a "portable"
+    /// file next to the exe), the package's folder for the Store build, then AppData.
+    /// </summary>
+    public static AppPaths ForWindows(string appData, string localAppData, string exeDirectory, string? configOverride, string? packagedDataDirectory)
+    {
+        var configHome = packagedDataDirectory ?? Path.Combine(appData, AppName);
+        var localHome = packagedDataDirectory ?? Path.Combine(localAppData, AppName);
+        var portableDir = PortableRoot(exeDirectory);
+        var portable = configOverride is null && packagedDataDirectory is null
+            && (File.Exists(Path.Combine(portableDir, ConfigFileName)) || File.Exists(Path.Combine(portableDir, "portable")));
+        var configDir = configOverride is not null
+            ? Path.GetDirectoryName(Path.GetFullPath(configOverride))!
+            : portable ? portableDir : configHome;
+        return new AppPaths
+        {
+            ConfigDirectory = configDir,
+            ConfigFile = configOverride is not null ? Path.GetFullPath(configOverride) : Path.Combine(configDir, ConfigFileName),
+            StateFile = Path.Combine(portable ? configDir : localHome, "state.json"),
+            LogDirectory = Path.Combine(portable ? configDir : localHome, "logs"),
+            RuntimeDirectory = localHome,
+            IsPortable = portable,
         };
     }
 

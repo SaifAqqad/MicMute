@@ -5,7 +5,9 @@ using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Ipc;
 using MicMute.Platform.MacOS.Shell;
+using MicMute.Platform.Windows.Shell;
 using System.Reflection;
+using System.Runtime.Versioning;
 
 namespace MicMute.App.Hosting;
 
@@ -35,7 +37,7 @@ internal static class AppEntry
             return 64;
         }
 
-        var paths = AppPaths.Resolve(options.ConfigPath);
+        var paths = AppPaths.Resolve(options.ConfigPath, OperatingSystem.IsWindows() ? WindowsPackage.DataDirectory : null);
 
         if (options.Command is { } command)
         {
@@ -68,6 +70,11 @@ internal static class AppEntry
             MacDisplays.WaitUntilActive();
         }
 
+        if (OperatingSystem.IsWindows())
+        {
+            CopySetupConfigIntoPackage(paths);
+        }
+
         App.Startup = app => AppHost.StartAsync(app, options, paths);
         try
         {
@@ -77,6 +84,28 @@ internal static class AppEntry
         {
             Log.Error("Main", "Fatal error", ex);
             throw;
+        }
+    }
+
+    /// <summary>The Store build's first start takes over a setup install's settings (a copy; see <see cref="StoreConfigSeed"/>).</summary>
+    [SupportedOSPlatform("windows")]
+    private static void CopySetupConfigIntoPackage(AppPaths paths)
+    {
+        if (!WindowsPackage.IsPackaged)
+        {
+            return;
+        }
+
+        try
+        {
+            if (StoreConfigSeed.CopyIfMissing(AppPaths.WindowsConfigDirectory, paths))
+            {
+                Log.Info("Main", $"Copied the settings from {AppPaths.WindowsConfigDirectory}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("Main", $"Couldn't copy the settings from {AppPaths.WindowsConfigDirectory}: {ex.Message}");
         }
     }
 
