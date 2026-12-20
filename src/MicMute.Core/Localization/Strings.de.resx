@@ -975,6 +975,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>Auf diesem System nicht unterstützt.</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>Im Task-Manager unter „Autostart-Apps“ deaktiviert. Aktiviere MicMute dort, damit es bei der Anmeldung startet.</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>Die Richtlinie deiner Organisation legt fest, ob MicMute bei der Anmeldung startet.</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>Anmeldeobjekte erfordern macOS 13 oder neuer.</value>
   </data>

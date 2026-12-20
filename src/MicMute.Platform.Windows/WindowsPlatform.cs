@@ -35,7 +35,7 @@ public static unsafe partial class WindowsPlatform
             Idle = input,
             Sound = new WaveOutSoundPlayer(),
             Notifications = tray,
-            Autostart = new WindowsAutostart(),
+            Autostart = WindowsPackage.IsPackaged ? new PackagedAutostart() : new WindowsAutostart(),
             Theme = theme,
         };
     }

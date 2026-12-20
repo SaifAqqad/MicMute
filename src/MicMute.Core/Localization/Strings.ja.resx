@@ -975,6 +975,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>このシステムではサポートされていません。</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>タスク マネージャー ▸ スタートアップ アプリで無効になっています。ログイン時に起動するには、そこで MicMute を有効にしてください。</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>MicMute をログイン時に起動するかどうかは、組織のポリシーで管理されています。</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>ログイン項目には macOS 13 以降が必要です。</value>
   </data>

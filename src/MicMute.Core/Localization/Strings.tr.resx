@@ -975,6 +975,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>Bu sistemde desteklenmiyor.</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>Görev Yöneticisi ▸ Başlangıç uygulamaları'nda kapatılmış. Oturum açınca başlaması için MicMute'u orada açın.</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>MicMute'un oturum açınca başlayıp başlamayacağını kuruluşunuzun ilkesi belirler.</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>Giriş öğeleri macOS 13 veya üstünü gerektirir.</value>
   </data>

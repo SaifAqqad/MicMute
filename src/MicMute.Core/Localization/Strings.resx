@@ -980,6 +980,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>Not supported on this system.</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>Turned off in Task Manager ▸ Startup apps. Turn MicMute on there to launch it at login.</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>Your organization's policy decides whether MicMute launches at login.</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>Login items need macOS 13 or later.</value>
   </data>

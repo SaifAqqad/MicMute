@@ -975,6 +975,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>이 시스템에서는 지원되지 않습니다.</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>작업 관리자 ▸ 시작 앱에서 꺼져 있습니다. 로그인 시 실행하려면 거기서 MicMute를 켜세요.</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>MicMute를 로그인 시 실행할지는 조직 정책에 따라 결정됩니다.</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>로그인 항목에는 macOS 13 이상이 필요합니다.</value>
   </data>

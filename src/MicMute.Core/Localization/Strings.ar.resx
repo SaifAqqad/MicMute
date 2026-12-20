@@ -975,6 +975,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>غير مدعوم على هذا النظام.</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>معطّل في إدارة المهام ▸ تطبيقات بدء التشغيل. فعّل MicMute هناك ليعمل عند تسجيل الدخول.</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>سياسة مؤسستك هي التي تحدد ما إذا كان MicMute يعمل عند تسجيل الدخول.</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>تحتاج عناصر تسجيل الدخول إلى macOS 13 أو أحدث.</value>
   </data>

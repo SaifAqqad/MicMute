@@ -977,6 +977,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>此系统不支持。</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>已在“任务管理器 ▸ 启动应用”中关闭。请在那里启用 MicMute，使其在登录时启动。</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>MicMute 是否在登录时启动由你所在组织的策略决定。</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>登录项需要 macOS 13 或更高版本。</value>
   </data>

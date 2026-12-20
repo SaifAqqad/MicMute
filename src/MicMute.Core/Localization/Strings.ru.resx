@@ -975,6 +975,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>Не поддерживается в этой системе.</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>Отключено в диспетчере задач ▸ Автозагрузка приложений. Включите там MicMute, чтобы он запускался при входе в систему.</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>Запуск MicMute при входе в систему определяет политика вашей организации.</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>Объекты входа требуют macOS 13 или новее.</value>
   </data>

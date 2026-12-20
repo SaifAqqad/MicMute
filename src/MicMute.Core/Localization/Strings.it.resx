@@ -975,6 +975,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>Non supportato su questo sistema.</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>Disattivato in Gestione attività ▸ App di avvio. Attiva MicMute lì per avviarlo all'accesso.</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>I criteri della tua organizzazione stabiliscono se MicMute si avvia all'accesso.</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>Gli elementi di login richiedono macOS 13 o versioni successive.</value>
   </data>

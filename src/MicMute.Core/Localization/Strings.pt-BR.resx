@@ -975,6 +975,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>Não compatível com este sistema.</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>Desativado em Gerenciador de Tarefas ▸ Aplicativos de inicialização. Ative o MicMute lá para abri-lo ao fazer login.</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>A política da sua organização define se o MicMute abre ao fazer login.</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>Itens de início de sessão exigem macOS 13 ou posterior.</value>
   </data>

@@ -975,6 +975,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>No compatible con este sistema.</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>Desactivado en Administrador de tareas ▸ Aplicaciones de arranque. Actívalo allí para que MicMute se inicie al iniciar sesión.</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>La directiva de tu organización decide si MicMute se inicia al iniciar sesión.</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>Los ítems de inicio de sesión requieren macOS 13 o posterior.</value>
   </data>

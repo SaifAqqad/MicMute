@@ -975,6 +975,12 @@
   <data name="general.autostartUnsupported" xml:space="preserve">
     <value>Non pris en charge sur ce système.</value>
   </data>
+  <data name="general.autostartDisabledByUser" xml:space="preserve">
+    <value>Désactivé dans Gestionnaire des tâches ▸ Applications de démarrage. Activez MicMute à cet endroit pour qu'il se lance à l'ouverture de session.</value>
+  </data>
+  <data name="general.autostartDisabledByPolicy" xml:space="preserve">
+    <value>La stratégie de votre organisation détermine si MicMute se lance à l'ouverture de session.</value>
+  </data>
   <data name="general.autostartNeedsMacOS13" xml:space="preserve">
     <value>Les éléments d'ouverture nécessitent macOS 13 ou version ultérieure.</value>
   </data>
