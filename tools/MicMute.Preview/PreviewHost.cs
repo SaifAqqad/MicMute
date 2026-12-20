@@ -14,12 +14,17 @@ namespace MicMute.Preview;
 /// <summary>Sample data for rendering the settings window without a running app.</summary>
 internal sealed class PreviewHost : ISettingsHost
 {
-    public string Version => "2.0.0";
-    public string ConfigPath => "/home/you/.config/micmute/config.json";
-    public string PlatformName => "Linux · GNOME";
+    private const string StoreFolder = @"C:\Users\you\AppData\Local\Packages\SaifAlaqqad.MicMute-MicrophoneMuteHotkey_74seyw2pab6k0\LocalState";
+    private readonly bool _isWindows;
+
+    /// <summary>For the Microsoft Store listing: the Store build on Windows, at this build's version.</summary>
+    public bool Store { get; init; }
+    public string Version => Store ? typeof(PreviewHost).Assembly.GetName().Version!.ToString(3) : "2.0.0";
+    public string ConfigPath => Store ? StoreFolder + @"\config.json" : "/home/you/.config/micmute/config.json";
+    public string PlatformName => Store ? "Windows 11" : "Linux · GNOME";
     public KeyDisplayStyle KeyStyle => KeyDisplayStyle.Default;
-    public bool IsWindows { get; init; }
-    public bool IsLinux => true;
+    public bool IsWindows { get => _isWindows || Store; init => _isWindows = value; }
+    public bool IsLinux => !Store;
     public bool IsMacOS => false;
     public MicState CurrentState => MicState.Muted;
     public string ActiveProfile => "Default";
@@ -29,7 +34,7 @@ internal sealed class PreviewHost : ISettingsHost
     public bool HasSystemOsd => true;
     /// <summary>For the website docs: leaves out notices that only apply to GNOME.</summary>
     public bool Docs { get; init; }
-    public string? OverlayUnavailableReason => Docs ? null : Localizer.Current.Get(StringsKeys.overlay_gnomeNeedsExtension);
+    public string? OverlayUnavailableReason => Docs || Store ? null : Localizer.Current.Get(StringsKeys.overlay_gnomeNeedsExtension);
     public string? OverlayLimitation => null;
     public bool OverlayOverFullscreenIsOptional => true;
     public event Action? StatusChanged { add { } remove { } }
@@ -91,10 +96,10 @@ internal sealed class PreviewHost : ISettingsHost
     public void OpenUrl(string url) { }
     public void OpenLogs() { }
     public void OpenFolder(string path) { }
-    public string SoundsDirectory => "/home/you/.config/micmute/sounds";
-    public string IconsDirectory => "/home/you/.config/micmute/icons";
+    public string SoundsDirectory => Store ? StoreFolder + @"\sounds" : "/home/you/.config/micmute/sounds";
+    public string IconsDirectory => Store ? StoreFolder + @"\icons" : "/home/you/.config/micmute/icons";
     public Task<string?> PickFileAsync(string title, string fileTypeName, IReadOnlyList<string> patterns) => Task.FromResult<string?>(null);
-    public string? FindCustomSound(SoundKind kind) => kind == SoundKind.Mute ? "/home/you/.config/micmute/sounds/mute.ogg" : null;
+    public string? FindCustomSound(SoundKind kind) => kind == SoundKind.Mute ? SoundsDirectory + (Store ? @"\mute.ogg" : "/mute.ogg") : null;
     public string? ImportSound(SoundKind kind, string file) => null;
     public string? RemoveCustomSound(SoundKind kind) => null;
     public void PreviewSound(SoundKind kind, string? customFile, string? device, int volume) { }
@@ -120,7 +125,7 @@ internal sealed class PreviewHost : ISettingsHost
         Migration = null;
         return report;
     }
-    public string? StorePageUrl => null;
+    public string? StorePageUrl => Store ? "ms-windows-store://pdp/?ProductId=9N4QRR052KGZ" : null;
 
     public Task<UpdateCheckResult> CheckForUpdatesAsync() => Task.FromResult(new UpdateCheckResult("MicMute 2.0.1 is available.", CanInstall: true));
     public Task<string?> InstallUpdateAsync(Action<int> progress) => Task.FromResult<string?>(null);

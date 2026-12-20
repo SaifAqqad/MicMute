@@ -256,6 +256,9 @@ def main() -> int:
     at(256).save(ROOT / "packaging/linux/io.github.SaifAqqad.MicMute.png", optimize=True)
 
     write_msix_assets(ROOT / "packaging/windows/msix/Assets", at)
+    # The Store listing's "1:1 app tile icon", uploaded in Partner Center rather than packaged.
+    (ROOT / "packaging/windows/msix/listing").mkdir(exist_ok=True)
+    at(300).save(ROOT / "packaging/windows/msix/listing/app-tile-300.png", optimize=True)
 
     # macOS .icns on Apple's icon grid.
     write_icns(ROOT / "packaging/macos/MicMute.icns", {s: render(mac, s) for s in [16, 32, 64, 128, 256, 512, 1024]})

@@ -15,6 +15,7 @@ dotnet run --project src/MicMute.App            # the app; `-- --help` lists CLI
 dotnet run --project tools/MicMute.Preview -- <dir>   # renders every settings page (light/dark) to PNGs; add --lang ar etc.
 dotnet run --project tools/MicMute.Preview -- docs/images --readme   # regenerates the README screenshots
 dotnet run --project tools/MicMute.Preview -- website/src/assets/docs --docs   # regenerates the docs screenshots
+dotnet run --project tools/MicMute.Preview -- packaging/windows/msix/listing --store   # regenerates the Store screenshots
 dotnet publish src/MicMute.App -c Release -r linux-x64 -o <dir>   # NativeAOT; must stay warning-free
 python3 packaging/icon/make_icon.py             # regenerates every app icon file from code
 python3 packaging/sound/make_sounds.py          # regenerates the feedback sounds (app WAVs, website MP3s)
@@ -185,7 +186,7 @@ they're updated.
   zip as an alternative; PR to `microsoft/winget-pkgs` with `wingetcreate`, which fills the hashes).
 - Microsoft Store: MSIX package `SaifAlaqqad.MicMute-MicrophoneMuteHotkey` (Store ID `9N4QRR052KGZ`),
   built from the same binaries by `packaging/windows/msix/build-msix.ps1` (manifest and generated
-  logos next to it). The release run keeps the `.msixbundle`/`.msixupload` as the `store-windows`
+  logos next to it; listing text, screenshots and submission steps in `listing/`). The release run keeps the `.msixbundle`/`.msixupload` as the `store-windows`
   workflow artifact only, never on the GitHub release. The Store signs it after certification and
   needs a four-part version ending in 0, so only stable tags go there. Upload by hand in Partner Center
   (*Start update ▸ Packages*, then *Submit for certification*) until the `store` job is switched on

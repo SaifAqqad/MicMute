@@ -4,6 +4,7 @@
 // --docs renders the website docs' screenshots (see DocShots) into the given folder.
 // --readme renders only the README screenshots (docs/images/settings-*.png): the Hotkeys page at 2x,
 // as a rounded window with a soft shadow on a transparent background.
+// --store renders the Microsoft Store listing's screenshots (see StoreShots) into the given folder.
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -27,7 +28,8 @@ using MicMute.Preview;
 var language = args.SkipWhile(a => a != "--lang").Skip(1).FirstOrDefault();
 var readme = args.Contains("--readme");
 var docs = args.Contains("--docs");
-var output = args.Where((a, i) => a is not ("--lang" or "--readme" or "--docs") && (i == 0 || args[i - 1] != "--lang")).FirstOrDefault() ?? "preview";
+var store = args.Contains("--store");
+var output = args.Where((a, i) => a is not ("--lang" or "--readme" or "--docs" or "--store") && (i == 0 || args[i - 1] != "--lang")).FirstOrDefault() ?? "preview";
 Directory.CreateDirectory(output);
 InterfaceLanguage.Set(language);
 
@@ -38,6 +40,12 @@ AppBuilder.Configure<App>()
     .With(new FontManagerOptions { DefaultFamilyName = "fonts:Inter#Inter" }) // the app's Linux font
     .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
     .SetupWithoutStarting();
+
+if (store)
+{
+    StoreShots.Render(output, SampleConfig);
+    return;
+}
 
 if (docs)
 {
