@@ -120,6 +120,8 @@ internal sealed class PreviewHost : ISettingsHost
         Migration = null;
         return report;
     }
+    public string? StorePageUrl => null;
+
     public Task<UpdateCheckResult> CheckForUpdatesAsync() => Task.FromResult(new UpdateCheckResult("MicMute 2.0.1 is available.", CanInstall: true));
     public Task<string?> InstallUpdateAsync(Action<int> progress) => Task.FromResult<string?>(null);
 }

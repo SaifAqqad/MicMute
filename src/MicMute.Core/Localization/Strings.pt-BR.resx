@@ -993,6 +993,12 @@
   <data name="about.checkForUpdates" xml:space="preserve">
     <value>Verificar atualizações</value>
   </data>
+  <data name="about.storeUpdates" xml:space="preserve">
+    <value>A Microsoft Store mantém o MicMute atualizado.</value>
+  </data>
+  <data name="about.openStore" xml:space="preserve">
+    <value>Abrir na Store</value>
+  </data>
   <data name="about.installAndRestart" xml:space="preserve">
     <value>Instalar e reiniciar</value>
   </data>

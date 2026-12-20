@@ -450,7 +450,7 @@
                 <ToggleSwitch IsChecked="{Binding Settings.MuteOnStartup}" />
               </c:SettingCard>
               <c:SettingCard Icon="{StaticResource Icon.Refresh}" Header="{l:Localize {x:Static res:StringsKeys.general_autoUpdates}}"
-                             Description="{l:Localize {x:Static res:StringsKeys.general_autoUpdates_desc}}">
+                             Description="{l:Localize {x:Static res:StringsKeys.general_autoUpdates_desc}}" IsVisible="{Binding !Settings.UpdatesFromStore}">
                 <ToggleSwitch IsChecked="{Binding Settings.CheckForUpdates}" />
               </c:SettingCard>
             </StackPanel>

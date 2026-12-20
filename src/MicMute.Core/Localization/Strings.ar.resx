@@ -993,6 +993,12 @@
   <data name="about.checkForUpdates" xml:space="preserve">
     <value>التحقق من التحديثات</value>
   </data>
+  <data name="about.storeUpdates" xml:space="preserve">
+    <value>يحافظ Microsoft Store على تحديث MicMute.</value>
+  </data>
+  <data name="about.openStore" xml:space="preserve">
+    <value>فتح في المتجر</value>
+  </data>
   <data name="about.installAndRestart" xml:space="preserve">
     <value>التثبيت وإعادة التشغيل</value>
   </data>

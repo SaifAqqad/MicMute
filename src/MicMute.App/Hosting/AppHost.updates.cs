@@ -2,6 +2,7 @@
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
 using MicMute.Core.Localization;
+using MicMute.Platform.Windows.Shell;
 using RentADeveloper.ResXLocalization;
 
 namespace MicMute.App.Hosting;
@@ -17,7 +18,7 @@ internal sealed partial class AppHost
     /// <summary>The newest version the user was told about, so a daily check doesn't repeat itself.</summary>
     private string? _announcedUpdate;
 
-    public Updater Updater { get; } = new(AppEntry.Version);
+    public Updater Updater { get; } = new(AppEntry.Version, OperatingSystem.IsWindows() ? WindowsPackage.StorePageUrl : null);
 
     /// <summary>Saves state and removes the tray icon, then exits so the downloaded update installs.</summary>
     public void InstallUpdateAndRestart()
@@ -26,9 +27,17 @@ internal sealed partial class AppHost
         Updater.InstallAndRestart();
     }
 
-    /// <summary>Checks shortly after startup and then daily; each check reads the setting, which can change in between.</summary>
-    private void StartUpdateChecks() =>
-        _updateTimer = new Timer(_ => _ = CheckForUpdatesInBackgroundAsync(), null, TimeSpan.FromSeconds(10), UpdateCheckInterval);
+    /// <summary>
+    /// Checks shortly after startup and then daily; each check reads the setting, which can change in
+    /// between. Not in the Store build, which the Store updates.
+    /// </summary>
+    private void StartUpdateChecks()
+    {
+        if (Updater.StorePageUrl is null)
+        {
+            _updateTimer = new Timer(_ => _ = CheckForUpdatesInBackgroundAsync(), null, TimeSpan.FromSeconds(10), UpdateCheckInterval);
+        }
+    }
 
     /// <summary>Downloads new releases in the background when MicMute can update itself; otherwise only tells the user.</summary>
     private async Task CheckForUpdatesInBackgroundAsync()

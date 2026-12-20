@@ -161,6 +161,12 @@ public interface ISettingsHost
     /// <summary>Closes MicMute 1.x and stops it starting at sign-in. Returns why it couldn't, or null.</summary>
     Task<string?> RetireLegacyAppAsync();
 
+    /// <summary>
+    /// MicMute's Microsoft Store page when the Store installed it and keeps it up to date; null for
+    /// every other install, which looks for updates itself.
+    /// </summary>
+    string? StorePageUrl { get; }
+
     Task<UpdateCheckResult> CheckForUpdatesAsync();
 
     /// <summary>Downloads the update found by the last check, then restarts into it.</summary>

@@ -23,7 +23,12 @@
         </StackPanel>
       </StackPanel>
     </Border>
-    <c:SettingCard Icon="{StaticResource Icon.Rocket}" Header="{l:Localize {x:Static res:StringsKeys.about_updates}}" Description="{Binding UpdateStatus}">
+    <c:SettingCard Icon="{StaticResource Icon.Rocket}" Header="{l:Localize {x:Static res:StringsKeys.about_updates}}"
+                   Description="{l:Localize {x:Static res:StringsKeys.about_storeUpdates}}" IsVisible="{Binding UpdatesFromStore}">
+      <Button Content="{l:Localize {x:Static res:StringsKeys.about_openStore}}" Command="{Binding OpenUrlCommand}" CommandParameter="{Binding StorePageUrl}" />
+    </c:SettingCard>
+    <c:SettingCard Icon="{StaticResource Icon.Rocket}" Header="{l:Localize {x:Static res:StringsKeys.about_updates}}" Description="{Binding UpdateStatus}"
+                   IsVisible="{Binding !UpdatesFromStore}">
       <StackPanel Orientation="Horizontal" Spacing="8">
         <Button Content="{l:Localize {x:Static res:StringsKeys.about_checkForUpdates}}" Command="{Binding CheckUpdatesCommand}" />
         <Button Classes="accent" Content="{l:Localize {x:Static res:StringsKeys.about_installAndRestart}}" Command="{Binding InstallUpdateCommand}"

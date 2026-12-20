@@ -10,6 +10,7 @@ namespace MicMute.App.Updates;
 /// <summary>
 /// Finds and installs new MicMute releases from GitHub. Installs made by MicMute's setup (Velopack)
 /// update themselves; portable zips and package-manager installs only learn that a release exists.
+/// The Microsoft Store build looks for nothing: the Store updates it.
 /// </summary>
 internal sealed class Updater
 {
@@ -21,10 +22,17 @@ internal sealed class Updater
     private readonly bool _includePrereleases;
     private UpdateInfo? _available;
 
-    public Updater(string currentVersion)
+    /// <param name="storePageUrl">The Microsoft Store page when the Store installed MicMute.</param>
+    public Updater(string currentVersion, string? storePageUrl = null)
     {
         CurrentVersion = currentVersion;
+        StorePageUrl = storePageUrl;
         _includePrereleases = currentVersion.Contains('-');
+        if (storePageUrl is not null)
+        {
+            return;
+        }
+
         try
         {
             var manager = new UpdateManager(new GithubSource(RepoUrl, null, _includePrereleases, null));
@@ -38,6 +46,9 @@ internal sealed class Updater
 
     public string CurrentVersion { get; }
 
+    /// <summary>Set when the Microsoft Store installed MicMute and keeps it up to date.</summary>
+    public string? StorePageUrl { get; }
+
     /// <summary>True when MicMute can download and install updates itself.</summary>
     public bool CanSelfUpdate => _manager is not null;
 
@@ -47,6 +58,11 @@ internal sealed class Updater
     /// <returns>The newer version, or null when MicMute is up to date.</returns>
     public async Task<string?> CheckAsync()
     {
+        if (StorePageUrl is not null)
+        {
+            return null;
+        }
+
         if (_manager is null)
         {
             var latest = await LatestReleaseAsync();

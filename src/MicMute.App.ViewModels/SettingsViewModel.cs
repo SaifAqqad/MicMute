@@ -87,6 +87,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial string? UpdateStatus { get; set; }
 
+    /// <summary>The Microsoft Store updates this install, so MicMute doesn't look for updates itself.</summary>
+    public bool UpdatesFromStore => _host.StorePageUrl is not null;
+
+    public string? StorePageUrl => _host.StorePageUrl;
+
     /// <summary>True after a check found an update MicMute can install itself.</summary>
     [ObservableProperty]
     public partial bool CanInstallUpdate { get; set; }

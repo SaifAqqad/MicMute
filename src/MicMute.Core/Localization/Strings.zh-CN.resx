@@ -995,6 +995,12 @@
   <data name="about.checkForUpdates" xml:space="preserve">
     <value>检查更新</value>
   </data>
+  <data name="about.storeUpdates" xml:space="preserve">
+    <value>Microsoft Store 会让 MicMute 保持最新。</value>
+  </data>
+  <data name="about.openStore" xml:space="preserve">
+    <value>在 Store 中打开</value>
+  </data>
   <data name="about.installAndRestart" xml:space="preserve">
     <value>安装并重启</value>
   </data>

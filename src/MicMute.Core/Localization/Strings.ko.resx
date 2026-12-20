@@ -993,6 +993,12 @@
   <data name="about.checkForUpdates" xml:space="preserve">
     <value>업데이트 확인</value>
   </data>
+  <data name="about.storeUpdates" xml:space="preserve">
+    <value>Microsoft Store에서 MicMute를 최신 상태로 유지합니다.</value>
+  </data>
+  <data name="about.openStore" xml:space="preserve">
+    <value>Store에서 열기</value>
+  </data>
   <data name="about.installAndRestart" xml:space="preserve">
     <value>설치 후 다시 시작</value>
   </data>

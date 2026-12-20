@@ -993,6 +993,12 @@
   <data name="about.checkForUpdates" xml:space="preserve">
     <value>アップデートを確認</value>
   </data>
+  <data name="about.storeUpdates" xml:space="preserve">
+    <value>MicMute は Microsoft Store によって最新の状態に保たれます。</value>
+  </data>
+  <data name="about.openStore" xml:space="preserve">
+    <value>Store で開く</value>
+  </data>
   <data name="about.installAndRestart" xml:space="preserve">
     <value>インストールして再起動</value>
   </data>

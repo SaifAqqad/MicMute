@@ -19,13 +19,18 @@ internal static class Program
         }
 
         // Must run before the app: handles Velopack's install, update and uninstall hooks, then returns.
-        var velopack = VelopackApp.Build();
-        if (OperatingSystem.IsWindows())
+        // The Store build is installed and updated by the Store instead.
+        if (!(OperatingSystem.IsWindows() && WindowsPackage.IsPackaged))
         {
-            AddWindowsHooks(velopack);
+            var velopack = VelopackApp.Build();
+            if (OperatingSystem.IsWindows())
+            {
+                AddWindowsHooks(velopack);
+            }
+
+            velopack.Run();
         }
 
-        velopack.Run();
         return AppEntry.Run(args);
     }
 

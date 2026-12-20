@@ -7,6 +7,8 @@ namespace MicMute.App.Settings;
 /// <summary>Checking for and installing updates from the About page.</summary>
 internal sealed partial class SettingsHost
 {
+    public string? StorePageUrl => host.Updater.StorePageUrl;
+
     public async Task<UpdateCheckResult> CheckForUpdatesAsync()
     {
         try
