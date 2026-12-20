@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Builds MicMute's app icon from code: an SVG master, PNGs for every size, a Windows .ico and a macOS .icns.
+Builds MicMute's app icon from code: an SVG master, PNGs for every size, a Windows .ico, the Microsoft
+Store package's logos and a macOS .icns.
 Needs ImageMagick with librsvg (`magick`) and Pillow.
 
     python3 packaging/icon/make_icon.py [--preview DIR] [--palette NAME]
@@ -187,6 +188,33 @@ def write_ico(path: Path, images: dict[int, Image.Image]) -> None:
     path.write_bytes(directory + blobs)
 
 
+def write_msix_assets(folder: Path, at) -> None:
+    """
+    The Store package's logos, named with the scale and target-size qualifiers that resources.pri
+    picks from. The icon brings its own plate, so the "unplated" taskbar variants are the same image.
+    """
+    folder.mkdir(parents=True, exist_ok=True)
+
+    def centred(width: int, height: int, icon: int) -> Image.Image:
+        canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        canvas.alpha_composite(at(icon), ((width - icon) // 2, (height - icon) // 2))
+        return canvas
+
+    for scale in [100, 125, 150, 200, 400]:
+        at(44 * scale // 100).save(folder / f"Square44x44Logo.scale-{scale}.png", optimize=True)
+    for size in [16, 24, 32, 48, 256]:
+        image = at(size)
+        for form in ["", "_altform-unplated", "_altform-lightunplated"]:
+            image.save(folder / f"Square44x44Logo.targetsize-{size}{form}.png", optimize=True)
+    for scale in [100, 200, 400]:
+        side = 150 * scale // 100
+        centred(side, side, side * 3 // 5).save(folder / f"Square150x150Logo.scale-{scale}.png", optimize=True)
+        at(50 * scale // 100).save(folder / f"StoreLogo.scale-{scale}.png", optimize=True)
+    for scale in [100, 200]:
+        width, height = 620 * scale // 100, 300 * scale // 100
+        centred(width, height, height // 2).save(folder / f"SplashScreen.scale-{scale}.png", optimize=True)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--palette", default="orange", choices=PALETTES)
@@ -226,6 +254,8 @@ def main() -> int:
     (linux / "scalable/apps").mkdir(parents=True, exist_ok=True)
     (linux / "scalable/apps/io.github.SaifAqqad.MicMute.svg").write_text(master)
     at(256).save(ROOT / "packaging/linux/io.github.SaifAqqad.MicMute.png", optimize=True)
+
+    write_msix_assets(ROOT / "packaging/windows/msix/Assets", at)
 
     # macOS .icns on Apple's icon grid.
     write_icns(ROOT / "packaging/macos/MicMute.icns", {s: render(mac, s) for s in [16, 32, 64, 128, 256, 512, 1024]})

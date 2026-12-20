@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Microsoft Store package. build-msix.ps1 fills in the version. The identity is the one Partner
+  Center reserved for MicMute; the Store signs the package with it after certification.
+  The setup, the portable zip, Scoop and winget don't use this file.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap5 uap10 desktop rescap">
+
+  <Identity Name="SaifAlaqqad.MicMute-MicrophoneMuteHotkey"
+            Publisher="CN=055C3B30-63D2-4254-BA9C-536971F83B3C"
+            Version="$VERSION$"
+            ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>MicMute - Microphone Mute Hotkey</DisplayName>
+    <PublisherDisplayName>SaifAqqad</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <!-- 2004 (19041) is the first to pass arguments to a startup task (uap10:Parameters). -->
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application Id="MicMute" Executable="MicMute.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="MicMute" Description="Mute your microphone with a hotkey."
+                          BackgroundColor="transparent"
+                          Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- Settings ▸ General ▸ Start on boot turns this on and off (TaskId = PackagedAutostart.TaskId). -->
+        <desktop:Extension Category="windows.startupTask" Executable="MicMute.exe" EntryPoint="Windows.FullTrustApplication"
+                           uap10:Parameters="--background">
+          <desktop:StartupTask TaskId="MicMute" Enabled="false" DisplayName="MicMute" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+
+    <!-- `micmute` in a terminal runs the command-line client, as in the other installs. -->
+    <Application Id="Cli" Executable="micmute-cli.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="MicMute command line" Description="Controls the running MicMute from a terminal."
+                          BackgroundColor="transparent" AppListEntry="none"
+                          Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <uap5:Extension Category="windows.appExecutionAlias" Executable="micmute-cli.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap5:AppExecutionAlias>
+            <uap5:ExecutionAlias Alias="micmute.exe" />
+          </uap5:AppExecutionAlias>
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <DeviceCapability Name="microphone" />
+  </Capabilities>
+</Package>

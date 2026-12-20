@@ -47,10 +47,20 @@ jobs:
           New-Item -ItemType Directory velopack-upload | Out-Null
           (Get-Content velopack/assets.win.json | ConvertFrom-Json) | ForEach-Object { Copy-Item "velopack/$($_.RelativeFileName)" velopack-upload/ }
           Copy-Item velopack/releases.win.json, velopack/RELEASES* velopack-upload/
+      - name: Microsoft Store package
+        # Built from the same binaries, but only kept as a workflow artifact for the Store: the release
+        # job leaves it off the GitHub release, and a failure here doesn't hold the release back.
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          packaging/windows/msix/build-msix.ps1 publish/win-x64 $v store
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: 'micmute-*' }
       - uses: actions/upload-artifact@v4
         with: { name: velopack-windows, path: 'velopack-upload/*' }
+      - uses: actions/upload-artifact@v4
+        with: { name: store-windows, path: 'store/*.msix*', if-no-files-found: ignore }
 
   linux:
     runs-on: ubuntu-latest
@@ -157,7 +167,31 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { path: artifacts, merge-multiple: true }
+      - name: Leave the Store package off the release
+        run: rm -f artifacts/*.msixbundle artifacts/*.msixupload
       - uses: softprops/action-gh-release@v2
         with:
           prerelease: ${{ contains(github.ref_name, '-') }}
           files: artifacts/*
+
+  store:
+    # Sends the bundle to the Microsoft Store and submits it for certification; the Store signs it.
+    # Stable releases only, and only once Partner Center API access is set up (repository variable
+    # STORE_AUTO_PUBLISH=true). The first submission is made by hand in Partner Center. A failure
+    # here leaves the GitHub release as it is.
+    needs: release
+    if: ${{ !contains(github.ref_name, '-') && vars.STORE_AUTO_PUBLISH == 'true' }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: store-windows, path: store }
+      - uses: microsoft/microsoft-store-apppublisher@v1.1
+      - name: Submit to the Microsoft Store
+        shell: pwsh
+        run: |
+          msstore reconfigure --tenantId "${{ secrets.PARTNER_CENTER_TENANT_ID }}" --sellerId "${{ secrets.PARTNER_CENTER_SELLER_ID }}" `
+            --clientId "${{ secrets.PARTNER_CENTER_CLIENT_ID }}" --clientSecret "${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $upload = (Get-Item store/*.msixupload).FullName
+          msstore publish store --inputFile $upload --appId "${{ vars.STORE_APP_ID }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

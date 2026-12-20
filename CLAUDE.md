@@ -183,6 +183,16 @@ they're updated.
 - winget is updated by hand for stable releases
   (the three-file manifest in `packaging/windows/winget/`: Velopack setup by default, portable
   zip as an alternative; PR to `microsoft/winget-pkgs` with `wingetcreate`, which fills the hashes).
+- Microsoft Store: MSIX package `SaifAlaqqad.MicMute-MicrophoneMuteHotkey` (Store ID `9N4QRR052KGZ`),
+  built from the same binaries by `packaging/windows/msix/build-msix.ps1` (manifest and generated
+  logos next to it). The release run keeps the `.msixbundle`/`.msixupload` as the `store-windows`
+  workflow artifact only, never on the GitHub release. The Store signs it after certification and
+  needs a four-part version ending in 0, so only stable tags go there. Upload by hand in Partner Center
+  (*Start update ▸ Packages*, then *Submit for certification*) until the `store` job is switched on
+  with the repository variable `STORE_AUTO_PUBLISH=true` and the `PARTNER_CENTER_*` secrets.
+  Certification takes 1–3 days. In the app everything Store-specific checks `WindowsPackage.IsPackaged`
+  (settings in the package's LocalState, a startup task instead of the Run key, no Velopack or update
+  checks); setup, portable, Scoop and winget installs must behave exactly as before.
 - Homebrew: the cask is in `SaifAqqad/homebrew-tap`. Its hourly workflow follows the latest release,
   tests the cask and commits it, so releases need nothing. GitHub disables scheduled workflows after
   60 days without a commit there (it emails first).
