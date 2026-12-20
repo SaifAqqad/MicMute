@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { RepoUrl } from '../lib/release';
+import '../styles/prose.css';
+---
+<Base title="Privacy" description="What MicMute does with your data: it collects none.">
+  <article class="wrap privacy">
+    <header>
+      <p class="eyebrow">Privacy policy</p>
+      <h1>MicMute collects nothing</h1>
+      <p class="lede">
+        MicMute has no accounts, no analytics and no telemetry. Everything it does happens on your device.
+        This applies to every MicMute download, including the Microsoft Store version.
+      </p>
+    </header>
+    <div class="prose">
+      <h2>Your microphone</h2>
+      <p>
+        MicMute mutes and unmutes the microphones you pick. To draw the level meter in its settings,
+        it reads how loud the microphone is while that window is open. It never records, stores or sends audio.
+      </p>
+
+      <h2>Your keyboard, mouse and controllers</h2>
+      <p>
+        MicMute watches for the hotkeys you set up, so it sees key presses, mouse buttons and controller
+        buttons while it runs. It only compares them with your hotkeys. It doesn't store what you type or send it anywhere.
+      </p>
+
+      <h2>Files on your device</h2>
+      <p>
+        Your settings, custom sounds and icons, and a log of what MicMute did stay on your device.
+        Nothing reads them but MicMute and you. Uninstalling the Microsoft Store version removes them;
+        for other installs, <em>Settings ▸ General ▸ Settings file</em> shows where they are.
+      </p>
+
+      <h2>Network connections</h2>
+      <ul>
+        <li>
+          <strong>Update checks.</strong> Unless you turn off <em>Check for updates automatically</em>,
+          MicMute asks GitHub once a day whether there's a new release, and downloads it from GitHub when you update.
+          GitHub sees these requests like any other visit, under
+          <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>.
+          The Microsoft Store version doesn't check: the Store updates it, under
+          <a href="https://privacy.microsoft.com/privacystatement">Microsoft's privacy statement</a>.
+        </li>
+        <li>
+          <strong>Integrations you turn on.</strong> OpenRGB lighting connects to the OpenRGB address you enter
+          (your own computer by default). Actions run the programs and scripts you set up.
+        </li>
+      </ul>
+      <p>MicMute makes no other connections.</p>
+
+      <h2>This website</h2>
+      <p>
+        micmute.app sets no cookies and has no analytics. The download page asks GitHub for the latest release
+        from your browser. The site is served by Cloudflare, which handles requests under
+        <a href="https://www.cloudflare.com/privacypolicy/">its privacy policy</a>.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        MicMute is open source, so you can check all of this in <a href={RepoUrl}>its code</a>.
+        For questions, <a href={`${RepoUrl}/issues`}>open an issue on GitHub</a>.
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .privacy {
+    max-inline-size: 760px;
+    padding-block: 72px 96px;
+
+    & header {
+      margin-block-end: 32px;
+    }
+
+    & h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.03em;
+    }
+
+    & .lede {
+      margin-block-start: 12px;
+      color: var(--text-2);
+      font-size: 1.125rem;
+    }
+  }
+</style>
