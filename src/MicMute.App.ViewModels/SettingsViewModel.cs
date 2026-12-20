@@ -21,6 +21,9 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private bool _abandoned;
     private readonly IReadOnlyList<DeviceOption> _devices;
 
+    /// <summary>Set only while <see cref="ShowStartOnBootAgain"/> moves the switch back.</summary>
+    private bool? _startOnBootShown;
+
     public SettingsViewModel(ISettingsHost host, AppConfig config)
     {
         _host = host;
@@ -362,14 +365,32 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public bool StartOnBoot
     {
-        get => _host.AutostartEnabled;
+        get => _startOnBootShown ?? _host.AutostartEnabled;
         set
         {
             var error = _host.SetAutostart(value, value && StartElevated);
             AutostartError = error;
             OnPropertyChanged();
+            if (error is not null && _host.AutostartEnabled != value)
+            {
+                ShowStartOnBootAgain(value);
+            }
         }
     }
+
+    /// <summary>
+    /// Moves the switch back after turning start-at-sign-in on or off failed. A clicked switch keeps
+    /// its new position until its bound value changes, and "still off" isn't a change; so report the
+    /// clicked position once, then the real one, after the switch has finished its click.
+    /// </summary>
+    private void ShowStartOnBootAgain(bool clicked) =>
+        SynchronizationContext.Current?.Post(_ =>
+        {
+            _startOnBootShown = clicked;
+            OnPropertyChanged(nameof(StartOnBoot));
+            _startOnBootShown = null;
+            OnPropertyChanged(nameof(StartOnBoot));
+        }, null);
 
     public bool SupportsElevatedAutostart => _host.SupportsElevatedAutostart;
 
