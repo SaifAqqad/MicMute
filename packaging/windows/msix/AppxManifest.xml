@@ -46,17 +46,8 @@
                            uap10:Parameters="--background">
           <desktop:StartupTask TaskId="MicMute" Enabled="false" DisplayName="MicMute" />
         </desktop:Extension>
-      </Extensions>
-    </Application>
-
-    <!-- `micmute` in a terminal runs the command-line client, as in the other installs. -->
-    <Application Id="Cli" Executable="micmute-cli.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="MicMute command line" Description="Controls the running MicMute from a terminal."
-                          BackgroundColor="transparent" AppListEntry="none"
-                          Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
-        <uap:SplashScreen Image="Assets\SplashScreen.png" />
-      </uap:VisualElements>
-      <Extensions>
+        <!-- `micmute` in a terminal runs the command-line client, as in the other installs. It hangs off
+             the main app: a second Application with AppListEntry="none" is a headless app to the Store. -->
         <uap5:Extension Category="windows.appExecutionAlias" Executable="micmute-cli.exe" EntryPoint="Windows.FullTrustApplication">
           <uap5:AppExecutionAlias>
             <uap5:ExecutionAlias Alias="micmute.exe" />
