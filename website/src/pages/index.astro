@@ -25,6 +25,7 @@ import PadDemo from '../components/PadDemo.astro';
 import Terminal from '../components/Terminal.astro';
 import Icon from '../components/Icon.astro';
 import DownloadButton from '../components/DownloadButton.astro';
+import StoreBadge from '../components/StoreBadge.astro';
 import { getRelease } from '../lib/release';
 
 const release = await getRelease();
@@ -63,7 +64,7 @@ const platforms: Array<[string, string, string, string]> = [
   ['Voicemeeter strips and buses', 'Yes', '–', '–'],
   ['RGB lighting', 'OpenRGB, Aura Sync', 'OpenRGB', 'OpenRGB'],
   ['Command line', 'Yes', 'Yes', 'Yes, plus D-Bus'],
-  ['Updates', 'Automatic with the installer', 'Notifies you about new versions', 'Automatic with the AppImage'],
+  ['Updates', 'Automatic with the installer or the Microsoft Store', 'Notifies you about new versions', 'Automatic with the AppImage'],
 ];
 const languages = ['English', 'العربية', 'Deutsch', 'Español', 'Français', 'Italiano', '日本語', '한국어', 'Português (Brasil)', 'Русский', 'Türkçe', '简体中文'];
 
@@ -88,7 +89,8 @@ const gap = 4;
         </p>
         <div class="hero-actions">
           <DownloadButton release={release} others />
-          <a class="button button-quiet" href="/docs/">Read the docs</a>
+          <StoreBadge windowsOnly />
+          <a class="button button-quiet hero-docs" href="/docs/">Read the docs</a>
         </div>
       </div>
 
@@ -320,6 +322,7 @@ const gap = 4;
       </div>
       <div class="cta-actions">
         <DownloadButton release={release} />
+        <StoreBadge windowsOnly />
         <a class="button button-quiet" href="/download/"><Icon path={mdiDownload} />All downloads</a>
       </div>
     </div>
@@ -419,6 +422,11 @@ const gap = 4;
     align-items: start;
     gap: 12px;
     margin-block-start: 8px;
+
+    /* The Store badge takes its place on Windows: three don't fit on a line, and the header links to the docs */
+    &:has(:global(.store-badge:not([hidden]))) .hero-docs {
+      display: none;
+    }
   }
 
   .hero-demo {

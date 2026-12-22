@@ -1,0 +1,48 @@
+---
+/**
+ * Microsoft's "Get it from Microsoft" badge, which downloads the Store's small installer for MicMute.
+ * The images are served from this site: Microsoft's embed script loads a frame from its servers on
+ * every visit, and the privacy page says this site doesn't do that. With `windowsOnly`, the badge
+ * shows up once the script knows the visitor is on Windows.
+ */
+import { StoreInstallUrl } from '../lib/release';
+
+interface Props {
+  windowsOnly?: boolean;
+}
+const { windowsOnly = false } = Astro.props;
+---
+<a class="store-badge" href={StoreInstallUrl} data-store-badge hidden={windowsOnly}>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/ms-store-light.svg" />
+    <img src="/ms-store-dark.svg" width="161" height="44" alt="Get MicMute from the Microsoft Store" />
+  </picture>
+</a>
+
+<script>
+  import { keyStyle } from '../scripts/keys';
+
+  // Any system keyStyle doesn't know counts as Windows there, Android included.
+  if (keyStyle() === 'windows' && !/android/i.test(navigator.userAgent)) {
+    for (const badge of document.querySelectorAll<HTMLElement>('[data-store-badge]')) {
+      badge.hidden = false;
+    }
+  }
+</script>
+
+<style>
+  .store-badge:not([hidden]) {
+    display: block;
+    inline-size: 161px;
+    border-radius: 5px;
+    transition: transform var(--fast) var(--ease);
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  img {
+    display: block;
+  }
+</style>

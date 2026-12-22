@@ -2,6 +2,7 @@
 import { mdiApple, mdiDownload, mdiLinux, mdiMicrosoftWindows, mdiPuzzleOutline } from '@mdi/js';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import StoreBadge from '../components/StoreBadge.astro';
 import { downloads, formatDate, getRelease, ReleasesUrl } from '../lib/release';
 
 const release = await getRelease();
@@ -14,7 +15,7 @@ const systems = [
   { os: 'gnome', name: 'GNOME extension', detail: 'Optional', icon: mdiPuzzleOutline, guide: '/docs/linux/#gnome-extension' },
 ] as const;
 ---
-<Base title="Download" description="Download MicMute for Windows, macOS and Linux: installer, portable zip, universal macOS app, AppImage, .deb, .rpm and tar.gz.">
+<Base title="Download" description="Download MicMute for Windows, macOS and Linux: Microsoft Store, installer, portable zip, universal macOS app, AppImage, .deb, .rpm and tar.gz.">
   <div class="wrap download">
     <header class="section-head">
       <h1>Download MicMute</h1>
@@ -37,6 +38,12 @@ const systems = [
             </div>
             <span class="yours" hidden>Your system</span>
           </div>
+          {s.os === 'windows' && (
+            <div class="store">
+              <StoreBadge />
+              <p>Signed by Microsoft and updated by the Store</p>
+            </div>
+          )}
           <ul>
             {all.filter((d) => d.os === s.os).map((d) => (
               <li>
@@ -57,7 +64,7 @@ const systems = [
     <div class="notes">
       <p>
         <strong>Package managers.</strong> On macOS: <code>brew install --cask saifaqqad/tap/micmute</code>. Scoop and winget
-        follow with the first stable release.
+        are on the way.
       </p>
       <p>
         <strong>Older versions and checksums</strong> are on the <a href={ReleasesUrl}>releases page</a>. Each archive
@@ -148,8 +155,8 @@ const systems = [
   }
 
   .system {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
+    display: flex;
+    flex-direction: column;
     gap: 16px;
     padding: 24px;
     border: 1px solid var(--line);
@@ -187,6 +194,17 @@ const systems = [
         margin-block-start: 3px;
         fill: var(--accent-text);
       }
+    }
+  }
+
+  .store {
+    display: grid;
+    gap: 8px;
+    padding-inline: 12px;
+
+    & p {
+      color: var(--text-2);
+      font-size: 0.875rem;
     }
   }
 
@@ -235,7 +253,8 @@ const systems = [
   }
 
   .system-guide {
-    justify-self: start;
+    align-self: start;
+    margin-block-start: auto;
     color: var(--text-2);
     font-size: 0.875rem;
 

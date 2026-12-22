@@ -10,6 +10,7 @@ Commands go to the MicMute that's running. If it isn't running, the command star
 | System | Command |
 |---|---|
 | Windows | `micmute-cli.exe`, next to `MicMute.exe` |
+| Windows, from the Microsoft Store | `micmute` |
 | macOS | `/Applications/MicMute.app/Contents/MacOS/MicMute` |
 | Linux | `micmute` |
 

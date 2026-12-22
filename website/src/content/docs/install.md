@@ -12,11 +12,17 @@ Every release is on the [download page](/download/) and on [GitHub](https://gith
 
 Needs Windows 10 or 11 (64-bit).
 
-Download the **installer** (`SaifAqqad.MicMute-win-Setup.exe`) and run it. It doesn't need admin rights, and MicMute keeps itself up to date afterwards.
+The easiest way is the [Microsoft Store](https://apps.microsoft.com/detail/9n4qrr052kgz). The Store signs MicMute and keeps it up to date.
+
+Or download the **installer** (`SaifAqqad.MicMute-win-Setup.exe`) and run it. It doesn't need admin rights, and MicMute keeps itself up to date afterwards.
 
 If you'd rather not install anything, use the **portable zip** (`micmute-<version>-win-x64.zip`) instead. It keeps its settings next to `MicMute.exe`.
 
-MicMute isn't code-signed yet, so Windows SmartScreen may warn you about it. Click **More info**, then **Run anyway**.
+The installer and the portable zip aren't code-signed, so Windows SmartScreen may warn you about them. Click **More info**, then **Run anyway**. The Microsoft Store version doesn't have this warning.
+
+The Microsoft Store version can't run as administrator, so its hotkeys don't work while an app that runs as administrator is in front. If you need that, use the installer or the portable zip.
+
+To move from the installer to the Microsoft Store version, [uninstall](#uninstall) MicMute first, then install it from the Store. It starts with a copy of your settings. Turn **Launch at login** on again in **Settings ▸ App settings**.
 
 ## macOS
 
@@ -72,16 +78,18 @@ On Wayland, read [Linux setup](/docs/linux/) next.
 
 The Windows installer and the AppImage update themselves. MicMute checks for a new version when it starts, downloads it in the background, and installs it the next time it starts. To update right away, go to **Settings ▸ About**, click **Check for updates**, then **Install and restart**.
 
+The Microsoft Store updates its version. To update right away, open the Store's **Downloads** page and check for updates.
+
 Every other download tells you when a new version is out. Get it from the [download page](/download/) or update it with your package manager.
 
 ## Uninstall
 
 | If you installed | Remove it with |
 |---|---|
-| With the Windows installer | **Windows Settings ▸ Apps ▸ Installed apps ▸ MicMute ▸ Uninstall** |
+| From the Microsoft Store, or with the Windows installer | **Windows Settings ▸ Apps ▸ Installed apps ▸ MicMute ▸ Uninstall** |
 | The portable zip, tar.gz or AppImage | Quit MicMute and delete its files |
 | On macOS | Quit MicMute and move it to the Bin |
 | With Homebrew | `brew uninstall --cask micmute` (add `--zap` to delete your settings too) |
 | The .deb or .rpm | `sudo apt remove micmute` or `sudo dnf remove micmute` |
 
-Your settings stay on your computer in case you come back. To remove them too, delete the [settings folder](/docs/app-settings/#where-settings-are-kept).
+Uninstalling the Microsoft Store version also deletes its settings. With every other download, your settings stay on your computer in case you come back. To remove them too, delete the [settings folder](/docs/app-settings/#where-settings-are-kept).

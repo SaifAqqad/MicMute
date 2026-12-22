@@ -10,7 +10,7 @@ Start with **Settings ▸ Permissions**. It shows what MicMute is missing, with 
 ## The hotkey does nothing
 
 - Check that **Pause hotkeys** is off in the tray menu, and that the app you're in isn't under **Apps that turn off hotkeys** on the profile's **Apps** tab.
-- **Windows:** keys pressed in an app running as administrator don't reach MicMute. Turn on **Run as administrator** in **Settings ▸ App settings**.
+- **Windows:** keys pressed in an app running as administrator don't reach MicMute. Turn on **Run as administrator** in **Settings ▸ App settings**. The [Microsoft Store version](/docs/install/#windows) doesn't have this setting.
 - **macOS:** after each MicMute update, macOS turns off Input Monitoring. Turn it back on in **System Settings ▸ Privacy & Security ▸ Input Monitoring**. If it's already on, remove MicMute with **−**, add it again, and restart MicMute.
 - **Linux on Wayland:** check **How hotkeys are read** in **Settings ▸ App settings**. With *Desktop shortcuts*, your desktop may still be waiting for you to confirm the keys. See [Linux setup](/docs/linux/#how-hotkeys-are-read).
 - Another app may be taking the key first. Try a different key.

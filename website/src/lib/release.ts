@@ -16,6 +16,8 @@ const Repo = 'SaifAqqad/MicMute';
 export const RepoUrl = `https://github.com/${Repo}`;
 export const ReleasesUrl = `${RepoUrl}/releases`;
 export const LatestReleaseUrl = `${ReleasesUrl}/latest`;
+/** Downloads the Microsoft Store's own installer for MicMute, as Microsoft's badge does. */
+export const StoreInstallUrl = 'https://get.microsoft.com/installer/download/9n4qrr052kgz?referrer=appbadge';
 export const LatestReleaseApi = `https://api.github.com/repos/${Repo}/releases/latest`;
 
 /** The fields of GitHub's release JSON this site reads. */

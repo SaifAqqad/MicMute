@@ -10,7 +10,7 @@ Open **Settings ▸ App settings**.
 ## Startup
 
 - **Launch at login** starts MicMute in the background when you log in.
-- **Run as administrator** (Windows) lets your hotkeys work while an app that runs as administrator is in front.
+- **Run as administrator** (Windows) lets your hotkeys work while an app that runs as administrator is in front. The Microsoft Store version doesn't have it.
 - **Start muted** mutes the microphone when MicMute starts and whenever the profile changes.
 
 ## Behavior
@@ -32,7 +32,7 @@ Open **Settings ▸ App settings**.
 
 ## Updates and files
 
-- **Check for updates automatically** looks for a new version when MicMute starts. See [Updates](/docs/install/#updates).
+- **Check for updates automatically** looks for a new version when MicMute starts. The Microsoft Store version doesn't have it, because the Store updates it. See [Updates](/docs/install/#updates).
 - **Settings file** opens the file MicMute keeps your settings in.
 - **View logs** opens the log. It helps when something isn't working.
 - **Setup assistant ▸ Run setup** goes through [setup](/docs/getting-started/#setup) again.
@@ -42,6 +42,7 @@ Open **Settings ▸ App settings**.
 | System | Folder |
 |---|---|
 | Windows | `%APPDATA%\MicMute`, or next to `MicMute.exe` for the portable zip |
+| Windows, from the Microsoft Store | `%LOCALAPPDATA%\Packages\SaifAlaqqad.MicMute-MicrophoneMuteHotkey_74seyw2pab6k0\LocalState` |
 | macOS | `~/Library/Application Support/MicMute` |
 | Linux | `~/.config/micmute` |
 
