@@ -64,8 +64,8 @@ On Windows, you can also get it from the Microsoft Store:
 
 <a href="https://get.microsoft.com/installer/download/9n4qrr052kgz?referrer=appbadge">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg" />
-    <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download MicMute from the Microsoft Store" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20dark.svg" />
+    <img src="https://get.microsoft.com/images/en-us%20light.svg" width="200" alt="Download MicMute from the Microsoft Store" />
   </picture>
 </a>
 

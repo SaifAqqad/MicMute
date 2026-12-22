@@ -38,13 +38,13 @@ const systems = [
             </div>
             <span class="yours" hidden>Your system</span>
           </div>
-          {s.os === 'windows' && (
-            <div class="store">
-              <StoreBadge />
-              <p>Signed by Microsoft and updated by the Store</p>
-            </div>
-          )}
           <ul>
+            {s.os === 'windows' && (
+              <li class="store">
+                <StoreBadge />
+                <span class="file-note">Updated automatically by the Store</span>
+              </li>
+            )}
             {all.filter((d) => d.os === s.os).map((d) => (
               <li>
                 <a href={d.href} data-download-id={d.id}>
@@ -176,7 +176,7 @@ const systems = [
       list-style: none;
     }
 
-    & ul a {
+    & ul a[data-download-id] {
       display: grid;
       grid-template-columns: 18px 1fr;
       gap: 0 12px;
@@ -200,12 +200,7 @@ const systems = [
   .store {
     display: grid;
     gap: 8px;
-    padding-inline: 12px;
-
-    & p {
-      color: var(--text-2);
-      font-size: 0.875rem;
-    }
+    padding: 10px 12px;
   }
 
   .system-head {

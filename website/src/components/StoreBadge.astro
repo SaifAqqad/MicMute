@@ -14,8 +14,8 @@ const { windowsOnly = false } = Astro.props;
 ---
 <a class="store-badge" href={StoreInstallUrl} data-store-badge hidden={windowsOnly}>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="/ms-store-light.svg" />
-    <img src="/ms-store-dark.svg" width="161" height="44" alt="Get MicMute from the Microsoft Store" />
+    <source media="(prefers-color-scheme: dark)" srcset="/ms-store-dark.svg" />
+    <img src="/ms-store-light.svg" width="161" height="44" alt="Get MicMute from the Microsoft Store" />
   </picture>
 </a>
 
@@ -35,6 +35,8 @@ const { windowsOnly = false } = Astro.props;
     display: block;
     inline-size: 161px;
     border-radius: 5px;
+    /* The badge is close to the page's own color in both themes */
+    box-shadow: 0 0 0 1px var(--line-strong);
     transition: transform var(--fast) var(--ease);
 
     &:active {
