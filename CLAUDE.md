@@ -144,7 +144,7 @@ Written for people using MicMute, not for developers. Build them from
 
 | | |
 |---|---|
-| **Windows** | [Installer](…/SaifAqqad.MicMute-win-Setup.exe) (updates itself) · [Portable zip](…/micmute-<v>-win-x64.zip) |
+| **Windows** | [Microsoft Store](https://apps.microsoft.com/detail/9n4qrr052kgz) · [Installer](…/SaifAqqad.MicMute-win-Setup.exe) (updates itself) · [Portable zip](…/micmute-<v>-win-x64.zip) |
 | **macOS 13+** | [Universal app](…/micmute-<v>-osx-universal.zip) · Homebrew: `brew install --cask saifaqqad/tap/micmute`. Not notarized: open it once via System Settings ▸ Privacy & Security ▸ Open Anyway. |
 | **Linux** | [AppImage](…/SaifAqqad.MicMute.AppImage) (updates itself) · [.deb](…/micmute_<deb v>_amd64.deb) · [.rpm](…/micmute-<rpm v>-1.x86_64.rpm) · [tar.gz](…/micmute-<v>-linux-x64.tar.gz) |
 | **GNOME extension** | [micmute@saifaqqad.github.io](…/micmute@saifaqqad.github.io.shell-extension.zip) (optional; also installable from Settings ▸ Permissions) |
@@ -167,7 +167,8 @@ Already installed from the Windows installer or the AppImage? MicMute updates it
 ```
 
 Drop the pre-release note for stable `vX.Y.Z` releases and mention Scoop and winget there once
-they're updated.
+they're updated. Leave the Microsoft Store link out of pre-releases: the Store only has stable versions,
+and gets each one a few days later, after certification.
 
 - Velopack pack ID is `SaifAqqad.MicMute`; the app updates itself from the `releases.<channel>.json`
   assets on GitHub. Pre-release builds also pick up pre-releases; stable builds only stable ones.
@@ -186,8 +187,8 @@ they're updated.
   zip as an alternative; PR to `microsoft/winget-pkgs` with `wingetcreate`, which fills the hashes).
 - Microsoft Store: MSIX package `SaifAlaqqad.MicMute-MicrophoneMuteHotkey` (Store ID `9N4QRR052KGZ`),
   built from the same binaries by `packaging/windows/msix/build-msix.ps1` (manifest and generated
-  logos next to it; listing text, screenshots and submission steps in `listing/`). The release run keeps the `.msixbundle`/`.msixupload` as the `store-windows`
-  workflow artifact only, never on the GitHub release. The Store signs it after certification and
+  logos next to it; listing text, screenshots and submission steps in `listing/`). The release run keeps
+  the `.msixbundle`/`.msixupload` as the `store-windows` workflow artifact only, never on the GitHub release. The Store signs it after certification and
   needs a four-part version ending in 0, so only stable tags go there. Upload by hand in Partner Center
   (*Start update ▸ Packages*, then *Submit for certification*) until the `store` job is switched on
   with the repository variable `STORE_AUTO_PUBLISH=true` and the `PARTNER_CENTER_*` secrets.

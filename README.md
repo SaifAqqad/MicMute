@@ -60,6 +60,15 @@ Available in English, العربية, Deutsch, Español, Français, Italiano, �
 Get it from **[micmute.app/download](https://micmute.app/download/)** or the
 [releases page](https://github.com/SaifAqqad/MicMute/releases). Windows 10/11, macOS 13+ and Linux (x64).
 
+On Windows, you can also get it from the Microsoft Store:
+
+<a href="https://get.microsoft.com/installer/download/9n4qrr052kgz?referrer=appbadge">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg" />
+    <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download MicMute from the Microsoft Store" />
+  </picture>
+</a>
+
 Or with Homebrew on macOS:
 
 ```bash
