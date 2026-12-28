@@ -15,12 +15,20 @@ internal static partial class ComNative
     public static readonly Guid IID_IAudioMeterInformation = new("C02216F6-8C67-4B5B-9D00-D008E73E0064");
     public static readonly Guid IID_IAudioClient = new("1CB9AD4C-DBFA-4C32-B178-C2F568A703B2");
     public static readonly Guid IID_IAudioCaptureClient = new("C8ADBD64-E71E-48A0-A4DE-185C395CD317");
+    public static readonly Guid IID_IAudioRenderClient = new("F294ACFC-3146-4483-A7BF-ADDCA7C260E2");
     public const uint CLSCTX_ALL = 0x17;
     public const uint DEVICE_STATE_ACTIVE = 0x1;
     public const int AUDCLNT_SHAREMODE_SHARED = 0;
     public const uint AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM = 0x80000000;
     public const uint AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY = 0x08000000;
+    public const uint AUDCLNT_STREAMFLAGS_EVENTCALLBACK = 0x00040000;
+    public const int AUDCLNT_E_UNSUPPORTED_FORMAT = unchecked((int)0x88890008);
     public const ushort WAVE_FORMAT_PCM = 1;
+    public const ushort WAVE_FORMAT_IEEE_FLOAT = 3;
+    public const ushort WAVE_FORMAT_EXTENSIBLE = 0xFFFE;
+
+    /// <summary>Where WAVEFORMATEXTENSIBLE keeps its sub-format, whose first two bytes are a plain format tag.</summary>
+    public const int SubFormatOffset = 24;
 
     public static readonly StrategyBasedComWrappers Wrappers = new();
 

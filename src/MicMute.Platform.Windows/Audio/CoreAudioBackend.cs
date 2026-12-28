@@ -71,7 +71,7 @@ public sealed partial class CoreAudioBackend : IAudioBackend
         return new AudioDevice(id, FriendlyName(device) ?? id, true);
     }
 
-    private static string? FriendlyName(IMMDevice device) =>
+    internal static string? FriendlyName(IMMDevice device) =>
         ReadProperty(device, PropertyKey.FriendlyName, value => value.vt == PropVariant.VT_LPWSTR ? Marshal.PtrToStringUni(value.value) : null);
 
     internal static Guid? ContainerId(IMMDevice device) =>

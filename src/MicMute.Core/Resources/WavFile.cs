@@ -88,4 +88,33 @@ public sealed class WavFile
         }
         return result;
     }
+
+    /// <summary>
+    /// Converts to interleaved stereo floats: mono plays on both sides, and of more channels only the
+    /// front two are kept.
+    /// </summary>
+    public float[] ToStereo()
+    {
+        var bytesPerSample = BitsPerSample / 8;
+        var frames = Data.Length / (bytesPerSample * Channels);
+        var result = new float[frames * 2];
+        for (var i = 0; i < frames; i++)
+        {
+            var o = i * bytesPerSample * Channels;
+            result[i * 2] = Sample(o);
+            result[(i * 2) + 1] = Channels > 1 ? Sample(o + bytesPerSample) : result[i * 2];
+        }
+
+        return result;
+    }
+
+    private float Sample(int offset) => (IsFloat, BitsPerSample) switch
+    {
+        (true, 32) => BitConverter.ToSingle(Data, offset),
+        (false, 8) => (Data[offset] - 128) / 128f,
+        (false, 16) => BitConverter.ToInt16(Data, offset) / 32768f,
+        (false, 24) => ((Data[offset] << 8) | (Data[offset + 1] << 16) | (Data[offset + 2] << 24)) / 2147483648f,
+        (false, 32) => BitConverter.ToInt32(Data, offset) / 2147483648f,
+        _ => 0,
+    };
 }

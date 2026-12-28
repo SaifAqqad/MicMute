@@ -33,7 +33,7 @@ public static unsafe partial class WindowsPlatform
             Overlay = overlay,
             Windows = new WindowsWindowTracker(),
             Idle = input,
-            Sound = new WaveOutSoundPlayer(),
+            Sound = new WasapiSoundPlayer(),
             Notifications = tray,
             Autostart = WindowsPackage.IsPackaged ? new PackagedAutostart() : new WindowsAutostart(),
             Theme = theme,
