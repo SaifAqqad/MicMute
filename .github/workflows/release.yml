@@ -183,6 +183,7 @@ jobs:
     if: ${{ !contains(github.ref_name, '-') && vars.STORE_AUTO_PUBLISH == 'true' }}
     runs-on: windows-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: store-windows, path: store }
       - uses: microsoft/microsoft-store-apppublisher@v1.1
@@ -193,5 +194,24 @@ jobs:
             --clientId "${{ secrets.PARTNER_CENTER_CLIENT_ID }}" --clientSecret "${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $upload = (Get-Item store/*.msixupload).FullName
-          msstore publish store --inputFile $upload --appId "${{ vars.STORE_APP_ID }}"
+          $app = "${{ vars.STORE_APP_ID }}"
+          # Uploads the package to a new draft, copied from the last published submission. That includes
+          # its "What's new" text, so replace it before submitting. A failure from here on leaves the
+          # draft in Partner Center, to finish by hand.
+          msstore publish store --inputFile $upload --appId $app --noCommit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          $file = "packaging/windows/msix/listing/whats-new/$v.txt"
+          if (Test-Path $file) { $notes = (Get-Content $file -Raw).Trim() }
+          else { $notes = "Fixes and improvements. Details: $env:REPO_URL/releases/tag/v$v" }
+          $json = msstore submission get $app | Out-String
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $submission = $json | ConvertFrom-Json
+          foreach ($listing in $submission.Listings.PSObject.Properties) {
+            $listing.Value.BaseListing | Add-Member -NotePropertyName ReleaseNotes -NotePropertyValue $notes -Force
+          }
+          # The submission holds a temporary upload link, so keep it out of the log.
+          msstore submission update $app ($submission | ConvertTo-Json -Depth 100 -Compress) | Out-Null
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          msstore submission publish $app
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

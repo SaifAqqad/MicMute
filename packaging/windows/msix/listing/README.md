@@ -61,8 +61,9 @@ gh variable set STORE_APP_ID --body 9N4QRR052KGZ
 gh variable set STORE_AUTO_PUBLISH --body true
 ```
 
-The `store` job then submits each stable tag's package. Only the package changes; the listing stays
-as it is.
+The `store` job then submits each stable tag's package, with *What's new in this version* taken from
+`whats-new/<version>.txt` (plain text, up to 1,500 characters; a generic line if the file is missing).
+Add that file before tagging. The rest of the listing stays as it is.
 
 ## Listing text
 

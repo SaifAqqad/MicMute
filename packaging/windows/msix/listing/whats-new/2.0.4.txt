@@ -1,0 +1,6 @@
+- Feedback sounds no longer play with noise and clicks, most noticeable with push-to-talk and quick presses.
+- Displays are now recognized by their model and serial number, so the floating indicator stays on the right one when you have several of the same model. Your saved positions are carried over.
+- The floating indicator returns to its place when displays are connected, disconnected or turned back on.
+- The pop-up shows on the display you placed it on, instead of always on the primary one.
+
+If you have several displays of the same model and the indicator starts on the wrong one, unlock it with its hotkey (Ctrl + Alt + F10 by default) and drag it into place once.

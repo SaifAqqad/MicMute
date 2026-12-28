@@ -102,6 +102,8 @@ Releases are made by pushing a tag, not with `gh release create`:
 
 1. Bump `<Version>` in `Directory.Build.props` (e.g. `2.0.0-alpha.3`). The release build takes its
    version from the tag; this file is what local builds and the About page show, so keep them equal.
+   For a stable version, also add `packaging/windows/msix/listing/whats-new/<version>.txt`: the user-facing
+   changes that affect Windows, as plain text for the Store's *What's new* (up to 1,500 characters).
 2. Commit, push to `main`, and wait for CI to pass on all three OSes.
 3. Tag that commit and push the tag:
    `git tag -a v2.0.0-alpha.3 -m "MicMute 2.0.0-alpha.3"` then `git push origin v2.0.0-alpha.3`.
