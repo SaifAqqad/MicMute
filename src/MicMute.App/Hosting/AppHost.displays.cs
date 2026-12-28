@@ -3,6 +3,8 @@ using Avalonia.Threading;
 using MicMute.App.Feedback;
 using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform.Shell;
+using MicMute.Platform.Linux.Shell;
 
 namespace MicMute.App.Hosting;
 
@@ -14,19 +16,13 @@ internal sealed partial class AppHost
     private DispatcherTimer? _screensSettled;
 
     /// <summary>
-    /// On the UI thread, before the service uses <paramref name="config"/>. Only Windows has better IDs
-    /// than the names older versions saved.
+    /// On the UI thread, before the service uses <paramref name="config"/>.
     /// </summary>
     private void UpgradePositions(AppConfig config)
     {
-        if (!OperatingSystem.IsWindows())
-        {
-            return;
-        }
-
         _screenWatcher = new Window();
         var locator = new ScreenLocator(_screenWatcher.Screens);
-        if (ScreenPositionUpgrade.Apply(config, locator.Identities))
+        if (ScreenPositionUpgrade.Apply(config, ConnectedDisplays(locator)))
         {
             SaveUpgradedPositions(config);
         }
@@ -35,7 +31,7 @@ internal sealed partial class AppHost
         _screensSettled.Tick += (_, _) =>
         {
             _screensSettled.Stop();
-            var displays = locator.Identities;
+            var displays = ConnectedDisplays(locator);
             _dispatcher.Post(() =>
             {
                 if (ScreenPositionUpgrade.Apply(_service.Config, displays))
@@ -50,6 +46,13 @@ internal sealed partial class AppHost
             _screensSettled.Start();
         };
     }
+
+    /// <summary>
+    /// On Linux straight from the system: under XWayland, the screens Avalonia sees can have other names
+    /// than the ones the Wayland overlay saved.
+    /// </summary>
+    private static IReadOnlyList<DisplayIdentity> ConnectedDisplays(ScreenLocator locator) =>
+        OperatingSystem.IsLinux() ? LinuxDisplays.All() : locator.Identities;
 
     private void SaveUpgradedPositions(AppConfig config)
     {

@@ -81,4 +81,16 @@ public class DisplayIdentityTests
         Assert.Equal("ABC1234", MonitorEdid.Parse(edid)!.Serial);
         Assert.Null(MonitorEdid.Parse([1, 2, 3]));
     }
+
+    [Fact]
+    public void ReadsTheSameIdentityFromNumbers()
+    {
+        Assert.Equal("edid:DEL-41B0-1234@A", MonitorEdid.FromNumbers(0x10AC, 0x41B0, 1234).Identify("A", null).Id);
+        Assert.Equal("edid:DEL-41B0@A", MonitorEdid.FromNumbers(0x10AC, 0x41B0, 0).Identify("A", null).Id);
+        Assert.Equal("edid:0000-0001@A", MonitorEdid.FromNumbers(0, 1, 0).Identify("A", null).Id);
+    }
+
+    [Fact]
+    public void AConnectorIsNotTakenForAnotherThatStartsTheSame() =>
+        Assert.Null(DisplayIdentity.Find("DP-10", ["DP-10"], [new DisplayIdentity("edid:DEL-41B0-1234@DP-1", "DP-1")]));
 }

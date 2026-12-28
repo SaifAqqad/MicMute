@@ -5,6 +5,7 @@ using Avalonia.Threading;
 using MicMute.Core.Config;
 using MicMute.Core.Platform.Audio;
 using MicMute.Core.Platform.Feedback;
+using MicMute.Core.Platform.Shell;
 using MicMute.Platform.Linux.Wayland;
 using System.Runtime.Versioning;
 
@@ -33,7 +34,7 @@ internal sealed class LayerShellOverlay : IOverlayService
     {
         _surface = surface;
         _surface.ScaleChanged += () => Dispatcher.UIThread.Post(Render);
-        _surface.Moved += position => Dispatcher.UIThread.Post(() => OnMoved(position));
+        _surface.Moved += (position, display) => Dispatcher.UIThread.Post(() => OnMoved(position, display));
     }
 
     public bool IsSupported => true;
@@ -170,14 +171,14 @@ internal sealed class LayerShellOverlay : IOverlayService
         }
     }
 
-    private void OnMoved(ScreenPosition position)
+    private void OnMoved(ScreenPosition position, DisplayIdentity? display)
     {
         if (_config is null)
         {
             return;
         }
 
-        _config.Positions.RemoveAll(p => p.DisplayId == position.DisplayId || p.DisplayId is null);
+        _config.Positions.RemoveAll(p => p.DisplayId is null || display?.Replaces(p.DisplayId) == true);
         _config.Positions.Insert(0, position);
         PositionsChanged?.Invoke();
         Render(); // tells the surface the drop is saved

@@ -50,8 +50,8 @@ public static unsafe partial class WindowsPlatform
     {
         // The whole instance ("5&1b0e5cb1&0&UID4353"): the UID alone only numbers the ports of one graphics adapter.
         var edid = MonitorEdid.Parse(ReadEdid(model, instance));
-        var id = edid is null ? model : edid.Serial is null ? edid.Model : $"{edid.Model}-{edid.Serial}";
-        return new DisplayIdentity($"edid:{id}{DisplayIdentity.PortSeparator}{instance}", name, $"{name}_{edid?.RawSerial}");
+        var legacyId = $"{name}_{edid?.RawSerial}";
+        return (edid ?? new MonitorEdid(model, string.Empty)).Identify(instance, name, legacyId);
     }
 
     private static byte[]? ReadEdid(string model, string instance)

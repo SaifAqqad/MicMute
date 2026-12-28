@@ -1,5 +1,6 @@
 ﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform.Shell;
 using MicMute.Platform.Linux.Input;
 using MicMute.Platform.Linux.Input.Native;
 using MicMute.Platform.Linux.Wayland.Native;
@@ -39,7 +40,7 @@ public sealed unsafe partial class WaylandOverlaySurface : IDisposable
     public event Action? ScaleChanged;
 
     /// <summary>The user finished dragging the overlay; raised on the Wayland thread.</summary>
-    public event Action<ScreenPosition>? Moved;
+    public event Action<ScreenPosition, DisplayIdentity?>? Moved;
 
     /// <summary>
     /// Connects to the compositor if it offers the layer shell; null otherwise (GNOME, X11 sessions,

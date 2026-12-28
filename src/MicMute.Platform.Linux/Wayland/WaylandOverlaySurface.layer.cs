@@ -1,5 +1,6 @@
 ﻿using MicMute.Core.Config;
 using MicMute.Core.Diagnostics;
+using MicMute.Core.Platform.Shell;
 using MicMute.Platform.Linux.Input;
 using MicMute.Platform.Linux.Wayland.Native;
 using System.Runtime.InteropServices;
@@ -103,10 +104,11 @@ public sealed unsafe partial class WaylandOverlaySurface
         _placedFrom = frame.Positions;
         WaylandOutput? output = null;
         int left = 0, top = 0;
+        var displays = _outputs.Where(o => o.Width > 0).Select(o => o.Identity).OfType<DisplayIdentity>().ToList();
         foreach (var saved in frame.Positions)
         {
-            output = _outputs.Find(o => o.Width > 0 && o.Name is { } n && saved.DisplayId is { } id
-                && (id == n || id.Contains(n, StringComparison.OrdinalIgnoreCase)));
+            var match = saved.DisplayId is { } id ? DisplayIdentity.Find(id, frame.Positions.Select(p => p.DisplayId), displays) : null;
+            output = match is null ? null : _outputs.Find(o => ReferenceEquals(o.Identity, match));
             if (output is null && saved.DisplayId is not null)
             {
                 continue;

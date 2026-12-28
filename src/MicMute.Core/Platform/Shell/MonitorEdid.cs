@@ -19,9 +19,7 @@ public sealed record MonitorEdid(string Model, string RawSerial)
             return null;
         }
 
-        var mfg = (edid[8] << 8) | edid[9];
-        var vendor = new string([Letter(mfg >> 10), Letter(mfg >> 5), Letter(mfg)]);
-        var product = (edid[11] << 8) | edid[10];
+        var model = ModelName((uint)((edid[8] << 8) | edid[9]), (uint)((edid[11] << 8) | edid[10]));
         var serial = string.Empty;
         for (var offset = 54; offset <= 108; offset += 18)
         {
@@ -36,8 +34,26 @@ public sealed record MonitorEdid(string Model, string RawSerial)
             serial = BitConverter.ToUInt32(edid, 12).ToString(CultureInfo.InvariantCulture);
         }
 
-        return new MonitorEdid($"{vendor}-{product:X4}", serial);
+        return new MonitorEdid(model, serial);
     }
 
-    private static char Letter(int bits) => (char)('A' - 1 + (bits & 0x1F));
+    /// <summary>From the same fields as numbers, for systems that only give out those.</summary>
+    public static MonitorEdid FromNumbers(uint vendor, uint product, uint serial) =>
+        new(ModelName(vendor, product), serial.ToString(CultureInfo.InvariantCulture));
+
+    /// <summary>The identity of this monitor.</summary>
+    /// <param name="port">Where it's connected, to tell monitors apart that share a serial or have none.</param>
+    /// <param name="name">What older versions saved positions under.</param>
+    /// <param name="legacyId">1.x's ID, if the platform had one.</param>
+    public DisplayIdentity Identify(string port, string? name, string? legacyId = null) =>
+        new($"{DisplayIdentity.EdidPrefix}{(Serial is null ? Model : $"{Model}-{Serial}")}{DisplayIdentity.PortSeparator}{port}", name, legacyId);
+
+    private static string ModelName(uint vendor, uint product)
+    {
+        // Three letters of five bits each; virtual displays can have anything here.
+        char[] letters = [Letter(vendor >> 10), Letter(vendor >> 5), Letter(vendor)];
+        return vendor <= 0x7FFF && letters.All(char.IsAsciiLetterUpper) ? $"{new string(letters)}-{product:X4}" : $"{vendor:X4}-{product:X4}";
+    }
+
+    private static char Letter(uint bits) => (char)('A' - 1 + (bits & 0x1F));
 }

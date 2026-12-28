@@ -38,7 +38,7 @@ Add the game to **Apps that close MicMute** on the profile's **Apps** tab. MicMu
 
 Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F10</kbd> to unlock it, drag it where you want it, and press the hotkey again. MicMute remembers a position for each display.
 
-Version 2.0.3 and older couldn't tell displays of the same model apart on Windows. If the indicator is on the wrong one after updating, dragging it once fixes it.
+Version 2.0.3 and older couldn't tell displays of the same model apart on Windows and macOS, and on Linux lost track of a display that moved to another port. If the indicator is on the wrong one after updating, dragging it once fixes it.
 
 ## The voice activity dot doesn't light up
 

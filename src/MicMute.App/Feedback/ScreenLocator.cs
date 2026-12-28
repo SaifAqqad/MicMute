@@ -2,6 +2,8 @@
 using Avalonia.Platform;
 using MicMute.Core.Config;
 using MicMute.Core.Platform.Shell;
+using MicMute.Platform.Linux.Shell;
+using MicMute.Platform.MacOS.Shell;
 using MicMute.Platform.Windows;
 using System.Runtime.Versioning;
 
@@ -9,7 +11,7 @@ namespace MicMute.App.Feedback;
 
 /// <summary>
 /// Matches saved positions to a window's screens. Avalonia only knows a screen by its model name, which
-/// displays of the same model share, so on Windows the IDs come from the monitors themselves.
+/// displays of the same model share, or on Linux by its connector, so the IDs come from the system.
 /// </summary>
 internal sealed class ScreenLocator
 {
@@ -46,7 +48,18 @@ internal sealed class ScreenLocator
     private static DisplayIdentity Named(Screen screen) => new(screen.DisplayName ?? string.Empty, screen.DisplayName);
 
     private static List<(Screen Screen, DisplayIdentity Identity)> Identify(IReadOnlyList<Screen> screens) =>
-        OperatingSystem.IsWindows() ? IdentifyWindows(screens) : [.. screens.Select(s => (s, Named(s)))];
+        OperatingSystem.IsWindows() ? IdentifyWindows(screens)
+        : OperatingSystem.IsMacOS() ? IdentifyMac(screens)
+        : OperatingSystem.IsLinux() ? IdentifyLinux(screens)
+        : [.. screens.Select(s => (s, Named(s)))];
+
+    [SupportedOSPlatform("macos")]
+    private static List<(Screen Screen, DisplayIdentity Identity)> IdentifyMac(IReadOnlyList<Screen> screens) =>
+        [.. screens.Select(s => (s, s.TryGetPlatformHandle() is { Handle: not 0 } display ? MacDisplays.Identify((uint)display.Handle, s.DisplayName) : Named(s)))];
+
+    [SupportedOSPlatform("linux")]
+    private static List<(Screen Screen, DisplayIdentity Identity)> IdentifyLinux(IReadOnlyList<Screen> screens) =>
+        [.. screens.Select(s => (s, s.DisplayName is { Length: > 0 } connector ? LinuxDisplays.Identify(connector) : Named(s)))];
 
     [SupportedOSPlatform("windows")]
     private static List<(Screen Screen, DisplayIdentity Identity)> IdentifyWindows(IReadOnlyList<Screen> screens)

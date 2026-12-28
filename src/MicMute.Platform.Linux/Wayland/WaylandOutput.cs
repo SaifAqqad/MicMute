@@ -1,8 +1,13 @@
-﻿namespace MicMute.Platform.Linux.Wayland;
+﻿using MicMute.Core.Platform.Shell;
+using MicMute.Platform.Linux.Shell;
+
+namespace MicMute.Platform.Linux.Wayland;
 
 /// <summary>A monitor as <c>wl_output</c> and <c>zxdg_output_v1</c> describe it, in logical (scaled) pixels.</summary>
 internal sealed class WaylandOutput(uint registryName)
 {
+    private DisplayIdentity? _identity;
+
     public uint RegistryName { get; } = registryName;
 
     public WaylandProxy? Proxy { get; set; }
@@ -11,6 +16,9 @@ internal sealed class WaylandOutput(uint registryName)
 
     /// <summary>Connector name such as "DP-1", the same name X11 and GNOME use for the display.</summary>
     public string? Name { get; set; }
+
+    /// <summary>What saved positions know the display by; null until the compositor has named it.</summary>
+    public DisplayIdentity? Identity => _identity ??= Name is null ? null : LinuxDisplays.Identify(Name);
 
     public int X { get; set; }
 

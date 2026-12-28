@@ -156,13 +156,13 @@ public sealed unsafe partial class WaylandOverlaySurface
 
         _dropped = new ScreenPosition
         {
-            DisplayId = _output.Name,
+            DisplayId = _output.Identity?.Id,
             X = Math.Clamp(_left / (double)Math.Max(1, _output.Width), 0, 1),
             Y = Math.Clamp(_top / (double)Math.Max(1, _output.Height), 0, 1),
         };
         _droppedAt = Environment.TickCount64;
         // Before the scale change, so the app has saved the drop when it renders for the new scale.
-        Moved?.Invoke(_dropped);
+        Moved?.Invoke(_dropped, _output.Identity);
         if (target is not null)
         {
             CreateSurface(frame);

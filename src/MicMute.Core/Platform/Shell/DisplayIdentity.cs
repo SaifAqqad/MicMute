@@ -2,14 +2,14 @@
 
 /// <summary>What tells a connected display apart from the others, including others of the same model.</summary>
 /// <param name="Id">
-/// The ID positions are saved under. On Windows <c>edid:MFG-PRODUCT-SERIAL@PORT</c>, without the serial
-/// when the display has none; elsewhere the display's name.
+/// The ID positions are saved under: <c>edid:MFG-PRODUCT-SERIAL@PORT</c>, without the serial when the
+/// display has none. A display that can't be identified goes by its name.
 /// </param>
-/// <param name="Name">The model name the system shows, which 2.0.x saved positions under.</param>
+/// <param name="Name">What 2.0.x saved positions under: the model name, or on Linux the connector.</param>
 /// <param name="LegacyId">1.x's ID, if the platform had one.</param>
 public sealed record DisplayIdentity(string Id, string? Name = null, string? LegacyId = null)
 {
-    private const string EdidPrefix = "edid:";
+    internal const string EdidPrefix = "edid:";
 
     /// <summary>Separates the monitor's own part of the ID from the port it's connected to.</summary>
     public const char PortSeparator = '@';
@@ -30,7 +30,8 @@ public sealed record DisplayIdentity(string Id, string? Name = null, string? Leg
 
         var free = Free(allSavedIds, displays);
         return SameMonitor(savedId, free).FirstOrDefault()
-            ?? free.Find(d => !IsEdid(savedId) && !string.IsNullOrEmpty(d.Name) && savedId.Contains(d.Name, StringComparison.OrdinalIgnoreCase));
+            // 1.x's "NAME_SERIAL" for a display whose name has changed since.
+            ?? free.Find(d => !IsEdid(savedId) && savedId.Contains('_') && !string.IsNullOrEmpty(d.Name) && savedId.Contains(d.Name, StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>
