@@ -65,6 +65,13 @@ The `store` job then submits each stable tag's package, with *What's new in this
 `whats-new/<version>.txt` (plain text, up to 1,500 characters; a generic line if the file is missing).
 Add that file before tagging. The rest of the listing stays as it is.
 
+If that job fails, the GitHub release is unaffected. Fix the cause on `main`, then submit the same build
+again (this discards a draft left in Partner Center):
+
+```bash
+gh workflow run store -f version=<version> -f run_id=<release run id>
+```
+
 ## Listing text
 
 **Product name:** MicMute - Microphone Mute Hotkey

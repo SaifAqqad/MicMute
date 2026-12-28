@@ -1,0 +1,80 @@
+name: store
+
+# Sends a stable release's package to the Microsoft Store and submits it for certification; the Store
+# signs it. The release workflow calls this, and it can be run by hand to retry a failed submission.
+on:
+  workflow_call:
+    inputs:
+      version: { type: string, required: true }
+      run_id: { type: string, required: true }
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to submit, such as 2.0.4
+        required: true
+      run_id:
+        description: ID of the release run that built it
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: store
+
+jobs:
+  submit:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: store-windows
+          path: store
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - uses: microsoft/microsoft-store-apppublisher@v1.1
+        with: { version: v0.4.5 }
+      - name: Submit to the Microsoft Store
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+          APP_ID: ${{ vars.STORE_APP_ID }}
+          TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
+          SELLER_ID: ${{ secrets.PARTNER_CENTER_SELLER_ID }}
+          CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}
+        run: |
+          # The listing's text passes through here on its way back to the Store.
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $v = $env:VERSION.TrimStart('v')
+          $upload = (Get-Item "store/MicMute_$v.0_x64.msixupload" -ErrorAction Stop).FullName
+          msstore reconfigure --tenantId $env:TENANT_ID --sellerId $env:SELLER_ID --clientId $env:CLIENT_ID --clientSecret $env:CLIENT_SECRET
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # Uploads the package to a new draft, copied from the last published submission. That includes
+          # its "What's new" text, so replace it before submitting. A failure from here on leaves the
+          # draft in Partner Center, to finish by hand.
+          msstore publish $upload --appId $env:APP_ID --noCommit --replacePackages
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $file = "packaging/windows/msix/listing/whats-new/$v.txt"
+          if (Test-Path $file) { $notes = (Get-Content $file -Raw).Trim() }
+          else { $notes = "Fixes and improvements. Details: https://github.com/SaifAqqad/MicMute/releases/tag/v$v" }
+          $json = msstore submission get $env:APP_ID | Out-String
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $submission = $json | ConvertFrom-Json
+          foreach ($listing in $submission.Listings.PSObject.Properties) {
+            $listing.Value.BaseListing | Add-Member -NotePropertyName ReleaseNotes -NotePropertyValue $notes -Force
+          }
+          # The submission holds a temporary upload link, so keep it out of the log.
+          msstore submission update $env:APP_ID ($submission | ConvertTo-Json -Depth 100 -Compress) | Out-Null
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # Read it back: once submitted, the text can't be changed until certification ends.
+          $saved = (msstore submission get $env:APP_ID | Out-String | ConvertFrom-Json).Listings.PSObject.Properties
+          $wrong = @($saved | Where-Object { ($_.Value.BaseListing.ReleaseNotes -replace "`r`n", "`n") -ne ($notes -replace "`r`n", "`n") })
+          if (@($saved).Count -eq 0 -or $wrong.Count -gt 0) { Write-Error "The draft doesn't have the new What's new text"; exit 1 }
+          Write-Host "What's new is set for: $($saved.Name -join ', ')"
+          msstore submission publish $env:APP_ID
+          exit $LASTEXITCODE
