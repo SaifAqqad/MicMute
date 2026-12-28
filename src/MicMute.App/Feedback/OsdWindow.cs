@@ -29,6 +29,7 @@ internal sealed class OsdWindow : Window
     private readonly Border _iconCircle;
     private readonly PathIcon _icon;
     private readonly TextBlock _text;
+    private readonly ScreenLocator _locator;
     private readonly DispatcherTimer _hideTimer = new() { Interval = TimeSpan.FromMilliseconds(1100) };
     private TaskCompletionSource<ScreenPosition?>? _pick;
 
@@ -59,6 +60,7 @@ internal sealed class OsdWindow : Window
             Transitions = [new DoubleTransition { Property = OpacityProperty, Duration = TimeSpan.FromMilliseconds(140) }],
         };
         Content = _card;
+        _locator = new ScreenLocator(Screens);
 
         _hideTimer.Tick += (_, _) =>
         {
@@ -113,7 +115,7 @@ internal sealed class OsdWindow : Window
 
     private void PositionFor(ScreenPosition? position)
     {
-        var screen = Screens.Primary ?? Screens.All.FirstOrDefault();
+        var screen = (position is null ? null : _locator.Find(position, [position])) ?? Screens.Primary ?? Screens.All.FirstOrDefault();
         if (screen is null)
         {
             return;
@@ -208,7 +210,7 @@ internal sealed class OsdWindow : Window
             var area = screen.WorkingArea;
             result = new ScreenPosition
             {
-                DisplayId = screen.DisplayName,
+                DisplayId = _locator.Identity(screen).Id,
                 X = Math.Clamp((Position.X - area.X) / (double)area.Width, 0, 1),
                 Y = Math.Clamp((Position.Y - area.Y) / (double)area.Height, 0, 1),
             };

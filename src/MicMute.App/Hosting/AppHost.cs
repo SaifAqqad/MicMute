@@ -81,6 +81,7 @@ internal sealed partial class AppHost
 
         _platform = await CreatePlatformAsync(config);
         AddIntegrations(config);
+        UpgradePositions(config);
 
         _service = CreateService(config);
         _dispatcher.Invoke(() =>

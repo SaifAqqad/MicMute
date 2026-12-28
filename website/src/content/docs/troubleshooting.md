@@ -34,6 +34,12 @@ Add the game to **Apps that close MicMute** on the profile's **Apps** tab. MicMu
 - Check **Show** on the **Sound & display** tab. *Only when muted* hides it while you're live.
 - If it's behind a game, turn on **Show over fullscreen games**. On Linux, see [Floating indicator](/docs/linux/#floating-indicator).
 
+## The floating indicator is on the wrong display
+
+Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F10</kbd> to unlock it, drag it where you want it, and press the hotkey again. MicMute remembers a position for each display.
+
+Version 2.0.3 and older couldn't tell displays of the same model apart on Windows. If the indicator is on the wrong one after updating, dragging it once fixes it.
+
 ## The voice activity dot doesn't light up
 
 - Lower **Minimum sound level**.

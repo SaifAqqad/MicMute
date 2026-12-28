@@ -4,15 +4,13 @@ using MicMute.Core.Platform;
 using MicMute.Core.Platform.Feedback;
 using MicMute.Platform.Windows.Audio;
 using MicMute.Platform.Windows.Input;
-using MicMute.Platform.Windows.Native;
 using MicMute.Platform.Windows.Shell;
-using Microsoft.Win32;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using System.Text;
 
 namespace MicMute.Platform.Windows;
 
+/// <summary>Builds the Windows platform services and the hooks for importing 1.x settings.</summary>
 [SupportedOSPlatform("windows")]
 public static unsafe partial class WindowsPlatform
 {
@@ -44,7 +42,7 @@ public static unsafe partial class WindowsPlatform
     public static LegacyImportOptions LegacyImportOptions(string assetDestination) => new()
     {
         VirtualKeyMapper = MapVirtualKey,
-        DisplayIdMapper = legacy => Displays().FirstOrDefault(d => string.Equals(d.LegacyId, legacy, StringComparison.OrdinalIgnoreCase)).Id,
+        DisplayIdMapper = legacy => Displays().Find(d => string.Equals(d.Identity.LegacyId, legacy, StringComparison.OrdinalIgnoreCase))?.Identity.Id,
         AssetDestinationDirectory = assetDestination,
     };
 
@@ -61,72 +59,6 @@ public static unsafe partial class WindowsPlatform
         var extended = (scan & 0xFF00) is 0xE000 or 0xE100;
         return KeyMaps.FromScanCode((int)(scan & 0xFF) | (extended ? 0x100 : 0));
     }
-
-    /// <summary>
-    /// Connected monitors with a stable EDID-based ID ("edid:MFG-PRODUCT-SERIAL") and v1's ID
-    /// ("&lt;DeviceString&gt;_&lt;serial&gt;") so v1 overlay positions can be mapped.
-    /// </summary>
-    public static List<DisplayInfo> Displays()
-    {
-        var result = new List<DisplayInfo>();
-        var adapter = new DISPLAY_DEVICEW { cb = (uint)sizeof(DISPLAY_DEVICEW) };
-        for (uint a = 0; EnumDisplayDevicesW(null, a, ref adapter, 0); a++)
-        {
-            var adapterName = new string(adapter.DeviceName);
-            var monitor = new DISPLAY_DEVICEW { cb = (uint)sizeof(DISPLAY_DEVICEW) };
-            for (uint m = 0; EnumDisplayDevicesW(adapterName, m, ref monitor, 1 /* EDD_GET_DEVICE_INTERFACE_NAME */); m++)
-            {
-                var deviceString = new string(monitor.DeviceString).Trim();
-                var interfaceName = new string(monitor.DeviceID); // \\?\DISPLAY#DEL41B0#5&...#{guid}
-                var parts = interfaceName.Split('#');
-                if (parts.Length < 3)
-                {
-                    continue;
-                }
-
-                var edid = ReadEdid(parts[1], parts[2]);
-                var (id, serial) = ParseEdid(edid, parts[1]);
-                result.Add(new DisplayInfo(adapterName, id, $"{deviceString}_{serial}"));
-            }
-        }
-        return result;
-    }
-
-    private static byte[]? ReadEdid(string model, string instance)
-    {
-        using var key = Registry.LocalMachine.OpenSubKey($@"SYSTEM\CurrentControlSet\Enum\DISPLAY\{model}\{instance}\Device Parameters");
-        return key?.GetValue("EDID") as byte[];
-    }
-
-    private static (string Id, string Serial) ParseEdid(byte[]? edid, string model)
-    {
-        if (edid is null || edid.Length < 128)
-        {
-            return ($"edid:{model}", string.Empty);
-        }
-
-        var mfg = (edid[8] << 8) | edid[9];
-        var vendor = new string([(char)('A' - 1 + ((mfg >> 10) & 0x1F)), (char)('A' - 1 + ((mfg >> 5) & 0x1F)), (char)('A' - 1 + (mfg & 0x1F))]);
-        var product = (edid[11] << 8) | edid[10];
-        var serial = string.Empty;
-        for (var offset = 54; offset <= 108; offset += 18)
-        {
-            if (edid[offset] == 0 && edid[offset + 1] == 0 && edid[offset + 3] == 0xFF)
-            {
-                serial = Encoding.ASCII.GetString(edid, offset + 5, 13).Split('\n')[0].Trim();
-            }
-        }
-        if (serial.Length == 0)
-        {
-            serial = BitConverter.ToUInt32(edid, 12).ToString(System.Globalization.CultureInfo.InvariantCulture);
-        }
-
-        return ($"edid:{vendor}-{product:X4}-{serial}", serial);
-    }
-
-    [LibraryImport("user32.dll", StringMarshalling = StringMarshalling.Utf16)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static partial bool EnumDisplayDevicesW(string? device, uint index, ref DISPLAY_DEVICEW info, uint flags);
 
     [LibraryImport("user32.dll")]
     private static partial nint GetKeyboardLayout(uint thread);

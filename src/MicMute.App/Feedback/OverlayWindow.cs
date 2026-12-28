@@ -15,6 +15,8 @@ namespace MicMute.App.Feedback;
 internal sealed class OverlayWindow : Window
 {
     private readonly OverlayView _view = new();
+    private readonly ScreenLocator _locator;
+    private readonly DispatcherTimer _screensSettled = new() { Interval = TimeSpan.FromMilliseconds(500) };
     private OverlayConfig? _config;
     private MicState _state;
     private bool _locked = true;
@@ -36,6 +38,22 @@ internal sealed class OverlayWindow : Window
         Title = "MicMute overlay";
 
         Content = _view;
+        _locator = new ScreenLocator(Screens);
+        // Displays that come and go take the overlay along with them. They arrive one by one, and
+        // Windows moves windows around itself meanwhile, so wait for it to finish.
+        Screens.Changed += (_, _) =>
+        {
+            _screensSettled.Stop();
+            _screensSettled.Start();
+        };
+        _screensSettled.Tick += (_, _) =>
+        {
+            _screensSettled.Stop();
+            if (_locked)
+            {
+                RestorePosition();
+            }
+        };
         PositionChanged += (_, _) =>
         {
             if (!_locked)
@@ -152,7 +170,7 @@ internal sealed class OverlayWindow : Window
 
         foreach (var saved in _config.Positions)
         {
-            var screen = Screens.All.FirstOrDefault(s => s.DisplayName == saved.DisplayId || (saved.DisplayId is not null && s.DisplayName is { } n && saved.DisplayId.Contains(n, StringComparison.OrdinalIgnoreCase)));
+            var screen = _locator.Find(saved, _config.Positions);
             if (screen is null && saved.DisplayId is not null)
             {
                 continue;
@@ -184,13 +202,14 @@ internal sealed class OverlayWindow : Window
         }
 
         var b = screen.Bounds;
+        var identity = _locator.Identity(screen);
         var position = new ScreenPosition
         {
-            DisplayId = screen.DisplayName,
+            DisplayId = identity.Id,
             X = Math.Clamp((Position.X - b.X) / (double)b.Width, 0, 1),
             Y = Math.Clamp((Position.Y - b.Y) / (double)b.Height, 0, 1),
         };
-        _config.Positions.RemoveAll(p => p.DisplayId == position.DisplayId || p.DisplayId is null);
+        _config.Positions.RemoveAll(p => identity.Replaces(p.DisplayId));
         _config.Positions.Insert(0, position);
         PositionsChanged?.Invoke();
     }
