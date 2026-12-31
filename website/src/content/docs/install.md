@@ -16,13 +16,21 @@ The easiest way is the [Microsoft Store](https://apps.microsoft.com/detail/9n4qr
 
 Or download the **installer** (`SaifAqqad.MicMute-win-Setup.exe`) and run it. It doesn't need admin rights, and MicMute keeps itself up to date afterwards.
 
-If you'd rather not install anything, use the **portable zip** (`micmute-<version>-win-x64.zip`) instead. It keeps its settings next to `MicMute.exe`.
+You can also run MicMute directly from the **portable zip** (`micmute-<version>-win-x64.zip`). Extract it to a folder you can write to. To keep settings alongside the app, turn on [portable mode](#portable-mode).
 
 The installer and the portable zip aren't code-signed, so Windows SmartScreen may warn you about them. Click **More info**, then **Run anyway**. The Microsoft Store version doesn't have this warning.
 
 The Microsoft Store version can't run as administrator, so its hotkeys don't work while an app that runs as administrator is in front. If you need that, use the installer or the portable zip.
 
 To move from the installer to the Microsoft Store version, [uninstall](#uninstall) MicMute first, then install it from the Store. It starts with a copy of your settings. Turn **Launch at login** on again in **Settings ▸ App settings**.
+
+### Portable mode
+
+1. Quit MicMute if it's running.
+2. In the extracted folder, create an empty file named `portable` with no extension next to `MicMute.exe`. In PowerShell, open that folder and run `New-Item -ItemType File -Path .\portable`.
+3. Start `MicMute.exe`. It saves `config.json` and any custom sounds and icons in that folder.
+
+To bring existing Windows settings with you, copy `config.json` from `%APPDATA%\MicMute` before starting the portable copy. A `config.json` next to `MicMute.exe` also enables portable mode. Copy the `sounds` and `icons` folders too if you use custom files.
 
 ## macOS
 

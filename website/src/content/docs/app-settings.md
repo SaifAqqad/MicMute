@@ -41,7 +41,7 @@ Open **Settings ▸ App settings**.
 
 | System | Folder |
 |---|---|
-| Windows | `%APPDATA%\MicMute`, or next to `MicMute.exe` for the portable zip |
+| Windows | `%APPDATA%\MicMute`, or next to `MicMute.exe` when [portable mode](/docs/install/#portable-mode) is enabled |
 | Windows, from the Microsoft Store | `%LOCALAPPDATA%\Packages\SaifAlaqqad.MicMute-MicrophoneMuteHotkey_74seyw2pab6k0\LocalState` |
 | macOS | `~/Library/Application Support/MicMute` |
 | Linux | `~/.config/micmute` |
