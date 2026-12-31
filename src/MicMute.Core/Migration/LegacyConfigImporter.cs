@@ -36,7 +36,7 @@ public sealed partial class LegacyConfigImporter(LegacyImportOptions? options = 
                 return false;
             }
 
-            return !root.Has("SchemaVersion") && root.Has("Profiles");
+            return !root.Has("SchemaVersion") && root.Get("Profiles") is JsonArray or JsonObject;
         }
         catch (JsonException)
         {

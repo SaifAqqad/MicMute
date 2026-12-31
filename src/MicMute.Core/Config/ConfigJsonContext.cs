@@ -7,6 +7,7 @@ namespace MicMute.Core.Config;
     WriteIndented = true,
     UseStringEnumConverter = true,
     PropertyNameCaseInsensitive = true,
+    RespectNullableAnnotations = true,
     AllowOutOfOrderMetadataProperties = true,
     ReadCommentHandling = JsonCommentHandling.Skip,
     AllowTrailingCommas = true,

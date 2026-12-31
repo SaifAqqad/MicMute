@@ -175,18 +175,37 @@ public sealed class ConfigStoreTests : IDisposable
         Assert.Equal("{ not json", File.ReadAllText(path));
     }
 
-    [Fact]
-    public void KeepsAnUnreadableConfigBeforeDefaultsAreSavedOverIt()
+    [Theory]
+    [InlineData("""{ "Profiles": [ }""")]
+    [InlineData("""{ "Profiles": [null] }""")]
+    [InlineData("""{ "Profiles": [{ "Microphones": null }] }""")]
+    [InlineData("""{ "Profiles": [{ "Microphones": [null] }] }""")]
+    [InlineData("""{ "Profiles": [{ "Overlay": null }] }""")]
+    [InlineData("""{ "Profiles": [{ "LinkedApps": [null] }] }""")]
+    public void KeepsAnUnreadableConfigBeforeDefaultsAreSavedOverIt(string json)
     {
         var path = Path.Combine(_dir, "config.json");
-        File.WriteAllText(path, "{ \"Profiles\": [ }");
+        File.WriteAllText(path, json);
         using var store = new ConfigStore(AppPaths.InDirectory(_dir));
 
         var result = store.Load();
+        Assert.Equal(ConfigLoadStatus.Failed, result.Status);
+        Assert.Equal(json, File.ReadAllText(path));
         store.Save(result.Config);
 
         var copy = Assert.Single(Directory.GetFiles(_dir, "config.unreadable-*.json"));
-        Assert.Equal("{ \"Profiles\": [ }", File.ReadAllText(copy));
+        Assert.Equal(json, File.ReadAllText(copy));
+    }
+
+    [Fact]
+    public void NullProfileNamesStillGetDefaults()
+    {
+        var config = ConfigStore.Deserialize("""{ "DefaultProfile": null, "Profiles": [{ "Name": null }] }""");
+
+        config.Normalize();
+
+        Assert.Equal("Profile", Assert.Single(config.Profiles).Name);
+        Assert.Equal("Profile", config.DefaultProfile);
     }
 
     [Theory]

@@ -24,7 +24,10 @@
       ]
     },
     "DefaultProfile": {
-      "type": "string"
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "Profiles": {
       "type": "array",
@@ -32,7 +35,10 @@
         "type": "object",
         "properties": {
           "Name": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "Microphones": {
             "type": "array",

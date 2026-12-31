@@ -1,4 +1,5 @@
 ﻿using MicMute.Core.Hotkeys;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -6,6 +7,7 @@ namespace MicMute.Core.Config;
 
 public sealed class ProfileConfig
 {
+    [AllowNull]
     public string Name { get; set; } = "Default";
 
     public List<MicrophoneConfig> Microphones { get; set; } = [];

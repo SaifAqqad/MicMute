@@ -151,9 +151,41 @@ public sealed class ConfigStore : IDisposable
         }
     }
 
-    public static AppConfig Deserialize(string json) =>
-        JsonSerializer.Deserialize(json, ConfigJsonContext.Default.AppConfig)
-        ?? throw new JsonException("config.json is empty");
+    public static AppConfig Deserialize(string json)
+    {
+        var config = JsonSerializer.Deserialize(json, ConfigJsonContext.Default.AppConfig)
+            ?? throw new JsonException("config.json is empty");
+
+        // Nullable annotations cover properties, but the serializer still accepts null list entries.
+        RejectNullEntries(config.Profiles, nameof(config.Profiles));
+        foreach (var profile in config.Profiles)
+        {
+            RejectNullEntries(profile.Microphones, nameof(profile.Microphones));
+            RejectNullEntries(profile.Actions, nameof(profile.Actions));
+            RejectNullEntries(profile.LinkedApps, nameof(profile.LinkedApps));
+            RejectNullEntries(profile.LinkedGamepads, nameof(profile.LinkedGamepads));
+            RejectNullEntries(profile.AutoExitApps, nameof(profile.AutoExitApps));
+            RejectNullEntries(profile.PauseHotkeysApps, nameof(profile.PauseHotkeysApps));
+            RejectNullEntries(profile.Overlay.Positions, nameof(profile.Overlay.Positions));
+            foreach (var action in profile.Actions.OfType<OpenRgbActionConfig>())
+            {
+                if (action.Devices is { } devices)
+                {
+                    RejectNullEntries(devices, nameof(action.Devices));
+                }
+            }
+        }
+
+        return config;
+    }
+
+    private static void RejectNullEntries<T>(List<T> items, string property) where T : class
+    {
+        if (items.Exists(static item => item is null))
+        {
+            throw new JsonException($"{property} contains a null entry.");
+        }
+    }
 
     public static string Serialize(AppConfig config) =>
         JsonSerializer.Serialize(config, ConfigJsonContext.Default.AppConfig);

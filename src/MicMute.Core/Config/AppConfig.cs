@@ -1,4 +1,5 @@
 ﻿using MicMute.Core.Hotkeys;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -19,6 +20,7 @@ public sealed class AppConfig
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? MigratedFrom { get; set; }
 
+    [AllowNull]
     public string DefaultProfile { get; set; } = "Default";
 
     public List<ProfileConfig> Profiles { get; set; } = [];

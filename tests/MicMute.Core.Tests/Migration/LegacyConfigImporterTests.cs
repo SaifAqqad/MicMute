@@ -226,6 +226,23 @@ public sealed class LegacyConfigImporterTests : IDisposable
     }
 
     [Fact]
+    public void NullProfilesUseConfigRecoveryEvenWithLegacyImportEnabled()
+    {
+        var fixture = Path.Combine(AppContext.BaseDirectory, "TestData", "v2", "null-profiles.json");
+        var paths = AppPaths.InDirectory(_dir);
+        File.Copy(fixture, paths.ConfigFile);
+        using var store = new ConfigStore(paths, new LegacyConfigImporter());
+
+        var result = store.Load();
+
+        Assert.Equal(ConfigLoadStatus.Failed, result.Status);
+        Assert.Null(result.Migration);
+        var copy = Assert.Single(Directory.GetFiles(_dir, "config.unreadable-*.json"));
+        Assert.Equal(File.ReadAllText(fixture), File.ReadAllText(copy));
+        Assert.Equal(File.ReadAllText(fixture), File.ReadAllText(paths.ConfigFile));
+    }
+
+    [Fact]
     public void ConfigStoreMigratesInPlaceAndKeepsABackup()
     {
         var configPath = Path.Combine(_dir, "config.json");
