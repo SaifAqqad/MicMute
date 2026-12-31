@@ -19,6 +19,7 @@ public sealed class MicrophoneController : IDisposable
     private const string Source = "Microphone";
     private readonly IMicrophoneTarget _target;
     private readonly IDispatcher _dispatcher;
+    private readonly List<MicrophoneConfig> _heldPushBindings = [];
     private IDisposable? _pendingRelease;
     private long _pressedAt;
     private MicrophoneConfig? _autoHolding;
@@ -145,6 +146,7 @@ public sealed class MicrophoneController : IDisposable
     public void Disable()
     {
         _enabled = false;
+        _heldPushBindings.Clear();
         _pendingRelease?.Dispose();
         _pendingRelease = null;
     }
@@ -198,6 +200,10 @@ public sealed class MicrophoneController : IDisposable
                 }
 
                 break;
+            case HotkeyMode.PushToTalk:
+            case HotkeyMode.PushToMute:
+                HandlePushHotkey(binding, kind, timestampMs, feedback);
+                break;
             default:
                 if (kind == HotkeyEventKind.Pressed)
                 {
@@ -209,6 +215,39 @@ public sealed class MicrophoneController : IDisposable
                 }
 
                 break;
+        }
+    }
+
+    private void HandlePushHotkey(MicrophoneConfig binding, HotkeyEventKind kind, long timestampMs, bool feedback)
+    {
+        if (kind == HotkeyEventKind.Pressed)
+        {
+            // Duplicate entries for the same key and mode share one physical hold.
+            if (!_heldPushBindings.Any(held => held.Mode == binding.Mode && Equals(held.MuteHotkey, binding.MuteHotkey)))
+            {
+                _heldPushBindings.Add(binding);
+                PushPressed(binding, timestampMs, feedback);
+            }
+
+            return;
+        }
+
+        var index = _heldPushBindings.IndexOf(binding);
+        if (index < 0)
+        {
+            return;
+        }
+
+        _heldPushBindings.RemoveAt(index);
+        if (_heldPushBindings.Count == 0)
+        {
+            PushReleased(binding, timestampMs, feedback);
+        }
+        else if (index == _heldPushBindings.Count)
+        {
+            // The newest hold wins when push-to-talk and push-to-mute overlap.
+            ActingBinding = _heldPushBindings[^1];
+            Apply(ActingBinding.MutesWhileHeld, true, feedback, notifyIfUnchanged: false);
         }
     }
 

@@ -146,6 +146,48 @@ public sealed class MicMuteServiceTests : IDisposable
         Assert.Equal("Microphone Muted", _osd.Shown[^1].Text); // one microphone: not named
     }
 
+    [Theory]
+    [InlineData(HotkeyMode.PushToTalk, Key.F13, Key.F14)]
+    [InlineData(HotkeyMode.PushToTalk, Key.F14, Key.F13)]
+    [InlineData(HotkeyMode.PushToMute, Key.F13, Key.F14)]
+    [InlineData(HotkeyMode.PushToMute, Key.F14, Key.F13)]
+    public void PushHotkeysKeepTheMicrophoneHeldUntilTheLastKeyIsReleased(HotkeyMode mode, Key firstUp, Key lastUp)
+    {
+        var profile = Profile("Default", Mic("Headset", "F13", mode), Mic("Headset", "F14", mode));
+        Start(new AppConfig { Profiles = [profile] });
+        var mutedWhileHeld = mode == HotkeyMode.PushToMute;
+
+        _input.Down(Key.F13);
+        _input.Down(Key.F14);
+        _input.Up(firstUp);
+        _dispatcher.Advance(100);
+        Assert.Equal(mutedWhileHeld, _audio.IsMuted("headset"));
+
+        _input.Up(lastUp);
+        _dispatcher.Advance(99);
+        Assert.Equal(mutedWhileHeld, _audio.IsMuted("headset"));
+        _dispatcher.Advance(1);
+        Assert.Equal(!mutedWhileHeld, _audio.IsMuted("headset"));
+        Assert.Equal(2, _sound.Played.Count);
+    }
+
+    [Fact]
+    public void PushToMuteCanTemporarilyOverrideAHeldPushToTalkHotkey()
+    {
+        var profile = Profile("Default", Mic("Headset", "F13", HotkeyMode.PushToTalk), Mic("Headset", "F14", HotkeyMode.PushToMute));
+        Start(new AppConfig { Profiles = [profile] });
+
+        _input.Down(Key.F13);
+        Assert.False(_audio.IsMuted("headset"));
+        _input.Down(Key.F14);
+        Assert.True(_audio.IsMuted("headset"));
+        _input.Up(Key.F14);
+        Assert.False(_audio.IsMuted("headset"));
+        _input.Up(Key.F13);
+        _dispatcher.Advance(100);
+        Assert.True(_audio.IsMuted("headset"));
+    }
+
     [Fact]
     public void PushToTalkPlaysPttSounds()
     {
