@@ -22,8 +22,8 @@ public partial class SetupWindow : Window
     public SetupWindow()
     {
         InitializeComponent();
-        // The host rebuilds the window when the language changes, so this is read once.
-        FlowDirection = InterfaceLanguage.IsRightToLeft ? Avalonia.Media.FlowDirection.RightToLeft : Avalonia.Media.FlowDirection.LeftToRight;
+        // Mirror the client area so the window buttons keep their desktop layout.
+        Root.FlowDirection = InterfaceLanguage.IsRightToLeft ? Avalonia.Media.FlowDirection.RightToLeft : Avalonia.Media.FlowDirection.LeftToRight;
         _chrome = new WindowChrome(this, Root, TitleBar, WindowOutline, LayOutTitleBar);
         _chrome.Apply();
         RecordingInput.Attach(this);
@@ -35,7 +35,7 @@ public partial class SetupWindow : Window
     private void LayOutTitleBar(Thickness margin)
     {
         var top = margin.Top;
-        var sidebarOnLeft = FlowDirection == Avalonia.Media.FlowDirection.LeftToRight;
+        var sidebarOnLeft = Root.FlowDirection == Avalonia.Media.FlowDirection.LeftToRight;
         var overSidebar = top > 0 && (sidebarOnLeft ? _chrome.ButtonsLeft : _chrome.ButtonsRight);
         var overContent = top > 0 && (sidebarOnLeft ? _chrome.ButtonsRight : _chrome.ButtonsLeft);
         Body.Margin = new Thickness(margin.Left, 0, margin.Right, margin.Bottom);

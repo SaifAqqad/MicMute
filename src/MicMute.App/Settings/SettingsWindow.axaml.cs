@@ -18,8 +18,8 @@ public partial class SettingsWindow : Window
     public SettingsWindow()
     {
         InitializeComponent();
-        // The host rebuilds the window when the language changes, so this is read once.
-        FlowDirection = InterfaceLanguage.IsRightToLeft ? Avalonia.Media.FlowDirection.RightToLeft : Avalonia.Media.FlowDirection.LeftToRight;
+        // Mirror the client area so the window buttons keep their desktop layout.
+        Root.FlowDirection = InterfaceLanguage.IsRightToLeft ? Avalonia.Media.FlowDirection.RightToLeft : Avalonia.Media.FlowDirection.LeftToRight;
         SetUpTitleBar();
         DataContextChanged += OnDataContextChanged;
         RecordingInput.Attach(this);

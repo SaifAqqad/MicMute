@@ -24,7 +24,7 @@ public partial class SettingsWindow
     private void LayOutTitleBar(Thickness margin)
     {
         var top = margin.Top;
-        var sidebarOnLeft = FlowDirection == Avalonia.Media.FlowDirection.LeftToRight;
+        var sidebarOnLeft = Root.FlowDirection == Avalonia.Media.FlowDirection.LeftToRight;
         var overSidebar = top > 0 && (sidebarOnLeft ? _chrome.ButtonsLeft : _chrome.ButtonsRight);
         var overContent = top > 0 && (sidebarOnLeft ? _chrome.ButtonsRight : _chrome.ButtonsLeft);
         Body.Margin = new Thickness(margin.Left, 0, margin.Right, margin.Bottom);
