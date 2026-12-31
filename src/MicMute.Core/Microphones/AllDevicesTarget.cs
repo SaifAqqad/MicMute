@@ -12,7 +12,7 @@ public sealed class AllDevicesTarget : IMicrophoneTarget
     private readonly IAudioBackend _backend;
     private readonly IReadOnlyList<IMicrophoneTarget> _extra;
     private List<AudioDevice> _devices = [];
-    private bool _lastState;
+    private bool? _lastState;
 
     public AllDevicesTarget(IAudioBackend backend, IEnumerable<IMicrophoneTarget>? extraTargets = null)
     {
@@ -38,6 +38,18 @@ public sealed class AllDevicesTarget : IMicrophoneTarget
     public event Action? DevicesChanged;
 
     public bool? GetMuted()
+    {
+        // A refresh can adopt the system's state before MicMute has written anything.
+        var muted = ReadMute();
+        if (muted.HasValue)
+        {
+            _lastState = muted;
+        }
+
+        return muted;
+    }
+
+    private bool? ReadMute()
     {
         foreach (var device in _devices)
         {
@@ -110,10 +122,13 @@ public sealed class AllDevicesTarget : IMicrophoneTarget
     {
         var known = _devices.Select(d => d.Id).ToHashSet();
         _devices = [.. _backend.GetCaptureDevices()];
-        // Reapply the current state to new devices (v1: UpdateMicArray).
-        foreach (var device in _devices.Where(d => !known.Contains(d.Id)))
+        // If no device has reported a state yet, adopt the first one's state on refresh.
+        if (_lastState is { } muted)
         {
-            _backend.TrySetMute(device.Id, _lastState);
+            foreach (var device in _devices.Where(d => !known.Contains(d.Id)))
+            {
+                _backend.TrySetMute(device.Id, muted);
+            }
         }
 
         DevicesChanged?.Invoke();

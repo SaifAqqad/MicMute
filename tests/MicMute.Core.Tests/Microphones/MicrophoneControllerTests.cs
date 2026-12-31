@@ -256,6 +256,38 @@ public class MicrophoneControllerTests
         Assert.Equal("Microphones", mic.ShortName);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AlreadyMutedGroupMutesNewMicrophonesBeforeAnyHotkeyPress(bool pluggedMuted)
+    {
+        _audio.External("headset", muted: true);
+        _audio.External("webcam", muted: true);
+        using var mic = Create(HotkeyMode.Toggle, device: DeviceSelector.All);
+
+        _audio.Plug("usb", "USB Mic", muted: pluggedMuted);
+
+        Assert.True(_audio.IsMuted("headset"));
+        Assert.True(_audio.IsMuted("webcam"));
+        Assert.True(_audio.IsMuted("usb"));
+        Assert.Equal(MicState.Muted, mic.State);
+    }
+
+    [Fact]
+    public void AllMicrophonesKeepsTheFirstDevicesStateWhenNoneWereAvailableAtStartup()
+    {
+        _audio.Remove("headset");
+        _audio.Remove("webcam");
+        using var mic = Create(HotkeyMode.Toggle, device: DeviceSelector.All);
+
+        _audio.Plug("usb", "USB Mic", muted: true);
+        _audio.Plug("other", "Another Mic");
+
+        Assert.True(_audio.IsMuted("usb"));
+        Assert.True(_audio.IsMuted("other"));
+        Assert.Equal(MicState.Muted, mic.State);
+    }
+
     [Fact]
     public void DefaultTargetFollowsTheSystemDefault()
     {
