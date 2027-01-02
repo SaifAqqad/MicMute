@@ -158,6 +158,14 @@ public sealed class WindowChrome
 
     private void OnGnomeTitleBarPressed(object? sender, PointerPressedEventArgs e)
     {
+        if (OperatingSystem.IsLinux() && e.GetCurrentPoint(_window).Properties.PointerUpdateKind == PointerUpdateKind.RightButtonPressed
+            && _window.TryGetPlatformHandle() is { HandleDescriptor: "XID", Handle: not 0 } handle)
+        {
+            var position = _window.PointToScreen(e.GetPosition(_window));
+            e.Handled = GnomeWindowMenu.Show(handle.Handle, position.X, position.Y);
+            return;
+        }
+
         if (!e.GetCurrentPoint(_window).Properties.IsLeftButtonPressed)
         {
             return;
