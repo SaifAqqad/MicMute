@@ -1,0 +1,3 @@
+- With two push-to-talk or push-to-mute hotkeys for the same microphone, letting go of one key no longer ends it while you're still holding the other.
+- A hotkey that controls all microphones now keeps them muted when you plug in another one, even if you haven't used the hotkey since MicMute started.
+- MicMute now recovers from a damaged settings file with empty values in it: it keeps a copy of the file and starts with the default settings.
