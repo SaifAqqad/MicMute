@@ -31,6 +31,14 @@ internal sealed partial class SettingsHost
         }
 
         items.Add(GnomeExtensionPermission());
+        if (GnomeShellExtension.CanManageUpdates)
+        {
+            var managed = GnomeShellExtension.ManagesUpdates;
+            items.Add(new PermissionItem("gnome-extension-updates", Localizer.Current.Get(StringsKeys.permissions_gnome_updates),
+                Localizer.Current.Get(managed ? StringsKeys.permissions_gnome_managed : StringsKeys.permissions_gnome_adopt),
+                managed ? PermissionStatus.Ok : PermissionStatus.Info,
+                managed ? null : Localizer.Current.Get(StringsKeys.permissions_gnome_enableUpdates)));
+        }
     }
 
     /// <summary>
@@ -71,9 +79,26 @@ internal sealed partial class SettingsHost
     {
         "evdev" or "input" => await GrantDirectInputAsync(),
         "gnome-extension" => await InstallGnomeExtensionAsync(),
+        "gnome-extension-updates" => EnableGnomeExtensionUpdates(),
         "gnome-extension-enable" => await EnableGnomeExtensionAsync(),
         _ => PermissionActionResult.None,
     };
+
+    [SupportedOSPlatform("linux")]
+    private static PermissionActionResult EnableGnomeExtensionUpdates()
+    {
+        try
+        {
+            return GnomeShellExtension.EnableUpdates()
+                ? PermissionActionResult.Done(Localizer.Current.Get(StringsKeys.permissions_gnome_reload))
+                : PermissionActionResult.None;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("Gnome", $"Taking over GNOME extension updates failed: {ex.Message}");
+            return PermissionActionResult.Failed(Localizer.Current.Get(StringsKeys.permissions_gnome_installFailed, MessageArguments.FromValues(ex.Message)));
+        }
+    }
 
     [SupportedOSPlatform("linux")]
     private static async Task<PermissionActionResult> InstallGnomeExtensionAsync()

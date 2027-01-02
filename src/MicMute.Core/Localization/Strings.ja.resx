@@ -1134,6 +1134,21 @@
   <data name="permissions.gnome.manual" xml:space="preserve">
     <value>micmute.app から拡張機能をダウンロードして手動でインストールし、ログアウトして再ログインしてください。</value>
   </data>
+  <data name="permissions.gnome.updates" xml:space="preserve">
+    <value>GNOME 拡張機能の更新</value>
+  </data>
+  <data name="permissions.gnome.adopt" xml:space="preserve">
+    <value>手動でインストールした拡張機能を同梱版に置き換え、MicMute が自動更新します。</value>
+  </data>
+  <data name="permissions.gnome.enableUpdates" xml:space="preserve">
+    <value>自動更新を有効にする</value>
+  </data>
+  <data name="permissions.gnome.managed" xml:space="preserve">
+    <value>MicMute が拡張機能を自動更新します。</value>
+  </data>
+  <data name="permissions.gnome.reload" xml:space="preserve">
+    <value>新しいバージョンを読み込むにはログアウトして再ログインしてください。</value>
+  </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>インストール済みですが動作していません。有効にするか、インストールした直後ならログアウトして再ログインしてください。</value>
   </data>

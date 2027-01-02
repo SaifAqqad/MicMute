@@ -31,6 +31,38 @@ public static partial class GnomeShellExtension
 
     private static string UserDirectory => Path.Combine(DataDirectories().First(), "gnome-shell", "extensions", Uuid);
 
+    /// <summary>Only a user install can opt into updates. System copies belong to the package manager.</summary>
+    public static bool CanManageUpdates
+    {
+        get
+        {
+            var directory = UserDirectory;
+            return CanInstall && File.Exists(Path.Combine(directory, "metadata.json")) && new DirectoryInfo(directory).LinkTarget is null;
+        }
+    }
+
+    /// <summary>Whether MicMute owns the user copy.</summary>
+    public static bool ManagesUpdates => File.Exists(Path.Combine(UserDirectory, MarkerFile));
+
+    /// <summary>Adopts the user copy without changing GNOME's enabled list. Returns true if a reload is needed.</summary>
+    public static bool EnableUpdates()
+    {
+        if (!CanManageUpdates)
+        {
+            throw new InvalidOperationException("No writable user installation found.");
+        }
+
+        var directory = UserDirectory;
+        if (IsOutdated(directory))
+        {
+            WriteBundledFiles(directory);
+            return true;
+        }
+
+        File.WriteAllText(Path.Combine(directory, MarkerFile), string.Empty);
+        return false;
+    }
+
     /// <summary>Copies the bundled extension into the user's extension folder and turns it on.</summary>
     /// <returns>True when GNOME Shell turned it on right away; false when it starts at the next login.</returns>
     public static Task<bool> InstallAsync()
@@ -47,7 +79,7 @@ public static partial class GnomeShellExtension
     public static void RefreshLocalInstall()
     {
         var directory = UserDirectory;
-        if (!File.Exists(Path.Combine(directory, MarkerFile)) || !IsOutdated(directory))
+        if (!CanManageUpdates || !ManagesUpdates || !IsOutdated(directory))
         {
             return;
         }
@@ -88,12 +120,7 @@ public static partial class GnomeShellExtension
     private static void WriteBundledFiles(string directory)
     {
         var assembly = typeof(GnomeShellExtension).Assembly;
-        var staging = directory + ".new";
-        if (Directory.Exists(staging))
-        {
-            Directory.Delete(staging, recursive: true);
-        }
-
+        var staging = directory + ".new-" + Guid.NewGuid().ToString("N");
         foreach (var resource in BundledFiles())
         {
             var path = Path.Combine(staging, RelativePath(resource));
@@ -102,12 +129,32 @@ public static partial class GnomeShellExtension
         }
 
         File.WriteAllText(Path.Combine(staging, MarkerFile), string.Empty);
-        if (Directory.Exists(directory))
+        if (!Directory.Exists(directory))
         {
-            Directory.Delete(directory, recursive: true);
+            Directory.Move(staging, directory);
+            return;
         }
 
-        Directory.Move(staging, directory);
+        var backup = directory + ".old-" + Guid.NewGuid().ToString("N");
+        Directory.Move(directory, backup);
+        try
+        {
+            Directory.Move(staging, directory);
+        }
+        catch
+        {
+            Directory.Move(backup, directory);
+            throw;
+        }
+
+        try
+        {
+            Directory.Delete(backup, recursive: true);
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("Gnome", $"Could not remove the previous extension at {backup}: {ex.Message}");
+        }
     }
 
     private static byte[] ReadResource(Assembly assembly, string resource)

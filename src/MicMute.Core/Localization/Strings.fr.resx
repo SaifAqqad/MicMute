@@ -1134,6 +1134,21 @@
   <data name="permissions.gnome.manual" xml:space="preserve">
     <value>Téléchargez l’extension sur micmute.app et installez-la manuellement. Déconnectez-vous puis reconnectez-vous.</value>
   </data>
+  <data name="permissions.gnome.updates" xml:space="preserve">
+    <value>Mises à jour de l’extension GNOME</value>
+  </data>
+  <data name="permissions.gnome.adopt" xml:space="preserve">
+    <value>MicMute remplacera votre copie manuelle par la version fournie et la mettra à jour automatiquement.</value>
+  </data>
+  <data name="permissions.gnome.enableUpdates" xml:space="preserve">
+    <value>Activer les mises à jour automatiques</value>
+  </data>
+  <data name="permissions.gnome.managed" xml:space="preserve">
+    <value>MicMute met automatiquement à jour l’extension.</value>
+  </data>
+  <data name="permissions.gnome.reload" xml:space="preserve">
+    <value>Déconnectez-vous puis reconnectez-vous pour charger la nouvelle version.</value>
+  </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>Installée mais inactive. Activez-la, ou fermez puis rouvrez votre session si vous venez de l'installer.</value>
   </data>

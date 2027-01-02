@@ -1134,6 +1134,21 @@
   <data name="permissions.gnome.manual" xml:space="preserve">
     <value>Uzantıyı micmute.app adresinden indirip elle kurun. Ardından oturumu kapatıp tekrar açın.</value>
   </data>
+  <data name="permissions.gnome.updates" xml:space="preserve">
+    <value>GNOME uzantısı güncellemeleri</value>
+  </data>
+  <data name="permissions.gnome.adopt" xml:space="preserve">
+    <value>MicMute elle kurduğunuz uzantıyı birlikte gelen sürümle değiştirip otomatik olarak günceller.</value>
+  </data>
+  <data name="permissions.gnome.enableUpdates" xml:space="preserve">
+    <value>Otomatik güncellemeleri aç</value>
+  </data>
+  <data name="permissions.gnome.managed" xml:space="preserve">
+    <value>MicMute uzantıyı otomatik olarak günceller.</value>
+  </data>
+  <data name="permissions.gnome.reload" xml:space="preserve">
+    <value>Yeni sürümü yüklemek için oturumu kapatıp yeniden açın.</value>
+  </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>Yüklü ama çalışmıyor. Açın ya da yeni yüklediyseniz oturumu kapatıp yeniden açın.</value>
   </data>

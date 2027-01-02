@@ -1134,6 +1134,21 @@
   <data name="permissions.gnome.manual" xml:space="preserve">
     <value>Скачайте расширение с micmute.app и установите его вручную. Затем выйдите из системы и войдите снова.</value>
   </data>
+  <data name="permissions.gnome.updates" xml:space="preserve">
+    <value>Обновления расширения GNOME</value>
+  </data>
+  <data name="permissions.gnome.adopt" xml:space="preserve">
+    <value>MicMute заменит установленную вручную копию встроенной и будет обновлять её автоматически.</value>
+  </data>
+  <data name="permissions.gnome.enableUpdates" xml:space="preserve">
+    <value>Включить автообновление</value>
+  </data>
+  <data name="permissions.gnome.managed" xml:space="preserve">
+    <value>MicMute автоматически обновляет расширение.</value>
+  </data>
+  <data name="permissions.gnome.reload" xml:space="preserve">
+    <value>Выйдите из системы и войдите снова, чтобы загрузить новую версию.</value>
+  </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>Установлено, но не работает. Включите его или, если вы только что его установили, выйдите из системы и войдите снова.</value>
   </data>

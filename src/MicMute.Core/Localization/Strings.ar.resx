@@ -1134,6 +1134,21 @@
   <data name="permissions.gnome.manual" xml:space="preserve">
     <value>نزّل الإضافة من micmute.app وثبّتها يدويًا، ثم سجّل الخروج والدخول مجددًا.</value>
   </data>
+  <data name="permissions.gnome.updates" xml:space="preserve">
+    <value>تحديثات إضافة GNOME</value>
+  </data>
+  <data name="permissions.gnome.adopt" xml:space="preserve">
+    <value>يستبدل MicMute نسختك اليدوية بالنسخة المرفقة ويحدّثها تلقائيًا.</value>
+  </data>
+  <data name="permissions.gnome.enableUpdates" xml:space="preserve">
+    <value>تفعيل التحديثات التلقائية</value>
+  </data>
+  <data name="permissions.gnome.managed" xml:space="preserve">
+    <value>يحدّث MicMute الإضافة تلقائيًا.</value>
+  </data>
+  <data name="permissions.gnome.reload" xml:space="preserve">
+    <value>سجّل الخروج ثم الدخول لتحميل الإصدار الجديد.</value>
+  </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>مثبّتة لكنها لا تعمل. فعّلها، أو سجّل الخروج ثم الدخول مجددًا إن كنت ثبّتها للتو.</value>
   </data>

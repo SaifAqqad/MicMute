@@ -1139,6 +1139,21 @@
   <data name="permissions.gnome.manual" xml:space="preserve">
     <value>Download the extension from micmute.app and install it manually. Then log out and back in.</value>
   </data>
+  <data name="permissions.gnome.updates" xml:space="preserve">
+    <value>GNOME extension updates</value>
+  </data>
+  <data name="permissions.gnome.adopt" xml:space="preserve">
+    <value>MicMute will replace your manual installation with the bundled copy and update it automatically.</value>
+  </data>
+  <data name="permissions.gnome.enableUpdates" xml:space="preserve">
+    <value>Enable automatic updates</value>
+  </data>
+  <data name="permissions.gnome.managed" xml:space="preserve">
+    <value>MicMute updates the extension automatically.</value>
+  </data>
+  <data name="permissions.gnome.reload" xml:space="preserve">
+    <value>Log out and back in to load the new version.</value>
+  </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>Installed but not running. Turn it on, or log out and back in if you just installed it.</value>
   </data>

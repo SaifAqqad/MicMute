@@ -1136,6 +1136,21 @@
   <data name="permissions.gnome.manual" xml:space="preserve">
     <value>请从 micmute.app 下载扩展并手动安装，然后注销并重新登录。</value>
   </data>
+  <data name="permissions.gnome.updates" xml:space="preserve">
+    <value>GNOME 扩展更新</value>
+  </data>
+  <data name="permissions.gnome.adopt" xml:space="preserve">
+    <value>MicMute 将用随附的扩展替换手动安装的版本，并自动更新。</value>
+  </data>
+  <data name="permissions.gnome.enableUpdates" xml:space="preserve">
+    <value>启用自动更新</value>
+  </data>
+  <data name="permissions.gnome.managed" xml:space="preserve">
+    <value>MicMute 会自动更新扩展。</value>
+  </data>
+  <data name="permissions.gnome.reload" xml:space="preserve">
+    <value>请注销并重新登录以加载新版本。</value>
+  </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>已安装但未运行。请启用它；如果刚刚安装，请注销并重新登录。</value>
   </data>
