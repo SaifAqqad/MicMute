@@ -62,7 +62,7 @@ Get it from **[micmute.app/download](https://micmute.app/download/)** or the
 
 On Windows, you can also get it from the Microsoft Store:
 
-<a href="https://get.microsoft.com/installer/download/9n4qrr052kgz?referrer=appbadge">
+<a href="https://apps.microsoft.com/detail/9n4qrr052kgz">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20dark.svg" />
     <img src="https://get.microsoft.com/images/en-us%20light.svg" width="200" alt="Download MicMute from the Microsoft Store" />

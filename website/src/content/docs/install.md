@@ -24,6 +24,14 @@ The Microsoft Store version can't run as administrator, so its hotkeys don't wor
 
 To move from the installer to the Microsoft Store version, [uninstall](#uninstall) MicMute first, then install it from the Store. It starts with a copy of your settings. Turn **Launch at login** on again in **Settings ▸ App settings**.
 
+### winget
+
+```powershell
+winget install SaifAqqad.MicMute
+```
+
+This runs the same installer, so MicMute keeps itself up to date afterwards.
+
 ### Portable mode
 
 1. Quit MicMute if it's running.
@@ -84,7 +92,7 @@ On Wayland, read [Linux setup](/docs/linux/) next.
 
 ## Updates
 
-The Windows installer and the AppImage update themselves. MicMute checks for a new version when it starts, downloads it in the background, and installs it the next time it starts. To update right away, go to **Settings ▸ About**, click **Check for updates**, then **Install and restart**.
+The Windows installer (also when installed with winget) and the AppImage update themselves. MicMute checks for a new version when it starts, downloads it in the background, and installs it the next time it starts. To update right away, go to **Settings ▸ About**, click **Check for updates**, then **Install and restart**.
 
 The Microsoft Store updates its version. To update right away, open the Store's **Downloads** page and check for updates.
 
@@ -95,6 +103,7 @@ Every other download tells you when a new version is out. Get it from the [downl
 | If you installed | Remove it with |
 |---|---|
 | From the Microsoft Store, or with the Windows installer | **Windows Settings ▸ Apps ▸ Installed apps ▸ MicMute ▸ Uninstall** |
+| With winget | `winget uninstall SaifAqqad.MicMute`, or **Installed apps** as above |
 | The portable zip, tar.gz or AppImage | Quit MicMute and delete its files |
 | On macOS | Quit MicMute and move it to the Bin |
 | With Homebrew | `brew uninstall --cask micmute` (add `--zap` to delete your settings too) |
