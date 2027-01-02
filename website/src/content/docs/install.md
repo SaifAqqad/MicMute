@@ -61,7 +61,7 @@ This also installs the `micmute` command. You still need to click **Open Anyway*
 
 ## Linux
 
-Works on 64-bit x86, on X11 and Wayland, with PipeWire or PulseAudio.
+Works on 64-bit x86, on X11 and Wayland, with PipeWire or PulseAudio. Needs glibc 2.38 or later: Ubuntu 24.04, Debian 13, RHEL 10 or anything newer.
 
 | Download | Best for |
 |---|---|
@@ -90,13 +90,27 @@ The packages add the `micmute` command, an app menu entry and the GNOME extensio
 
 On Wayland, read [Linux setup](/docs/linux/) next.
 
+### Install script
+
+You can also install the latest version with one command:
+
+```bash
+curl -fsSL https://micmute.app/install.sh | sh
+```
+
+[The script](/install.sh) installs the .deb on Debian and Ubuntu, and the .rpm on Fedora, RHEL and openSUSE, so it asks for your password. Everywhere else, it puts the AppImage in `~/.local/bin` and adds MicMute to your app menu. To get the AppImage on any distribution:
+
+```bash
+curl -fsSL https://micmute.app/install.sh | sh -s -- --appimage
+```
+
 ## Updates
 
 The Windows installer (also when installed with winget) and the AppImage update themselves. MicMute checks for a new version when it starts, downloads it in the background, and installs it the next time it starts. To update right away, go to **Settings ▸ About**, click **Check for updates**, then **Install and restart**.
 
 The Microsoft Store updates its version. To update right away, open the Store's **Downloads** page and check for updates.
 
-Every other download tells you when a new version is out. Get it from the [download page](/download/) or update it with your package manager.
+Every other download tells you when a new version is out. Get it from the [download page](/download/) or update it with your package manager. If you used the Linux install script, run it again.
 
 ## Uninstall
 
@@ -107,6 +121,7 @@ Every other download tells you when a new version is out. Get it from the [downl
 | The portable zip, tar.gz or AppImage | Quit MicMute and delete its files |
 | On macOS | Quit MicMute and move it to the Bin |
 | With Homebrew | `brew uninstall --cask micmute` (add `--zap` to delete your settings too) |
-| The .deb or .rpm | `sudo apt remove micmute` or `sudo dnf remove micmute` |
+| The .deb or .rpm | `sudo apt remove micmute`, `sudo dnf remove micmute` or `sudo zypper remove micmute` |
+| The AppImage, with the Linux install script | Quit MicMute, then delete `~/.local/bin/micmute` and `~/.local/share/applications/io.github.SaifAqqad.MicMute.desktop` |
 
 Uninstalling the Microsoft Store version also deletes its settings. With every other download, your settings stay on your computer in case you come back. To remove them too, delete the [settings folder](/docs/app-settings/#where-settings-are-kept).

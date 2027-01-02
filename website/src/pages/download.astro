@@ -1,9 +1,10 @@
 ---
-import { mdiApple, mdiDownload, mdiLinux, mdiMicrosoftWindows, mdiPuzzleOutline } from '@mdi/js';
+import { mdiApple, mdiConsoleLine, mdiDownload, mdiLinux, mdiMicrosoftWindows, mdiPuzzleOutline } from '@mdi/js';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import StoreBadge from '../components/StoreBadge.astro';
 import { downloads, formatDate, getRelease, ReleasesUrl } from '../lib/release';
+import '../styles/copy.css';
 
 const release = await getRelease();
 const all = downloads(release);
@@ -14,6 +15,11 @@ const systems = [
   { os: 'linux', name: 'Linux', detail: 'x64, X11 and Wayland', icon: mdiLinux, guide: '/docs/install/#linux' },
   { os: 'gnome', name: 'GNOME extension', detail: 'Optional', icon: mdiPuzzleOutline, guide: '/docs/linux/#gnome-extension' },
 ] as const;
+const commands = [
+  { os: 'windows', name: 'winget', note: 'Updates automatically', command: 'winget install SaifAqqad.MicMute' },
+  { os: 'macos', name: 'Homebrew', note: 'Update with brew upgrade', command: 'brew install --cask saifaqqad/tap/micmute' },
+  { os: 'linux', name: 'Install script', note: 'Picks the .deb, .rpm or AppImage for you', command: 'curl -fsSL https://micmute.app/install.sh | sh' },
+];
 ---
 <Base title="Download" description="Download MicMute for Windows, macOS and Linux: Microsoft Store, installer, portable zip, universal macOS app, AppImage, .deb, .rpm and tar.gz.">
   <div class="wrap download">
@@ -55,6 +61,16 @@ const systems = [
                 </a>
               </li>
             ))}
+            {commands.filter((c) => c.os === s.os).map((c) => (
+              <li class="package">
+                <Icon path={mdiConsoleLine} size={18} />
+                <span class="file-label">{c.name}</span>
+                <span class="file-note">{c.note}</span>
+                <div class="command" data-command={c.name}>
+                  <code id={`command-${c.os}`}>{c.command}</code>
+                </div>
+              </li>
+            ))}
           </ul>
           <a class="system-guide" href={s.guide}>Installation notes</a>
         </section>
@@ -62,10 +78,6 @@ const systems = [
     </div>
 
     <div class="notes">
-      <p>
-        <strong>Package managers.</strong> On Windows: <code>winget install SaifAqqad.MicMute</code>. On macOS:
-        <code>brew install --cask saifaqqad/tap/micmute</code>. Scoop is on the way.
-      </p>
       <p>
         <strong>Older versions and checksums</strong> are on the <a href={ReleasesUrl}>releases page</a>. Each archive
         has a <code>.sha256</code> file next to it.
@@ -83,6 +95,7 @@ const systems = [
 </noscript>
 
 <script>
+  import { copyButton } from '../scripts/copy';
   import { keyStyle } from '../scripts/keys';
   import { downloads, formatDate, LatestReleaseApi, parseRelease, type Release } from '../lib/release';
 
@@ -120,6 +133,10 @@ const systems = [
         code.hidden = !d.file;
       }
     }
+  }
+
+  for (const box of document.querySelectorAll<HTMLElement>('[data-command]')) {
+    box.append(copyButton(box.querySelector('code')!, `Copy the ${box.dataset.command} command`));
   }
 
   const os = keyStyle();
@@ -201,6 +218,50 @@ const systems = [
     display: grid;
     gap: 8px;
     padding: 10px 12px;
+  }
+
+  .package {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 0 12px;
+    padding: 10px 12px;
+
+    & > :global(svg) {
+      grid-row: 1 / span 2;
+      margin-block-start: 3px;
+      fill: var(--accent-text);
+    }
+  }
+
+  .command {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    grid-column: 2;
+    min-block-size: 42px;
+    margin-block-start: 8px;
+    padding: 4px 4px 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    background: var(--sunken);
+
+    & code {
+      flex: 1;
+      color: var(--text);
+      min-inline-size: 0;
+    }
+
+    & :global(.copy) {
+      position: relative;
+      flex: none;
+    }
+
+    /* Above the button: beside it, it would cover the command */
+    & :global(.copy .tip) {
+      inset-block: auto calc(100% + 8px);
+      inset-inline-end: 0;
+      translate: none;
+    }
   }
 
   .system-head {
