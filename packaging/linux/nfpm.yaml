@@ -41,6 +41,6 @@ contents:
   # Direct input access is opt-in: the rule ships disabled; MicMute's Permissions page enables it.
   - src: ./packaging/linux/70-micmute-input.rules
     dst: /usr/share/micmute/70-micmute-input.rules
-  - src: ./gnome-extension/micmute@saifaqqad.github.io/
+  - src: ./dist/micmute/share/micmute@saifaqqad.github.io/
     dst: /usr/share/gnome-shell/extensions/micmute@saifaqqad.github.io/
     type: tree

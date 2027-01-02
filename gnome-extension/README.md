@@ -13,11 +13,13 @@ focused, so this extension does those parts for the app:
 The extension talks to the app over the session bus (`io.github.SaifAqqad.MicMute` /
 `io.github.SaifAqqad.MicMute.Shell`). It does nothing while MicMute isn't running.
 
+In **Settings ▸ Permissions**, choose **Install** to have MicMute install and update the extension. Log out and back in after installation and each update.
+
 ## Install from source
 
 ```bash
-cd gnome-extension
-gnome-extensions pack --force --extra-source=icons micmute@saifaqqad.github.io
+dotnet msbuild src/MicMute.Platform.Linux -t:PrepareGnomeExtension -p:GnomePackageDir="$PWD/dist/micmute/share/micmute@saifaqqad.github.io"
+gnome-extensions pack --force --extra-source=icons dist/micmute/share/micmute@saifaqqad.github.io
 gnome-extensions install --force micmute@saifaqqad.github.io.shell-extension.zip
 ```
 
@@ -27,18 +29,6 @@ Log out and back in (Wayland), then enable it:
 gnome-extensions enable micmute@saifaqqad.github.io
 ```
 
-## Publishing to extensions.gnome.org
+## Releases
 
-1. Bump `version-name` in `metadata.json` and add the new GNOME release to `shell-version` once
-   it's stable (never a future one).
-2. Pack as above, then check the zip with [Shexli](https://pypi.org/project/shexli/), the
-   analyzer extensions.gnome.org recommends:
-
-   ```bash
-   pip install -U shexli
-   shexli "$PWD/micmute@saifaqqad.github.io.shell-extension.zip"
-   ```
-
-3. Upload the zip at <https://extensions.gnome.org/upload/>. Updates go through the same form.
-
-The release workflow attaches the same zip to every GitHub release.
+The Linux build sets `version-name` from the app version. The release workflow attaches the same zip to every GitHub release.

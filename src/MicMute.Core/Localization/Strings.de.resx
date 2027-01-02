@@ -1128,11 +1128,11 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>Fügt die GNOME-eigene Bildschirmanzeige, eine schwebende Anzeige über Vollbild-Apps und die Erkennung verknüpfter Apps unter Wayland hinzu.</value>
   </data>
-  <data name="permissions.gnome.choice" xml:space="preserve">
-    <value>„Installieren“ lädt sie aus GNOME Extensions und startet sie sofort. „Direkt installieren“ nutzt die mit MicMute gelieferte Kopie, die immer zu dieser Version passt, startet aber erst, nachdem du dich ab- und wieder angemeldet hast – das gilt auch für jedes Update.</value>
+  <data name="permissions.gnome.installInfo" xml:space="preserve">
+    <value>MicMute installiert und aktualisiert die mitgelieferte Erweiterung. Melde dich nach der Installation und jedem Update ab und wieder an.</value>
   </data>
-  <data name="permissions.gnome.installDirect" xml:space="preserve">
-    <value>Direkt installieren</value>
+  <data name="permissions.gnome.manual" xml:space="preserve">
+    <value>Lade die Erweiterung von micmute.app herunter und installiere sie manuell. Melde dich danach ab und wieder an.</value>
   </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>Installiert, aber nicht aktiv. Schalte sie ein oder melde dich ab und wieder an, falls du sie gerade installiert hast.</value>
@@ -1154,12 +1154,6 @@
   </data>
   <data name="permissions.gnome.logInAgain" xml:space="preserve">
     <value>Fertig. Melde dich ab und wieder an, um sie zu starten.</value>
-  </data>
-  <data name="permissions.gnome.installCanceled" xml:space="preserve">
-    <value>Installation abgebrochen.</value>
-  </data>
-  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
-    <value>Der GNOME-Installer ließ sich nicht öffnen ({0}), deshalb wurde stattdessen extensions.gnome.org im Browser geöffnet.</value>
   </data>
   <data name="permissions.gnome.enableFailed" xml:space="preserve">
     <value>Die GNOME-Erweiterung konnte nicht eingeschaltet werden: {0}</value>

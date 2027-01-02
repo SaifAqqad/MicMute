@@ -169,8 +169,7 @@
               <ItemsControl ItemsSource="{Binding Permissions}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="vm:PermissionItem">
-                    <c:PermissionRow Command="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunPermissionActionCommand}"
-                                     SecondaryCommand="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunSecondaryPermissionActionCommand}" />
+                    <c:PermissionRow Command="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunPermissionActionCommand}" />
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
@@ -245,8 +244,7 @@
                 <TextBlock Grid.Column="1" Classes="caption" FontSize="13" Margin="14,0,0,0" VerticalAlignment="Center" Text="{l:Localize {x:Static res:StringsKeys.setup_hotkey_try}}" />
               </Grid>
               <c:PermissionRow Margin="0,14,0,0" DataContext="{Binding DirectInput}" IsVisible="{Binding $parent[Window].((vm:SetupViewModel)DataContext).DirectInput, Converter={x:Static ObjectConverters.IsNotNull}}"
-                               Command="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunPermissionActionCommand}"
-                               SecondaryCommand="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunSecondaryPermissionActionCommand}" />
+                               Command="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunPermissionActionCommand}" />
             </StackPanel>
 
             <!-- ============ GNOME extension ============ -->
@@ -268,8 +266,7 @@
                 </Grid>
               </StackPanel>
               <c:PermissionRow DataContext="{Binding GnomeExtension}" IsVisible="{Binding $parent[Window].((vm:SetupViewModel)DataContext).GnomeExtension, Converter={x:Static ObjectConverters.IsNotNull}}"
-                               Command="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunPermissionActionCommand}"
-                               SecondaryCommand="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunSecondaryPermissionActionCommand}" />
+                               Command="{Binding $parent[Window].((vm:SetupViewModel)DataContext).Settings.RunPermissionActionCommand}" />
             </StackPanel>
 
             <!-- ============ Feedback ============ -->

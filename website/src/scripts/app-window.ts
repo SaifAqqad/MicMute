@@ -415,7 +415,7 @@ function setup(root: HTMLElement) {
         ? [
             ['ok', 'Hotkeys: Desktop shortcuts', "Using your desktop's global shortcuts", []],
             ['warn', 'Direct input access', 'Lets every hotkey work on Wayland, including single modifiers and mouse buttons.', [['Grant access', true]]],
-            ['warn', 'MicMute GNOME extension', "Adds GNOME's own OSD, an overlay above fullscreen apps and linked-app detection on Wayland.", [['Install directly', false], ['Install', true]]],
+            ['warn', 'MicMute GNOME extension', "Adds GNOME's own OSD, an overlay above fullscreen apps and linked-app detection on Wayland.", [['Install', true]]],
             ['ok', 'Tray icon', "Your panel shows MicMute's tray icon.", []],
             getOpenRgb,
           ]

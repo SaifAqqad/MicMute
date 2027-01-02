@@ -1128,11 +1128,11 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>GNOME'un kendi ekran bildirimini, tam ekran uygulamaların üstünde yüzen göstergeyi ve Wayland'de bağlı uygulama algılamayı ekler.</value>
   </data>
-  <data name="permissions.gnome.choice" xml:space="preserve">
-    <value>“Yükle” uzantıyı GNOME Extensions'tan alır ve hemen başlatır. “Doğrudan yükle” MicMute ile gelen ve her zaman bu sürümle uyumlu kopyayı kullanır, ancak oturumu kapatıp yeniden açana kadar başlamaz; her güncelleme için de bu geçerlidir.</value>
+  <data name="permissions.gnome.installInfo" xml:space="preserve">
+    <value>MicMute, birlikte gelen uzantıyı kurar ve günceller. Kurulumdan ve her güncellemeden sonra oturumu kapatıp tekrar açın.</value>
   </data>
-  <data name="permissions.gnome.installDirect" xml:space="preserve">
-    <value>Doğrudan yükle</value>
+  <data name="permissions.gnome.manual" xml:space="preserve">
+    <value>Uzantıyı micmute.app adresinden indirip elle kurun. Ardından oturumu kapatıp tekrar açın.</value>
   </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>Yüklü ama çalışmıyor. Açın ya da yeni yüklediyseniz oturumu kapatıp yeniden açın.</value>
@@ -1154,12 +1154,6 @@
   </data>
   <data name="permissions.gnome.logInAgain" xml:space="preserve">
     <value>Tamam. Başlatmak için oturumu kapatıp yeniden açın.</value>
-  </data>
-  <data name="permissions.gnome.installCanceled" xml:space="preserve">
-    <value>Yükleme iptal edildi.</value>
-  </data>
-  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
-    <value>GNOME yükleyicisi açılmadı ({0}), bu yüzden extensions.gnome.org tarayıcıda açıldı.</value>
   </data>
   <data name="permissions.gnome.enableFailed" xml:space="preserve">
     <value>GNOME uzantısı açılamadı: {0}</value>

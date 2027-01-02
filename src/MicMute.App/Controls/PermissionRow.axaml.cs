@@ -13,9 +13,6 @@ public partial class PermissionRow : UserControl
     public static readonly StyledProperty<ICommand?> CommandProperty =
         AvaloniaProperty.Register<PermissionRow, ICommand?>(nameof(Command));
 
-    public static readonly StyledProperty<ICommand?> SecondaryCommandProperty =
-        AvaloniaProperty.Register<PermissionRow, ICommand?>(nameof(SecondaryCommand));
-
     public PermissionRow() => InitializeComponent();
 
     /// <summary>Runs the main action.</summary>
@@ -25,10 +22,4 @@ public partial class PermissionRow : UserControl
         set => SetValue(CommandProperty, value);
     }
 
-    /// <summary>Runs the second, less prominent action.</summary>
-    public ICommand? SecondaryCommand
-    {
-        get => GetValue(SecondaryCommandProperty);
-        set => SetValue(SecondaryCommandProperty, value);
-    }
 }

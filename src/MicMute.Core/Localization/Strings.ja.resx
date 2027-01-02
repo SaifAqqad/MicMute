@@ -1128,11 +1128,11 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>GNOME 標準の画面表示、全画面アプリの上に出るフローティング表示、Wayland での関連付けアプリ検出を追加します。</value>
   </data>
-  <data name="permissions.gnome.choice" xml:space="preserve">
-    <value>「インストール」は GNOME Extensions から入手してすぐに有効にします。「直接インストール」は MicMute に同梱された、このバージョンに常に合ったコピーを使いますが、ログアウトして再ログインするまで動作せず、更新のたびにも同じです。</value>
+  <data name="permissions.gnome.installInfo" xml:space="preserve">
+    <value>MicMute が同梱の拡張機能をインストールし、更新します。インストール後と更新のたびにログアウトして再ログインしてください。</value>
   </data>
-  <data name="permissions.gnome.installDirect" xml:space="preserve">
-    <value>直接インストール</value>
+  <data name="permissions.gnome.manual" xml:space="preserve">
+    <value>micmute.app から拡張機能をダウンロードして手動でインストールし、ログアウトして再ログインしてください。</value>
   </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>インストール済みですが動作していません。有効にするか、インストールした直後ならログアウトして再ログインしてください。</value>
@@ -1154,12 +1154,6 @@
   </data>
   <data name="permissions.gnome.logInAgain" xml:space="preserve">
     <value>完了しました。ログアウトして再ログインすると起動します。</value>
-  </data>
-  <data name="permissions.gnome.installCanceled" xml:space="preserve">
-    <value>インストールをキャンセルしました。</value>
-  </data>
-  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
-    <value>GNOME のインストーラーを開けなかったため（{0}）、代わりにブラウザーで extensions.gnome.org を開きました。</value>
   </data>
   <data name="permissions.gnome.enableFailed" xml:space="preserve">
     <value>GNOME 拡張機能を有効にできませんでした：{0}</value>

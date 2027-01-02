@@ -17,8 +17,7 @@
     <ItemsControl ItemsSource="{Binding Permissions}" Margin="0,18,0,0">
       <ItemsControl.ItemTemplate>
         <DataTemplate x:DataType="vm:PermissionItem">
-          <c:PermissionRow Command="{Binding $parent[UserControl].((vm:SettingsViewModel)DataContext).RunPermissionActionCommand}"
-                           SecondaryCommand="{Binding $parent[UserControl].((vm:SettingsViewModel)DataContext).RunSecondaryPermissionActionCommand}" />
+          <c:PermissionRow Command="{Binding $parent[UserControl].((vm:SettingsViewModel)DataContext).RunPermissionActionCommand}" />
         </DataTemplate>
       </ItemsControl.ItemTemplate>
     </ItemsControl>

@@ -1128,11 +1128,11 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>Добавляет всплывающее окно GNOME, плавающий индикатор поверх полноэкранных приложений и определение связанных приложений в Wayland.</value>
   </data>
-  <data name="permissions.gnome.choice" xml:space="preserve">
-    <value>«Установить» загружает его из GNOME Extensions и сразу включает. «Установить напрямую» использует копию из MicMute, которая всегда соответствует этой версии, но заработает только после выхода из системы и повторного входа — как и каждое обновление.</value>
+  <data name="permissions.gnome.installInfo" xml:space="preserve">
+    <value>MicMute устанавливает и обновляет встроенное расширение. После установки и каждого обновления выйдите из системы и войдите снова.</value>
   </data>
-  <data name="permissions.gnome.installDirect" xml:space="preserve">
-    <value>Установить напрямую</value>
+  <data name="permissions.gnome.manual" xml:space="preserve">
+    <value>Скачайте расширение с micmute.app и установите его вручную. Затем выйдите из системы и войдите снова.</value>
   </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>Установлено, но не работает. Включите его или, если вы только что его установили, выйдите из системы и войдите снова.</value>
@@ -1154,12 +1154,6 @@
   </data>
   <data name="permissions.gnome.logInAgain" xml:space="preserve">
     <value>Готово. Выйдите из системы и войдите снова, чтобы запустить его.</value>
-  </data>
-  <data name="permissions.gnome.installCanceled" xml:space="preserve">
-    <value>Установка отменена.</value>
-  </data>
-  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
-    <value>Установщик GNOME не открылся ({0}), поэтому вместо него в браузере открыт extensions.gnome.org.</value>
   </data>
   <data name="permissions.gnome.enableFailed" xml:space="preserve">
     <value>Не удалось включить расширение GNOME: {0}</value>

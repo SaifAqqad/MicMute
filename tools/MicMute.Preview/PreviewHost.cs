@@ -79,7 +79,7 @@ internal sealed class PreviewHost : ISettingsHost
     [
         new("input", "Hotkeys: Desktop shortcuts", "Using your desktop's global shortcuts", PermissionStatus.Ok),
         new("evdev", "Direct input access", "Lets every hotkey work on Wayland, including single modifiers and mouse buttons.", PermissionStatus.Recommended, "Grant access"),
-        new("gnome-extension", "MicMute GNOME extension", "Adds GNOME's own OSD, an overlay above fullscreen apps and linked-app detection on Wayland.", PermissionStatus.Recommended, "Install", "gnome-extension-local", "Install directly", "Install gets it from GNOME Extensions and starts it right away. Install directly uses the copy that comes with MicMute, which always matches this version, but it only starts after you log out and back in, and so does each update."),
+        new("gnome-extension", "MicMute GNOME extension", "Adds GNOME's own OSD, an overlay above fullscreen apps and linked-app detection on Wayland.", PermissionStatus.Recommended, "Install", Details: "MicMute installs and updates the bundled extension. Log out and back in after installation and each update."),
         new("tray", "Tray icon", "Your panel shows MicMute's tray icon.", PermissionStatus.Ok),
         new("openrgb", "OpenRGB", "Start OpenRGB with its SDK server enabled to use RGB lighting actions.", PermissionStatus.Info, "Get OpenRGB"),
     ];

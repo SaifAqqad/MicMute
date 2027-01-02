@@ -1128,11 +1128,11 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>Aggiunge la notifica a schermo di GNOME, un indicatore mobile sopra le app a schermo intero e il rilevamento delle app collegate su Wayland.</value>
   </data>
-  <data name="permissions.gnome.choice" xml:space="preserve">
-    <value>«Installa» la scarica da GNOME Extensions e la avvia subito. «Installa direttamente» usa la copia inclusa in MicMute, sempre allineata a questa versione, ma si avvia solo dopo che esci e accedi di nuovo, come ogni aggiornamento.</value>
+  <data name="permissions.gnome.installInfo" xml:space="preserve">
+    <value>MicMute installa e aggiorna l’estensione inclusa. Esci dalla sessione e accedi di nuovo dopo l’installazione e ogni aggiornamento.</value>
   </data>
-  <data name="permissions.gnome.installDirect" xml:space="preserve">
-    <value>Installa direttamente</value>
+  <data name="permissions.gnome.manual" xml:space="preserve">
+    <value>Scarica l’estensione da micmute.app e installala manualmente. Esci dalla sessione e accedi di nuovo.</value>
   </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>Installata ma non attiva. Attivala, oppure esci e accedi di nuovo se l'hai appena installata.</value>
@@ -1154,12 +1154,6 @@
   </data>
   <data name="permissions.gnome.logInAgain" xml:space="preserve">
     <value>Fatto. Esci e accedi di nuovo per avviarla.</value>
-  </data>
-  <data name="permissions.gnome.installCanceled" xml:space="preserve">
-    <value>Installazione annullata.</value>
-  </data>
-  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
-    <value>Il programma di installazione di GNOME non si è aperto ({0}), quindi è stato aperto extensions.gnome.org nel browser.</value>
   </data>
   <data name="permissions.gnome.enableFailed" xml:space="preserve">
     <value>Impossibile attivare l'estensione GNOME: {0}</value>

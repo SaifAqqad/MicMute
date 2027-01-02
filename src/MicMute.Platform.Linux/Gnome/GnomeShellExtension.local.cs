@@ -9,9 +9,7 @@ using System.Text.RegularExpressions;
 namespace MicMute.Platform.Linux.Gnome;
 
 /// <summary>
-/// Installs the copy of the extension that ships inside the app into the user's extension folder,
-/// for people who'd rather not install it from extensions.gnome.org. GNOME Shell only looks for new
-/// extensions when it starts, and on Wayland it can't restart without ending the session, so a copy
+/// GNOME Shell discovers new extensions at login, so a bundled copy
 /// installed this way starts after the user logs out and back in.
 /// </summary>
 public static partial class GnomeShellExtension
@@ -25,7 +23,7 @@ public static partial class GnomeShellExtension
     public static bool IsPendingLogin { get; private set; }
 
     /// <summary>Direct install writes to the user's data folder, which a Flatpak sandbox can't reach.</summary>
-    public static bool CanInstallLocally => !LinuxSession.IsFlatpak && BundledFiles().Any();
+    public static bool CanInstall => !LinuxSession.IsFlatpak && BundledFiles().Any();
 
     /// <summary>Whether any copy of the extension is on disk (user folder, or a system one from a package).</summary>
     public static bool IsInstalled =>
@@ -35,7 +33,7 @@ public static partial class GnomeShellExtension
 
     /// <summary>Copies the bundled extension into the user's extension folder and turns it on.</summary>
     /// <returns>True when GNOME Shell turned it on right away; false when it starts at the next login.</returns>
-    public static Task<bool> InstallLocallyAsync()
+    public static Task<bool> InstallAsync()
     {
         WriteBundledFiles(UserDirectory);
         Log.Info("Gnome", $"Installed the GNOME Shell extension to {UserDirectory}");

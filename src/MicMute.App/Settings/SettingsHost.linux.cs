@@ -34,9 +34,7 @@ internal sealed partial class SettingsHost
     }
 
     /// <summary>
-    /// Running, waiting for the next login, installed but off, or missing. When missing, the user picks
-    /// between extensions.gnome.org (starts at once, updates itself) and the copy bundled with the app
-    /// (starts at the next login); the description spells out that trade-off.
+    /// Show the bundled installer only when MicMute can write to the extension folder.
     /// </summary>
     [SupportedOSPlatform("linux")]
     private static PermissionItem GnomeExtensionPermission()
@@ -59,11 +57,10 @@ internal sealed partial class SettingsHost
         }
 
         var description = Localizer.Current.Get(StringsKeys.permissions_gnome_missing);
-        return GnomeShellExtension.CanInstallLocally
-            ? new PermissionItem("gnome-extension", title, description, PermissionStatus.Recommended,
-                Localizer.Current.Get(StringsKeys.common_install), "gnome-extension-local", Localizer.Current.Get(StringsKeys.permissions_gnome_installDirect),
-                Localizer.Current.Get(StringsKeys.permissions_gnome_choice))
-            : new PermissionItem("gnome-extension", title, description, PermissionStatus.Recommended, Localizer.Current.Get(StringsKeys.common_install));
+        var canInstall = GnomeShellExtension.CanInstall;
+        return new PermissionItem("gnome-extension", title, description, PermissionStatus.Recommended,
+            canInstall ? Localizer.Current.Get(StringsKeys.common_install) : null,
+            Details: Localizer.Current.Get(canInstall ? StringsKeys.permissions_gnome_installInfo : StringsKeys.permissions_gnome_manual));
     }
 
     [SupportedOSPlatform("linux")]
@@ -74,44 +71,22 @@ internal sealed partial class SettingsHost
     {
         "evdev" or "input" => await GrantDirectInputAsync(),
         "gnome-extension" => await InstallGnomeExtensionAsync(),
-        "gnome-extension-local" => await InstallGnomeExtensionLocallyAsync(),
         "gnome-extension-enable" => await EnableGnomeExtensionAsync(),
         _ => PermissionActionResult.None,
     };
 
-    /// <summary>Through GNOME's own dialog for extensions.gnome.org; the website when GNOME can't show it.</summary>
     [SupportedOSPlatform("linux")]
     private static async Task<PermissionActionResult> InstallGnomeExtensionAsync()
     {
         try
         {
-            if (!await GnomeShellExtension.InstallAsync())
-            {
-                return PermissionActionResult.Done(Localizer.Current.Get(StringsKeys.permissions_gnome_installCanceled));
-            }
-        }
-        catch (Exception ex)
-        {
-            Log.Warn("Gnome", $"GNOME's extension installer failed: {ex.Message}");
-            AppHost.OpenPath("https://extensions.gnome.org/");
-            return PermissionActionResult.Failed(Localizer.Current.Get(StringsKeys.permissions_gnome_openedWebsite, MessageArguments.FromValues(ex.Message)));
-        }
-
-        return await GnomeExtensionStartedAsync();
-    }
-
-    [SupportedOSPlatform("linux")]
-    private static async Task<PermissionActionResult> InstallGnomeExtensionLocallyAsync()
-    {
-        try
-        {
-            return await GnomeShellExtension.InstallLocallyAsync()
+            return await GnomeShellExtension.InstallAsync()
                 ? await GnomeExtensionStartedAsync()
                 : PermissionActionResult.Done(Localizer.Current.Get(StringsKeys.permissions_gnome_logInAgain));
         }
         catch (Exception ex)
         {
-            Log.Warn("Gnome", $"Direct install of the GNOME Shell extension failed: {ex.Message}");
+            Log.Warn("Gnome", $"Installing the GNOME Shell extension failed: {ex.Message}");
             return PermissionActionResult.Failed(Localizer.Current.Get(StringsKeys.permissions_gnome_installFailed, MessageArguments.FromValues(ex.Message)));
         }
     }

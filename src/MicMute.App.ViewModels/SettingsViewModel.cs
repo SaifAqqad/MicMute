@@ -452,17 +452,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     // ---- Permissions
 
     [RelayCommand]
-    private Task RunPermissionAction(PermissionItem item) => RunPermissionActionAsync(item, item.Id);
-
-    [RelayCommand]
-    private Task RunSecondaryPermissionAction(PermissionItem item) =>
-        item.SecondaryActionId is { } id ? RunPermissionActionAsync(item, id) : Task.CompletedTask;
-
-    /// <summary>Runs a row's action and says under that row what came of it.</summary>
-    private async Task RunPermissionActionAsync(PermissionItem item, string id)
+    private async Task RunPermissionAction(PermissionItem item)
     {
         ShowPermissionFeedback(item, Localizer.Current.Get(StringsKeys.permissions_working), isError: false);
-        var result = await _host.RunPermissionActionAsync(id);
+        var result = await _host.RunPermissionActionAsync(item.Id);
         if (result.Backend is { } backend)
         {
             LinuxBackend = LinuxBackends.First(b => b.Value == backend);

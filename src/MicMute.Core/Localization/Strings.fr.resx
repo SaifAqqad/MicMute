@@ -1128,11 +1128,11 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>Ajoute l'affichage à l'écran propre à GNOME, un indicateur flottant au-dessus des apps en plein écran et la détection des apps associées sous Wayland.</value>
   </data>
-  <data name="permissions.gnome.choice" xml:space="preserve">
-    <value>« Installer » la récupère depuis GNOME Extensions et la lance aussitôt. « Installer directement » utilise la copie fournie avec MicMute, toujours assortie à cette version, mais elle ne démarre qu'après la fermeture et la réouverture de votre session, comme chaque mise à jour.</value>
+  <data name="permissions.gnome.installInfo" xml:space="preserve">
+    <value>MicMute installe et met à jour l’extension fournie. Déconnectez-vous puis reconnectez-vous après l’installation et chaque mise à jour.</value>
   </data>
-  <data name="permissions.gnome.installDirect" xml:space="preserve">
-    <value>Installer directement</value>
+  <data name="permissions.gnome.manual" xml:space="preserve">
+    <value>Téléchargez l’extension sur micmute.app et installez-la manuellement. Déconnectez-vous puis reconnectez-vous.</value>
   </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>Installée mais inactive. Activez-la, ou fermez puis rouvrez votre session si vous venez de l'installer.</value>
@@ -1154,12 +1154,6 @@
   </data>
   <data name="permissions.gnome.logInAgain" xml:space="preserve">
     <value>C'est fait. Fermez puis rouvrez votre session pour la démarrer.</value>
-  </data>
-  <data name="permissions.gnome.installCanceled" xml:space="preserve">
-    <value>Installation annulée.</value>
-  </data>
-  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
-    <value>Le programme d'installation de GNOME ne s'est pas ouvert ({0}) ; extensions.gnome.org s'est ouvert dans votre navigateur à la place.</value>
   </data>
   <data name="permissions.gnome.enableFailed" xml:space="preserve">
     <value>Impossible d'activer l'extension GNOME : {0}</value>

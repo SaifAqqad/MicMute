@@ -1128,11 +1128,11 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>تضيف العرض الخاص بـ GNOME على الشاشة، ومؤشرًا عائمًا فوق التطبيقات بملء الشاشة، واكتشاف التطبيقات المرتبطة على Wayland.</value>
   </data>
-  <data name="permissions.gnome.choice" xml:space="preserve">
-    <value>«تثبيت» يجلبها من GNOME Extensions ويشغّلها فورًا. «تثبيت مباشر» يستخدم النسخة المرفقة مع MicMute والمتوافقة دائمًا مع هذا الإصدار، لكنها لا تعمل إلا بعد تسجيل الخروج ثم الدخول مجددًا، وكذلك كل تحديث.</value>
+  <data name="permissions.gnome.installInfo" xml:space="preserve">
+    <value>يثبّت MicMute الإضافة المرفقة ويحدّثها. سجّل الخروج ثم الدخول بعد التثبيت وبعد كل تحديث.</value>
   </data>
-  <data name="permissions.gnome.installDirect" xml:space="preserve">
-    <value>تثبيت مباشر</value>
+  <data name="permissions.gnome.manual" xml:space="preserve">
+    <value>نزّل الإضافة من micmute.app وثبّتها يدويًا، ثم سجّل الخروج والدخول مجددًا.</value>
   </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>مثبّتة لكنها لا تعمل. فعّلها، أو سجّل الخروج ثم الدخول مجددًا إن كنت ثبّتها للتو.</value>
@@ -1154,12 +1154,6 @@
   </data>
   <data name="permissions.gnome.logInAgain" xml:space="preserve">
     <value>تم. سجّل الخروج ثم الدخول مجددًا لتشغيلها.</value>
-  </data>
-  <data name="permissions.gnome.installCanceled" xml:space="preserve">
-    <value>أُلغي التثبيت.</value>
-  </data>
-  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
-    <value>لم يُفتح مثبّت GNOME ‏({0})، لذا فُتح موقع extensions.gnome.org في المتصفح بدلًا منه.</value>
   </data>
   <data name="permissions.gnome.enableFailed" xml:space="preserve">
     <value>تعذّر تفعيل إضافة GNOME: {0}</value>

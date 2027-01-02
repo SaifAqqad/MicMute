@@ -1133,11 +1133,11 @@
   <data name="permissions.gnome.missing" xml:space="preserve">
     <value>Adds GNOME's own OSD, an overlay above fullscreen apps and linked-app detection on Wayland.</value>
   </data>
-  <data name="permissions.gnome.choice" xml:space="preserve">
-    <value>Install gets it from GNOME Extensions and starts it right away. Install directly uses the copy that comes with MicMute, which always matches this version, but it only starts after you log out and back in, and so does each update.</value>
+  <data name="permissions.gnome.installInfo" xml:space="preserve">
+    <value>MicMute installs and updates the bundled extension. Log out and back in after installation and each update.</value>
   </data>
-  <data name="permissions.gnome.installDirect" xml:space="preserve">
-    <value>Install directly</value>
+  <data name="permissions.gnome.manual" xml:space="preserve">
+    <value>Download the extension from micmute.app and install it manually. Then log out and back in.</value>
   </data>
   <data name="permissions.gnome.installed" xml:space="preserve">
     <value>Installed but not running. Turn it on, or log out and back in if you just installed it.</value>
@@ -1159,12 +1159,6 @@
   </data>
   <data name="permissions.gnome.logInAgain" xml:space="preserve">
     <value>Done. Log out and back in to start it.</value>
-  </data>
-  <data name="permissions.gnome.installCanceled" xml:space="preserve">
-    <value>Installation canceled.</value>
-  </data>
-  <data name="permissions.gnome.openedWebsite" xml:space="preserve">
-    <value>GNOME's installer didn't open ({0}), so extensions.gnome.org opened in your browser instead.</value>
   </data>
   <data name="permissions.gnome.enableFailed" xml:space="preserve">
     <value>Couldn't turn on the GNOME extension: {0}</value>

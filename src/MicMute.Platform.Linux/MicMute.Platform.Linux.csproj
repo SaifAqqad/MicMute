@@ -6,10 +6,30 @@
     <PackageReference Include="Tmds.DBus.Protocol" />
     <ProjectReference Include="../MicMute.Core/MicMute.Core.csproj" />
   </ItemGroup>
-  <!-- The GNOME Shell extension ships inside the app too, for installing it without extensions.gnome.org. -->
+  <!-- Build the same extension for the in-app installer and Linux packages. -->
+  <PropertyGroup>
+    <ExtensionSource>$(MSBuildProjectDirectory)/../../gnome-extension/micmute@saifaqqad.github.io</ExtensionSource>
+  </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="../../gnome-extension/micmute@saifaqqad.github.io/**" LogicalName="GnomeExtension/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(ExtensionSource)/**" Exclude="$(ExtensionSource)/metadata.json.in"
+                      LogicalName="GnomeExtension/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
+  <Target Name="PrepareGnomeExtension" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ExtensionMetadata>$(IntermediateOutputPath)gnome/metadata.json</ExtensionMetadata>
+      <MetadataTemplate>$([System.IO.File]::ReadAllText('$(ExtensionSource)/metadata.json.in'))</MetadataTemplate>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(ExtensionMetadata)" Lines="$([MSBuild]::Escape($(MetadataTemplate.Replace('@VERSION@', '$(Version)'))))"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(ExtensionMetadata)" LogicalName="GnomeExtension/metadata.json" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(GnomePackageDir)' != ''">
+      <ExtensionFile Include="$(ExtensionSource)/**" Exclude="$(ExtensionSource)/metadata.json.in" />
+      <ExtensionFile Include="$(ExtensionMetadata)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ExtensionFile)" DestinationFolder="$(GnomePackageDir)/%(RecursiveDir)" Condition="'$(GnomePackageDir)' != ''" />
+  </Target>
   <!-- Every API in this assembly is linux-only -->
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
